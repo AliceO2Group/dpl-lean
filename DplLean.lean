@@ -4,5 +4,6 @@ import DplLean.Fold
 import DplLean.Step
 import DplLean.Invariants
 import DplLean.Reach
+import DplLean.Complete
 import DplLean.Scenarios
 import DplLean.Findings
