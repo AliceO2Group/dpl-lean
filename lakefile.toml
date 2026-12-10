@@ -1,0 +1,6 @@
+name = "dpl-lean"
+version = "0.1.0"
+defaultTargets = ["DplLean"]
+
+[[lean_lib]]
+name = "DplLean"
