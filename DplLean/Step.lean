@@ -29,7 +29,7 @@ inductive PStep (p : Nat) : Proc → Proc → Prop where
       PStep p P { P with r := r', lastAnn := o }
   | pickNone {P : Proc} : P.r.getReady.2 = [] → PStep p P { P with r := P.r.getReady.1 }
   | pick {P : Proc} {s : Nat} :
-      (P.reentrant = true ∨ P.streams = []) → (∀ st ∈ P.streams, st.id ≠ s) →
+      (P.reentrant = true ∨ P.streams = []) → (∀ st ∈ P.streams, st.id ≠ s) → P.r.getReady.2 ≠ [] →
       PStep p P { P with r := P.r.getReady.1, streams := P.streams ++ [⟨s, P.r.getReady.2, none⟩] }
   | complete {P : Proc} {s s' : Nat} {a : Action} {rest : List Action} {cur : Option Action} :
       P.streams.find? (·.id == s) = some ⟨s', a :: rest, cur⟩ →
@@ -129,8 +129,9 @@ theorem step_change {d d' : Device} {e : Ev} (h : d.step e = some d') : ProcChan
       · injection h with h; subst h
         rename_i hnil
         exact ⟨rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.pickNone hnil⟩⟩
-      · injection h with h; subst h
-        exact ⟨rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.pick hc.2.2.2.1 hfree⟩⟩
+      · rename_i hne
+        injection h with h; subst h
+        exact ⟨rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.pick hc.2.2.2.1 hfree hne⟩⟩
     · exact absurd h (by simp)
   | complete p s =>
     simp only [step, doComplete] at h

@@ -133,6 +133,16 @@ theorem fold_acts (r : Relayer) (L : List Nat) (hL : L.Nodup) (st : Pass)
         · obtain ⟨a, ha, has⟩ := hj
           exact Or.inr ⟨a, List.mem_cons_of_mem _ ha, has⟩
 
+theorem fold_picked_mono (r : Relayer) (L : List Nat) (st : Pass) (j : Nat)
+    (h : (st.slots j).picked = true) : ((L.foldl r.visit st).slots j).picked = true := by
+  induction L generalizing st with
+  | nil => exact h
+  | cons x xs ih => exact ih _ (visit_picked_mono r st x j h)
+
+theorem getReady_picked_mono (r : Relayer) (j : Nat) (h : (r.slots j).picked = true) :
+    (r.getReady.1.slots j).picked = true :=
+  fold_picked_mono r _ ⟨r.slots, [], r.nextTs⟩ j h
+
 theorem fold_data (r : Relayer) (L : List Nat) (st : Pass) (j : Nat) :
     SameData (st.slots j) ((L.foldl r.visit st).slots j) := by
   induction L generalizing st with
