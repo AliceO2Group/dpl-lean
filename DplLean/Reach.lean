@@ -405,4 +405,33 @@ theorem announce_never_overtakes {d : Device} {p : Nat} (h : Reachable d) (hre :
   obtain ⟨h1, h2, h3, _, _⟩ := hm.batch st hst a hb
   rw [← h3]; exact ha.slots _ h1 h2
 
+/-- **Members of a serial muxed device never dispatch at the same time** (fb5a4d64ddbb:
+`SharedDispatchLock` when the members are not all "thread-safe", abstracted to "a member
+picks only when no other member has a stream in flight"); several streams of one
+reentrant member may. -/
+theorem serial_exclusive {d : Device} (h : Reachable d) (hser : d.serial = true) :
+    ∀ p q, p < d.nProcs → q < d.nProcs → (d.procs p).streams ≠ [] → (d.procs q).streams ≠ [] → p = q := by
+  induction h with
+  | init hi => intro p _ _ _ hp _; exact absurd (hi p).streams hp
+  | @step d d' e hr hs ih =>
+    obtain ⟨hn, hs', hc⟩ := Device.step_change hs
+    rw [hs'] at hser
+    have ih := ih hser
+    intro p q hp hq hpe hqe
+    rw [hn] at hp hq
+    rcases hc with hc | ⟨q0, P', _, hd', _, hgrow⟩
+    · rw [hc] at hpe hqe; exact ih p q hp hq hpe hqe
+    · rw [hd'] at hpe hqe
+      by_cases hp0 : p = q0 <;> by_cases hq0 : q = q0
+      · rw [hp0, hq0]
+      · subst hp0; rw [upd_same] at hpe; rw [upd_ne _ _ hq0] at hqe
+        by_cases hold : (d.procs p).streams = []
+        · exact absurd (hgrow hold hpe hser q hq hq0) hqe
+        · exact absurd (ih p q hp hq hold hqe).symm hq0
+      · subst hq0; rw [upd_same] at hqe; rw [upd_ne _ _ hp0] at hpe
+        by_cases hold : (d.procs q).streams = []
+        · exact absurd (hgrow hold hqe hser p hp hp0) hpe
+        · exact absurd (ih p q hp hq hpe hold) hp0
+      · rw [upd_ne _ _ hp0] at hpe; rw [upd_ne _ _ hq0] at hqe; exact ih p q hp hq hpe hqe
+
 end DPL

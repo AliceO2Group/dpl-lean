@@ -56,12 +56,22 @@ namespace Device
   unfold emitOutput; split
   · split <;> rfl
   · rfl
+@[simp] theorem setProc_serial (d : Device) (p : Nat) (P : Proc) : (d.setProc p P).serial = d.serial := rfl
+@[simp] theorem emitOutput_serial (d : Device) (p : Nat) (a : Option Action) : (d.emitOutput p a).serial = d.serial := by
+  unfold emitOutput; split
+  · split <;> rfl
+  · rfl
+@[simp] theorem emit_serial (d : Device) (p : Nat) (it : Item) : (d.emit p it).serial = d.serial := rfl
 @[simp] theorem emit_procs (d : Device) (p : Nat) (it : Item) : (d.emit p it).procs = d.procs := rfl
 @[simp] theorem emit_nProcs (d : Device) (p : Nat) (it : Item) : (d.emit p it).nProcs = d.nProcs := rfl
 
 /-- One processor changed by a `PStep`, or none. -/
 def ProcChange (d d' : Device) : Prop :=
-  d'.nProcs = d.nProcs ∧ (d'.procs = d.procs ∨ ∃ q P', q < d.nProcs ∧ d'.procs = upd d.procs q P' ∧ PStep q (d.procs q) P')
+  d'.nProcs = d.nProcs ∧ d'.serial = d.serial ∧
+  (d'.procs = d.procs ∨ ∃ q P', q < d.nProcs ∧ d'.procs = upd d.procs q P' ∧ PStep q (d.procs q) P' ∧
+    -- a processor starts dispatching only by a pick, which in a serial device needs the others idle
+    ((d.procs q).streams = [] → P'.streams ≠ [] → d.serial = true →
+      ∀ q', q' < d.nProcs → q' ≠ q → (d.procs q').streams = []))
 
 theorem doRelay_change {d d' : Device} {p i t : Nat} (h : d.doRelay p i t = some d') : ProcChange d d' := by
   simp only [doRelay] at h
@@ -70,7 +80,7 @@ theorem doRelay_change {d d' : Device} {p i t : Nat} (h : d.doRelay p i t = some
     split at h
     · rename_i r' logs hr
       injection h with h; subst h
-      exact ⟨rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.relay hc.2.1 hc.2.2 hr⟩⟩
+      exact ⟨rfl, rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.relay hc.2.1 hc.2.2 hr, (fun h1 h2 _ => absurd (by simp [h1]) h2)⟩⟩
     · exact absurd h (by simp)
   · exact absurd h (by simp)
 
@@ -78,14 +88,14 @@ theorem doOldest_change {d d' : Device} {p c t : Nat} (h : d.doOldest p c t = so
   simp only [doOldest] at h
   split at h
   · rename_i hc; injection h with h; subst h
-    exact ⟨rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.oldest hc.2.1 hc.2.2⟩⟩
+    exact ⟨rfl, rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.oldest hc.2.1 hc.2.2, (fun h1 h2 _ => absurd (by simp [h1]) h2)⟩⟩
   · exact absurd h (by simp)
 
 theorem doChanEos_change {d d' : Device} {p c : Nat} (h : d.doChanEos p c = some d') : ProcChange d d' := by
   simp only [doChanEos] at h
   split at h
   · rename_i hc; injection h with h; subst h
-    exact ⟨rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.chanEos⟩⟩
+    exact ⟨rfl, rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.chanEos, (fun h1 h2 _ => absurd (by simp [h1]) h2)⟩⟩
   · exact absurd h (by simp)
 
 theorem step_change {d d' : Device} {e : Ev} (h : d.step e = some d') : ProcChange d d' := by
@@ -96,22 +106,22 @@ theorem step_change {d d' : Device} {e : Ev} (h : d.step e = some d') : ProcChan
   | prune p =>
     simp only [step] at h; split at h
     · rename_i hp; injection h with h; subst h
-      exact ⟨rfl, Or.inr ⟨p, _, hp, rfl, PStep.prune⟩⟩
+      exact ⟨rfl, rfl, Or.inr ⟨p, _, hp, rfl, PStep.prune, (fun h1 h2 _ => absurd (by simp [h1]) h2)⟩⟩
     · exact absurd h (by simp)
   | redrop p =>
     simp only [step] at h; split at h
     · rename_i hp; injection h with h; subst h
-      exact ⟨rfl, Or.inr ⟨p, _, hp, rfl, PStep.redrop⟩⟩
+      exact ⟨rfl, rfl, Or.inr ⟨p, _, hp, rfl, PStep.redrop, (fun h1 h2 _ => absurd (by simp [h1]) h2)⟩⟩
     · exact absurd h (by simp)
   | rescan p =>
     simp only [step] at h; split at h
     · rename_i hp; injection h with h; subst h
-      exact ⟨rfl, Or.inr ⟨p, _, hp, rfl, PStep.rescan⟩⟩
+      exact ⟨rfl, rfl, Or.inr ⟨p, _, hp, rfl, PStep.rescan, (fun h1 h2 _ => absurd (by simp [h1]) h2)⟩⟩
     · exact absurd h (by simp)
   | announce p =>
     simp only [step, doAnnounce] at h; split at h
     · rename_i hc; injection h with h; subst h
-      refine ⟨rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.announce rfl hc.2 ?_⟩⟩
+      refine ⟨rfl, rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.announce rfl hc.2 ?_, (fun h1 h2 _ => absurd (by simp [h1]) h2)⟩⟩
       split
       · exact Or.inr rfl
       · exact Or.inl rfl
@@ -128,10 +138,14 @@ theorem step_change {d d' : Device} {e : Ev} (h : d.step e = some d') : ProcChan
       split at h
       · injection h with h; subst h
         rename_i hnil
-        exact ⟨rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.pickNone hnil⟩⟩
+        exact ⟨rfl, rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.pickNone hnil, (fun h1 h2 _ => absurd (by simp [h1]) h2)⟩⟩
       · rename_i hne
         injection h with h; subst h
-        exact ⟨rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.pick hc.2.2.2.1 hfree hne⟩⟩
+        refine ⟨rfl, rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.pick hc.2.2.2.1 hfree hne, ?_⟩⟩
+        intro _ _ hser q' hq' hne'
+        rcases hc.2.2.2.2 with h0 | h0
+        · rw [hser] at h0; exact absurd h0 (by simp)
+        · exact h0 q' hq' hne'
     · exact absurd h (by simp)
   | complete p s =>
     simp only [step, doComplete] at h
@@ -139,7 +153,7 @@ theorem step_change {d d' : Device} {e : Ev} (h : d.step e = some d') : ProcChan
     · rename_i s' a rest cur hf
       split at h
       · rename_i hp; injection h with h; subst h
-        exact ⟨by simp, Or.inr ⟨p, _, hp, by simp, PStep.complete hf⟩⟩
+        exact ⟨by simp, by simp, Or.inr ⟨p, _, hp, by simp, PStep.complete hf, (fun h1 h2 _ => absurd (by simp [h1]) h2)⟩⟩
       · exact absurd h (by simp)
     · exact absurd h (by simp)
   | finish p s =>
@@ -148,7 +162,7 @@ theorem step_change {d d' : Device} {e : Ev} (h : d.step e = some d') : ProcChan
     · rename_i s' cur hf
       split at h
       · rename_i hp; injection h with h; subst h
-        exact ⟨by simp, Or.inr ⟨p, _, hp, by simp, PStep.finish hf⟩⟩
+        exact ⟨by simp, by simp, Or.inr ⟨p, _, hp, by simp, PStep.finish hf, (fun h1 h2 _ => absurd (by simp [h1]) h2)⟩⟩
       · exact absurd h (by simp)
     · exact absurd h (by simp)
   | skip p =>
@@ -156,14 +170,14 @@ theorem step_change {d d' : Device} {e : Ev} (h : d.step e = some d') : ProcChan
     split at h
     · split at h
       · rename_i hc; injection h with h; subst h
-        exact ⟨rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.skip hc.2.2.2⟩⟩
+        exact ⟨rfl, rfl, Or.inr ⟨p, _, hc.1, rfl, PStep.skip hc.2.2.2, (fun h1 h2 _ => absurd (by simp [h1]) h2)⟩⟩
       · exact absurd h (by simp)
     · exact absurd h (by simp)
   | eos p =>
     simp only [step, doEos] at h
     split at h
     · rename_i hc; injection h with h; subst h
-      exact ⟨by simp, Or.inr ⟨p, _, hc.1, by simp, PStep.eos hc.2.2.1 hc.2.2.2.1 hc.2.2.2.2⟩⟩
+      exact ⟨by simp, by simp, Or.inr ⟨p, _, hc.1, by simp, PStep.eos hc.2.2.1 hc.2.2.2.1 hc.2.2.2.2, (fun h1 h2 _ => absurd (by simp [h1]) h2)⟩⟩
     · exact absurd h (by simp)
   | deliver e =>
     simp only [step, doDeliver] at h
@@ -181,7 +195,7 @@ theorem step_change {d d' : Device} {e : Ev} (h : d.step e = some d') : ProcChan
 data processor, and only by one of its own transitions. -/
 theorem step_proc {d d' : Device} {e : Ev} (h : d.step e = some d') (p : Nat) :
     d'.procs p = d.procs p ∨ PStep p (d.procs p) (d'.procs p) := by
-  obtain ⟨_, hc | ⟨q, P', _, hq, hs⟩⟩ := step_change h
+  obtain ⟨_, _, hc | ⟨q, P', _, hq, hs, _⟩⟩ := step_change h
   · left; rw [hc]
   · by_cases hpq : p = q
     · subst hpq; right; rw [hq]; simpa using hs
