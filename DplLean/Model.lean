@@ -191,10 +191,8 @@ structure Pass where
 /-- The body of the loop of `DataRelayer::getReadyToProcess` for slot `k`.
 `updateCompletionResults` only adds an action (and marks the slot picked) when
 the slot has a timeslice, i.e. is valid. -/
-def visit (r : Relayer) (st : Pass) (k : Nat) : Pass :=
+def visitOp (st : Pass) (k : Nat) (op : Op) (next' : TS) : Pass :=
   let s := st.slots k
-  if !s.dirty then st else
-  let (op, next') := r.evalPolicy s st.next
   let pickedSlot : Slot := { s with picked := s.picked || s.valid }
   let addAct (o : Op) : List Action := if s.valid then st.acts ++ [⟨k, s.ts, o, s.gen⟩] else st.acts
   match op with
@@ -204,6 +202,11 @@ def visit (r : Relayer) (st : Pass) (k : Nat) : Pass :=
   | .retry => { st with slots := upd st.slots k { s with dirty := true }, next := next' }
   | .wait => { st with slots := upd st.slots k { s with dirty := false }, next := next' }
   | o => { slots := upd st.slots k { pickedSlot with dirty := false }, acts := addAct o, next := next' }
+
+def visit (r : Relayer) (st : Pass) (k : Nat) : Pass :=
+  if (st.slots k).dirty then
+    visitOp st k (r.evalPolicy (st.slots k) st.next).1 (r.evalPolicy (st.slots k) st.next).2
+  else st
 
 /-- Insertion by timeslice, before the first action with the same or a newer one: as `a`
   precedes the list it is inserted in, this keeps equal timeslices in their order. -/
