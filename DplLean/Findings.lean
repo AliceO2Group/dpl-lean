@@ -90,4 +90,22 @@ theorem f1a_nonreentrant_blocked :
     ((mkDevice [mkProc (mkRelayer 1 2 1 (fun _ => 0) .consumeWhenAll)] (nStreams := 2)).run
       [.relay 0 0 5, .pick 0 0, .rescan 0, .pick 0 1]).isNone = true := by decide
 
+/-- Trace F1e: the consequence downstream. A reentrant processor feeding a muxed
+neighbour over an in-process edge: after the double pick, the slot is reused by
+timeslice 9, the oldest possible output moves to 9 and is announced, and only then does
+the second stream finish its "timeslice 5" (which ran 9's data). The edge carries data 5,
+then oldest 9, then data 5 again: the receiver must drop the last one as too old (in
+the model the delivery is refused), and timeslice 9 is never output as such. -/
+def f1e : Option Device :=
+  (mkDevice [mkProc (mkRelayer 1 2 1 (fun _ => 0) .consumeWhenAll) (reentrant := true),
+             mkProc (mkRelayer 1 2 1 (fun _ => 0) .consumeWhenAll)]
+    (nStreams := 2) (edges := [⟨0, 1, 0, 0, []⟩])).run
+    [.relay 0 0 5, .pick 0 0, .rescan 0, .pick 0 1, .complete 0 0, .finish 0 0,
+     .relay 0 0 9, .oldest 0 0 9, .announce 0, .complete 0 1, .finish 0 1]
+
+theorem f1e_edge : (f1e.map fun d => d.edges.map (·.q)) = some [[.data 5, .oldest 9, .data 5]] := by decide
+
+theorem f1e_refused :
+    (f1e.bind fun d => d.run [.deliver 0, .deliver 0, .deliver 0]).isNone = true := by decide
+
 end DPL
