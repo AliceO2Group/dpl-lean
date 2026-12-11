@@ -31,3 +31,5 @@ import DplLean.DataModel
 import DplLean.Matching
 import DplLean.QueryParse
 import DplLean.Routing
+import DplLean.Topology
+import DplLean.Lifetime
