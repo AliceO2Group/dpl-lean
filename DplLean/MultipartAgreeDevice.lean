@@ -297,6 +297,14 @@ theorem tests_hvm : ∀ r ∈ [tSingle, tOld3, tNew3, tMixed],
   getInputTypes r == .ok (some (specEntries r ((spec r).getD []))) &&
   hvm r (specEntries r ((spec r).getD [])) == .ok (((spec r).getD []).map relayOf)
 
+/-- The proxy and the forwarding walk on the test layouts and on `wAll` (the proxy
+resynchronises over the SourceInfo pair one message at a time and still lands on the
+next block). -/
+theorem tests_proxy : ∀ r ∈ [tSingle, tOld3, tNew3, tMixed, wAll],
+    proxy r (fun _ => true) = .ok ((((spec r).getD []).filter (!·.ctrl)).map fun b => (b.start, b.start + b.len)) ∧
+    cleanFwd r = .ok ((((spec r).getD []).filter (!·.ctrl)).map fun b => (b.start, b.len)) := by
+  decide
+
 /-! ## getInputTypes on any input -/
 
 /-- One step of `getInputTypes` on any message list: it moves at least two messages on,
