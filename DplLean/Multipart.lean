@@ -123,6 +123,7 @@ instance : Monad R where
 @[simp] theorem R.bind_ok {α β} (a : α) (f : α → R β) : (R.ok a >>= f) = f a := rfl
 @[simp] theorem R.bind_err {α β} (e : Fault) (f : α → R β) : (R.err e >>= f) = .err e := rfl
 @[simp] theorem R.pure_eq {α} (a : α) : (pure a : R α) = .ok a := rfl
+@[simp] theorem R.pure_bind {α β} (a : α) (f : α → R β) : ((pure a : R α) >>= f) = f a := rfl
 
 /-- `r[i]` (unchecked, `chk = false`) or `parts.At(i)` (checked, `chk = true`). -/
 def look (chk : Bool) (r : List Msg) (i : Nat) : R Msg :=
