@@ -24,3 +24,4 @@ import DplLean.MultipartViews
 import DplLean.MultipartDevice
 import DplLean.MultipartFindings
 import DplLean.MultipartAgree
+import DplLean.MultipartAgreeDevice
