@@ -17,3 +17,4 @@ import DplLean.Cost
 import DplLean.CostFindings
 import DplLean.CostFix1
 import DplLean.ViewWalk
+import DplLean.CostFix2
