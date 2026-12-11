@@ -14,7 +14,8 @@ first.  The arenacost benchmark (~/src/sw/AGENTS/arenacost.report.md) measured a
 
 * `mtcN_valid`, `mtcN_fresh`: on one slot, the scan makes `i + 1` calls when route `i` is
   the first match (`K` when none matches, or when the slot holds another timeslice).
-* `relayN_le`: a whole `relay` makes at most `K · (V + 2)` calls, `V` the valid slots;
+* `relayN_le`: a whole `relay` makes at most `K · (V + S + 1)` calls, `V` the valid slots,
+  `S` all slots (pass 2 is bounded per slot here; it stops at the first free slot);
   `relayN_example`: `K · V + i + 1` is reached (every valid slot of another timeslice
   costs `K`).
 
@@ -157,9 +158,9 @@ theorem passN_le (L : List (M × (DataHeader → DPH → Bool))) (hL : ∀ x ∈
 
 theorem nValid_le (cs : List Ctx) : nValid cs ≤ cs.length := List.length_filter_le _ _
 
-/-- **Routing cost of one relay**: at most `K · (V + 2)` matcher calls, where `V` is the
-number of valid slots (pass 1 costs up to `K` per valid slot; pass 2 stops at the
-first free slot when a route matches; the pristine context adds `K`). -/
+/-- **Routing cost of one relay**: at most `K · (V + S + 1)` matcher calls, `V` the valid
+slots and `S` all slots (pass 1 costs up to `K` per valid slot, pass 2 up to `K` per
+free slot it looks at, the pristine context `K`). -/
 theorem relayN_le (L : List (M × (DataHeader → DPH → Bool))) (hL : ∀ x ∈ L, Std x.1 x.2)
     (h : DataHeader) (p : DPH) (cs : List Ctx) (hcs : ∀ c ∈ cs, SlotOk c) :
     relayN (L.map Prod.fst) cs (stk h p) ≤ L.length * (nValid cs + cs.length + 1) := by
