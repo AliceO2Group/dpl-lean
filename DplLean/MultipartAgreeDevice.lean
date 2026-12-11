@@ -263,4 +263,90 @@ theorem proxy_spec {r : List Msg} {bs : List Block} (h : spec r = some bs) (hs :
   | nil => simp
   | cons b bs ih => intro acc; simp only [List.foldl_cons, List.filter_cons]; rw [ih]; cases hc : chOf ch r b <;> simp [hc]
 
+/-! ## handleValidMessages and saveInSlot
+
+Not proved in general (the `ii += nMessages / 2 - 1` walk over the sorted entries);
+checked by `decide` on the test layouts below and on the findings of
+`MultipartFindings.lean`. -/
+
+/-- The `relay` call a data block should get: all its messages, and its payloads per
+header. -/
+def relayOf (b : Block) : Relay := ⟨b.start, b.len, (b.parts.headD (0, 0)).2⟩
+
+/-- A wire list of every layout: old style N = 3, new style N = 2, a SourceInfo pair,
+a DPL pair (sp = 1), a new style N = 1 and an external pair (sp = 0). -/
+def wAll : List Msg :=
+  [H 3 0, P, H 3 1, P, H 3 2, P, H 2 2, P, P, .hdr .sih true, P, H 1 0, P, H 1 1, P, H 0 0, P]
+
+theorem wAll_hvm :
+    ((getInputTypes wAll) = .ok (some (specEntries wAll ((spec wAll).getD [])))) ∧
+    (hvm wAll (specEntries wAll ((spec wAll).getD [])) =
+      .ok ((((spec wAll).getD []).filter (!·.ctrl)).map relayOf)) ∧
+    ((((spec wAll).getD []).filter (!·.ctrl)).all fun b =>
+      decide ((relayOf b).reach ≤ wAll.length) && relayChunks (relayOf b) == b.parts) := by
+  decide
+
+theorem tests_hvm : ∀ r ∈ [tSingle, tOld3, tNew3, tMixed],
+    getInputTypes r = .ok (some (specEntries r ((spec r).getD []))) ∧
+    hvm r (specEntries r ((spec r).getD [])) = .ok (((spec r).getD []).map relayOf) := by
+  decide
+
+-- test_DataRelayer SplitPayloadSequence / SplitPayloadPairs layouts (too large for the
+-- kernel's `decide`; evaluated)
+#guard [tSeq, tPairs].all fun r =>
+  getInputTypes r == .ok (some (specEntries r ((spec r).getD []))) &&
+  hvm r (specEntries r ((spec r).getD [])) == .ok (((spec r).getD []).map relayOf)
+
+/-! ## getInputTypes on any input -/
+
+/-- One step of `getInputTypes` on any message list: it moves at least two messages on,
+never returns early, and can only fail by `Parts::At` past the end (std::out_of_range)
+or a null message. -/
+theorem gitStep_shape (r : List Msg) (pi : Nat) (s : GS) :
+    (∀ i' s', gitStep r pi s = .ok (.cont i' s') → pi + 2 ≤ i') ∧
+    (∀ a, gitStep r pi s ≠ .ok (.done a)) ∧
+    (∀ e, gitStep r pi s = .err e → (∃ j, e = .atThrow j) ∨ ∃ j, e = .nullDeref j) := by
+  unfold gitStep look
+  rcases hr : r[pi]? with _ | m
+  · simp
+  · rcases m with _ | _ | _ | ⟨k, dph⟩
+    · simp [Msg.sih]
+    · simp [Msg.sih, Msg.dih, Msg.dh?, R.bind_ok, R.pure_bind]
+    · simp [Msg.sih, Msg.dih, Msg.dh?, R.bind_ok, R.pure_bind]
+    · rcases k with d | _ | _ | _
+      · rcases hr2 : r[pi + 1]? with _ | m2
+        · simp [Msg.sih, Msg.dih, Msg.dh?]
+        · simp only [Msg.sih, Msg.dih, Msg.dh?, R.bind_ok, R.pure_bind, Bool.false_eq_true, ite_false,
+            R.pure_eq]
+          refine ⟨fun i' s' h => ?_, fun a h => ?_, fun e h => ?_⟩ <;> (repeat' split at h) <;>
+            simp_all <;> (try omega) <;> exact Or.inr ⟨_, h.symm⟩
+      all_goals simp [Msg.sih, Msg.dih, Msg.dh?, R.bind_ok, R.pure_bind]
+
+/-- **getInputTypes terminates on every message list** (within `size + 1` iterations,
+whatever the split fields say, wrapped or not) and never indexes out of range
+unchecked: its only failures are `Parts::At` throwing and null messages. -/
+theorem getInputTypes_total (r : List Msg) :
+    getInputTypes r ≠ .err .diverge ∧ ∀ j, getInputTypes r ≠ .err (.oob j) := by
+  have key : ∀ f i s, 0 < f → r.length < f + i →
+      (loop r.length (gitStep r) (gitFin r) f i s ≠ .err .diverge ∧
+       ∀ j, loop r.length (gitStep r) (gitFin r) f i s ≠ .err (.oob j)) := by
+    intro f
+    induction f with
+    | zero => intro i s h; simp at h
+    | succ f ih =>
+      intro i s _ hfi
+      simp only [loop]
+      split
+      · simp [gitFin]; split <;> simp
+      · rename_i hni
+        obtain ⟨h1, h2, h3⟩ := gitStep_shape r i s
+        match hg : gitStep r i s with
+        | .ok (.cont i' s') =>
+          have := h1 i' s' hg
+          exact ih i' s' (by omega) (by omega)
+        | .ok (.done a) => exact absurd hg (h2 a)
+        | .err e =>
+          rcases h3 e hg with ⟨j, rfl⟩ | ⟨j, rfl⟩ <;> simp
+  exact key _ 0 _ (by omega) (by omega)
+
 end DPL.Multipart
