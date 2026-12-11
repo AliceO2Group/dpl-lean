@@ -834,4 +834,62 @@ theorem interleaved_worse (n K P : Nat) (hK : 2 ≤ K) (hP : 8 ≤ P) :
   have e : 6 * K * P = 6 * (K * P) := by rw [Nat.mul_assoc]
   omega
 
+/-! ## A candidate fix: no exact first-arrival reserve -/
+
+/-- `appendToInput` without `ref.reserve(src.size())` on the first arrival
+(SlotArena.cxx:56-58 removed; or a geometric reserve, `max(2·cap, size + n)`, which for
+these traces behaves the same): the messages are pushed, the vector grows by doubling.
+The relocation (when it happens) is unchanged. Not in O2; a candidate for ktf. -/
+def appendCostG (a : Arena) (cap : Nat) (i s : Nat) : Vec × Cost :=
+  let c := a.cell i
+  let v0 : Vec := ⟨a.len, cap⟩
+  let r1 : Vec × Cost :=
+    if c.cnt ≠ 0 ∧ c.off + c.cnt ≠ a.len then
+      ((v0.reserve (a.len + c.cnt)).1.pushN c.cnt |>.1,
+       (v0.reserve (a.len + c.cnt)).2 + ((v0.reserve (a.len + c.cnt)).1.pushN c.cnt).2)
+    else (v0, {})
+  let r3 := r1.1.pushN s
+  (r3.1, r1.2 + r3.2)
+
+def appendCG (st : Arena × Nat) (x : Nat × List Msg) : (Arena × Nat) × Cost :=
+  ((append st.1 x.1 x.2, (appendCostG st.1 st.2 x.1 x.2.length).1.cap),
+   (appendCostG st.1 st.2 x.1 x.2.length).2 + { mutex := 1 })
+
+/-- **With the candidate fix the in-order timeslice is linear again**: at most `3` moves
+per message (`6K` for K inputs × one pair), against `K(K+1)` today. -/
+theorem inOrder1_geo (n K : Nat) :
+    (runW appendCG (fresh n, 0) (inOrder1 K)).1.1.len = 2 * K ∧
+    Vec.Good ⟨(runW appendCG (fresh n, 0) (inOrder1 K)).1.1.len, (runW appendCG (fresh n, 0) (inOrder1 K)).1.2⟩ ∧
+    (∀ j, K ≤ j → ((runW appendCG (fresh n, 0) (inOrder1 K)).1.1.cell j).cnt = 0) ∧
+    (runW appendCG (fresh n, 0) (inOrder1 K)).2.moves ≤
+      (runW appendCG (fresh n, 0) (inOrder1 K)).1.1.len + (runW appendCG (fresh n, 0) (inOrder1 K)).1.2 ∧
+    (runW appendCG (fresh n, 0) (inOrder1 K)).2.moves ≤ 6 * K := by
+  induction K with
+  | zero => simp [inOrder1, runW, fresh, Vec.Good]
+  | succ K ih =>
+    obtain ⟨hl, hg, he, hm, -⟩ := ih
+    have e : inOrder1 (K + 1) = inOrder1 K ++ [(K, part 0)] := by
+      simp [inOrder1, List.range_succ]
+    rw [e, runW_append]
+    generalize runW appendCG (fresh n, 0) (inOrder1 K) = R at *
+    obtain ⟨⟨a, cap⟩, k⟩ := R
+    simp only at hl hg he hm
+    have h0 : (a.cell K).cnt = 0 := he K (Nat.le_refl _)
+    have hr : ¬ ((a.cell K).cnt ≠ 0 ∧ (a.cell K).off + (a.cell K).cnt ≠ a.len) := by omega
+    have hac : appendCostG a cap K 2 = ((Vec.pushN ⟨a.len, cap⟩ 2).1, {} + (Vec.pushN ⟨a.len, cap⟩ 2).2) := by
+      unfold appendCostG; simp only [if_neg hr]
+    have hpot := Vec.pushN_pot ⟨a.len, cap⟩ 2 hg
+    have hgood := Vec.pushN_good ⟨a.len, cap⟩ 2 hg
+    have hlen := Vec.pushN_len ⟨a.len, cap⟩ 2
+    have hlenA : (append a K (part 0)).len = a.len + 2 := by rw [append_len]; simp [h0, part]
+    simp only [runW, appendCG, part, List.length_cons, List.length_nil, hac] at hlenA ⊢
+    simp only [Cost.zero_add, Cost.add_moves] at *
+    have hG := hgood; unfold Vec.Good at hG
+    refine ⟨by omega, ?_, ?_, ?_, ?_⟩
+    · unfold Vec.Good; simp only [hlenA]; omega
+    · intro j hj
+      rw [append_cell_ne _ _ (by omega)]; exact he j (by omega)
+    · (try simp); omega
+    · (try simp); omega
+
 end DPL.Cost
