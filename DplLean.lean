@@ -26,6 +26,7 @@ import DplLean.MultipartFindings
 import DplLean.MultipartAgree
 import DplLean.MultipartAgreeDevice
 import DplLean.MultipartStack
+import DplLean.MultipartFix
 import DplLean.DataModel
 import DplLean.Matching
 import DplLean.QueryParse
