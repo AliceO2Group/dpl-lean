@@ -25,3 +25,4 @@ import DplLean.MultipartDevice
 import DplLean.MultipartFindings
 import DplLean.MultipartAgree
 import DplLean.MultipartAgreeDevice
+import DplLean.MultipartStack

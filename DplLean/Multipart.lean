@@ -90,6 +90,10 @@ inductive Exc where
   | notDataHeader
   | headerInfoNotFound
   | payloadNotFound
+  /-- `BaseHeader::throwInconsistentStackError` -/
+  | inconsistentStack
+  /-- `BaseHeader::sanityCheck` (wrong header version) -/
+  | badVersion
   deriving DecidableEq, Repr
 
 inductive Fault where
