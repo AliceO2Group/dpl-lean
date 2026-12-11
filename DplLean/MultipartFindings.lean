@@ -23,10 +23,10 @@ check and the pair is accepted as Data. `handleValidMessages` then computes
 `nMessages = dh->splitPayloadParts * 2 = 0` (:2065) and `ii += (nMessages / 2) - 1`
 (:2067), i.e. `ii -= 1`, and the `for` loop's `++ii` comes back to the same entry:
 `relay` is called with `nMessages = 0` forever. The same wrap makes `count_parts`,
-`count_payloads` (DataModelViews.h:46, :94 `mi += 2 * sp` adds 0),
+`count_payloads` (DataModelViews.h:45, :94 `mi += 2 * sp` adds 0),
 `routeForwardedMessages` / `cleanForwardedMessages` (DataProcessingHelpers.cxx:319,
 :418 `numberOfMessages = 0`) and the proxy (`getFinalIndex`,
-ExternalFairMQDeviceProxy.cxx:236, then `msgidx -= 2` / `+= 2`, :594-598; the
+ExternalFairMQDeviceProxy.cxx:236, then `msgidx -= 2` / `+= 2`, :588-590; the
 `assert` at :238 fires only with asserts compiled in) loop forever. -/
 
 def mWrap : List Msg := [Hd 2147483648 0, P]
@@ -68,10 +68,10 @@ theorem m1_proxy_hangs (ch : DH → Bool) :
   cases h : ch ⟨2147483648, 0, true⟩ <;> simp [h, Msg.dph, finalIndex, pNew, toInt, i32, u32, W, nPairs]
 
 /-- The new-style twin, `sp = si = 2^32 - 1`: `mi += sp + 1` (uint32) adds 0 in
-`count_parts` / `count_payloads` (DataModelViews.h:43, :91) and
+`count_parts` / `count_payloads` (DataModelViews.h:91, :42) and
 `numberOfMessages = sp + 1 = 0` in the forwarding (DataProcessingHelpers.cxx:315,
 :414); in the proxy `getFinalIndex` is `msgidx + 2^32`, which `int finalBlockIndex`
-(:563) truncates to `msgidx`. `getInputTypes` rejects it (`std::nullopt`), so it
+(:563) truncates to `msgidx`, and `msgidx -= 2` (:588) then `+= 2` lands on it again. `getInputTypes` rejects it (`std::nullopt`), so it
 reaches the views only through a proxy. -/
 def mWrapNew : List Msg := [Hd 4294967295 4294967295, P]
 
@@ -100,14 +100,14 @@ theorem m1n_payload_oob : getPayload mWrapNew 0 1 = .err (.oob 2) := by decide
 /-! ## M2: a truncated block slips past `getInputTypes`' final check
 
 `getInputTypes` checks `results.size() + nTotalPayloads == parts.Size()`
-(DataProcessingDevice.cxx:2013). An Invalid entry (no DataProcessingHeader, a
+(DataProcessingDevice.cxx:2014). An Invalid entry (no DataProcessingHeader, a
 payloadSize mismatch, or no DataHeader at an even position) adds 1 for 2 messages; a
 new-style block whose payloads run past the end adds `sp + 1` for fewer messages and
 is never bounds-checked (:1992-1996, unlike the old-style branch at :2003). The two
 cancel, the parts are accepted, and `handleValidMessages` hands `relay` a raw pointer
-`&parts.At(2)` with `nMessages = 3` (:2088): `saveInSlot` moves `messages[2]` past the
-end of the `fParts` vector (DataRelayer.cxx:559-563), and the `onInsertion`
-forwarding sees the same 3-message span (:541-543). -/
+`&parts.At(2)` with `nMessages = 3` (:2087-2088): `saveInSlot` moves its `messages[2]` (parts[4]), one
+past the end of the `fParts` vector (DataRelayer.cxx:559-563), and the `onInsertion`
+forwarding gets the same 3-message span (DataRelayer.cxx:540-543). -/
 def mComp : List Msg := [HnoDph 1 0, P, Hd 2 2, P]
 
 theorem m2_accepted :
@@ -124,7 +124,7 @@ theorem m2_variants :
     getInputTypes [P, P, Hd 2 2, P] = .ok (some [⟨0, 0, .invalid⟩, ⟨2, 3, .data⟩]) := by decide
 
 /-- Once in the cache, the truncated cell is read out of range by the relayer's
-`indicesGetter` (DataRelayer.cxx:220-222, :817-819 index `partial[idx][payloadIdx]`
+`indicesGetter` (DataRelayer.cxx:224-225, :821-822 index `partial[idx][payloadIdx]`
 unchecked); the DataProcessingDevice getter (:2274-2282) checks and yields a null
 payload. -/
 theorem m2_cell_relayer : (partRange [Hd 3 3, P] 1 >>= fun cs => cs.mapM (refRelayer [Hd 3 3, P]))
@@ -135,33 +135,33 @@ theorem m2_cell_dpd : (partRange [Hd 3 3, P] 1 >>= fun cs => cs.mapM (refDPD [Hd
 
 /-! ## M3: smaller out-of-range accesses -/
 
-/-- An odd message count: `parts.At(pi + 1)` (DataProcessingDevice.cxx:1973) throws
+/-- An odd message count: `parts.At(pi + 1)` (DataProcessingDevice.cxx:1975) throws
 `std::out_of_range`. -/
 theorem m3_odd : getInputTypes [Hd 0 0] = .err (.atThrow 1) := by decide
 
 /-- `routeForwardedMessages` on a truncated span: `messages[pi + 1]`
-(DataProcessingHelpers.cxx:307) and `messages[ppi]` (:369-378) are unchecked. -/
+(DataProcessingHelpers.cxx:309) and `messages[ppi]` (:364, :372) are unchecked. -/
 theorem m3_route : routeFwd [Hd 0 0] false true (fun _ => true) = .err (.oob 1) ∧
     routeFwd [Hd 2 2, P] false true (fun _ => true) = .err (.oob 2) := by decide
 
 /-- `injectMissingData` reads the payload sizes up to `getFinalIndex` with no check
-against `parts.Size()` (ExternalFairMQDeviceProxy.cxx:337-341); `dplModelAdaptor` checks
+against `parts.Size()` (ExternalFairMQDeviceProxy.cxx:336-340); `dplModelAdaptor` checks
 (:563-567) and skips the same block. -/
 theorem m3_inject : injectMissing [Hd 2 0, P] (fun _ => true) = .err (.atThrow 3) ∧
     proxy [Hd 2 0, P] (fun _ => true) = .ok [] := by decide
 
 /-- `injectMissingData` dereferences `dph` when the first DataHeader has no
-DataProcessingHeader (:313-318), and calls `GetData()` on a null message before its own
-null check (:290-291 vs :296). -/
+DataProcessingHeader (:309, :319 `dph->startTime`), and calls `GetData()` on a null
+message before its own null check (:282 vs :288). -/
 theorem m3_inject_null : injectMissing [HnoDph 1 0, P] (fun _ => true) = .err (.nullDeref 0) ∧
     injectMissing [.null, P] (fun _ => true) = .err (.nullDeref 0) := by decide
 
 /-- `o2DataModelAdaptor` treats every even message as a header and dereferences
-`*dh` unchecked (:212-215): a new-style block makes it dereference null. -/
+`*dh` unchecked (:213-216): a new-style block makes it dereference null. -/
 theorem m3_o2adaptor : o2Adaptor [Hd 2 2, P, P, Hd 0 0, P] = .err (.nullDeref 2) := by decide
 
 /-- `get_pair` on a span that does not start at the first pair of an old-style block
-returns indices past the end instead of throwing (DataModelViews.h:122-127). Only the
+returns indices past the end instead of throwing (DataModelViews.h:124-129). Only the
 tests call `get_pair`. -/
 theorem m3_get_pair : getPair [Hd 3 1, P, Hd 3 2, P] 2 = .ok (4, 5) := by decide
 
@@ -172,7 +172,7 @@ processor (DataProcessingDevice.cxx:2292) but `count_parts` for the spans given 
 completion policy and the expiration checkers (DataRelayer.cxx:216, :813). For a
 new-style block of N ≥ 2 payloads they differ (1 vs N) although `parts()` iterates the
 same N refs in both; `InputRecord::getByPos(pos, part)` with `0 < part < N` throws
-"Invalid message part index" (InputRecord.cxx:96) only on the relayer spans. -/
+"Invalid message part index" (InputRecord.cxx:96-97) only on the relayer spans. -/
 theorem m4_nofParts :
     countParts tNew3 = .ok 1 ∧ countPayloads tNew3 = .ok 3 ∧
     partRange tNew3 1 = .ok [(0, 1), (0, 2), (0, 3)] ∧ spec tNew3 ≠ none := by decide
