@@ -19,3 +19,7 @@ import DplLean.CostFix1
 import DplLean.ViewWalk
 import DplLean.CostFix2
 import DplLean.IndexFind
+import DplLean.Multipart
+import DplLean.MultipartViews
+import DplLean.MultipartDevice
+import DplLean.MultipartFindings
