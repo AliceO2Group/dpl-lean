@@ -10,3 +10,5 @@ import DplLean.Scenarios
 import DplLean.Findings
 import DplLean.RateLimit
 import DplLean.RateFindings
+import DplLean.Arena
+import DplLean.ArenaFindings
