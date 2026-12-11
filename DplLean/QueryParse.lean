@@ -328,4 +328,15 @@ theorem includes_ignores_not :
     matchIC (spec0 "y:TST/A/1") (cdm "TST" "A" 1) = true ∧
     matchIC (spec0 "x:TST/A/!1") (cdm "TST" "A" 1) = false := by decide
 
+/-! ## Replays: unittest_DataSpecUtils "Includes" -/
+
+def cI1 : InputSpec := ⟨"binding".toList, .concrete (cdm "TSET" "FOOO" 1), .timeframe, []⟩
+def cI2 : InputSpec := ⟨"binding".toList, .concrete (cdm "TSET" "BAAAR" 1), .timeframe, []⟩
+def wI1 : InputSpec := ⟨"binding".toList, .tree (ddmType (cdtm "TSET" "FOOO")), .timeframe, []⟩
+def wI2 : InputSpec := ⟨"binding".toList, .tree (ddmType (cdtm "TSET" "BAAAR")), .timeframe, []⟩
+
+#guard includes wI1 cI1 && !includes wI1 cI2 && !includes cI1 wI1 && !includes cI2 wI1
+#guard includes cI1 cI1 && !includes cI1 cI2 && !includes cI2 cI1
+#guard includes wI1 wI1 && !includes wI1 wI2 && !includes wI2 wI1
+
 end DPL.Data.Query
