@@ -351,7 +351,7 @@ theorem matchIT_wrong_neg :
     let i : InputSpec := ⟨"x".toList, .tree (chain [lo "TST".toList, ld "A".toList, .node .xor (ls 1) ctrue]), .timeframe, []⟩
     matchIT i (cdtm "TST" "A") = true ∧ matchIC i (cdm "TST" "A" 1) = false := by decide
 
-/-- (c) `extractMatcherInfo` (DataSpecUtils.cxx:355) resets `hasError` to false on a second
+/-- (c) `extractMatcherInfo` (DataSpecUtils.cxx:351) resets `hasError` to false on a second
 origin, so `And(TST, ITS)` — which matches nothing — is reported as the concrete origin TST. -/
 def twoOrigins : M := chain [lo "TST".toList, lo "ITS".toList]
 

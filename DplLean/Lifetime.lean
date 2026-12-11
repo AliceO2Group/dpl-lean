@@ -9,7 +9,8 @@ C++ (O2 remote/dev 10d9842c85ca):
   `RouteConfigurator` of each input route by lifetime (`handlers`).  Timeframe, Condition
   and Sporadic routes get none (`default: break`; the Condition case is commented out).
 * `LifetimeHelpers::timeDrivenCreation` (LifetimeHelpers.cxx:112-199) and
-  `enumDrivenCreation` (:71-110): the creators of Timer and Enumeration/Signal routes.
+  `enumDrivenCreation` (:71-110); `uvDrivenCreation` (:255-306, OutOfBand) associates the
+  current microsecond and never announces an oldest possible timeslice (not modelled): the creators of Timer and Enumeration/Signal routes.
   Both share `DecongestionService::nextEnumerationTimeslice` and call
   `TimesliceIndex::associate` / `setOldestPossibleInput(next, channel)`.
 * `TimesliceIndex::didReceiveData` (TimesliceIndex.cxx:121-139): true when the device has
@@ -27,8 +28,8 @@ is a ghost flag that records whether that held on every `setOldestPossibleInput`
   back makes the timer associate a timeslice below the oldest it announced.
 * Finding L2 (`timer_dup_decreases`): a device with a timer and DPL inputs that have not
   sent anything yet re-randomises `nextEnumerationTimeslice = now − rand` on every call
-  with `timerHasFired`; if the current microsecond is already a slot (the duplicate check,
-  :163-170) it announces that randomised value, below the last one.
+  with `timerHasFired` (:130-135); if the current microsecond is already a slot (the duplicate check,
+  :165-174) it announces that randomised value, below the last one.
 * Finding L3 (`enum_repetitions`): with `repetitions = 2` the same timeslice is associated
   to two slots, which `Relayer.relay` never does (one slot per timeslice).
 * Finding L4 (`timer_then_enum`): a timer and an enumeration in one device share
@@ -117,25 +118,25 @@ def setO (s : St) (c v : Nat) : St := { s with oldest := upd s.oldest c v, ok :=
 /-- `TimesliceIndex::associate(t, slot)` on a free slot, for channel `c`. -/
 def assoc (s : St) (c t : Nat) : St := { s with valid := s.valid ++ [t], ok := s.ok && decide (s.oldest c ≤ t) }
 
-/-- The randomisation at the top of `timeDrivenCreation`'s creator (:138-146): when
+/-- The randomisation at the top of `timeDrivenCreation`'s creator (:129-138): when
 `nextEnumerationTimeslice == 0` or `!didReceiveData() && timerHasFired`. -/
 def timerRand (s : St) (fired didRecv : Bool) (now1 r : Nat) : St :=
   if s.next = 0 ∨ (didRecv = false ∧ fired = true) then { s with next := now1 - r } else s
 
 /-- A new timeslice `t` (= `current`): `replaceLRUWith` takes a free slot (ReplaceUnused)
-or answers Wait, then `setOldestPossibleInput(next)` (:172-197). -/
+or answers Wait, then `setOldestPossibleInput(next)` (:177-197). -/
 def timerNew (s : St) (c t : Nat) : St :=
   setO (if s.valid.length < s.nSlots then assoc s c t else s) c s.next
 
-/-- The rest of the creator: not fired (:154-158), duplicate `current` (:163-170), new slot. -/
+/-- The rest of the creator: not fired (:145-149), duplicate `current` (:165-174), new slot. -/
 def timerBody (s : St) (c : Nat) (fired : Bool) (now1 now2 : Nat) : St :=
   if fired = false then setO { s with clock := now1 } c s.next
   else if s.valid.contains now2 then setO { s with clock := now2 } c s.next
   else timerNew { s with clock := now2, next := now2 } c now2
 
 /-- `timeDrivenCreation`'s creator for channel `c`: `fired` = `hasTimerFired()`, `didRecv` =
-`index.didReceiveData()`, `now1`/`now2` the two `getCurrentTime()` readings (:143 and
-:162), `r` the random offset (`0.1·period .. period`). -/
+`index.didReceiveData()`, `now1`/`now2` the two `getCurrentTime()` readings (:135 and
+:152), `r` the random offset (`0.1·period .. period`). -/
 def timerCall (s : St) (c : Nat) (fired didRecv : Bool) (now1 now2 r : Nat) : St :=
   timerBody (timerRand s fired didRecv now1 r) c fired now1 now2
 
@@ -144,7 +145,7 @@ def enumInit (s : St) (first : Nat) : St := if s.next = 0 then { s with next := 
 def bump (s : St) (stride maxRep : Nat) : St :=
   if s.rep % maxRep = 0 then { s with next := s.next + stride } else s
 
-/-- A free slot: associate `next`, count the repetition, maybe advance, announce (:84-100). -/
+/-- A free slot: associate `next`, count the repetition, maybe advance, announce (:84-104). -/
 def enumAssoc (s : St) (c stride maxRep : Nat) : St :=
   let s3 := bump { s with rep := s.rep + 1 } stride maxRep
   setO (assoc s3 c s.next) c s3.next

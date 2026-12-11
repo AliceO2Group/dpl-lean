@@ -427,8 +427,8 @@ structure Info where
   hasError : Bool := false
   deriving DecidableEq, Repr
 
-/-- The leaf walker of `extractMatcherInfo` (:349-389). Note `:355` sets
-`hasError = false` on a second origin, where description (`:370`) and subspec (`:383`)
+/-- The leaf walker of `extractMatcherInfo` (:340-389). Note `:351` sets
+`hasError = false` on a second origin, where description (`:365`) and subspec (`:378`)
 set it to `true`. -/
 def infoLeaf (st : Info) : Leaf → Info
   | .origin v =>
@@ -448,7 +448,7 @@ def infoLeaf (st : Info) : Leaf → Info
     | .ref _ => { st with hasSubSpec := true, hasUniqueSubSpec := false }
   | _ => st
 
-/-- `DataMatcherWalker::walk` with the node walker of `extractMatcherInfo` (:322-337):
+/-- `DataMatcherWalker::walk` with the node walker of `extractMatcherInfo` (:323-338):
 an explicit stack of nodes; at a node the walker answers VisitNone after an error or on
 Or/Xor (setting the error), VisitLeft on Just/Not, VisitBoth otherwise; the right child
 is handled before the left one: a leaf child is walked at once, a subtree is pushed. -/
