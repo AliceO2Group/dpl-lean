@@ -1,1 +1,242 @@
-This is a Lean 4 model for DPL behavior, in particular for what concerns multithreading, rate limiting and the topology building / data model.
+# dpl-lean: a Lean 4 model of the O2 Data Processing Layer
+
+A formal model, in [Lean 4](https://lean-lang.org), of how DPL (the O2 Data Processing
+Layer, [AliceO2Group/AliceO2](https://github.com/AliceO2Group/AliceO2) `Framework/`)
+relays, schedules and routes messages, with machine-checked proofs of its properties and
+kernel-checked traces of the bugs it found.
+
+It covers:
+
+- **relaying and scheduling**: `DataRelayer` / `TimesliceIndex` slots, completion policies,
+  `getReadyToProcess`, the oldest-possible-timeslice protocol, end of stream and its drain;
+- **multithreading and muxing**: several streams per device, reentrant / per-stream
+  processors, several data processors in one device (serial or not);
+- **the SlotArena** that stores relayed messages, and its cost;
+- **rate limiting** of the AOD reader: the driver's `offerResources`, the timeslice and
+  shared-memory offers, the metrics it reads back;
+- **quota**: `ComputingQuotaEvaluator` (`updateOffers`, `selectOffer`, consumers,
+  `handleExpired`, `dispose`);
+- **multipart layout**: how a FairMQ multipart is split into header/payload blocks, in the
+  device, the views, forwarding and the proxies, and the header-stack walk;
+- **the data model and routing**: `DataHeader`, `InputSpec`/`OutputSpec`,
+  `DataDescriptorMatcher`, the query parser, routing to a relayer slot, topology building,
+  lifetimes (timers, enumerations).
+
+The model is **written by hand** from the C++. It is not extracted from it, and nothing
+forces it to follow O2. Every element carries a citation of the C++ it models
+(`DataRelayer.cxx:540-567`, `ComputingQuotaEvaluator::dispose`, ...). The
+[drift checker](#keeping-the-model-honest-the-drift-check) recomputes a fingerprint of each
+cited piece of code every night and tells which modules must be re-read when O2 changes.
+
+No Mathlib, and no `sorry`.
+
+## Module map
+
+Relaying and scheduling (multithreading, mux):
+
+| module | content |
+|---|---|
+| `Basic` | list helpers (`upd`, `findIdx`, `optMin`) |
+| `Model` | slots, relayer, processors, device; the 14 events and `Device.step` |
+| `Fold` | one pass of `getReadyToProcess` |
+| `Step` | a device step changes one processor by one `PStep` (no stealing in a mux) |
+| `Invariants` | oldest-input monotonicity; picked actions match their slots |
+| `Reach` | reachable states and the main safety theorems |
+| `Complete` | consumeWhenAll: nothing complete is dropped at end of stream |
+| `Drain` | the end-of-stream drain terminates |
+| `Scenarios` | replays of the C++ unit tests (`#guard`) |
+| `Findings` | F1: traces of the reentrant / per-stream double pick |
+
+SlotArena and cost:
+
+| module | content |
+|---|---|
+| `Arena` | the SlotArena at message level and its invariant (no lookup of a held part throws) |
+| `ArenaFindings` | the `processDanglingInputs` assert reading a stale span |
+| `ArenaNull` | a null first message in `processDanglingInputs` is unreachable |
+| `Cost` | cost semantics (allocations, moves, copies) of the arena vs the vector cache |
+| `CostFindings` | cost of the picked-slot skip, `consumeExisting`, `offerResources` |
+| `CostFix1`, `CostFix2` | the arena with geometric growth: the quadratic terms go away |
+| `ViewWalk` | walking the parts of a message span once |
+| `IndexFind` | the cursor search of the AOD index builders |
+
+Rate limiting and quota:
+
+| module | content |
+|---|---|
+| `RateLimit` | the driver's `offerResources` (before/after #16324) and the timeslice system `TS` |
+| `RateFindings` | traces: stall, limit exceeded (F2), double counting (F3) |
+| `Quota` | `ComputingQuotaEvaluator` at offer level (before/after #16334, and with the G fix) |
+| `QuotaFindings` | timeslices lost in `dispose`, and what each loss does to the driver |
+| `RateStart` | #16335 (offerConsumed = timeslices started) in a refined driver model `RS` |
+| `RateStartFindings` | traces for #16335 |
+| `Current` | **the code on O2 `dev` today**, see below |
+
+Multipart layout:
+
+| module | content |
+|---|---|
+| `Multipart` | messages, the layout spec, the generic block loop |
+| `MultipartViews` | the `DataModelViews.h` copies of the block arithmetic |
+| `MultipartDevice` | the device, forwarding and proxy copies |
+| `MultipartAgree`, `MultipartAgreeDevice` | all copies agree on well-formed input |
+| `MultipartFindings` | M1-M4: inputs on which a copy hangs, reads out of range or disagrees |
+| `MultipartStack` | the header-stack walk `get<T>` (M5) |
+| `MultipartFix` | a validated ingress that rules out M1-M3 |
+
+Data model and routing:
+
+| module | content |
+|---|---|
+| `DataModel` | headers, specs, matcher trees, `DataDescriptorMatcher::match`, DataSpecUtils |
+| `Matching` | matching laws: a concrete matcher is field equality, a type matcher ignores the subspec |
+| `QueryParse` | `DataDescriptorQueryBuilder::parse` and the `!` finding (Q1) |
+| `Routing` | from a header stack to a relayer slot; real headers only take model steps |
+| `Topology` | `WorkflowHelpers::constructGraph`: every input is fed |
+| `Lifetime` | expiration handlers; the oldest-possible contract of timers and enumerations |
+| `RoutingCost` | matcher calls per relay, and a faster lookup with the same answer |
+
+## `Current`: the model of O2 `dev`
+
+Most modules analysed a pull request with a *before* and an *after* version. Those
+versions are kept (marked historical). `Current.lean` selects the versions that are on
+O2 `dev` at **`6d11296827de`** (2026-12-12), the revision pinned in `citations.json`:
+`RL.Version.current` (#16324), `Quota.Version.current` (#16334), `RS.Var.current` (#16335),
+`Arena.kCurrent` (#16333). It restates the main guarantees for that code:
+
+- **The rate limit holds**: timeframes in flight + offers held + offers in transit ≤ the
+  limit L, whatever the order and staleness of the metrics the driver sees
+  (`current_ts_safe`).
+- **The budget is exact**: with fresh metrics, what the driver can offer is
+  L − in flight − held − transit − k, where k counts timeslices lost on the way
+  (`current_fresh_budget`, `current_offered_bound`).
+- **Freed slots are re-offered**: a callback offers a timeslice whenever that budget is
+  positive (`current_offers_freed`), and the reader never stalls for ever
+  (`current_no_stall`): losses can lower the effective limit to 1, never to 0 while the
+  reader runs (`current_kS_lt`).
+- **No timeslice offer expires** while the reader runs, for a reader that reads as soon as
+  it can and enough shared memory (`current_no_expiry`).
+- **`dispose` keeps what the reader holds** (`current_dispose_keeps`), and consuming
+  existing inputs keeps every payload (`current_consumeExisting_wf`).
+- With the open follow-up #16338 (`handleExpired` forgets the user of an expired offer),
+  no timeslice is lost at all: k = 0 and every read takes exactly one timeslice
+  (`currentWithG_no_loss`, `WithG.withG_started`, `currentWithG_offers_freed`).
+
+The relaying theorems (`Reach`, `Complete`, `Drain`) are stated for the model of
+`Model.lean`, and `Routing.hreach_reach` carries them to devices driven by real header
+stacks:
+
+- a device step changes one data processor only (`step_proc`), and serial mux members
+  never dispatch at the same time (`serial_exclusive`);
+- the oldest possible input never decreases (`oldestIn_monotone`);
+- a non-reentrant processor completes exactly the slot it picked, with the timeslice it
+  picked it with (`complete_matches`);
+- nothing is dispatched after end of stream (`no_dispatch_after_eos`), and the announced
+  oldest possible output never overtakes a pending dispatch (`announce_never_overtakes`);
+- consumeWhenAll drops only incomplete slots at end of stream (`eos_drops_only_incomplete`),
+  and the drain stops within nSlots+1 rounds (`drain_terminates`).
+
+## Findings
+
+Bugs the model found, each with a trace checked by the Lean kernel (`decide` / `#guard`).
+Pull request states as of 2026-12-12.
+
+| finding | module | O2 status |
+|---|---|---|
+| The offer loop starts from the budget of the previous metrics snapshot; the reader can stall | `RateLimit`, `RateFindings` | fixed, #16324 (merged) |
+| F2: the limit is exceeded when the sink's "done" is seen before the reader's "started" | `RateFindings`, `RateStart` | fixed, #16335 (merged) |
+| F3: timeframes in flight are counted twice, so the reader is under-offered | `RateFindings`, `RateStart` | fixed, #16335 (merged) |
+| B1/B2: `dispose` drops the timeslices left in an offer; L losses stop the reader for ever | `Quota`, `QuotaFindings` | fixed, #16334 (merged) |
+| G/G2: an expired offer keeps its user; a consumer takes −1 from it, or two timeslices for one timeframe | `QuotaFindings`, `Current` | #16338 (open) |
+| `consumeExistingInputsForTimeslice` keeps only payload 0 of a multi-payload part | `ArenaNull`, `Arena` | fixed, #16333 (merged) |
+| SlotArena in the relayer: an assert reads a span taken before the append ("Payload not found" with asserts on) | `ArenaFindings` | fixed in #16330 (open) |
+| SlotArena: exact first-arrival reserve, K² moves per timeslice for K inputs; interleaved arrivals relocate | `Cost`, `CostFix1`, `CostFix2` | fixed in #16330 (open) |
+| Q1: in a query, a `!` anywhere later in the string negates the current subspec | `QueryParse` | #16339 (open) |
+| F1: a reentrant / per-stream processor can pick a slot another stream has picked and not completed | `Findings` | not on `dev` (the labels are on an unmerged multithreading branch) |
+| M1: `splitPayloadParts = 2^31` hangs the receiver; M2: a truncated block passes the final check and `relay` reads past the parts; M3: out-of-range reads and null dereferences on malformed input | `MultipartFindings` | not fixed on `dev`; a fix is modelled in `MultipartFix` |
+| M4: `getNofParts` counts payloads in one span and parts in another; `cleanupRecord` skips inputs | `MultipartFindings` | not fixed on `dev` |
+| M5: a header with `headerSize = 0` and the next flag makes `get<T>` loop | `MultipartStack` | not fixed on `dev` |
+| R0/T1: overlapping inputs are accepted; the first route wins and the other input starves | `Routing`, `Topology` | not fixed on `dev` |
+| R1, R2, L1-L4, matcher M1-M5, T2: smaller data-model issues (see the module docs) | `Routing`, `Lifetime`, `Matching` | not fixed on `dev`; mostly latent |
+| The index builders' cursor search misses a key 6 or more rows ahead | `IndexFind` | not fixed at the pinned revision |
+| `consumeExisting` walks headers O(parts²) (pre-existing, not a regression) | `CostFindings` | open |
+
+Checked and found safe: a null first message in `processDanglingInputs` is unreachable
+(`dangling_never_null`), with the arena and with the vector cache.
+
+## Assumptions and what is not modelled
+
+- Concurrency is an interleaving of steps, one per relayer critical section.
+- One pipelining lane; the outbound queue is reduced to in-order in-process edges.
+- Not modelled: payload contents, FairMQ itself, timers as a clock (expiry is
+  non-deterministic), conditions and sporadic inputs, backpressure policies other than
+  `Wait`, the `CompletionOrder` re-sort, several AOD readers, cpu/memory offers.
+- The upstream contract (per channel, the oldest possible timeslice does not decrease and
+  no data arrives older than it) is a precondition of each step; the C++ only logs it.
+- The driver model takes any stale metric values the devices may have published, in any
+  order; expiry is over-approximated ("only while the reader is blocked").
+- Routing assumes the matchers the framework builds (concrete, type, origin chains); route
+  order is taken as given.
+- Open obligations are listed in the module docs, e.g. a simulation of the quota evaluator
+  `Quota.Q` into the driver model `RS`.
+
+### Lesson: prove the abstraction
+
+`RateLimit` first modelled what the reader holds as one integer, and a read as "held − 1".
+That silently assumed that a computation removes exactly the timeslice it reports. It was
+written down under "not modelled" ("coalescing preserves the sums"), and that statement is
+even true (`updateOffers_spec`), but it was used as if it were the lemma that mattered,
+and the bug (#16334) lived exactly in the gap: `dispose` decided on shared memory only,
+validity is per offer, and a `user` mark outlives the select that set it. The rule since:
+when a component is replaced by an abstraction α, state α(step c) = abstract_step(α c) as a
+theorem and prove it against a concrete model of the component, or carry the gap as an
+explicit hypothesis on every theorem that depends on it (as `lost_inv` does with the
+number of losses k). A "not modelled" bullet must say which theorem breaks if it fails.
+
+## Building
+
+```sh
+# elan installs the toolchain pinned in lean-toolchain (leanprover/lean4:v4.36.0)
+curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+lake build
+```
+
+`.github/workflows/build.yml` runs `lake build` on every push and fails if a declaration
+uses `sorry`.
+
+## Keeping the model honest: the drift check
+
+`citations.json` lists every C++ citation of the doc comments (394 entries in 62 O2
+files): the O2 path, an anchor (a function, type or member name; for line ranges the range
+and its enclosing function), the Lean modules and declarations that cite it, and a
+fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
+whitespace and comment changes do not count). Line numbers that an older module cited at
+an older revision were mapped to the pinned revision; `note` says so where it applies.
+
+`scripts/check_drift.py` (Python ≥ 3.9, standard library only) recomputes the fingerprints
+at a target revision and reports, by Lean module and declaration, each citation as
+unchanged, moved (same code at other lines or in another file), changed (with a diff) or
+missing. It exits 1 on changed or missing. The O2 checkout can be git, Sapling or a plain
+directory:
+
+```sh
+scripts/check_drift.py --o2 path/to/O2                          # pinned revision vs dev
+scripts/check_drift.py --o2 path/to/O2 --target <rev> --all      # any revision, list everything
+scripts/check_drift.py --o2 some/dir --kind dir --pinned-dir other/dir
+```
+
+`.github/workflows/drift.yml` runs it every night (and on demand, with any O2 ref) on a
+shallow, sparse checkout of only the cited files of O2 `dev`, and fails with the report in
+the job summary when cited code changed.
+
+**After O2 changes**: for each module the report marks "re-check", read the diff, update the
+Lean model (and the line numbers in its comments) if the behaviour changed, keep
+`lake build` green, then pin the new revision:
+
+```sh
+scripts/check_drift.py --o2 path/to/O2 --target <rev> --update   # rewrites fingerprints, lines, pin
+```
+
+Citations that are not on the pinned revision (code of open pull requests) are listed as
+`unpinned` and not checked. `scripts/gen_citations.py` built the first manifest from the
+comments; after that, edit `citations.json` by hand when you add a citation.
