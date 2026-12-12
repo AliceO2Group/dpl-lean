@@ -21,7 +21,9 @@ arenacost brief and the tables the micro-benchmark is compared with.
   of the old pass (`getReadyFix_eq`). `hasDirtyC`: one pass with early exit
   (`hasDirty_scanned_le`) in both.
 * **consumeExisting** (4ba89c85b794 "DPL: keep every payload when consuming existing
-  inputs", DataRelayer.cxx:991-999 on top of 4d9629c314bc): per part the header is
+  inputs", DataRelayer.cxx:991-999 on top of 4d9629c314bc; merged unchanged as
+  d3a409de2754, same lines at remote/dev 6d11296827de, so `cePartFix` is the current
+  code and `cePartOld` historical): per part the header is
   copied (`CreateMessage` + `Copy`, :993-994) and the payloads moved; every
   `DataModelViews` accessor walks the cell from its start (`count_parts` in the loop
   condition, `get_header{pi}`, `get_payload{pi, ppi}`, `get_num_payloads{pi}` in the inner

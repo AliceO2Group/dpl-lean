@@ -3,10 +3,24 @@ import DplLean.RateLimit
 /-!
 # #16335: consume the timeslice offer when the reader starts the timeframe
 
-Source: AliceO2Group/AliceO2 #16335 (0abd680db756) on remote/dev 4e7653ba9d3a. Read-only
-copies of the C++ are in ~/src/data/pr16335-20261212/src/. The PR changes one argument
-of the timeslice `offerResources` call in ArrowSupport.cxx: offerConsumed becomes
-`totalTimeslicesStarted` instead of `totalTimeframesConsumed`.
+Source: AliceO2Group/AliceO2 #16335, analysed at its head 0abd680db756 on remote/dev
+4e7653ba9d3a, **merged as 6d11296827de** (remote/dev tip on 2026-12-12). Read-only copies of
+the C++: ~/src/data/pr16335-20261212/src/ (4e7653ba9d3a) and
+~/src/data/dpllean-sync-20261212/src/ (6d11296827de). The PR changes one argument of the
+timeslice `offerResources` call (ArrowSupport.cxx:509-513 at 6d11296827de): offerConsumed
+becomes `totalTimeslicesStarted` instead of `totalTimeframesConsumed` (:510). The merged
+diff against its parent 8b3e550f4c93 is exactly that line, the change modelled here
+(the PR head itself is not in the local repo; the model never depended on anything else).
+
+**Current (remote/dev 6d11296827de)** is `Version.after` × `Var.pr` × `Flags` with
+`q16334 = true` (#16334 merged as 8b3e550f4c93) and `gfix = false` (`handleExpired` still
+keeps `user`, ComputingQuotaEvaluator.cxx:299-339): `Var.current`, `Flags.current`, and
+the theorems in `DplLean.Current`. `Var.before` (offerConsumed = done) is historical: it
+documents F2/F3 (`before_budget_eq`, `RateStartFindings.f2x`/`f3r`). `Var.fixC` is the
+model's candidate, not in O2.
+
+Line numbers below were re-checked at 6d11296827de (unchanged from 4e7653ba9d3a except
+ComputingQuotaEvaluator.cxx, where #16334 adds one line before :327).
 
 ## Who publishes what (remote/dev)
 
@@ -20,7 +34,7 @@ of the timeslice `offerResources` call in ArrowSupport.cxx: offerConsumed become
 * `timeslices-done` (and `consumed-timeframes`): only the dummy sink (CommonDataProcessors.cxx
   215-216, 250-251, 260-261), `Set` to its oldest possible output timeslice.
 * `timeslices-expired`: `Set` to the evaluator's cumulative expired timeslices
-  (DataProcessingDevice.cxx 266 and 1380; ComputingQuotaEvaluator.cxx 327). Only a
+  (DataProcessingDevice.cxx 266 and 1380; ComputingQuotaEvaluator.cxx 328). Only a
   device holding offers, i.e. the reader (offers only go to `internal-dpl-aod-reader`,
   ArrowSupport.cxx 192), has a non-zero value.
 * `timeslice-offer-number-consumed` (the model's `fix`): `+= min(disposed, 1)` per
@@ -30,7 +44,9 @@ of the timeslice `offerResources` call in ArrowSupport.cxx: offerConsumed become
   - the last callback (no files left, AODJAlienReaderHelpers.cxx 436-440, or the run time
     limit, 268-275) consumes an offer without starting a timeframe (`eosCall`);
   - the #16334 residual path G reads a timeframe and reports 0 consumed (`readG`,
-    `QuotaFindings.ghost_pr`).
+    `QuotaFindings.ghost_pr`), or, with ghosts before two real timeslice offers, takes
+    two timeslices for one timeframe (`readGx`, `QuotaFindings.g2_pr`): the latter is a
+    loss for the started count too (`kS`), so it matters for the current driver.
 
 ## What is modelled
 
@@ -118,6 +134,9 @@ def rdevs (quit : Bool) : List DevInfo :=
 
 theorem rdevs_false : rdevs false = tsDevs := rfl
 
+/-- The variant on remote/dev 6d11296827de: offerConsumed = Σ `timeslices-started` (#16335). -/
+abbrev Var.current : Var := .pr
+
 def RS.snap : Var → RS → Snap
   | .before, s => ⟨s.sd, s.se, s.ss, s.sd⟩
   | .pr, s => ⟨s.ss, s.se, s.ss, s.sd⟩
@@ -130,6 +149,11 @@ structure Flags where
   cap : Int       -- in flight at which the reader is blocked on shared memory
 deriving DecidableEq, Repr
 
+/-- remote/dev 6d11296827de: #16334 merged (no B1/B2 loss), the G follow-up not merged.
+`eager`/`cap` describe the environment (part 3), not the code. -/
+def Flags.current (eager : Bool) (cap : Int) : Flags :=
+  { q16334 := true, gfix := false, eager := eager, cap := cap }
+
 def RS.callback (v : Version) (w : Var) (L : Int) (s : RS) : RS :=
   let r := offerResources v (tsSpec L) (rdevs s.quit) s.rs (s.snap w)
   { s with rs := r.1, transit := s.transit ++ r.2.map Prod.snd }
@@ -139,6 +163,11 @@ inductive REv
   | recv      -- the reader moves the oldest offer into its evaluator
   | read      -- a reader computation: one timeframe started, one timeslice consumed and reported
   | readG     -- path G (#16334 residual): a timeframe started, the consumer reports 0
+  /-- path G in general (added 2026-12-12, `QuotaFindings.g2_pr`): the timeslice consumer
+  first meets `g ≥ 1` ghost offers (`timeslices = -1`, `user` kept by `handleExpired`), so
+  it takes `m ≤ g + 1` real timeslices for one timeframe and reports `min(m - g, 1) = m - g`.
+  `readG` is `g = m = 1`; `m ≥ 2` loses `m - 1` timeslices for the started count too. -/
+  | readGx (g m : Nat)
   | eosCall   -- last reader computation: no timeframe, one timeslice consumed and reported
   | loseB     -- B1/B2 (before #16334): `dispose` drops a held timeslice, nothing reported
   | finish    -- the oldest timeframe in flight is done at the sink
@@ -160,6 +189,11 @@ def RS.step (v : Version) (w : Var) (f : Flags) (L : Int) (s : RS) : REv → Opt
     else none
   | .readG => if f.gfix = false ∧ 1 ≤ s.held ∧ s.quit = false ∧ s.inFlight < f.cap then
       some { s with held := s.held - 1, started := s.started + 1, kF := s.kF + 1 }
+    else none
+  | .readGx g m => if f.gfix = false ∧ 1 ≤ g ∧ 1 ≤ m ∧ m ≤ g + 1 ∧ (m : Int) ≤ s.held ∧
+        s.quit = false ∧ s.inFlight < f.cap then
+      some { s with held := s.held - m, started := s.started + 1, cons := s.cons + ((m : Int) - g),
+                    kS := s.kS + ((m : Int) - 1), kF := s.kF + g }
     else none
   | .eosCall => if 1 ≤ s.held ∧ s.quit = false then
       some { s with held := s.held - 1, cons := s.cons + 1, quit := true, kS := s.kS + 1 }
@@ -255,6 +289,13 @@ theorem acct_step {v : Version} {w : Var} {f : Flags} {L : Int} {s s' : RS} {e :
       exact ⟨by simp only; have := h.acctS; omega, by simp only; have := h.acctF; omega,
         h.kS_nn, by simp only; have := h.kF_nn; omega, by simp only; omega, h.transit_pos,
         by simp only; have := h.done_le; omega⟩
+    · exact absurd hs (by simp)
+  | readGx g m =>
+    simp only [RS.step] at hs; split at hs
+    · rename_i hc; simp only [Option.some.injEq] at hs; subst hs
+      exact ⟨by simp only; have := h.acctS; omega, by simp only; have := h.acctF; omega,
+        by simp only; have := h.kS_nn; omega, by simp only; have := h.kF_nn; omega,
+        by simp only; omega, h.transit_pos, by simp only; have := h.done_le; omega⟩
     · exact absurd hs (by simp)
   | eosCall =>
     simp only [RS.step] at hs; split at hs
@@ -372,6 +413,11 @@ theorem pinv_step {v : Version} {f : Flags} {L : Int} {s s' : RS} {e : REv}
     · simp only [Option.some.injEq] at hs; subst hs
       exact ⟨ha, h.avail, h.se_le, h.sd_le, by simp only; have := h.safe; omega⟩
     · exact absurd hs (by simp)
+  | readGx g m =>
+    simp only [RS.step] at hs; split at hs
+    · rename_i hc; simp only [Option.some.injEq] at hs; subst hs
+      exact ⟨ha, h.avail, h.se_le, h.sd_le, by simp only; have := h.safe; omega⟩
+    · exact absurd hs (by simp)
   | eosCall =>
     simp only [RS.step] at hs; split at hs
     · simp only [Option.some.injEq] at hs; subst hs
@@ -460,13 +506,15 @@ theorem before_budget_eq {v : Version} {w : Var} {f : Flags} {L : Int} {s : RS}
   have := (reach_acct h).acctS
   unfold budget tsSpec RS.snap; simp only [Int.tdiv_one, RS.inFlight]; omega
 
-/-- The ghost losses, by cause: `kS` grows only by `loseB` and `eosCall`, `kF` only by
-`loseB` and `readG`. -/
+/-- The ghost losses, by cause: `kS` grows only by `loseB`, `eosCall` and `readGx`
+(with `m ≥ 2`), `kF` only by `loseB`, `readG` and `readGx`. -/
 theorem kS_step {v : Version} {w : Var} {f : Flags} {L : Int} {s s' : RS} {e : REv}
-    (hs : s.step v w f L e = some s') (he : e ≠ .loseB ∧ e ≠ .eosCall) : s'.kS = s.kS := by
+    (hs : s.step v w f L e = some s') (he : e ≠ .loseB ∧ e ≠ .eosCall ∧ ∀ g m, e ≠ .readGx g m) :
+    s'.kS = s.kS := by
   cases e with
   | loseB => exact absurd rfl he.1
-  | eosCall => exact absurd rfl he.2
+  | eosCall => exact absurd rfl he.2.1
+  | readGx g m => exact absurd rfl (he.2.2 g m)
   | recv =>
     simp only [RS.step] at hs; split at hs
     · exact absurd hs (by simp)
@@ -477,10 +525,12 @@ theorem kS_step {v : Version} {w : Var} {f : Flags} {L : Int} {s s' : RS} {e : R
     · exact absurd hs (by simp)
 
 theorem kF_step {v : Version} {w : Var} {f : Flags} {L : Int} {s s' : RS} {e : REv}
-    (hs : s.step v w f L e = some s') (he : e ≠ .loseB ∧ e ≠ .readG) : s'.kF = s.kF := by
+    (hs : s.step v w f L e = some s') (he : e ≠ .loseB ∧ e ≠ .readG ∧ ∀ g m, e ≠ .readGx g m) :
+    s'.kF = s.kF := by
   cases e with
   | loseB => exact absurd rfl he.1
-  | readG => exact absurd rfl he.2
+  | readG => exact absurd rfl he.2.1
+  | readGx g m => exact absurd rfl (he.2.2 g m)
   | recv =>
     simp only [RS.step] at hs; split at hs
     · exact absurd hs (by simp)
@@ -490,16 +540,20 @@ theorem kF_step {v : Version} {w : Var} {f : Flags} {L : Int} {s s' : RS} {e : R
     · simp only [Option.some.injEq] at hs; subst hs; first | rfl | simp [RS.callback]
     · exact absurd hs (by simp)
 
-/-- With #16334, `kS` is 0 as long as the reader has not made its last call: the PR's
-budget then loses nothing, with or without the G follow-up. -/
+/-- With #16334 **and the G follow-up**, `kS` is 0 as long as the reader has not made its
+last call: the PR's budget then loses nothing. (Corrected 2026-12-12: the statement of
+2026-12-12 needed only #16334; it overlooked that a G read can take two timeslices,
+`readGx`, `QuotaFindings.g2_pr`. With #16334 alone `kS` grows only by `readGx` and
+`eosCall`: `current_kS_sources`.) -/
 theorem pr_no_loss_with_16334 {v : Version} {w : Var} {f : Flags} {L : Int} {s : RS}
-    (h : RReach v w f L s) (hq : f.q16334 = true) : s.quit = false → s.kS = 0 := by
+    (h : RReach v w f L s) (hq : f.q16334 = true) (hg : f.gfix = true) : s.quit = false → s.kS = 0 := by
   induction h with
   | init => intro; rfl
   | @step s s' e hr hs ih =>
     intro hquit
     cases e with
     | loseB => simp [RS.step, hq] at hs
+    | readGx g m => simp [RS.step, hg] at hs
     | eosCall =>
       simp only [RS.step] at hs; split at hs
       · simp only [Option.some.injEq] at hs; subst hs; simp at hquit
@@ -528,6 +582,7 @@ theorem fix_no_loss_with_both {v : Version} {w : Var} {f : Flags} {L : Int} {s :
     cases e with
     | loseB => simp [RS.step, hq] at hs
     | readG => simp [RS.step, hg] at hs
+    | readGx g m => simp [RS.step, hg] at hs
     | _ => rw [kF_step hs (by simp)]; exact ih
 
 /-! ### (c) Liveness after a completion -/
@@ -549,15 +604,16 @@ theorem pr_offers_freed {f : Flags} {L : Int} {s : RS} (h : RReach .after .pr f 
   · rfl
   · simp only [startAvail]; rw [pr_snap_budget]; simp only [RS.inFlight] at hroom ⊢; omega
 
-/-- **(c) with #16334** (G follow-up not needed): while the reader runs, a callback with
+/-- **(c) with #16334 and the G follow-up**: while the reader runs, a callback with
 fresh expired/done offers a timeslice whenever fewer than L timeframes are in flight,
-held or in transit. -/
+held or in transit. (Corrected 2026-12-12: the G follow-up *is* needed, see
+`pr_no_loss_with_16334`; without it the room condition is `pr_offers_freed`'s, with `kS`.) -/
 theorem pr_live_16334 {f : Flags} {L : Int} {s : RS} (h : RReach .after .pr f L s)
-    (hq16 : f.q16334 = true) {a c : Int} (hc : a ≤ s.started ∧ c ≤ s.cons)
+    (hq16 : f.q16334 = true) (hg : f.gfix = true) {a c : Int} (hc : a ≤ s.started ∧ c ≤ s.cons)
     (hq : s.quit = false) (hroom : s.inFlight + s.held + sumL s.transit < L) :
     ∃ s', s.step .after .pr f L (.deliver a c s.expired s.done) = some s' ∧
       s'.transit = s.transit ++ [1] :=
-  pr_offers_freed h hc hq (by have := pr_no_loss_with_16334 h hq16 hq; omega)
+  pr_offers_freed h hc hq (by have := pr_no_loss_with_16334 h hq16 hg hq; omega)
 
 /-! ### Part 3: expiry with an eager reader -/
 

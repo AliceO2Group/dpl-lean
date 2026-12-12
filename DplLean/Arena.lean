@@ -4,6 +4,16 @@
 Source: O2 f03b07081aa9 "DPL: store relayed messages in a SlotArena" (parent
 23012edecbb4). C++ copies: ~/src/data/pr16330-20261211/src/.
 
+Status on remote/dev 6d11296827de (2026-12-12): the data structure alone (SlotArena.h,
+SlotArena.cxx, test_SlotArena.cxx) is merged as c9b1f7c42db4 ("DPL: add a SlotArena", from
+ktf's MT stack); SlotArena.h/.cxx there are byte-identical to the copies analysed
+(d02b8fc3be05 / f03b07081aa9), so every `SlotArena.cxx:` / `SlotArena.h:` line cited in
+`Arena`, `Cost`, `CostFix1`, `CostFix2` holds at 6d11296827de. Its use by DataRelayer
+(`mArenas`, `processDanglingInputs`, `consumeAll*`, `ArenaFindings`) is #16330, still open,
+and so are the local fixes arenafix1 9e732ce9ead3 (geometric growth, capacity kept) and
+arenafix2 6266edbc21ee (amortised O(1) appends), both on d02b8fc3be05. remote/dev's
+DataRelayer still uses the per-input vector cache (`ArenaNull.Cache`, `Cost.oldAppendC`).
+
 * `Msg` is one `fair::mq::MessagePtr`: a DataHeader carrying `splitPayloadParts`
   and `splitPayloadIndex`, a payload, or a moved-from (null) pointer.
 * `dr` is `get_dataref_indices` (include/Framework/DataModelViews.h), the walk behind

@@ -5,6 +5,18 @@ Source of truth: O2 remote/dev 11fe3eaa3744 ("before") and the same with
 AliceO2Group/AliceO2 #16324 (13e8aa994042, "after"). Read-only copies of the C++ are in
 ~/src/data/dplrate-20261211/.
 
+**Current (remote/dev 6d11296827de, 2026-12-12).** #16324 is merged as 8d804ce4c732; its
+diff is byte-identical to the analysed 13e8aa994042 (the recompute at the top of
+`offerResources`, ArrowSupport.cxx:148-151; `offerResources` is :130-243, the end-of-call
+recompute :238, the two calls :509-513 (timeslices) and :515-519 (shared memory)). So the
+current driver is `Version.current = .after`. #16335 (merged as 6d11296827de) changed the
+timeslice call's offerConsumed to Σ `timeslices-started` (:510): in `TS` that is
+`fix = true` (`RS.pr_is_fix`), so **current = `.after` with `fix = true`**; the
+description of the snapshot below (offerConsumed = Σ `consumed-timeframes`) and
+`fix = false` are historical. `Version.before` and `fix = false` are kept: they document
+the stall of #16324 and F2/F3 (`RateFindings`). Named theorems for the current code:
+`DplLean.Current`.
+
 ## What the C++ does
 
 Driver side, Framework/Core/src/ArrowSupport.cxx, `ArrowSupport::arrowBackendSpec()`
@@ -20,7 +32,8 @@ Driver side, Framework/Core/src/ArrowSupport.cxx, `ArrowSupport::arrowBackendSpe
   - timeslices: `ResourceSpec{maxAvailable = --timeframes-rate-limit (default readers *
     pipelineLength), maxQuantum = 1, minQuantum = 1, metricOfferScaleFactor = 1,
     api = "/timeslice-offer {}"}`, with
-    offerConsumed = Σ `consumed-timeframes`, offerExpired = Σ `timeslices-expired`,
+    offerConsumed = Σ `consumed-timeframes` (historical; Σ `timeslices-started` since
+    #16335, 6d11296827de), offerExpired = Σ `timeslices-expired`,
     acquired = Σ `timeslices-started`, disposed = Σ `timeslices-done`;
   - shared memory: `ResourceSpec{maxAvailable = aod-memory-rate-limit / 1e6 (default
     readers * 2000) MB, maxQuantum = 100, minQuantum = 50, metricOfferScaleFactor =
@@ -68,8 +81,9 @@ taken from its offers (`wrapWithTimesliceConsumption`) and the offer is disposed
   other device; offers in transit to the reader, offers held by it, timeframes read and
   done, offer expiry, and the per-device metric messages as FIFO queues which the driver
   processes one at a time, in any interleaving between devices (so the driver acts on
-  stale values). `fix = true` is a candidate variant (not in O2) which uses the reader's
-  consumed-offer count instead of `consumed-timeframes`.
+  stale values). `fix = true` was a candidate variant which uses the reader's
+  consumed-offer count instead of `consumed-timeframes`; in `TS` it coincides with
+  #16335 (Σ `timeslices-started`), which is now the C++ (6d11296827de).
 -/
 
 namespace DPL.RL
@@ -113,8 +127,16 @@ def budget (sp : ResourceSpec) (offered : Int) (m : Snap) : Int :=
   sp.maxAvailable + Int.tdiv (m.disposed - m.acquired) sp.scale
     - (offered - Int.tdiv (m.expired + m.consumed) sp.scale)
 
+/-- `before`: remote/dev 11fe3eaa3744, **historical** (the loop starts from the previous
+call's availability). `after`: #16324, merged as 8d804ce4c732, the current code. -/
 inductive Version | before | after
 deriving DecidableEq, Repr
+
+/-- `offerResources` on remote/dev 6d11296827de. -/
+abbrev Version.current : Version := .after
+
+/-- The timeslice snapshot on remote/dev 6d11296827de (#16335): `fix = true`. -/
+abbrev currentFix : Bool := true
 
 /-- Local state of the `for (di ...)` loop. -/
 structure Loop where
@@ -452,10 +474,10 @@ def TS.init (L : Int) : TS :=
     started := 0, done := 0, expired := 0, held := 0, transit := [],
     rq := [], sq := [], oq := 0, seenStarted := 0, seenExpired := 0, seenDone := 0 }
 
-/-- The snapshot passed for the timeslice resource. `fix = false` is the C++:
-offerConsumed = Σ consumed-timeframes = what the sink reports as done.
-`fix = true` (not in O2) uses the reader's consumed-offer count
-(timeslice-offer-number-consumed, = timeframes read, published with timeslices-started). -/
+/-- The snapshot passed for the timeslice resource. `fix = false` is the C++ before
+#16335 (**historical**): offerConsumed = Σ consumed-timeframes = what the sink reports as
+done. `fix = true` uses the reader's started count (in `TS` = its consumed-offer count):
+that is #16335, merged as 6d11296827de, the current code (`RS.pr_is_fix`). -/
 def TS.snap (fix : Bool) (s : TS) : Snap :=
   { consumed := if fix then s.seenStarted else s.seenDone, expired := s.seenExpired,
     acquired := s.seenStarted, disposed := s.seenDone }
@@ -778,7 +800,8 @@ theorem reach_inv {v : Version} {fix ord : Bool} {L : Int} (hL : 0 ≤ L) {s : T
 `timeslices-started` for a timeframe no later than the sink's `timeslices-done` for it
 (`ord`), the timeframes in flight never exceed `--timeframes-rate-limit`; more
 precisely in flight + offered-but-unused (held by the reader or in transit) ≤ L. The
-candidate `fix` needs no ordering assumption. Without either, see `RateFindings.F2`. -/
+`fix` variant (= #16335, current) needs no ordering assumption (`Current.current_ts_safe_TS`).
+Without either (the C++ before #16335, historical), see `RateFindings.F2`. -/
 theorem ts_safe {v : Version} {fix ord : Bool} {L : Int} (hL : 0 ≤ L) {s : TS}
     (h : Reach v fix ord L s) (hfo : fix = true ∨ ord = true) :
     s.started - s.done ≤ L ∧ s.started - s.done + s.held + sumL s.transit ≤ L := by
@@ -786,8 +809,9 @@ theorem ts_safe {v : Version} {fix ord : Bool} {L : Int} (hL : 0 ≤ L) {s : TS}
   have h1 := i.safe hfo; have h2 := i.held_nn; have h3 := i.transit_nn
   exact ⟨by omega, h1⟩
 
-/-- With every metric processed (`rq = sq = []`), the C++ budget counts the timeframes
-in flight twice; the `fix` variant counts them once. -/
+/-- With every metric processed (`rq = sq = []`), the C++ budget before #16335
+(`fix = false`, historical) counts the timeframes in flight twice; the `fix` variant
+(= #16335, current) counts them once. -/
 theorem fresh_budget {v : Version} {fix ord : Bool} {L : Int} (hL : 0 ≤ L) {s : TS}
     (h : Reach v fix ord L s) (hr : s.rq = []) (hsq : s.sq = []) :
     budget (tsSpec L) s.rs.offered (s.snap fix) =
@@ -845,8 +869,9 @@ theorem tsLoop_offers (L : Int) (st : ResourceState) (m : Snap) (v : Version)
 /-- **#16324, after the patch.** When the driver processes a metric chunk and, with it,
 all pending metrics are processed (devices idle, nothing more will arrive), the callback
 offers the reader a timeslice in that same call as soon as the budget of the fresh
-metrics allows one: `L - 2·inFlight - held - transit ≥ 1` for the C++ (in-flight
-counted twice, see `fresh_budget`), `L - inFlight - held - transit ≥ 1` with `fix`.
+metrics allows one: `L - 2·inFlight - held - transit ≥ 1` for the C++ before #16335
+(in-flight counted twice, see `fresh_budget`), `L - inFlight - held - transit ≥ 1` with
+`fix` (= #16335, current).
 No fairness assumption is needed for this step; for the reader to then read it, it
 must eventually process its offer (`recv`), which is the reader's own run loop. -/
 theorem after_offers_freed {fix ord : Bool} {L : Int} (hL : 0 ≤ L) {s s' : TS} {e : Ev}

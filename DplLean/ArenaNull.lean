@@ -71,6 +71,10 @@ def kBug : Nat → Nat → Nat := fun _ _ => 1
 /-- After the fix: every payload of each part. -/
 def kFix : Nat → Nat → Nat := width
 
+/-- remote/dev 6d11296827de: the fix (4ba89c85b794) is merged as d3a409de2754
+(DataRelayer.cxx:991-999, the payload loop :996-998). `kBug` is historical. -/
+abbrev kCurrent : Nat → Nat → Nat := kFix
+
 theorem moveOut_spec (k : Nat → Nat → Nat) : ∀ (r : List Msg), WF r = true →
     WF (moveOut k r) = true ∧ (moveOut k r).length = r.length
   | [] , _ => by simp [moveOut, WF]

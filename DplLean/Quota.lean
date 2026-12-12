@@ -4,6 +4,21 @@
 Source of truth: O2 remote/dev 4e7653ba9d3a and AliceO2Group/AliceO2 #16334 (9950b3c61309).
 Read-only copies of the C++ are in ~/src/data/pr16334-20261211/src/.
 
+**Current (remote/dev 6d11296827de, 2026-12-12).** #16334 is merged as 8b3e550f4c93: the
+merged diff of ComputingQuotaEvaluator.cxx is the analysed one (`dispose`, :226-251, test
+`sharedMemory <= 0 && timeslices <= 0` at :244), so the current evaluator is
+`Version.current = .pr`. `Version.before` is **historical** (B1/B2 in `QuotaFindings`);
+`Version.full` is still a candidate: `handleExpired` (:299-339) still keeps `user`, so path
+G is present at 6d11296827de. Line numbers at 6d11296827de: constructor :31-54,
+`selectOffer` :65-216 (the user/expiry tests :150-161), `consume` :218-223, `updateOffers`
+:254-297, `handleExpired` :299-339 (`totalExpiredTimeslices` :328);
+ComputingQuotaEvaluator.h:35 (`MAX_INFLIGHT_OFFERS = 32`); WSDriverClient.cxx:98, :123
+(`/shm-offer`, `/timeslice-offer`); ResourcePolicyHelpers.cxx:43; DataProcessingDevice.cxx
+`run_completion` :234-278 (consume :270-273, `handleExpired` :274, `dispose` :275, then
+`doHousekeeping` :276, added by #16327, which does not touch the evaluator), `updateOffers`
+:1332, `selectOffer` :1390, `if (enough)` :1437, `handleExpired` after a failed select
+:1502; DataProcessor.cxx:125-146 (`disposeResources`).
+
 ## What the C++ does (file: function)
 
 * `ComputingQuotaOffer` (include/Framework/ComputingQuotaOffer.h): `cpu`, `memory`,
@@ -81,8 +96,14 @@ def tsOffer (n : Int) : Offer := { shm := 0, ts := n, runtime := 10000, mine := 
 def DriverOffer (p : Offer) : Bool :=
   p.mine == false && p.valid && p.runtime == 10000 && decide (0 ≤ p.shm) && decide (0 ≤ p.ts)
 
+/-- `before`: remote/dev 4e7653ba9d3a, **historical**. `pr`: #16334, merged as
+8b3e550f4c93, the current code. `full`: `pr` + `handleExpired` resetting `user`, a
+candidate (not in O2 at 6d11296827de). -/
 inductive Version | before | pr | full
 deriving DecidableEq, Repr
+
+/-- The evaluator on remote/dev 6d11296827de. -/
+abbrev Version.current : Version := .pr
 
 /-! ## updateOffers -/
 

@@ -3,6 +3,12 @@ import DplLean.ArenaNull
 /-!
 # Cost semantics: the SlotArena (#16330) vs the per-input vector cache
 
+Status on remote/dev 6d11296827de: SlotArena.h/.cxx are merged unchanged (c9b1f7c42db4), so
+the `SlotArena.cxx:` lines below hold there; the relayer still uses the vector cache
+(`oldAppendC` is the current relayer; DataRelayer.cxx:478, :563 and :994 hold at
+6d11296827de). `appendC` describes the relayer of #16330 (open, DataRelayer.cxx lines on
+d02b8fc3be05).
+
 ## The cost model
 
 A `Cost` counts, per operation, the following (and nothing else):

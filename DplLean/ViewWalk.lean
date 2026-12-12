@@ -5,7 +5,8 @@ import DplLean.Arena
 
 Source: Framework/Core/include/Framework/DataModelViews.h and the loop of
 `DataRelayer::consumeExistingInputsForTimeslice` (src/DataRelayer.cxx:991-997 on
-4d9629c314bc). Message model: `DPL.Arena` (`Msg`, `width`, `dr` =
+4d9629c314bc; on remote/dev 6d11296827de the loop is :991-999, with the inner payload loop
+of d3a409de2754, which does not change the header walk compared here). Message model: `DPL.Arena` (`Msg`, `width`, `dr` =
 `get_dataref_indices`, `nparts` = `count_parts` on DataHeader-only spans, `WF`).
 
 * `walk` is `cell | walk_parts{}`: one `(headerIdx, payloadIdx, nPayloads)` per part,

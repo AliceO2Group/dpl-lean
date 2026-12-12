@@ -98,6 +98,43 @@ def ghost : List QEv :=
 theorem ghost_pr : (runQ .pr 3 ghost).map obs = some (1, 0, 0, 0, 1) := by decide
 theorem ghost_full : (runQ .full 3 ghost).map obs = some (1, 1, 0, 0, 0) := by decide
 
+/-! ### G against the started count (the driver after #16335)
+
+Since #16335 (6d11296827de) the driver counts a timeslice as consumed when the reader
+*starts* a timeframe (`timeslices-started` = `Q.reads`), not by
+`timeslice-offer-number-consumed` (`Q.consTs`). `leakS` is the leak for that count:
+timeslices received but neither started, expired, held nor dropped. In `ghost` the
+consumer takes `-1` from the ghost and then exactly one real timeslice: a plain read for
+the started count (`ghost_pr_started`, as the #16335 analysis said). But when *two* real
+offers owned by the reader follow the ghost, it takes both for one timeframe
+(`g2_pr`): one timeslice is lost for the started count too, with #16334 merged
+(remote/dev 6d11296827de, `Version.current`). Not with the G follow-up (`g2_full`).
+
+6 slots. (1) shm F1 → 1, F2 → 2, G (half the request) → 3, E → 4, ts Y → 5. (2) F1, F2,
+E expire; G and Y are marked `More`; the select fails. (3) shm P1 → 1, P2 → 2, ts X → 4.
+(4) P1, P2 and G expire (G becomes a ghost: user kept), X is marked `More`, Y keeps its
+mark; the select fails. (5) shm C → 1. (6) the reader runs on C + X; the timeslice
+consumer walks C (0), the ghost (−1), X (1), Y (1): it takes X *and* Y and reports
+`min(1, 1) = 1`. -/
+def Q.leakS (q : Q) : Int := q.recvTs - q.reads - q.expTs - q.held - q.dropTs
+
+def obsS (q : Q) : Int × Int × Int × Int × Int × Int :=
+  (q.recvTs, q.reads, q.expTs, q.held, q.leak, q.leakS)
+
+theorem ghost_pr_started : (runQ .pr 3 ghost).map Q.leakS = some 0 := by decide
+
+def g2 : List QEv :=
+  [.offers [tsOffer 1, shmOffer 100, shmOffer 50, shmOffer 100, shmOffer 100], .select [1, 2, 4] 0,
+   .offers [tsOffer 1, shmOffer 100, shmOffer 100], .select [1, 2, 3] 0,
+   .offers [shmOffer 100], .select [] 100]
+
+/-- Current (#16334 merged, G not fixed): 2 received, 1 started, none held: one lost for
+both counts. -/
+theorem g2_pr : (runQ .pr 5 g2).map obsS = some (2, 1, 0, 0, 1, 1) := by decide
+theorem g2_current : (runQ .current 5 g2).map Q.leakS = some 1 := by decide
+/-- With the G follow-up the second timeslice stays held. -/
+theorem g2_full : (runQ .full 5 g2).map obsS = some (2, 1, 0, 1, 0, 0) := by decide
+
 /-! ## U: the logged "losts" path of `updateOffers`
 
 Only with no valid slot and more pending offers than slots: slot 0 must have been
@@ -290,7 +327,10 @@ theorem lreach_run {v : Version} {fix ord : Bool} {L : Int} : ∀ (es : List Ev)
 
 /-- The stall is reachable with `--timeframes-rate-limit 2` after #16324: the driver
 offers two timeslices, the reader receives both and loses both (two B1 episodes in the
-evaluator); from then on it never reads (`lost_never_reads`). -/
+evaluator); from then on it never reads (`lost_never_reads`). **Historical** (C++ before
+#16334/#16335): on remote/dev 6d11296827de the remaining loss (G2) needs two held
+timeslices, so the limit never drops below 1 while the reader runs
+(`Current.current_no_stall`). -/
 theorem stall_limit2 : ∃ s, LReach .after false true 2 s 2 ∧ s.held = 0 ∧
     ∀ s' k, LReach .after false true 2 s' k → 2 ≤ k → s'.step .after false true 2 .read = none := by
   have hrun : ((TS.init 2).run .after false true 2
