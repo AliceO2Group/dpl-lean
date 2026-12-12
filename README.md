@@ -47,7 +47,8 @@ Relaying and scheduling (multithreading, mux):
 | `Scenarios` | replays of the C++ unit tests (`#guard`) |
 | `Findings` | F1: traces of the reentrant / per-stream double pick |
 
-ktf's multithreading stack (O2 ae4d36d2fb3d, 33 commits on `dev`; not on `dev`):
+ktf's multithreading stack (O2 ae4d36d2fb3d, 33 commits on 0d267ec5d787; the first, #16342, is merged as
+e0117406d359, the other 32 are not on `dev`):
 
 | module | content |
 |---|---|
@@ -82,6 +83,7 @@ Rate limiting and quota:
 | `RateStart` | #16335 (offerConsumed = timeslices started) in a refined driver model `RS` |
 | `RateStartFindings` | traces for #16335 |
 | `Current` | **the code on O2 `dev` today**, see below |
+| `CurrentComplete` | #16342: every slot completion goes through `DataRelayer::completeSlot`; no behaviour change |
 
 Multipart layout:
 
@@ -112,12 +114,13 @@ Data model and routing:
 
 Most modules analysed a pull request with a *before* and an *after* version. Those
 versions are kept (marked historical). `Current.lean` selects the versions that are on
-O2 `dev` at **`0d267ec5d787`** (2026-12-12), the revision pinned in `citations.json`:
+O2 `dev` at **`e0117406d359`** (2026-12-12), the revision pinned in `citations.json`:
 `RL.Version.current` (#16324), `Quota.Version.current` (#16334 and #16338),
 `RS.Var.current` (#16335), `RS.Flags.current` (#16334, #16338), `Arena.kCurrent` (#16333),
 `Data.Query.parseFixed` (#16339) and the SlotArena of #16330 (`ArenaCurrent`:
-`CostFix2.sappend` with the `CostFix1` capacity hint). It restates the main guarantees
-for that code:
+`CostFix2.sappend` with the `CostFix1` capacity hint), and #16342, where every dispatch
+completes its slot through `DataRelayer::completeSlot(slot, op)` (`CurrentComplete`). It
+restates the main guarantees for that code:
 
 - **The rate limit holds**: timeframes in flight + offers held + offers in transit ≤ the
   limit L, whatever the order and staleness of the metrics the driver sees
@@ -147,6 +150,13 @@ for that code:
   costs the 2 allocations of handing the previous one out, whatever K and P
   (`current_timeslice_allocs`). The bound of the per-cell slack holds for any starting
   capacity, and the capacity hint only chooses it: that is how the two fixes compose.
+- **#16342 changes nothing**: `completeSlot` is the device's old choice, Consume and
+  Discard consume all and every other op consumes the existing inputs (`completeSlot_eq`,
+  `scompleteSlot_eq`), so `getInputSpan` hands out and leaves behind the same arenas as at
+  0d267ec5d787 (`getInputSpan_eq`); the arena theorems hold for the operations of `dev`
+  with completion through `completeSlot` (`current_arena_inv_D`, `current_lookups_total_D`,
+  `current_dangling_never_null_D`). The merged `completeSlot` is the one of ktf's stack at
+  296e1c06bedb that `Relayer.completeSlot` models (without the stack tip's timeslice check).
 
 The relaying theorems (`Reach`, `Complete`, `Drain`) are stated for the model of
 `Model.lean`, and `Routing.hreach_reach` carries them to devices driven by real header
@@ -240,8 +250,9 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (416 entries in 62 O2
-files): the O2 path, an anchor (a function, type or member name; for line ranges the range
+`citations.json` lists every C++ citation of the doc comments (456 entries in 65 O2
+files, pinned at e0117406d359; 402 checked, 54 not: 33 of ktf's stack, 21 historical or
+from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
 whitespace and comment changes do not count). Line numbers that an older module cited at

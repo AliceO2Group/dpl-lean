@@ -235,7 +235,9 @@ def getReady (r : Relayer) : Relayer × List Action :=
 /-- `DataRelayer::completeSlot` → `consumeAllInputsForTimeslice` (Consume, Discard: the
 arena is handed out, the slot invalidated and unpicked) or
 `consumeExistingInputsForTimeslice` (the rest: unpicked, headers kept).  Neither
-looks at which timeslice the slot holds now. -/
+looks at which timeslice the slot holds now. The switch is on O2 `dev` since #16342
+(e0117406d359), identical to 296e1c06bedb's; `dev` has no `mPicked`, so there `picked`
+is a ghost (`Current.completeSlot_eq`). -/
 def completeSlot (r : Relayer) (k : Nat) (op : Op) : Relayer :=
   let s := r.slots k
   match op with

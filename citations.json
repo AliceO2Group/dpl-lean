@@ -2,8 +2,8 @@
  "description": "C++ code cited by the Lean model (DplLean/*.lean), with fingerprints at the pinned O2 revision. Checked by scripts/check_drift.py.",
  "o2": "https://github.com/AliceO2Group/AliceO2",
  "pinned": {
-  "rev": "0d267ec5d787",
-  "full": "0d267ec5d787d04bcbec2defa3c8bb3ef3ea97bb"
+  "rev": "e0117406d359",
+  "full": "e0117406d359eef1d02b1d61b39eb721a9831eb7"
  },
  "fingerprint": "sha256 (16 hex digits) of the C++ tokens, comments and whitespace removed",
  "citations": [
@@ -1528,8 +1528,8 @@
    "method": "function",
    "anchor": "DataRelayer::rescan",
    "lines": [
-    197,
-    197
+    205,
+    205
    ],
    "fingerprint": "8a9460c7e594688d",
    "users": [
@@ -1544,7 +1544,7 @@
    ],
    "cited_as": [
     "Findings.lean:25: DataRelayer::rescan",
-    "Model.lean:321: DataRelayer::rescan"
+    "Model.lean:323: DataRelayer::rescan"
    ]
   },
   {
@@ -1829,7 +1829,7 @@
     "CostFix2.lean:32: AppendRef::finish",
     "CostFix2.lean:384: AppendRef::finish",
     "CostFix2.lean:8: AppendRef::finish",
-    "Current.lean:548: AppendRef::finish"
+    "Current.lean:552: AppendRef::finish"
    ]
   },
   {
@@ -2381,7 +2381,7 @@
    ],
    "cited_as": [
     "Findings.lean:26: src/CommonServices.cxx",
-    "Model.lean:389: src/CommonServices.cxx",
+    "Model.lean:391: src/CommonServices.cxx",
     "RateFindings.lean:70: src/CommonServices.cxx",
     "RateLimit.lean:62: src/CommonServices.cxx",
     "RateStart.lean:28: CommonServices.cxx"
@@ -2605,7 +2605,7 @@
     }
    ],
    "cited_as": [
-    "Current.lean:25: :299-339",
+    "Current.lean:26: :299-339",
     "Quota.lean:11: :299-339",
     "Quota.lean:14: :299-339",
     "RateStart.lean:17: ComputingQuotaEvaluator.cxx:299-339"
@@ -3882,7 +3882,7 @@
     }
    ],
    "cited_as": [
-    "Current.lean:22: :1715"
+    "Current.lean:23: :1715"
    ]
   },
   {
@@ -4187,12 +4187,12 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2268,
-    2276
+    2267,
+    2275
    ],
    "anchor_method": "function",
    "fingerprint": "83813811a86550cb",
-   "note": "cited as DataProcessingDevice.cxx:2274-2282 at 4d9629c314bc; verbatim at the pin as :2274-2282",
+   "note": "cited as DataProcessingDevice.cxx:2274-2282 at 4d9629c314bc; verbatim at the pin as :2274-2282; 0d267ec5d787 :2268-2276, moved by #16342 (e0117406d359) to :2267-2275",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -4209,12 +4209,12 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2268,
-    2268
+    2267,
+    2267
    ],
    "anchor_method": "function",
    "fingerprint": "b573b905cd4f6f69",
-   "note": "cited as DataProcessingDevice.cxx:2274-2274 at 4d9629c314bc; verbatim at the pin as :2274-2274",
+   "note": "cited as DataProcessingDevice.cxx:2274-2274 at 4d9629c314bc; verbatim at the pin as :2274-2274; 0d267ec5d787 :2268-2268, moved by #16342 (e0117406d359) to :2267-2267",
    "users": [
     {
      "module": "DplLean.MultipartViews",
@@ -4231,12 +4231,12 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2268,
-    2283
+    2267,
+    2282
    ],
    "anchor_method": "function",
    "fingerprint": "a3c6995f348159c5",
-   "note": "cited as DataProcessingDevice.cxx:2274-2289 at 4d9629c314bc; verbatim at the pin as :2274-2289",
+   "note": "cited as DataProcessingDevice.cxx:2274-2289 at 4d9629c314bc; verbatim at the pin as :2274-2289; 0d267ec5d787 :2268-2283, moved by #16342 (e0117406d359) to :2267-2282",
    "users": [
     {
      "module": "DplLean.MultipartViews",
@@ -4253,12 +4253,12 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2286,
-    2286
+    2285,
+    2285
    ],
    "anchor_method": "function",
    "fingerprint": "f0a41d2122464801",
-   "note": "cited as DataProcessingDevice.cxx:2292-2292 at 4d9629c314bc; verbatim at the pin as :2292-2292",
+   "note": "cited as DataProcessingDevice.cxx:2292-2292 at 4d9629c314bc; verbatim at the pin as :2292-2292; 0d267ec5d787 :2286-2286, moved by #16342 (e0117406d359) to :2285-2285",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -4280,12 +4280,12 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2292,
-    2292
+    2291,
+    2291
    ],
    "anchor_method": "function",
    "fingerprint": "8290198ad94d069d",
-   "note": "cited as DataProcessingDevice.cxx:2298-2298 at 4d9629c314bc; verbatim at the pin as :2298-2298",
+   "note": "cited as DataProcessingDevice.cxx:2298-2298 at 4d9629c314bc; verbatim at the pin as :2298-2298; 0d267ec5d787 :2292-2292, moved by #16342 (e0117406d359) to :2291-2291",
    "users": [
     {
      "module": "DplLean.MultipartViews",
@@ -4302,12 +4302,12 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2368,
-    2398
+    2367,
+    2397
    ],
    "anchor_method": "function",
    "fingerprint": "c6c7721de6038187",
-   "note": "cited as DataProcessingDevice.cxx:2375-2405 at 4d9629c314bc; verbatim at the pin as :2375-2405; check by hand: no identifier of the surrounding comment occurs in these lines",
+   "note": "cited as DataProcessingDevice.cxx:2375-2405 at 4d9629c314bc; verbatim at the pin as :2375-2405; check by hand: no identifier of the surrounding comment occurs in these lines; 0d267ec5d787 :2368-2398, moved by #16342 (e0117406d359) to :2367-2397",
    "users": [
     {
      "module": "DplLean.MultipartDevice",
@@ -4329,12 +4329,12 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2396,
-    2396
+    2395,
+    2395
    ],
    "anchor_method": "function",
    "fingerprint": "2b612b1514c18e29",
-   "note": "cited as DataProcessingDevice.cxx:2403-2403 at 4d9629c314bc; verbatim at the pin as :2403-2403",
+   "note": "cited as DataProcessingDevice.cxx:2403-2403 at 4d9629c314bc; verbatim at the pin as :2403-2403; 0d267ec5d787 :2396-2396, moved by #16342 (e0117406d359) to :2395-2395",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -4452,7 +4452,7 @@
     }
    ],
    "cited_as": [
-    "Current.lean:22: DataProcessingDevice.cxx:276",
+    "Current.lean:23: DataProcessingDevice.cxx:276",
     "Quota.lean:23: :276"
    ]
   },
@@ -4460,7 +4460,7 @@
    "id": "DataProcessingDevice.cxx",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "file",
-   "fingerprint": "3f288e1f0e084749",
+   "fingerprint": "b1927e8f0886ffe3",
    "users": [
     {
      "module": "DplLean.Drain",
@@ -4698,7 +4698,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:347: DataProcessor::doSend"
+    "Model.lean:349: DataProcessor::doSend"
    ]
   },
   {
@@ -4719,7 +4719,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:347: DataProcessor::doSend"
+    "Model.lean:349: DataProcessor::doSend"
    ]
   },
   {
@@ -4740,7 +4740,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:347: DataProcessor::doSend"
+    "Model.lean:349: DataProcessor::doSend"
    ]
   },
   {
@@ -4795,8 +4795,8 @@
    "method": "function",
    "anchor": "DataRelayer::clear",
    "lines": [
-    929,
-    939
+    944,
+    954
    ],
    "fingerprint": "e9318884191fa07a",
    "users": [
@@ -4835,7 +4835,7 @@
     "Cost.lean:37: DataRelayer::clear",
     "Cost.lean:405: DataRelayer::clear",
     "Cost.lean:530: DataRelayer::clear",
-    "Model.lean:246: DataRelayer::clear",
+    "Model.lean:248: DataRelayer::clear",
     "Model.lean:78: DataRelayer::clear"
    ]
   },
@@ -4845,8 +4845,8 @@
    "method": "function",
    "anchor": "DataRelayer::consumeAllInputsForTimeslice",
    "lines": [
-    884,
-    900
+    899,
+    915
    ],
    "fingerprint": "a8b5b369efbf02f8",
    "users": [
@@ -4880,8 +4880,8 @@
    "method": "function",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    902,
-    927
+    917,
+    942
    ],
    "fingerprint": "ef3ed767d32a6e07",
    "users": [
@@ -5026,7 +5026,7 @@
    ],
    "cited_as": [
     "Model.lean:179: DataRelayer::prunePending",
-    "Model.lean:317: DataRelayer::prunePending"
+    "Model.lean:319: DataRelayer::prunePending"
    ]
   },
   {
@@ -5103,7 +5103,7 @@
     "Cost.lean:23: DataRelayer.cxx:563  [DataRelayer.cxx:563-563 at 4d9629c314bc, not verbatim at the pin]",
     "Cost.lean:366: :563  [DataRelayer.cxx:563-563 at 6d11296827de, not verbatim at the pin]",
     "Model.lean:134: DataRelayer::relay",
-    "Model.lean:311: DataRelayer::relay",
+    "Model.lean:313: DataRelayer::relay",
     "Multipart.lean:19: DataRelayer::relay",
     "MultipartDevice.lean:11: DataRelayer::relay",
     "MultipartFindings.lean:109: DataRelayer.cxx:559-563  [DataRelayer.cxx:559-563 at 4d9629c314bc, not verbatim at the pin]",
@@ -5215,12 +5215,12 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    917,
-    917
+    932,
+    932
    ],
    "anchor_method": "function",
    "fingerprint": "75e99e5d303c79ef",
-   "note": "cited as DataRelayer.cxx:915-915 at d02b8fc3be05; verbatim at the pin as :993-993",
+   "note": "cited as DataRelayer.cxx:915-915 at d02b8fc3be05; verbatim at the pin as :993-993; 0d267ec5d787 :917-917, moved by #16342 (e0117406d359) to :932-932",
    "users": [
     {
      "module": "DplLean.Cost",
@@ -5237,8 +5237,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    917,
-    918
+    932,
+    933
    ],
    "anchor_method": "function",
    "fingerprint": "65bb5e6384742ae8",
@@ -5250,7 +5250,8 @@
    ],
    "cited_as": [
     "CostFindings.lean:27: :993-994"
-   ]
+   ],
+   "note": "0d267ec5d787 :917-918, moved by #16342 (e0117406d359) to :932-933"
   },
   {
    "id": "DataRelayer.cxx:994-994",
@@ -5258,12 +5259,12 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    918,
-    918
+    933,
+    933
    ],
    "anchor_method": "function",
    "fingerprint": "1586c1b22fc86f56",
-   "note": "check by hand: no identifier of the surrounding comment occurs in these lines",
+   "note": "check by hand: no identifier of the surrounding comment occurs in these lines; 0d267ec5d787 :918-918, moved by #16342 (e0117406d359) to :933-933",
    "users": [
     {
      "module": "DplLean.Cost",
@@ -5975,18 +5976,27 @@
   {
    "id": "DataRelayer.cxx:DataRelayer::completeSlot",
    "path": "Framework/Core/src/DataRelayer.cxx",
-   "method": "none",
+   "method": "function",
    "anchor": "DataRelayer::completeSlot",
-   "pinned": false,
-   "note": "DataRelayer::completeSlot is not in O2 at the pin (cited from another revision)",
+   "note": "the completeSlot of ktf's stack at 296e1c06bedb; merged unchanged by #16342 (e0117406d359), checked from that pin on",
    "users": [
     {
      "module": "DplLean.Model",
      "decl": "DPL.Relayer.completeSlot"
+    },
+    {
+     "module": "DplLean.CurrentComplete",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "Model.lean:235: DataRelayer::completeSlot"
+    "Model.lean:235: DataRelayer::completeSlot",
+    "CurrentComplete.lean: DataRelayer::completeSlot"
+   ],
+   "fingerprint": "7ba4c3a624153d89",
+   "lines": [
+    884,
+    897
    ]
   },
   {
@@ -5995,8 +6005,8 @@
    "method": "decl",
    "anchor": "DataRelayer::mArenas",
    "lines": [
-    214,
-    214
+    222,
+    222
    ],
    "fingerprint": "d7c3063a547bb669",
    "users": [
@@ -7217,7 +7227,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:280: DecongestionService::lastTimeslice"
+    "Model.lean:282: DecongestionService::lastTimeslice"
    ]
   },
   {
@@ -8617,7 +8627,7 @@
    ],
    "cited_as": [
     "Arena.lean:8: SlotArena.cxx",
-    "Current.lean:25: SlotArena.cxx"
+    "Current.lean:26: SlotArena.cxx"
    ]
   },
   {
@@ -8738,7 +8748,7 @@
     "Lifetime.lean:115: TimesliceIndex::setOldestPossibleInput",
     "Model.lean:104: TimesliceIndex::setOldestPossibleInput",
     "Model.lean:154: TimesliceIndex::setOldestPossibleInput",
-    "Model.lean:362: TimesliceIndex::setOldestPossibleInput"
+    "Model.lean:364: TimesliceIndex::setOldestPossibleInput"
    ]
   },
   {
@@ -8758,7 +8768,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:255: TimesliceIndex::updateOldestPossibleOutput"
+    "Model.lean:257: TimesliceIndex::updateOldestPossibleOutput"
    ]
   },
   {
@@ -9541,12 +9551,12 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeAllInputsForTimeslice",
    "lines": [
-    884,
-    900
+    899,
+    915
    ],
    "anchor_method": "function",
    "fingerprint": "a8b5b369efbf02f8",
-   "note": "check by hand: no identifier of the surrounding comment occurs in these lines (checked: added 2026-12-12 at 0d267ec5d787)",
+   "note": "check by hand: no identifier of the surrounding comment occurs in these lines (checked: added 2026-12-12 at 0d267ec5d787); 0d267ec5d787 :884-900, moved by #16342 (e0117406d359) to :899-915",
    "users": [
     {
      "module": "DplLean.Arena",
@@ -9564,7 +9574,7 @@
    "cited_as": [
     "Arena.lean:17: DataRelayer.cxx:884-900",
     "ArenaCurrent.lean:296: DataRelayer.cxx:884-900",
-    "Current.lean:550: DataRelayer.cxx:884-900"
+    "Current.lean:554: DataRelayer.cxx:884-900"
    ]
   },
   {
@@ -9573,8 +9583,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeAllInputsForTimeslice",
    "lines": [
-    895,
-    897
+    910,
+    912
    ],
    "anchor_method": "function",
    "fingerprint": "2200f1b54d0373a3",
@@ -9591,7 +9601,8 @@
    "cited_as": [
     "ArenaCurrent.lean:14: DataRelayer.cxx:895-897",
     "CostFix1.lean:10: DataRelayer.cxx:895-897"
-   ]
+   ],
+   "note": "0d267ec5d787 :895-897, moved by #16342 (e0117406d359) to :910-912"
   },
   {
    "id": "DataRelayer.cxx:911-925",
@@ -9599,12 +9610,12 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    911,
-    925
+    926,
+    940
    ],
    "anchor_method": "function",
    "fingerprint": "d343fc9ee159d70c",
-   "note": "check by hand: no identifier of the surrounding comment occurs in these lines (checked: added 2026-12-12 at 0d267ec5d787)",
+   "note": "check by hand: no identifier of the surrounding comment occurs in these lines (checked: added 2026-12-12 at 0d267ec5d787); 0d267ec5d787 :911-925, moved by #16342 (e0117406d359) to :926-940",
    "users": [
     {
      "module": "DplLean.ArenaCurrent",
@@ -9636,12 +9647,12 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    920,
-    922
+    935,
+    937
    ],
    "anchor_method": "function",
    "fingerprint": "3ec19a59dd2dddfd",
-   "note": "check by hand: no identifier of the surrounding comment occurs in these lines (checked: added 2026-12-12 at 0d267ec5d787)",
+   "note": "check by hand: no identifier of the surrounding comment occurs in these lines (checked: added 2026-12-12 at 0d267ec5d787); 0d267ec5d787 :920-922, moved by #16342 (e0117406d359) to :935-937",
    "users": [
     {
      "module": "DplLean.ArenaCurrent",
@@ -9658,8 +9669,8 @@
    "method": "lines",
    "anchor": "DataRelayer",
    "lines": [
-    214,
-    214
+    222,
+    222
    ],
    "anchor_method": "type",
    "fingerprint": "d7c3063a547bb669",
@@ -9674,9 +9685,10 @@
     }
    ],
    "cited_as": [
-    "Current.lean:26: DataRelayer.h:214",
+    "Current.lean:27: DataRelayer.h:214",
     "Model.lean:23: DataRelayer.h:214"
-   ]
+   ],
+   "note": "0d267ec5d787 :214-214, moved by #16342 (e0117406d359) to :222-222"
   },
   {
    "id": "DataRelayer.h:229-229",
@@ -9684,8 +9696,8 @@
    "method": "lines",
    "anchor": "DataRelayer",
    "lines": [
-    229,
-    229
+    237,
+    237
    ],
    "anchor_method": "type",
    "fingerprint": "77c4e546eaa202bf",
@@ -9697,7 +9709,8 @@
    ],
    "cited_as": [
     "Model.lean:23: DataRelayer.h:229"
-   ]
+   ],
+   "note": "0d267ec5d787 :229-229, moved by #16342 (e0117406d359) to :237-237"
   },
   {
    "id": "SlotArena.cxx:104-131",
@@ -9778,7 +9791,7 @@
     "Arena.lean:11: SlotArena.cxx:45-76",
     "ArenaCurrent.lean:16: SlotArena.cxx:45-76",
     "CostFix2.lean:7: SlotArena.cxx:45-76",
-    "Current.lean:548: SlotArena.cxx:45-76"
+    "Current.lean:552: SlotArena.cxx:45-76"
    ]
   },
   {
@@ -9809,7 +9822,7 @@
    "cited_as": [
     "ArenaCurrent.lean:17: SlotArena.cxx:78-95",
     "CostFix2.lean:9: SlotArena.cxx:78-95",
-    "Current.lean:549: SlotArena.cxx:78-95"
+    "Current.lean:553: SlotArena.cxx:78-95"
    ]
   },
   {
@@ -9904,7 +9917,7 @@
    ],
    "cited_as": [
     "ArenaCurrent.lean:18: SlotArena.h:64",
-    "Current.lean:549: SlotArena.h:64"
+    "Current.lean:553: SlotArena.h:64"
    ]
   },
   {
@@ -10695,7 +10708,7 @@
    "fingerprint": "a5b25ea56170f516",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 909-926 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 909-926 there; not on dev; not checked; its root c79879ebe587 is merged as #16342 (e0117406d359): the completeSlot without the timeslice check is on dev and checked as DataRelayer.cxx:DataRelayer::completeSlot; this one (with the F1 timeslice check) is not",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10778,6 +10791,98 @@
    ],
    "cited_as": [
     "EosReentrant.lean: CompletionPolicyHelpers::processWhenAny"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:884-897",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "anchor": "DataRelayer::completeSlot",
+   "lines": [
+    884,
+    897
+   ],
+   "anchor_method": "function",
+   "fingerprint": "7ba4c3a624153d89",
+   "note": "added 2026-12-12 at e0117406d359 (#16342)",
+   "users": [
+    {
+     "module": "DplLean.CurrentComplete",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CurrentComplete",
+     "decl": "DPL.Current.scompleteSlot"
+    }
+   ],
+   "cited_as": [
+    "CurrentComplete.lean: DataRelayer.cxx:884-897 at e0117406d359"
+   ]
+  },
+  {
+   "id": "DataRelayer.h:164-164",
+   "path": "Framework/Core/include/Framework/DataRelayer.h",
+   "method": "lines",
+   "anchor": "DataRelayer",
+   "lines": [
+    164,
+    164
+   ],
+   "anchor_method": "type",
+   "fingerprint": "3ac3050f6003b8b9",
+   "note": "added 2026-12-12 at e0117406d359 (#16342)",
+   "users": [
+    {
+     "module": "DplLean.CurrentComplete",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CurrentComplete.lean: DataRelayer.h:164 at e0117406d359"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2261-2264",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::tryDispatchComputation",
+   "lines": [
+    2261,
+    2264
+   ],
+   "anchor_method": "function",
+   "fingerprint": "0d7bf58740880f83",
+   "note": "added 2026-12-12 at e0117406d359 (#16342)",
+   "users": [
+    {
+     "module": "DplLean.CurrentComplete",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CurrentComplete.lean: DataProcessingDevice.cxx:2261-2264 at e0117406d359"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2496-2496",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::tryDispatchComputation",
+   "lines": [
+    2496,
+    2496
+   ],
+   "anchor_method": "function",
+   "fingerprint": "15ebcfa0f1f808fc",
+   "note": "added 2026-12-12 at e0117406d359 (#16342)",
+   "users": [
+    {
+     "module": "DplLean.CurrentComplete",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CurrentComplete.lean: :2496 at e0117406d359"
    ]
   }
  ]

@@ -57,6 +57,8 @@ MODULE_REVS = {
     # added with the merge of #16330 (2026-12-12): these cite 0d267ec5d787
     "Current": ["0d267ec5d787", PIN, "4e7653ba9d3a"],
     "ArenaCurrent": ["0d267ec5d787"],
+    # added with the merge of #16342 (2026-12-12): cites e0117406d359
+    "CurrentComplete": ["e0117406d359"],
 }
 
 # where to look for files and classes

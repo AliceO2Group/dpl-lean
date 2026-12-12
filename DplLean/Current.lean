@@ -4,7 +4,7 @@ import DplLean.ArenaNull
 import DplLean.ArenaCurrent
 
 /-!
-# The current code: O2 remote/dev 0d267ec5d787 (2026-12-12)
+# The current code: O2 remote/dev e0117406d359 (2026-12-12)
 
 The modules analysed the rate limiting of the AOD reader and the SlotArena as a sequence
 of PRs, each with a "before" and an "after" version. All of them are now merged on
@@ -19,6 +19,7 @@ remote/dev:
 | #16339 only negate a subspec when the `!` belongs to it | 600f9b8b6176 | the model's `parseFixed` (`*cur == '!'`) | `Data.Query.parseFixed` |
 | #16338 forget the user of an expired offer (the G follow-up) | 77566675517a | 3a322f7bfbbb (identical diff) | `Quota.Version.current = .full`, `RS.Flags.current` (`gfix = true`) |
 | #16330 store relayed messages in a SlotArena | 0d267ec5d787 | d103d53f27f5 (identical diff; folds arenafix1 + arenafix2) | `ArenaCurrent`: `CostFix2.SArena`/`sappend`, the `CostFix1` capacity hint |
+| #16342 route every slot completion through one call | e0117406d359 | the root c79879ebe587 of ktf's MT stack; `DataRelayer::completeSlot` as at 296e1c06bedb | `Relayer.completeSlot`, `scompleteSlot`, `OpD.complete` (`CurrentComplete`) |
 
 #16327 (23012edecbb4, run only the dispatch on a worker thread) and #16328 (c9b1f7c42db4,
 the SlotArena data structure as in d02b8fc3be05) are merged too; #16330 rewrote
@@ -41,7 +42,10 @@ existing ones:
   exactly one timeslice), `WithG.withG_no_loss`, `WithG.withG_drain`;
 * the SlotArena (last section): `current_arena_inv`, `current_lookups_total`,
   `current_dangling_never_null`, `current_expire_assert_ok`, `current_moves_le`,
-  `current_interleaved_moves`, `current_steady_no_alloc`, `current_timeslice_allocs`.
+  `current_interleaved_moves`, `current_steady_no_alloc`, `current_timeslice_allocs`;
+* slot completion (#16342, in `CurrentComplete`): `completeSlot_eq`, `scompleteSlot_eq`,
+  `getInputSpan_eq` (no behaviour change), and the arena theorems for the operations of
+  `dev`, where the dispatch hands a slot out through `completeSlot` (`OpD`).
 -/
 
 namespace DPL.Current

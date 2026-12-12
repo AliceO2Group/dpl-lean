@@ -41,6 +41,7 @@ import DplLean.RateStart
 import DplLean.RateStartFindings
 import DplLean.ArenaCurrent
 import DplLean.Current
+import DplLean.CurrentComplete
 import DplLean.Outbound
 import DplLean.OutboundOrder
 import DplLean.OutboundFindings
