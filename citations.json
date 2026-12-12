@@ -9896,6 +9896,821 @@
     "ArenaCurrent.lean:18: SlotArena.h:64",
     "Current.lean:549: SlotArena.h:64"
    ]
+  },
+  {
+   "id": "OutboundQueue.h:OutboundItem#0@stack",
+   "path": "Framework/Core/include/Framework/OutboundQueue.h",
+   "method": "type",
+   "anchor": "OutboundItem",
+   "lines": [
+    32,
+    58
+   ],
+   "fingerprint": "169ddf87428b6a30",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 32-58 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: OutboundItem"
+   ]
+  },
+  {
+   "id": "OutboundQueue.h:OutboundQueue#0@stack",
+   "path": "Framework/Core/include/Framework/OutboundQueue.h",
+   "method": "type",
+   "anchor": "OutboundQueue",
+   "lines": [
+    85,
+    112
+   ],
+   "fingerprint": "95dba291957f83bf",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 85-112 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: OutboundQueue"
+   ]
+  },
+  {
+   "id": "OutboundQueue.cxx:OutboundQueue::push#0@stack",
+   "path": "Framework/Core/src/OutboundQueue.cxx",
+   "method": "function",
+   "anchor": "OutboundQueue::push",
+   "lines": [
+    56,
+    72
+   ],
+   "fingerprint": "64e33d1117671bdc",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 56-72 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: OutboundQueue::push"
+   ]
+  },
+  {
+   "id": "OutboundQueue.cxx:OutboundQueue::pop#0@stack",
+   "path": "Framework/Core/src/OutboundQueue.cxx",
+   "method": "function",
+   "anchor": "OutboundQueue::pop",
+   "lines": [
+    74,
+    77
+   ],
+   "fingerprint": "c69526eeb28fd5ee",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 74-77 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: OutboundQueue::pop"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:103-107#0@stack",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "lines",
+   "anchor": "103-107",
+   "lines": [
+    103,
+    107
+   ],
+   "fingerprint": "798d0c34a3faf025",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 103-107 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: 103-107"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::queueOutbound#0@stack",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "DataProcessingHelpers::queueOutbound",
+   "lines": [
+    110,
+    122
+   ],
+   "fingerprint": "9cbc939051a62d6f",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 110-122 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: DataProcessingHelpers::queueOutbound"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::drainOutbound#0@stack",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "DataProcessingHelpers::drainOutbound",
+   "lines": [
+    127,
+    189
+   ],
+   "fingerprint": "8a65ccee0feda0a7",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 127-189 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.OutboundFindings",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: DataProcessingHelpers::drainOutbound",
+    "OutboundFindings.lean: DataProcessingHelpers::drainOutbound"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::sendEndOfStream#0@stack",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "DataProcessingHelpers::sendEndOfStream",
+   "lines": [
+    61,
+    80
+   ],
+   "fingerprint": "bee11eb63af0fa64",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 61-80 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: DataProcessingHelpers::sendEndOfStream",
+    "EosReentrant.lean: DataProcessingHelpers::sendEndOfStream"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:doSendOldestPossibleTimeframe#0@stack",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "doSendOldestPossibleTimeframe",
+   "lines": [
+    333,
+    353
+   ],
+   "fingerprint": "4a6cc26e6d209980",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 333-353 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: doSendOldestPossibleTimeframe"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::sendOldestPossibleTimeframe#0@stack",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "DataProcessingHelpers::sendOldestPossibleTimeframe",
+   "lines": [
+    355,
+    369
+   ],
+   "fingerprint": "082cae1c4c6ab4c0",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 355-369 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.OutboundFindings",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: DataProcessingHelpers::sendOldestPossibleTimeframe",
+    "OutboundFindings.lean: DataProcessingHelpers::sendOldestPossibleTimeframe"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::sendOldestPossibleTimeframe#1@stack",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "DataProcessingHelpers::sendOldestPossibleTimeframe",
+   "overload": 1,
+   "lines": [
+    371,
+    383
+   ],
+   "fingerprint": "199ac291ca97e00b",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 371-383 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.OutboundFindings",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: DataProcessingHelpers::sendOldestPossibleTimeframe",
+    "OutboundFindings.lean: DataProcessingHelpers::sendOldestPossibleTimeframe"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::broadcastOldestPossibleTimeslice#0@stack",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "DataProcessingHelpers::broadcastOldestPossibleTimeslice",
+   "lines": [
+    385,
+    393
+   ],
+   "fingerprint": "a9b2cb836f35c58f",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 385-393 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: DataProcessingHelpers::broadcastOldestPossibleTimeslice"
+   ]
+  },
+  {
+   "id": "DataProcessor.cxx:DataProcessor::doSend#0@stack",
+   "path": "Framework/Core/src/DataProcessor.cxx",
+   "method": "function",
+   "anchor": "DataProcessor::doSend",
+   "lines": [
+    39,
+    62
+   ],
+   "fingerprint": "bb4d128459f37d8b",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 39-62 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: DataProcessor::doSend"
+   ]
+  },
+  {
+   "id": "TimesliceIndex.cxx:TimesliceIndex::markAsDispatching#0@stack",
+   "path": "Framework/Core/src/TimesliceIndex.cxx",
+   "method": "function",
+   "anchor": "TimesliceIndex::markAsDispatching",
+   "lines": [
+    210,
+    219
+   ],
+   "fingerprint": "802e17b8e6ed29f6",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 210-219 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.OutboundOrder",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: TimesliceIndex::markAsDispatching",
+    "OutboundOrder.lean: TimesliceIndex::markAsDispatching"
+   ]
+  },
+  {
+   "id": "TimesliceIndex.cxx:TimesliceIndex::updateOldestPossibleOutput#0@stack",
+   "path": "Framework/Core/src/TimesliceIndex.cxx",
+   "method": "function",
+   "anchor": "TimesliceIndex::updateOldestPossibleOutput",
+   "lines": [
+    221,
+    265
+   ],
+   "fingerprint": "aa9341311a0517d8",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 221-265 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.OutboundOrder",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: TimesliceIndex::updateOldestPossibleOutput",
+    "OutboundOrder.lean: TimesliceIndex::updateOldestPossibleOutput"
+   ]
+  },
+  {
+   "id": "TimesliceIndex.cxx:TimesliceIndex::validateSlot#0@stack",
+   "path": "Framework/Core/src/TimesliceIndex.cxx",
+   "method": "function",
+   "anchor": "TimesliceIndex::validateSlot",
+   "lines": [
+    193,
+    208
+   ],
+   "fingerprint": "e69b83fd13769e80",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 193-208 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: TimesliceIndex::validateSlot"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2529-2540#0@stack",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "2529-2540",
+   "lines": [
+    2529,
+    2540
+   ],
+   "fingerprint": "c0c8ece976a2da71",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 2529-2540 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.OutboundOrder",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.OutboundFindings",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: 2529-2540",
+    "OutboundOrder.lean: 2529-2540",
+    "OutboundFindings.lean: 2529-2540"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:DataProcessingDevice::tryDispatchComputation#0@stack",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "DataProcessingDevice::tryDispatchComputation",
+   "lines": [
+    2514,
+    2999
+   ],
+   "fingerprint": "63c273e6beb1fb9d",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 2514-2999 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: DataProcessingDevice::tryDispatchComputation",
+    "EosReentrant.lean: DataProcessingDevice::tryDispatchComputation"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:announceOldestPossibleOutput#0@stack",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "announceOldestPossibleOutput",
+   "lines": [
+    294,
+    314
+   ],
+   "fingerprint": "246dfcb4bb744ff4",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 294-314 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: announceOldestPossibleOutput"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:dropAndAnnounceBeforeEndOfStream#0@stack",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "dropAndAnnounceBeforeEndOfStream",
+   "lines": [
+    761,
+    768
+   ],
+   "fingerprint": "285789a79c6791c7",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 761-768 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: dropAndAnnounceBeforeEndOfStream"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2006-2058#0@stack",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "2006-2058",
+   "lines": [
+    2006,
+    2058
+   ],
+   "fingerprint": "fcae5cd8af961945",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 2006-2058 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: 2006-2058"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2060-2072#0@stack",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "2060-2072",
+   "lines": [
+    2060,
+    2072
+   ],
+   "fingerprint": "9e29c13f0f88775b",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 2060-2072 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: 2060-2072"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:DataProcessingDevice::doHousekeeping#0@stack",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "DataProcessingDevice::doHousekeeping",
+   "lines": [
+    1949,
+    2099
+   ],
+   "fingerprint": "06deb961ddfe06b5",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 1949-2099 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: DataProcessingDevice::doHousekeeping"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:DataProcessingDevice::doRun#0@stack",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "DataProcessingDevice::doRun",
+   "lines": [
+    1928,
+    1944
+   ],
+   "fingerprint": "e5f2afb857408eaa",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 1928-1944 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: DataProcessingDevice::doRun"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:run_callback#0@stack",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "run_callback",
+   "lines": [
+    267,
+    277
+   ],
+   "fingerprint": "3b061e461b7521a6",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 267-277 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: run_callback"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1640-1650#0@stack",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "1640-1650",
+   "lines": [
+    1640,
+    1650
+   ],
+   "fingerprint": "7a973cd5650e1003",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 1640-1650 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: 1640-1650"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2696-2711#0@stack",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "2696-2711",
+   "lines": [
+    2696,
+    2711
+   ],
+   "fingerprint": "50c494e690dcedf3",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 2696-2711 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: 2696-2711"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:DataRelayer::hasDirtySlots#0@stack",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "function",
+   "anchor": "DataRelayer::hasDirtySlots",
+   "lines": [
+    728,
+    737
+   ],
+   "fingerprint": "d2fcfd96cf21beea",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 728-737 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: DataRelayer::hasDirtySlots"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:DataRelayer::getReadyToProcess#0@stack",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "function",
+   "anchor": "DataRelayer::getReadyToProcess",
+   "lines": [
+    739,
+    889
+   ],
+   "fingerprint": "662d050fed073884",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 739-889 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: DataRelayer::getReadyToProcess",
+    "EosReentrant.lean: DataRelayer::getReadyToProcess"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:DataRelayer::completeSlot#0@stack",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "function",
+   "anchor": "DataRelayer::completeSlot",
+   "lines": [
+    909,
+    926
+   ],
+   "fingerprint": "a5b25ea56170f516",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 909-926 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: DataRelayer::completeSlot",
+    "EosReentrant.lean: DataRelayer::completeSlot"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:DataRelayer::consumeExistingInputsForTimeslice#0@stack",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "function",
+   "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
+   "lines": [
+    947,
+    973
+   ],
+   "fingerprint": "b7ce3bf056f96fa2",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 947-973 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: DataRelayer::consumeExistingInputsForTimeslice"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:DataRelayer::clear#0@stack",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "function",
+   "anchor": "DataRelayer::clear",
+   "lines": [
+    975,
+    1019
+   ],
+   "fingerprint": "f0a6015ae827d490",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 975-1019 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: DataRelayer::clear"
+   ]
+  },
+  {
+   "id": "CompletionPolicyHelpers.cxx:CompletionPolicyHelpers::processWhenAny#0@stack",
+   "path": "Framework/Core/src/CompletionPolicyHelpers.cxx",
+   "method": "function",
+   "anchor": "CompletionPolicyHelpers::processWhenAny",
+   "lines": [
+    394,
+    411
+   ],
+   "fingerprint": "c08a158fbc9ba649",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 394-411 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: CompletionPolicyHelpers::processWhenAny"
+   ]
   }
  ]
 }

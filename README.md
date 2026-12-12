@@ -47,6 +47,16 @@ Relaying and scheduling (multithreading, mux):
 | `Scenarios` | replays of the C++ unit tests (`#guard`) |
 | `Findings` | F1: traces of the reentrant / per-stream double pick |
 
+ktf's multithreading stack (O2 ae4d36d2fb3d, 33 commits on `dev`; not on `dev`):
+
+| module | content |
+|---|---|
+| `Outbound` | the outbound queue, its producers (streams, announcers, EoS) and drain, at lock granularity; FIFO, exactly once, drain terminates, drained as the queuer |
+| `OutboundOrder` | `no_overtake` (an oldest possible announcement never overtakes data of an older timeslice on its channel), `announced_le_pending`, `ann_monotone` |
+| `OutboundFindings` | what breaks without 43aa6e2da3c8, the mark before `completeSlot`, de07ebc4ab28, b0d01fd83b4f |
+| `EosReentrant` | the end-of-stream drain with a reentrant processor; traces F-EoS-a/b and the fix |
+| `EosReentrantProofs` | the fix: nothing pending dropped, nothing after the EoS; consumeWhenAll drops only incomplete slots; the drain terminates |
+
 SlotArena and cost:
 
 | module | content |
@@ -168,6 +178,7 @@ Pull request states as of 2026-12-12 (`gh pr view`).
 | SlotArena: exact first-arrival reserve, K² moves per timeslice for K inputs; interleaved arrivals relocate | `Cost`, `CostFix1`, `CostFix2`, `ArenaCurrent` | fixed in #16330 before the merge (merged; both fixes folded in) |
 | Q1: in a query, a `!` anywhere later in the string negates the current subspec | `QueryParse` | fixed, #16339 (merged) |
 | F1: a reentrant / per-stream processor can pick a slot another stream has picked and not completed | `Findings` | not on `dev` (the labels are on an unmerged multithreading branch) |
+| F-EoS: a reentrant processor's end-of-stream drain ends while another stream still has a Process in flight: the Consume which that slot then needs is dropped silently at `clear()` (a), and a pool dispatch queued earlier can send its output after the end of stream (b) | `EosReentrant` | not on `dev` (ktf's MT stack, ae4d36d2fb3d); a fix is modelled and proved in `EosReentrantProofs` |
 | M1: `splitPayloadParts = 2^31` hangs the receiver; M2: a truncated block passes the final check and `relay` reads past the parts; M3: out-of-range reads and null dereferences on malformed input | `MultipartFindings` | not fixed on `dev`; a fix is modelled in `MultipartFix` |
 | M4: `getNofParts` counts payloads in one span and parts in another; `cleanupRecord` skips inputs | `MultipartFindings` | not fixed on `dev` |
 | M5: a header with `headerSize = 0` and the next flag makes `get<T>` loop | `MultipartStack` | not fixed on `dev` |
@@ -175,6 +186,11 @@ Pull request states as of 2026-12-12 (`gh pr view`).
 | R1, R2, L1-L4, matcher M1-M5, T2: smaller data-model issues (see the module docs) | `Routing`, `Lifetime`, `Matching` | not fixed on `dev`; mostly latent |
 | The index builders' cursor search misses a key 6 or more rows ahead | `IndexFind` | not fixed at the pinned revision |
 | `consumeExisting` walks headers O(parts²) (pre-existing, not a regression) | `CostFindings` | open |
+
+Checked and found safe on ktf's MT stack: through the outbound queue, with any number of
+streams and announcing threads, an oldest possible announcement never goes out before
+data of an older timeslice on its channel (`no_overtake`), and the values announced on a
+channel strictly increase (`ann_monotone`); each needs its commit (`OutboundFindings`).
 
 Checked and found safe: a null first message in `processDanglingInputs` is unreachable
 (`dangling_never_null`), with the arena and with the vector cache, and on the merged
