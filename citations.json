@@ -7915,10 +7915,15 @@
     {
      "module": "DplLean.Lifetime",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.LifetimeFix",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "Lifetime.lean:11: LifetimeHelpers::timeDrivenCreation"
+    "Lifetime.lean:11: LifetimeHelpers::timeDrivenCreation",
+    "LifetimeFix.lean:9: LifetimeHelpers::timeDrivenCreation"
    ]
   },
   {
@@ -7937,10 +7942,15 @@
     {
      "module": "DplLean.Lifetime",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.LifetimeFix",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "Lifetime.lean:12: :71-110"
+    "Lifetime.lean:12: :71-110",
+    "LifetimeFix.lean:15: :71-110"
    ]
   },
   {
@@ -9895,6 +9905,64 @@
    "cited_as": [
     "ArenaCurrent.lean:18: SlotArena.h:64",
     "Current.lean:549: SlotArena.h:64"
+   ]
+  },
+  {
+   "id": "LifetimeHelpers.cxx:LifetimeHelpers::enumDrivenCreation",
+   "path": "Framework/Core/src/LifetimeHelpers.cxx",
+   "method": "function",
+   "anchor": "LifetimeHelpers::enumDrivenCreation",
+   "lines": [
+    71,
+    110
+   ],
+   "fingerprint": "1627bc8a5c714a6f",
+   "users": [
+    {
+     "module": "DplLean.LifetimeFix",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "LifetimeFix.lean:15: LifetimeHelpers::enumDrivenCreation"
+   ]
+  },
+  {
+   "id": "LifetimeHelpers.cxx:129-138",
+   "path": "Framework/Core/src/LifetimeHelpers.cxx",
+   "method": "lines",
+   "anchor": "LifetimeHelpers::timeDrivenCreation",
+   "lines": [
+    129,
+    138
+   ],
+   "anchor_method": "function",
+   "fingerprint": "8e9f8e53eabc3481",
+   "users": [
+    {
+     "module": "DplLean.LifetimeFix",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "LifetimeFix.lean:9: LifetimeHelpers.cxx:129-138"
+   ]
+  },
+  {
+   "id": "test_LifetimeHelpers.cxx:file",
+   "path": "test_LifetimeHelpers.cxx",
+   "method": "none",
+   "anchor": "file",
+   "pinned": false,
+   "note": "test_LifetimeHelpers.cxx is not in O2 at the pin (cited from another revision)",
+   "users": [
+    {
+     "module": "DplLean.LifetimeFix",
+     "decl": "DPL.Data.Life.enum_repetitions_fixed"
+    }
+   ],
+   "cited_as": [
+    "LifetimeFix.lean:214: test_LifetimeHelpers.cxx"
    ]
   },
   {

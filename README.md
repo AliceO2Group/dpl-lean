@@ -105,6 +105,7 @@ Data model and routing:
 | `Routing` | from a header stack to a relayer slot; real headers only take model steps |
 | `Topology` | `WorkflowHelpers::constructGraph`: every input is fed |
 | `Lifetime` | expiration handlers; the oldest-possible contract of timers and enumerations |
+| `LifetimeFix` | the L2/L3 fixes: timers keep the contract without `didReceiveData`, one slot per timeslice |
 | `RoutingCost` | matcher calls per relay, and a faster lookup with the same answer |
 
 ## `Current`: the model of O2 `dev`
@@ -183,7 +184,8 @@ Pull request states as of 2026-12-12 (`gh pr view`).
 | M4: `getNofParts` counts payloads in one span and parts in another; `cleanupRecord` skips inputs | `MultipartFindings` | not fixed on `dev` |
 | M5: a header with `headerSize = 0` and the next flag makes `get<T>` loop | `MultipartStack` | not fixed on `dev` |
 | R0/T1: overlapping inputs are accepted; the first route wins and the other input starves | `Routing`, `Topology` | not fixed on `dev` |
-| R1, R2, L1-L4, matcher M1-M5, T2: smaller data-model issues (see the module docs) | `Routing`, `Lifetime`, `Matching` | not fixed on `dev`; mostly latent |
+| L2: before any data, a timer firing twice in one microsecond announces a lower oldest possible timeslice; L3: an enumeration with `repetitions > 1` puts one timeslice into two slots | `Lifetime` | not fixed on `dev`; a fix is modelled in `LifetimeFix` |
+| R1, R2, L1, L4, matcher M1-M5, T2: smaller data-model issues (see the module docs) | `Routing`, `Lifetime`, `Matching` | not fixed on `dev`; mostly latent |
 | The index builders' cursor search misses a key 6 or more rows ahead | `IndexFind` | not fixed at the pinned revision |
 | `consumeExisting` walks headers O(parts²) (pre-existing, not a regression) | `CostFindings` | open |
 

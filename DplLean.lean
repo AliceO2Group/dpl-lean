@@ -33,6 +33,7 @@ import DplLean.QueryParse
 import DplLean.Routing
 import DplLean.Topology
 import DplLean.Lifetime
+import DplLean.LifetimeFix
 import DplLean.RoutingCost
 import DplLean.Quota
 import DplLean.QuotaFindings
