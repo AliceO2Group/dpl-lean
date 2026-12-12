@@ -46,9 +46,26 @@ Ghosts recorded by `DataRelayer::clear` (`Ev.clear`):
   "never processed". A slot whose payloads a Process already took is cleared
   without a word.
 
-`Sys.fix` is the proposed fix (`exitDrain` waits until no slot is picked; the
+`Sys.fix` is the fix (`exitDrain` waits until no slot is picked; the
 in-flight lock is kept from the EoS callbacks to `clear`, and a dispatch which
-gets the lock after the end of stream does nothing).
+gets the lock after the end of stream does nothing). It is O2 85d371b220bc, on
+top of ae4d36d2fb3d (src/DataProcessingDevice.cxx and src/DataRelayer.cxx there):
+* the drain's `waitForOtherStreams` (DataProcessingDevice.cxx:2010-2024), a third
+  alternative of the drain's condition: for a reentrant processor with a slot
+  picked (`DataRelayer::hasPickedSlots`), take `inFlightMutex` exclusively, i.e.
+  wait until every stream is out (`Sys.allOut`), and go round once more. So the
+  drain leaves only once no slot is picked (`exitDrain`'s `anyPicked = false`),
+  the other streams' `act`/`out`/`fin` happening while it waits. It also leaves
+  when slots are still picked with nothing in flight, which no stream will ever
+  complete; not reachable here, where a slot is picked only inside a stream's
+  `begin`..`fin`;
+* the end of stream keeps `inFlightMutex` until after `relayer.clear()` and
+  `endOfStreamDone = true` (DataProcessingDevice.cxx:2057-2083), the model's
+  `writer` from `lockW` to `clear`;
+* `DataProcessingDevice::tryDispatchComputation` returns false right after the
+  shared `inFlightMutex` once `endOfStreamDone` (DataProcessingDevice.cxx:2707-2712),
+  the model's `Sys.over` in `begin`. `endOfStreamDone` is set at the end rather than
+  at `lockW`, which is the same: no `begin` can happen while the lock is held.
 -/
 
 namespace DPL.EosR

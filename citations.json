@@ -10884,6 +10884,98 @@
    "cited_as": [
     "CurrentComplete.lean: :2496 at e0117406d359"
    ]
+  },
+  {
+   "id": "DataRelayer.cxx:DataRelayer::hasPickedSlots#0@fix",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "function",
+   "anchor": "DataRelayer::hasPickedSlots",
+   "lines": [
+    739,
+    748
+   ],
+   "fingerprint": "91046908dc73f599",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack with the F-EoS fix, O2 85d371b220bc (on the tip ae4d36d2fb3d), lines 739-748 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: DataRelayer::hasPickedSlots"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2010-2024#0@fix",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "2010-2024",
+   "lines": [
+    2010,
+    2024
+   ],
+   "fingerprint": "31d396a0fffece51",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack with the F-EoS fix, O2 85d371b220bc (on the tip ae4d36d2fb3d), lines 2010-2024 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: DataProcessingDevice.cxx:2010-2024"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2057-2083#0@fix",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "2057-2083",
+   "lines": [
+    2057,
+    2083
+   ],
+   "fingerprint": "e9e77753f46ba237",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack with the F-EoS fix, O2 85d371b220bc (on the tip ae4d36d2fb3d), lines 2057-2083 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: DataProcessingDevice.cxx:2057-2083"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2707-2712#0@fix",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "2707-2712",
+   "lines": [
+    2707,
+    2712
+   ],
+   "fingerprint": "92cd1ccf5deb43e3",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack with the F-EoS fix, O2 85d371b220bc (on the tip ae4d36d2fb3d), lines 2707-2712 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: DataProcessingDevice.cxx:2707-2712"
+   ]
   }
  ]
 }
