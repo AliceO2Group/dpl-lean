@@ -105,6 +105,10 @@ deriving DecidableEq, Repr
 /-- The evaluator on remote/dev 6d11296827de. -/
 abbrev Version.current : Version := .pr
 
+/-- The evaluator with the G follow-up ("DPL: forget the user of an expired offer",
+`offer.user = -1` at the top of the `handleExpired` loop), not merged yet. -/
+abbrev Version.currentWithG : Version := .full
+
 /-! ## updateOffers -/
 
 /-- The slot walk of `updateOffers`. `pend` is `pending` reversed (head = `back()`).

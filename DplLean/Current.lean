@@ -23,6 +23,9 @@ DataProcessingDevice.cxx:276, :1715). The relayer's use of the arena (#16330) is
 
 Not merged: the G follow-up (`handleExpired` resetting `user`, ComputingQuotaEvaluator.cxx
 :299-339 still keeps it), so the current flags are `RS.Flags.current` with `gfix = false`.
+The follow-up itself ("DPL: forget the user of an expired offer", local commit 3a322f7bfbbb on
+6d11296827de) is `Quota.Version.currentWithG` / `Flags.currentWithG`; the last sections
+restate the guarantees for it without the G caveat (`currentWithG_*`, `WithG.withG_*`).
 
 This module restates the headline guarantees for the current code, proved from the
 existing ones, and adds two that only make sense for it:
@@ -282,6 +285,225 @@ theorem current_dispose_keeps (l : List Quota.Offer) (i : Nat) (h : Quota.NN l) 
 /-- Path G is still present: one timeslice lost for the started count (`QuotaFindings.g2_pr`). -/
 theorem current_g2_leaks : (Quota.runQ Quota.Version.current 5 Quota.g2).map Quota.Q.leakS = some 1 :=
   Quota.g2_current
+
+/-! ## With the G follow-up ("DPL: forget the user of an expired offer")
+
+The follow-up resets `user` of every offer `handleExpired` takes from `mExpiredOffers`
+(before the `sharedMemory < 0 && timeslices < 0` test, so in both of its branches): that is
+`expireOne .full`, so the evaluator with it is `Quota.Version.full`
+(`Quota.Version.currentWithG`), and the driver's flags are `Flags.current` with
+`gfix := true` (`Flags.currentWithG`). Whether it becomes `Version.current` is decided
+when it is merged. `withG_started` closes the gap between the two models: with it, every
+read of the reader consumes exactly one timeslice, so there is no `readG`/`readGx` event,
+which is what `gfix = true` assumes. -/
+
+/-- The current flags with the G follow-up. -/
+def Flags.currentWithG (eager : Bool) (cap : Int) : Flags :=
+  { Flags.current eager cap with gfix := true }
+
+namespace WithG
+
+open Quota
+
+/-- The timeslices of the offers the reader owns (`user == task`), valid or not: what the
+timeslice consumer walks. -/
+def mineL (f : Fld) : List Offer → Int
+  | [] => 0
+  | o :: os => (if o.mine then f.get o else 0) + mineL f os
+
+theorem mineL_nonneg (f : Fld) : ∀ (l : List Offer), AllGood l → 0 ≤ mineL f l
+  | [], _ => by simp [mineL]
+  | o :: os, hg => by
+    rw [allGood_cons] at hg
+    have ih := mineL_nonneg f os hg.2
+    simp only [mineL]
+    by_cases hm : o.mine = true
+    · have hv : o.valid = true := by
+        cases hvo : o.valid
+        · have := (hg.1.2 hvo).1; simp [this] at hm
+        · rfl
+      have := hg.1.1 hv
+      cases f <;> simp [hm, Fld.get] <;> omega
+    · simp [hm]; omega
+
+/-- A `selectOffer` that returns `enough` leaves the reader owning at least one timeslice. -/
+theorem selLoop_enough (R : Int) (exp : Nat → Bool) : ∀ (l : List Offer) (i : Nat) (aS aT : Int),
+    AllGood l → (selLoop R exp i aS aT l).2.1 = true → 1 ≤ aT + mineL .ts (selLoop R exp i aS aT l).1
+  | [], _, _, _, _, h => by simp [selLoop] at h
+  | o :: os, i, aS, aT, hg, h => by
+    rw [allGood_cons] at hg
+    have hnn : 0 ≤ (if o.mine then o.ts else 0) := by
+      by_cases hm : o.mine = true
+      · have hv : o.valid = true := by
+          cases hvo : o.valid
+          · have := (hg.1.2 hvo).1; simp [this] at hm
+          · rfl
+        have := hg.1.1 hv; simp [hm]; omega
+      · simp [hm]
+    unfold selLoop at h ⊢
+    by_cases hv : o.valid = true
+    · simp only [hv, ite_true] at h ⊢
+      split
+      · rename_i hx; simp only [hx, ite_true] at h
+        have := selLoop_enough R exp os (i + 1) aS aT hg.2 h
+        simp only [mineL, Fld.get] at this ⊢; omega
+      · rename_i hx; simp only [hx] at h
+        split
+        · rename_i hsc
+          have h1 : 1 ≤ aT + o.ts := by
+            unfold score at hsc
+            split at hsc; · simp at hsc
+            split at hsc; · simp at hsc
+            split at hsc; · simp at hsc
+            split at hsc
+            · rename_i hh; exact hh.2
+            · simp at hsc
+          have := mineL_nonneg .ts os hg.2
+          simp only [mineL, Fld.get, ite_true]; omega
+        · rename_i hsc; simp only [hsc] at h
+          have := selLoop_enough R exp os (i + 1) (aS + o.shm) (aT + o.ts) hg.2 h
+          simp only [mineL, Fld.get, ite_true]; omega
+        · rename_i hsc; simp only [hsc] at h
+          have := selLoop_enough R exp os (i + 1) aS aT hg.2 h
+          simp only [mineL, Fld.get] at this ⊢; omega
+    · have hv' : o.valid = false := by simpa using hv
+      simp only [hv', Bool.false_eq_true, ite_false] at h ⊢
+      have := selLoop_enough R exp os (i + 1) aS aT hg.2 h
+      simp only [mineL, Fld.get] at this ⊢; omega
+
+/-- The shared-memory consumer does not touch timeslices or owners. -/
+theorem mineL_cons_shm : ∀ (b : Int) (l : List Offer), mineL .ts (cons .shm b l).1 = mineL .ts l
+  | _, [] => by simp [cons]
+  | b, o :: os => by
+    unfold cons
+    by_cases hm : o.mine = true
+    · simp only [hm, ite_true]
+      split
+      · simp [mineL, Fld.set, Fld.get, hm]
+      · have := mineL_cons_shm (b - min b (Fld.get .shm o)) os
+        simp [mineL, Fld.set, Fld.get, hm] at this ⊢; omega
+    · have hm' : o.mine = false := by simpa using hm
+      simp only [hm', Bool.false_eq_true, ite_false]
+      have := mineL_cons_shm b os
+      simp [mineL, hm'] at this ⊢; omega
+
+/-- A consumer that is owed no more than the reader owns takes exactly what it is owed. -/
+theorem cons_exact : ∀ (l : List Offer) (b : Int), AllGood l → 0 ≤ b → b ≤ mineL .ts l →
+    (cons .ts b l).2 = b
+  | [], b, _, hb, h => by simp [mineL] at h; simp [cons]; omega
+  | o :: os, b, hg, hb, h => by
+    rw [allGood_cons] at hg
+    unfold cons
+    by_cases hm : o.mine = true
+    · simp only [hm, ite_true]
+      simp only [mineL, hm, ite_true, Fld.get] at h
+      split
+      · rename_i hle; simp only [Fld.get] at hle ⊢; omega
+      · rename_i hle
+        simp only [Fld.get] at hle ⊢
+        have hmin : min b o.ts = o.ts := by omega
+        rw [hmin] at hle ⊢
+        have := cons_exact os (b - o.ts) hg.2 (by omega) (by omega)
+        simp only [this]; omega
+    · have hm' : o.mine = false := by simpa using hm
+      simp only [hm', Bool.false_eq_true, ite_false]
+      simp only [mineL, hm', Bool.false_eq_true, ite_false] at h
+      exact cons_exact os b hg.2 hb (by omega)
+
+/-- **Every read consumes exactly one timeslice** (G follow-up): the reader's
+`timeslice-offer-number-consumed` equals the timeframes it read (`timeslices-started`). -/
+theorem withG_started {R : Int} {n : Nat} {q : Q} (h : QReach Quota.Version.currentWithG R n q) :
+    q.consTs = q.reads := by
+  induction h with
+  | init => rfl
+  | @step q q' e hr hs ih =>
+    have hg := (qreach_inv hr).1
+    cases e with
+    | offers ps =>
+      simp only [Q.step] at hs; split at hs
+      · simp only [Option.some.injEq] at hs; subst hs; exact ih
+      · simp at hs
+    | select ex b =>
+      simp only [Q.step] at hs; split at hs
+      · rename_i hb
+        have hsel := selLoop_spec R (fun i => ex.contains i) q.slots 0 0 0 hg
+        have hen := selLoop_enough R (fun i => ex.contains i) q.slots 0 0 0 hg
+        generalize selLoop R (fun i => ex.contains i) 0 0 0 q.slots = r at hs hsel hen
+        obtain ⟨sl, en, pushed⟩ := r
+        cases en
+        · simp only [Bool.false_eq_true, ite_false, Option.some.injEq] at hs; subst hs; exact ih
+        · simp only [ite_true, Option.some.injEq] at hs; subst hs
+          have h1 := hen rfl
+          have c1 := cons_spec .shm sl b hb hsel.1
+          have hc := cons_exact (cons .shm b sl).1 1 c1.1 (by decide)
+            (by rw [mineL_cons_shm]; simpa using h1)
+          simp only [hc]; omega
+      · simp at hs
+
+/-- **No loss, evaluator with the G follow-up.** Every timeslice the reader received is
+started (`timeslices-started`, the driver's count since #16335), expired, held, or dropped
+on the logged "losts" path: path G (`g2_pr`) is gone. -/
+theorem withG_no_loss {R : Int} {n : Nat} {q : Q} (h : QReach Quota.Version.currentWithG R n q) :
+    q.recvTs = q.reads + q.expTs + q.held + q.dropTs := by
+  have := (full_conserves h).1; have := withG_started h; omega
+
+theorem withG_leakS {R : Int} {n : Nat} {q : Q} (h : QReach Quota.Version.currentWithG R n q) :
+    q.leakS = 0 := by
+  have := withG_no_loss h; simp only [Q.leakS]; omega
+
+/-- The G2 trace with the follow-up: the second timeslice stays held. -/
+theorem withG_g2 : (runQ Quota.Version.currentWithG 5 g2).map Q.leakS = some 0 := by decide
+
+/-- **Drain, evaluator with the G follow-up** (`full_drain`): 10 s without new offers
+and one `selectOffer` give everything back. -/
+theorem withG_drain {R : Int} {n : Nat} {q : Q} (h : QReach Quota.Version.currentWithG R n q) :
+    ∃ q', q.step Quota.Version.currentWithG R (.select (List.range q.slots.length) 0) = some q' ∧
+      q'.held = 0 ∧ q'.recvTs = q'.reads + q'.expTs + q'.dropTs := by
+  obtain ⟨q', hs, hh, -, -, -⟩ := full_drain h
+  have := withG_no_loss (QReach.step _ h hs)
+  exact ⟨q', hs, hh, by omega⟩
+
+end WithG
+
+/-! ### The driver with the G follow-up -/
+
+abbrev CReachG (eager : Bool) (cap L : Int) (s : RS) : Prop :=
+  RReach Version.current Var.current (Flags.currentWithG eager cap) L s
+
+/-- **No loss, current code with the G follow-up.** While the reader runs, no timeslice is
+lost for the started count (`kS = 0`). -/
+theorem currentWithG_no_loss {eager : Bool} {cap L : Int} {s : RS} (h : CReachG eager cap L s) :
+    s.quit = false → s.kS = 0 :=
+  pr_no_loss_with_16334 h rfl rfl
+
+/-- **Offers freed, current code with the G follow-up.** A callback with fresh
+expired/done offers one timeslice as soon as `inFlight + held + transit < L`: no `kS`
+term. -/
+theorem currentWithG_offers_freed {eager : Bool} {cap L : Int} {s : RS} (h : CReachG eager cap L s)
+    {a c : Int} (hc : a ≤ s.started ∧ c ≤ s.cons) (hq : s.quit = false)
+    (hroom : s.inFlight + s.held + sumL s.transit < L) :
+    ∃ s', s.step Version.current Var.current (Flags.currentWithG eager cap) L
+        (.deliver a c s.expired s.done) = some s' ∧ s'.transit = s.transit ++ [1] :=
+  pr_live_16334 h rfl rfl hc hq hroom
+
+/-- **No stall, current code with the G follow-up.** While the reader runs, once nothing is
+in flight, held or in transit, a callback with fresh expired/done offers it a timeslice
+(`L ≥ 1`), and the whole limit stays available (`currentWithG_fresh_budget`). -/
+theorem currentWithG_no_stall {eager : Bool} {cap L : Int} (hL : 1 ≤ L) {s : RS}
+    (h : CReachG eager cap L s) (hq : s.quit = false)
+    (h0 : s.inFlight = 0 ∧ s.held = 0 ∧ sumL s.transit = 0) {a c : Int}
+    (hc : a ≤ s.started ∧ c ≤ s.cons) :
+    ∃ s', s.step Version.current Var.current (Flags.currentWithG eager cap) L
+        (.deliver a c s.expired s.done) = some s' ∧ s'.transit = s.transit ++ [1] :=
+  currentWithG_offers_freed h hc hq (by omega)
+
+/-- **Fresh budget, current code with the G follow-up.** While the reader runs, with
+fresh expired/done the budget is exactly `L - inFlight - held - transit`. -/
+theorem currentWithG_fresh_budget {eager : Bool} {cap L : Int} {s : RS} (h : CReachG eager cap L s)
+    (hq : s.quit = false) (he : s.se = s.expired) (hd : s.sd = s.done) :
+    budget (tsSpec L) s.rs.offered (s.snap Var.current) =
+      L - s.inFlight - s.held - sumL s.transit := by
+  rw [pr_fresh_budget h he hd, currentWithG_no_loss h hq]; omega
 
 /-! ## consumeExisting -/
 
