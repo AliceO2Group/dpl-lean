@@ -3,11 +3,15 @@ import DplLean.ArenaNull
 /-!
 # Cost semantics: the SlotArena (#16330) vs the per-input vector cache
 
-Status on remote/dev 6d11296827de: SlotArena.h/.cxx are merged unchanged (c9b1f7c42db4), so
-the `SlotArena.cxx:` lines below hold there; the relayer still uses the vector cache
-(`oldAppendC` is the current relayer; DataRelayer.cxx:478, :563 and :994 hold at
-6d11296827de). `appendC` describes the relayer of #16330 (open, DataRelayer.cxx lines on
-d02b8fc3be05).
+**Historical.** Both sides of this comparison are gone from remote/dev: #16330 is merged
+as 0d267ec5d787 with the two fixes (`ArenaCurrent`, `Current.current_moves_le`,
+`Current.current_steady_no_alloc`), so neither the per-input vector cache (`oldAppendC`,
+remote/dev up to 6d11296827de) nor the d02b8fc3be05 arena (`appendC`: exact reserves, no
+cell slack) is the code any more. The `SlotArena.cxx:` / `SlotArena.h:` lines below are
+those of d02b8fc3be05 (= remote/dev 6d11296827de, c9b1f7c42db4), the `DataRelayer.cxx:`
+lines those of 6d11296827de (vector cache) unless a revision is given; `citations.json`
+lists the ones whose code is gone as historical (not checked). The cost model itself
+(`Cost`, `Vec`, `runW`, `msgs`) is what `CostFix1`, `CostFix2` and `ArenaCurrent` use.
 
 ## The cost model
 

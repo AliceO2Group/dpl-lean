@@ -108,7 +108,8 @@ consumer takes `-1` from the ghost and then exactly one real timeslice: a plain 
 the started count (`ghost_pr_started`, as the #16335 analysis said). But when *two* real
 offers owned by the reader follow the ghost, it takes both for one timeframe
 (`g2_pr`): one timeslice is lost for the started count too, with #16334 merged
-(remote/dev 6d11296827de, `Version.current`). Not with the G follow-up (`g2_full`).
+(remote/dev 6d11296827de, `Version.at6d11`, historical). Not with the G follow-up (`g2_full`,
+the code on remote/dev 0d267ec5d787).
 
 6 slots. (1) shm F1 → 1, F2 → 2, G (half the request) → 3, E → 4, ts Y → 5. (2) F1, F2,
 E expire; G and Y are marked `More`; the select fails. (3) shm P1 → 1, P2 → 2, ts X → 4.
@@ -131,7 +132,7 @@ def g2 : List QEv :=
 /-- Current (#16334 merged, G not fixed): 2 received, 1 started, none held: one lost for
 both counts. -/
 theorem g2_pr : (runQ .pr 5 g2).map obsS = some (2, 1, 0, 0, 1, 1) := by decide
-theorem g2_current : (runQ .current 5 g2).map Q.leakS = some 1 := by decide
+theorem g2_current : (runQ .at6d11 5 g2).map Q.leakS = some 1 := by decide
 /-- With the G follow-up the second timeslice stays held. -/
 theorem g2_full : (runQ .full 5 g2).map obsS = some (2, 1, 0, 1, 0, 0) := by decide
 

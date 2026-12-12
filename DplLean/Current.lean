@@ -1,39 +1,47 @@
 import DplLean.RateStartFindings
 import DplLean.QuotaFindings
 import DplLean.ArenaNull
+import DplLean.ArenaCurrent
 
 /-!
-# The current code: O2 remote/dev 6d11296827de (2026-12-12)
+# The current code: O2 remote/dev 0d267ec5d787 (2026-12-12)
 
-The modules analysed the rate limiting of the AOD reader as a sequence of PRs, each with a
-"before" and an "after" version. All of them are now merged on remote/dev:
+The modules analysed the rate limiting of the AOD reader and the SlotArena as a sequence
+of PRs, each with a "before" and an "after" version. All of them are now merged on
+remote/dev:
 
 | PR | merged as | analysed as | model of the merged code |
 |---|---|---|---|
 | #16324 offer on the metrics just received | 8d804ce4c732 | 13e8aa994042 (identical diff) | `RL.Version.current = .after` |
-| #16334 keep the timeslices of a disposed offer | 8b3e550f4c93 | 9950b3c61309 (identical diff of ComputingQuotaEvaluator.cxx) | `Quota.Version.current = .pr` |
+| #16334 keep the timeslices of a disposed offer | 8b3e550f4c93 | 9950b3c61309 (identical diff of ComputingQuotaEvaluator.cxx) | `Quota.Version.current` (`.full`, with #16338) |
 | #16335 offerConsumed = Σ timeslices-started | 6d11296827de | 0abd680db756 (the one-line change of ArrowSupport.cxx:510) | `RS.Var.current = .pr`, `RL.currentFix = true` |
 | "keep every payload when consuming existing inputs" | d3a409de2754 | 4ba89c85b794 (identical diff) | `Arena.kCurrent = kFix` |
+| #16339 only negate a subspec when the `!` belongs to it | 600f9b8b6176 | the model's `parseFixed` (`*cur == '!'`) | `Data.Query.parseFixed` |
+| #16338 forget the user of an expired offer (the G follow-up) | 77566675517a | 3a322f7bfbbb (identical diff) | `Quota.Version.current = .full`, `RS.Flags.current` (`gfix = true`) |
+| #16330 store relayed messages in a SlotArena | 0d267ec5d787 | d103d53f27f5 (identical diff; folds arenafix1 + arenafix2) | `ArenaCurrent`: `CostFix2.SArena`/`sappend`, the `CostFix1` capacity hint |
 
 #16327 (23012edecbb4, run only the dispatch on a worker thread) and #16328 (c9b1f7c42db4,
-the SlotArena data structure, byte-identical to the analysed d02b8fc3be05 copy) are merged
-too; neither changes the offers or the metrics (#16327 moves `processDanglingInputs` and
-the end of stream into `doHousekeeping`, called from `run_completion` after `dispose`,
-DataProcessingDevice.cxx:276, :1715). The relayer's use of the arena (#16330) is open.
+the SlotArena data structure as in d02b8fc3be05) are merged too; #16330 rewrote
+`SlotArena.cxx`/`.h` on top of #16328 and made the relayer use it (`mArenas`,
+DataRelayer.h:214).
 
-Not merged: the G follow-up (`handleExpired` resetting `user`, ComputingQuotaEvaluator.cxx
-:299-339 still keeps it), so the current flags are `RS.Flags.current` with `gfix = false`.
-The follow-up itself ("DPL: forget the user of an expired offer", local commit 3a322f7bfbbb on
-6d11296827de) is `Quota.Version.currentWithG` / `Flags.currentWithG`; the last sections
-restate the guarantees for it without the G caveat (`currentWithG_*`, `WithG.withG_*`).
+Historical selectors, kept for the findings they document: `Quota.Version.at6d11` /
+`RS.Flags.at6d11` (6d11296827de: #16334 without the G follow-up, path G loses timeslices),
+the d02b8fc3be05 arena (`Arena.append`, `Cost.appendC`: regressions 1 and 2), the f03b
+expiration assert (`ArenaFindings.expireF03b`), and the first fix of regression 1 alone
+(`CostFix1.appendCostF`).
 
 This module restates the headline guarantees for the current code, proved from the
-existing ones, and adds two that only make sense for it:
+existing ones:
 
-* `current_offered_bound` / `current_kS_lt`: the driver's own bound
-  `inFlight + held + transit + kS ≤ L`, and with it the losses that remain after #16334
-  (path G taking two timeslices, `readGx`; `QuotaFindings.g2_current`) can lower the
-  effective limit to 1 but never to 0 while the reader runs (`current_no_stall`).
+* the driver: `current_ts_safe`, `current_fresh_budget`, `current_offers_freed`,
+  `current_no_stall`, `current_no_expiry`, and since the G follow-up `current_no_loss`
+  (no timeslice lost while the reader runs) and `current_g2_none`;
+* the evaluator: `current_dispose_keeps`, `WithG.withG_started` (every read consumes
+  exactly one timeslice), `WithG.withG_no_loss`, `WithG.withG_drain`;
+* the SlotArena (last section): `current_arena_inv`, `current_lookups_total`,
+  `current_dangling_never_null`, `current_expire_assert_ok`, `current_moves_le`,
+  `current_interleaved_moves`, `current_steady_no_alloc`, `current_timeslice_allocs`.
 -/
 
 namespace DPL.Current
@@ -99,16 +107,17 @@ theorem current_budget_eq {eager : Bool} {cap L : Int} {s : RS} (h : CReach eage
   pr_budget_eq h
 
 /-- **Fresh budget, current code.** With fresh expired/done (started is irrelevant):
-`L - inFlight - held - transit - kS`; `kS` are the G2 losses and the reader's last call
-(`current_kS_step`). -/
+`L - inFlight - held - transit - kS`; `kS` is only the reader's last call
+(`current_kS_step`): 0 while the reader runs (`current_no_loss`). -/
 theorem current_fresh_budget {eager : Bool} {cap L : Int} {s : RS} (h : CReach eager cap L s)
     (he : s.se = s.expired) (hd : s.sd = s.done) :
     budget (tsSpec L) s.rs.offered (s.snap Var.current) =
       L - s.inFlight - s.held - sumL s.transit - s.kS :=
   pr_fresh_budget h he hd
 
-/-- What still costs the current driver a timeslice: only `readGx` (path G taking two
-or more timeslices) and the reader's last call; B1/B2 (`loseB`) are gone with #16334. -/
+/-- What costs the driver a timeslice: `readGx` (path G taking two or more timeslices,
+gone on `dev` with the G follow-up: `Flags.current` has `gfix = true`) and the reader's
+last call; B1/B2 (`loseB`) are gone with #16334. -/
 theorem current_kS_step {eager : Bool} {cap L : Int} {s s' : RS} {e : REv}
     (hs : s.step Version.current Var.current (Flags.current eager cap) L e = some s')
     (hx : ∀ g m, e ≠ .readGx g m) (heos : e ≠ .eosCall) : s'.kS = s.kS := by
@@ -116,7 +125,14 @@ theorem current_kS_step {eager : Bool} {cap L : Int} {s s' : RS} {e : REv}
   | loseB => simp [RS.step, Flags.current] at hs
   | _ => exact kS_step hs ⟨by simp, heos, hx⟩
 
-/-- With the G follow-up on top of the current code, nothing is lost while the reader runs. -/
+/-- **No loss, current code** (#16334 and the G follow-up, both merged): while the reader
+runs, no timeslice is lost, `kS = 0`. -/
+theorem current_no_loss {eager : Bool} {cap L : Int} {s : RS} (h : CReach eager cap L s) :
+    s.quit = false → s.kS = 0 :=
+  pr_no_loss_with_16334 h rfl rfl
+
+/-- With the G follow-up on top of the current code, nothing is lost while the reader runs
+(stated before the follow-up was merged; now `current_no_loss`). -/
 theorem current_no_loss_gfix {eager : Bool} {cap L : Int} {s : RS}
     (h : RReach Version.current Var.current { Flags.current eager cap with gfix := true } L s) :
     s.quit = false → s.kS = 0 :=
@@ -247,7 +263,8 @@ theorem current_offered_bound {eager : Bool} {cap L : Int} (hL : 0 ≤ L) {s : R
   have := i.pinv.acct.acctS; have := i.bound; simp only [RS.inFlight]; omega
 
 /-- While the reader runs, the losses leave at least one unit of the limit (`L ≥ 1`):
-path G needs two held timeslices to lose one, and a timeframe it starts is in flight. -/
+path G needs two held timeslices to lose one, and a timeframe it starts is in flight.
+(Stated for 6d11296827de; on `dev` `kS = 0` while the reader runs, `current_no_loss`.) -/
 theorem current_kS_lt {eager : Bool} {cap L : Int} (hL : 1 ≤ L) {s : RS}
     (h : CReach eager cap L s) (hq : s.quit = false) : s.kS + 1 ≤ L := by
   rcases (reach_binv (by omega) h).kS_lt hq with h0 | h1
@@ -265,11 +282,12 @@ theorem current_no_stall {eager : Bool} {cap L : Int} (hL : 1 ≤ L) {s : RS}
         (.deliver a c s.expired s.done) = some s' ∧ s'.transit = s.transit ++ [1] :=
   current_offers_freed h hc hq (by have := current_kS_lt hL h hq; omega)
 
-/-- The G2 loss is reachable in the current driver model: with `L = 2`, two timeslices
+/-- **Historical (6d11296827de, before the G follow-up).** The G2 loss was reachable in
+the driver model: with `L = 2`, two timeslices
 offered and received, a G read takes both for one timeframe; after it finishes, nothing
 is in flight, held or in transit, and the fresh budget is 1, not 2. -/
-theorem current_g2_rs :
-    ((RS.init 2).run Version.current Var.current (Flags.current true 2) 2
+theorem at6d11_g2_rs :
+    ((RS.init 2).run Version.current Var.current (Flags.at6d11 true 2) 2
       [.deliver 0 0 0 0, .deliver 0 0 0 0, .recv, .recv, .readGx 1 2, .finish]).map
       (fun s => (s.inFlight, s.held, s.transit, s.kS, budget (tsSpec 2) s.rs.offered
         { s.snap Var.current with expired := s.expired, disposed := s.done })) =
@@ -280,11 +298,16 @@ theorem current_g2_rs :
 /-- **dispose keeps, current code** (#16334): `dispose` never lowers what the reader holds. -/
 theorem current_dispose_keeps (l : List Quota.Offer) (i : Nat) (h : Quota.NN l) (f : Quota.Fld) :
     Quota.heldL f (Quota.dispose Quota.Version.current i l) = Quota.heldL f l :=
-  Quota.dispose_keeps .pr (by decide) l i h f
+  Quota.dispose_keeps .full (by decide) l i h f
 
-/-- Path G is still present: one timeslice lost for the started count (`QuotaFindings.g2_pr`). -/
-theorem current_g2_leaks : (Quota.runQ Quota.Version.current 5 Quota.g2).map Quota.Q.leakS = some 1 :=
+/-- **Historical (6d11296827de).** Path G lost one timeslice for the started count
+(`QuotaFindings.g2_pr`); on `dev` it does not (`WithG.withG_g2`, `current_g2_none`). -/
+theorem at6d11_g2_leaks : (Quota.runQ Quota.Version.at6d11 5 Quota.g2).map Quota.Q.leakS = some 1 :=
   Quota.g2_current
+
+/-- Path G on `dev` (0d267ec5d787): the G2 trace loses nothing. -/
+theorem current_g2_none : (Quota.runQ Quota.Version.current 5 Quota.g2).map Quota.Q.leakS = some 0 := by
+  decide
 
 /-! ## With the G follow-up ("DPL: forget the user of an expired offer")
 
@@ -292,14 +315,20 @@ The follow-up resets `user` of every offer `handleExpired` takes from `mExpiredO
 (before the `sharedMemory < 0 && timeslices < 0` test, so in both of its branches): that is
 `expireOne .full`, so the evaluator with it is `Quota.Version.full`
 (`Quota.Version.currentWithG`), and the driver's flags are `Flags.current` with
-`gfix := true` (`Flags.currentWithG`). Whether it becomes `Version.current` is decided
-when it is merged. `withG_started` closes the gap between the two models: with it, every
+`gfix := true` (`Flags.currentWithG`). It is merged as 77566675517a, so since
+0d267ec5d787 these are `Quota.Version.current` and `Flags.current` themselves
+(`currentWithG_eq`), and the `current_*` theorems above already hold for it. `withG_started` closes the gap between the two models: with it, every
 read of the reader consumes exactly one timeslice, so there is no `readG`/`readGx` event,
 which is what `gfix = true` assumes. -/
 
 /-- The current flags with the G follow-up. -/
 def Flags.currentWithG (eager : Bool) (cap : Int) : Flags :=
   { Flags.current eager cap with gfix := true }
+
+/-- Since 77566675517a the G follow-up is the current code. -/
+theorem currentWithG_eq (eager : Bool) (cap : Int) :
+    Flags.currentWithG eager cap = Flags.current eager cap ∧
+    Quota.Version.currentWithG = Quota.Version.current := ⟨rfl, rfl⟩
 
 namespace WithG
 
@@ -512,5 +541,85 @@ cell of the same length, every payload moved out. -/
 theorem current_consumeExisting_wf (r : List Arena.Msg) (h : Arena.WF r = true) :
     Arena.WF (Arena.moveOut Arena.kCurrent r) = true ∧ (Arena.moveOut Arena.kCurrent r).length = r.length :=
   Arena.moveOut_spec _ r h
+
+/-! ## The SlotArena (#16330 with both performance fixes, 0d267ec5d787)
+
+The arena on `dev` is `CostFix2.SArena`: `appendToInput` is `CostFix2.sappend`
+(SlotArena.cxx:45-76), `prepareAppend` + `AppendRef::finish` is `CostFix2.scold`
+(SlotArena.cxx:78-95, SlotArena.h:64), and `consumeAllInputsForTimeslice` leaves a fresh
+arena whose buffer reserves the size of the one handed out (DataRelayer.cxx:884-900,
+`ArenaCurrent.sconsumeAllHintC`). The operations of the relayer on one slot's arena are
+`ArenaCurrent.OpC`. -/
+
+open DPL.Arena DPL.CostFix2 DPL.ArenaCurrent in
+/-- **The arena invariant is preserved by every operation**: after any sequence of relayer
+operations (relay, expire, drop, consumeAll, prune, consumeExisting) from a fresh slot,
+every cell is whole header/payload groups and cells do not overlap (`SInv`). -/
+theorem current_arena_inv (os : List OpC) (n : Nat) (b : SArena)
+    (hrun : os.foldlM stepC (sfresh n) = some b) : SInv b :=
+  runC_inv os _ b (sfresh_inv n) hrun
+
+open DPL.Arena DPL.CostFix2 DPL.ArenaCurrent in
+/-- **Lookups are total**: every part a cell holds has a header and a payload. -/
+theorem current_lookups_total (os : List OpC) (n : Nat) (b : SArena)
+    (hrun : os.foldlM stepC (sfresh n) = some b) {i p : Nat} (hi : i < b.n)
+    (hp : p < nparts (cellView b.base i)) :
+    (∃ sp si, getHeader (cellView b.base i) p = .ok (.hdr sp si)) ∧
+    ∃ m, getPayload (cellView b.base i) p = .ok m :=
+  runC_lookups_total os n b hrun hi hp
+
+open DPL.Arena DPL.CostFix2 DPL.ArenaCurrent in
+/-- **No null first message in `processDanglingInputs`**: the check finds a header or an
+empty cell. -/
+theorem current_dangling_never_null (os : List OpC) (n : Nat) (b : SArena)
+    (hrun : os.foldlM stepC (sfresh n) = some b) {i : Nat} (hi : i < b.n) :
+    danglingHead (cellView b.base i) = .absent ∨ danglingHead (cellView b.base i) = .present :=
+  runC_dangling_never_null os n b hrun hi
+
+open DPL.Arena DPL.CostFix2 DPL.ArenaCurrent in
+/-- **The stale-span assert is fixed**: with asserts compiled in, expiring an input keeps
+the invariant, leaves exactly the handler's `[header, payload]`, and the asserts on the
+re-read cell pass (`ArenaFindings.expireF03b_throws` is the historical failure). -/
+theorem current_expire_assert_ok {a : SArena} (h : SInv a) {i : Nat} (hi : i < a.n) :
+    SInv (sexpire true a i).1 ∧ cellView (sexpire true a i).1.base i = expired ∧
+    (sexpire true a i).2 = .ok () :=
+  sexpire_ok h hi true
+
+open DPL.Arena DPL.Cost DPL.CostFix2 DPL.ArenaCurrent in
+/-- **At most 17 moves per message, in any arrival order**: whatever the slot's previous
+timeslice left (arena `A`), the next timeslice of `N` messages, relayed from the arena
+`consumeAll` leaves behind with the capacity hint, makes at most `17·N` moves; its buffer
+is at most `4·N` long. (Before the fixes: `K(K+1)` for K inputs × 1 part in order,
+`Cost.inOrder1_new`, and `≥ K·P(P−1)` interleaved, `Cost.relocLB_interleaved`.) -/
+theorem current_moves_le (A : SArena) (K : Nat) (t : List (Nat × List Msg)) (hk : ∀ x ∈ t, x.1 < K) :
+    (runW sappendC (sconsumeAllHintC A).1.2 t).2.moves ≤ 17 * msgs t ∧
+    (runW sappendC (sconsumeAllHintC A).1.2 t).1.1.len ≤ 4 * msgs t :=
+  ArenaCurrent.current_moves_le A K t hk
+
+open DPL.Arena DPL.Cost DPL.CostFix2 DPL.ArenaCurrent in
+/-- K inputs × P parts interleaved: at most `34·K·P` moves. -/
+theorem current_interleaved_moves (A : SArena) (K P : Nat) :
+    (runW sappendC (sconsumeAllHintC A).1.2 (Cost.interleaved K P)).2.moves ≤ 34 * K * P :=
+  current_interleaved A K P
+
+open DPL.Arena DPL.Cost DPL.CostFix2 DPL.ArenaCurrent in
+/-- **0 allocations while relaying, in steady state**: if the slot's next timeslice ends
+with a buffer no larger than the one just handed out, relaying it allocates nothing. -/
+theorem current_steady_no_alloc (n c : Nat) (t t' : List (Nat × List Msg))
+    (hss : (sfoldA (sfresh n) t').len ≤ (sfoldA (sfresh n) t).len) :
+    (runW sappendC (sconsumeAllHintC (runW sappendC (sfresh n, c) t).1.1).1.2 t').2.alloc = 0 :=
+  current_steady n c t t' hss
+
+open DPL.Arena DPL.Cost DPL.CostFix2 DPL.ArenaCurrent in
+/-- The whole steady-state cycle of a slot (hand out with the hint, relay the next
+timeslice) costs exactly the consume's allocations: the cell table and the pre-sized
+buffer, 2 (1 after an empty timeslice), for any number of inputs and parts. Before the
+fixes the K×1 cycle made `K + 1`, the old vector cache `2K + 1`. -/
+theorem current_timeslice_allocs (n c : Nat) (t t' : List (Nat × List Msg))
+    (hss : (sfoldA (sfresh n) t').len ≤ (sfoldA (sfresh n) t).len) :
+    (sconsumeAllHintC (runW sappendC (sfresh n, c) t).1.1).2.alloc +
+      (runW sappendC (sconsumeAllHintC (runW sappendC (sfresh n, c) t).1.1).1.2 t').2.alloc =
+      1 + (if (runW sappendC (sfresh n, c) t).1.1.len = 0 then 0 else 1) :=
+  current_timeslice_steady n c t t' hss
 
 end DPL.Current

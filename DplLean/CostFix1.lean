@@ -3,6 +3,15 @@ import DplLean.Cost
 /-!
 # The SlotArena with geometric growth and a capacity hint (arenafix1)
 
+**Status.** Folded into #16330 together with arenafix2 and merged as 0d267ec5d787. On
+`dev`, `SlotArena::grow` (0d267ec5d787 SlotArena.cxx:97-102) serves only the cold paths
+(`prepareAppend`'s relocation and `AppendRef::reserve`), because the hot path
+`appendToInput` is arenafix2's (`CostFix2.sappend`), which never calls it; and the capacity
+hint (`consumeAllHintC`, 0d267ec5d787 DataRelayer.cxx:895-897) is current. So
+`appendCostF` (d02b8fc3be05's relocations with `grow`) is **historical**, and the steady
+state of the merged code is `ArenaCurrent.current_steady`, proved the same way as `steady`
+below (`ArenaCurrent.sfit_run` is `fit_run` for the arena with cell capacities).
+
 The fix to regression 1 of O2 #16330 (`Cost.inOrder1_new`, `Cost.regression_unbounded`),
 as committed on top of d02b8fc3be05 in the arenafix1 session:
 

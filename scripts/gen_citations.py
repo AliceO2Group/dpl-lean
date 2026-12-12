@@ -53,7 +53,10 @@ MODULE_REVS = {
        for m in ("Cost", "CostFix1", "CostFix2", "CostFindings")},
     **{m: [PIN, "11fe3eaa3744"] for m in ("RateLimit", "RateFindings")},
     **{m: [PIN, "4e7653ba9d3a"] for m in ("Quota", "QuotaFindings", "RateStart",
-                                          "RateStartFindings", "Current")},
+                                          "RateStartFindings")},
+    # added with the merge of #16330 (2026-12-12): these cite 0d267ec5d787
+    "Current": ["0d267ec5d787", PIN, "4e7653ba9d3a"],
+    "ArenaCurrent": ["0d267ec5d787"],
 }
 
 # where to look for files and classes

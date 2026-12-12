@@ -3,6 +3,14 @@ import DplLean.Arena
 /-!
 # Why AliceO2Group/AliceO2#16330 (f03b07081aa9) fails CI with "Payload not found"
 
+**Historical.** Fixed before the merge: #16330 is merged as 0d267ec5d787, whose
+`processDanglingInputs` re-reads the cell after the append (`auto freshPart =
+mArenas[ti].cell(routeIdx);` and the asserts on it, DataRelayer.cxx:258-261). The fixed
+step on the merged arena (with cell capacities) is `ArenaCurrent.sexpire`, proved correct
+by `ArenaCurrent.sexpire_ok` / `Current.current_expire_assert_ok`; `expireFixed` below is
+the same fix on the d02b8fc3be05 layout. The line numbers in this file are those of
+f03b07081aa9.
+
 `DataRelayer::processDanglingInputs` (src/DataRelayer.cxx, f03b07081aa9, lines 187-260)
 takes the cell of the expiring input **by value**, as a span:
 

@@ -7,10 +7,14 @@ import DplLean.ArenaFindings
 and every expiring input, with
 
 ```c++
-auto& part = mCache[ti * mDistinctRoutesIndex.size() + routeIndex];  // remote/dev
-// auto part = mArenas[ti].cell(routeIdx);                          // #16330 / MT stack
+auto& part = mCache[ti * mDistinctRoutesIndex.size() + routeIndex];  // remote/dev up to 6d11296827de
+// auto part = mArenas[ti].cell(routeIdx);                          // #16330, on remote/dev since 0d267ec5d787
 if (!part.empty() && (part | get_header{0}) != nullptr) { headerPresent++; continue; }
 ```
+
+On remote/dev since #16330 was merged it is the arena form (0d267ec5d787 DataRelayer.cxx
+:187-189), and the arena is `CostFix2.SArena`: `ArenaCurrent` carries the result below
+over to it (`runC_dangling_never_null`), with `consumeExisting` as at 0d267ec5d787 :911-925.
 
 `get_header{0}` is `get_dataref_indices{0, 0}`, which reads
 `o2::header::get<DataHeader*>(r[0]->GetData())` before comparing anything: if the cell is
@@ -71,8 +75,10 @@ def kBug : Nat → Nat → Nat := fun _ _ => 1
 /-- After the fix: every payload of each part. -/
 def kFix : Nat → Nat → Nat := width
 
-/-- remote/dev 6d11296827de: the fix (4ba89c85b794) is merged as d3a409de2754
-(DataRelayer.cxx:991-999, the payload loop :996-998). `kBug` is historical. -/
+/-- remote/dev: the fix (4ba89c85b794) is merged as d3a409de2754 (vector cache, at
+6d11296827de DataRelayer.cxx:991-999, the payload loop :996-998), and kept by #16330
+(0d267ec5d787: the per-input loop DataRelayer.cxx:911-925, the payload loop :920-922).
+`kBug` is historical. -/
 abbrev kCurrent : Nat → Nat → Nat := kFix
 
 theorem moveOut_spec (k : Nat → Nat → Nat) : ∀ (r : List Msg), WF r = true →
@@ -236,9 +242,12 @@ theorem dangling_never_null (os : List OpN) (n : Nat) (b : Arena)
     danglingHead (cellView b i) = .absent ∨ danglingHead (cellView b i) = .present :=
   danglingHead_wf ((runN_inv os _ b (fresh_inv n) hrun).1 i hi).2
 
-/-! ## remote/dev: one `std::vector<MessagePtr>` per (slot, input) -/
+/-! ## remote/dev up to 6d11296827de (historical): one `std::vector<MessagePtr>` per (slot, input)
 
-/-- `mCache` of one slot on remote/dev: input `i`'s vector. -/
+Since #16330 (0d267ec5d787) the relayer stores messages in a `SlotArena`; the result for
+the code on `dev` is `ArenaCurrent.runC_dangling_never_null` / `Current.current_dangling_never_null`. -/
+
+/-- `mCache` of one slot on remote/dev up to 6d11296827de: input `i`'s vector. -/
 abbrev Cache := Nat → List Msg
 
 def CInv (c : Cache) : Prop := ∀ i, WF (c i) = true

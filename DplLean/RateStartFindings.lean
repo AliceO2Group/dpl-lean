@@ -6,8 +6,10 @@ import DplLean.RateStart
 `deliver ss sc se sd` = the driver has these values for Σ timeslices-started, Σ
 timeslice-offer-number-consumed, Σ timeslices-expired, timeslices-done (any values not
 ahead of the truth) and runs `offerResources` (after #16324). Version `.after` throughout.
-`fl cap` is `Flags.current true cap` (remote/dev 6d11296827de); the `.before` traces are
-historical (the C++ before #16335), the `.pr` ones are the current code.
+`fl cap` is `Flags.at6d11 true cap` (remote/dev 6d11296827de, before the G follow-up;
+`fl cap (gfix := true)` is `Flags.current true cap`, remote/dev 0d267ec5d787); the
+`.before` traces are historical (the C++ before #16335), the `.pr` ones use the current
+driver.
 -/
 
 namespace DPL.RS
@@ -16,7 +18,9 @@ open DPL.RL
 /-- #16334 applied, no G follow-up, eager reader blocked on shared memory at `cap`. -/
 def fl (cap : Int) (gfix := false) : Flags := { q16334 := true, gfix := gfix, eager := true, cap := cap }
 
-theorem fl_current (cap : Int) : fl cap = Flags.current true cap := rfl
+theorem fl_at6d11 (cap : Int) : fl cap = Flags.at6d11 true cap := rfl
+
+theorem fl_current (cap : Int) : fl cap (gfix := true) = Flags.current true cap := rfl
 
 def runR (w : Var) (L : Int) (f : Flags) (es : List REv) : Option RS :=
   (RS.init L).run .after w f L es

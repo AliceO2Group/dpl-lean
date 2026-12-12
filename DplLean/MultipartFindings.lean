@@ -107,7 +107,9 @@ is never bounds-checked (:1992-1996, unlike the old-style branch at :2003). The 
 cancel, the parts are accepted, and `handleValidMessages` hands `relay` a raw pointer
 `&parts.At(2)` with `nMessages = 3` (:2087-2088): `saveInSlot` moves its `messages[2]` (parts[4]), one
 past the end of the `fParts` vector (DataRelayer.cxx:559-563), and the `onInsertion`
-forwarding gets the same 3-message span (DataRelayer.cxx:540-543). -/
+forwarding gets the same 3-message span (DataRelayer.cxx:540-543). At 0d267ec5d787
+(#16330 merged) `saveInSlot` builds the same `nPayloads + 1` span and hands it to
+`arena.appendToInput` (0d267ec5d787 DataRelayer.cxx:544-548), which moves the same messages. -/
 def mComp : List Msg := [HnoDph 1 0, P, Hd 2 2, P]
 
 theorem m2_accepted :

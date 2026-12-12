@@ -22,8 +22,10 @@ arenacost brief and the tables the micro-benchmark is compared with.
   (`hasDirty_scanned_le`) in both.
 * **consumeExisting** (4ba89c85b794 "DPL: keep every payload when consuming existing
   inputs", DataRelayer.cxx:991-999 on top of 4d9629c314bc; merged unchanged as
-  d3a409de2754, same lines at remote/dev 6d11296827de, so `cePartFix` is the current
-  code and `cePartOld` historical): per part the header is
+  d3a409de2754, same lines at remote/dev 6d11296827de; #16330, merged as 0d267ec5d787,
+  keeps the same loop over the arena's cell, 0d267ec5d787 DataRelayer.cxx:911-925, pushing
+  into the caller's arena with `prepareAppend`/`push_back`/`finish` instead of a vector:
+  so `cePartFix` is the current code and `cePartOld` historical): per part the header is
   copied (`CreateMessage` + `Copy`, :993-994) and the payloads moved; every
   `DataModelViews` accessor walks the cell from its start (`count_parts` in the loop
   condition, `get_header{pi}`, `get_payload{pi, ppi}`, `get_num_payloads{pi}` in the inner

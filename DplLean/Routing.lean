@@ -17,7 +17,8 @@ C++ (O2 remote/dev 10d9842c85ca, Framework/Core/src/DataRelayer.cxx):
   matching against each slot's VariableContext (`getInputTimeslice`, :489-517: the
   timeslice is variable 0 after the match), then a pass over the invalid slots, then the
   pristine context and `replaceLRUWith` (`relaySlots`).  One lane (`maxLanes = 1`),
-  as in Model.lean.
+  as in Model.lean. #16330 (merged as 0d267ec5d787) changed only where `saveInSlot`
+  stores the matched part (a `SlotArena` cell); the matching and slot choice are unchanged.
 
 Theorems:
 * `mtc_valid` / `mtc_fresh`, `relay_std` (**the relayer's slot search = Model.relay**):

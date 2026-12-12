@@ -18,6 +18,13 @@ loop thread and the pool threads make each take that lock once, so a step here
 is one such call.  Which thread runs a step is not modelled beyond the stream
 which owns a batch: the loop (doPrepare / doHousekeeping) is simply one more
 stream id.
+
+On remote/dev, #16330 (merged as 0d267ec5d787) made the relayer store its messages in one
+`SlotArena` per slot (`mArenas`, DataRelayer.h:214, under `mMutex`, DataRelayer.h:229), as
+on the stack analysed here: `relay`, `getReadyToProcess`, `pruneCache`,
+`setOldestPossibleInput` and `clear` changed only in where a cell is stored and how its
+emptiness is tested (`mArenas[si].empty(mi)`), which this model abstracts as the
+presence mask; their control flow is unchanged.
 -/
 
 namespace DPL

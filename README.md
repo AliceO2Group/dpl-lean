@@ -51,12 +51,13 @@ SlotArena and cost:
 
 | module | content |
 |---|---|
-| `Arena` | the SlotArena at message level and its invariant (no lookup of a held part throws) |
-| `ArenaFindings` | the `processDanglingInputs` assert reading a stale span |
+| `Arena` | the SlotArena at message level and its invariant (no lookup of a held part throws); the d02b8fc3be05 layout (historical) |
+| `ArenaFindings` | the `processDanglingInputs` assert reading a stale span (historical, fixed before the merge) |
 | `ArenaNull` | a null first message in `processDanglingInputs` is unreachable |
-| `Cost` | cost semantics (allocations, moves, copies) of the arena vs the vector cache |
+| `Cost` | cost semantics (allocations, moves, copies) of the arena vs the vector cache (both historical) |
 | `CostFindings` | cost of the picked-slot skip, `consumeExisting`, `offerResources` |
-| `CostFix1`, `CostFix2` | the arena with geometric growth: the quadratic terms go away |
+| `CostFix1`, `CostFix2` | the two fixes: geometric growth and the capacity hint; per-cell slack. The quadratic terms go away |
+| `ArenaCurrent` | the merged SlotArena (#16330 with both fixes): invariant, lookups, dangling check, expiry assert, cost |
 | `ViewWalk` | walking the parts of a message span once |
 | `IndexFind` | the cursor search of the AOD index builders |
 
@@ -100,9 +101,12 @@ Data model and routing:
 
 Most modules analysed a pull request with a *before* and an *after* version. Those
 versions are kept (marked historical). `Current.lean` selects the versions that are on
-O2 `dev` at **`6d11296827de`** (2026-12-12), the revision pinned in `citations.json`:
-`RL.Version.current` (#16324), `Quota.Version.current` (#16334), `RS.Var.current` (#16335),
-`Arena.kCurrent` (#16333). It restates the main guarantees for that code:
+O2 `dev` at **`0d267ec5d787`** (2026-12-12), the revision pinned in `citations.json`:
+`RL.Version.current` (#16324), `Quota.Version.current` (#16334 and #16338),
+`RS.Var.current` (#16335), `RS.Flags.current` (#16334, #16338), `Arena.kCurrent` (#16333),
+`Data.Query.parseFixed` (#16339) and the SlotArena of #16330 (`ArenaCurrent`:
+`CostFix2.sappend` with the `CostFix1` capacity hint). It restates the main guarantees
+for that code:
 
 - **The rate limit holds**: timeframes in flight + offers held + offers in transit ≤ the
   limit L, whatever the order and staleness of the metrics the driver sees
@@ -118,9 +122,20 @@ O2 `dev` at **`6d11296827de`** (2026-12-12), the revision pinned in `citations.j
   it can and enough shared memory (`current_no_expiry`).
 - **`dispose` keeps what the reader holds** (`current_dispose_keeps`), and consuming
   existing inputs keeps every payload (`current_consumeExisting_wf`).
-- With the open follow-up #16338 (`handleExpired` forgets the user of an expired offer),
-  no timeslice is lost at all: k = 0 and every read takes exactly one timeslice
-  (`currentWithG_no_loss`, `WithG.withG_started`, `currentWithG_offers_freed`).
+- **No timeslice is lost** while the reader runs, now that #16338 (`handleExpired` forgets
+  the user of an expired offer) is merged: k = 0 and every read takes exactly one
+  timeslice (`current_no_loss`, `WithG.withG_started`, `current_g2_none`).
+- **The SlotArena invariant** (every cell is whole header/payload groups, cells and their
+  slack do not overlap) is kept by every relayer operation (`current_arena_inv`), so every
+  lookup of a held part succeeds (`current_lookups_total`), `processDanglingInputs` never
+  reads a null first message (`current_dangling_never_null`), and the expiry asserts pass
+  (`current_expire_assert_ok`).
+- **The arena's cost**: at most 17 moves per message relayed, in any arrival order
+  (`current_moves_le`; 34·K·P for K×P interleaved, `current_interleaved_moves`), and in
+  steady state no allocation while relaying (`current_steady_no_alloc`): a timeslice
+  costs the 2 allocations of handing the previous one out, whatever K and P
+  (`current_timeslice_allocs`). The bound of the per-cell slack holds for any starting
+  capacity, and the capacity hint only chooses it: that is how the two fixes compose.
 
 The relaying theorems (`Reach`, `Complete`, `Drain`) are stated for the model of
 `Model.lean`, and `Routing.hreach_reach` carries them to devices driven by real header
@@ -139,7 +154,7 @@ stacks:
 ## Findings
 
 Bugs the model found, each with a trace checked by the Lean kernel (`decide` / `#guard`).
-Pull request states as of 2026-12-12.
+Pull request states as of 2026-12-12 (`gh pr view`).
 
 | finding | module | O2 status |
 |---|---|---|
@@ -147,11 +162,11 @@ Pull request states as of 2026-12-12.
 | F2: the limit is exceeded when the sink's "done" is seen before the reader's "started" | `RateFindings`, `RateStart` | fixed, #16335 (merged) |
 | F3: timeframes in flight are counted twice, so the reader is under-offered | `RateFindings`, `RateStart` | fixed, #16335 (merged) |
 | B1/B2: `dispose` drops the timeslices left in an offer; L losses stop the reader for ever | `Quota`, `QuotaFindings` | fixed, #16334 (merged) |
-| G/G2: an expired offer keeps its user; a consumer takes −1 from it, or two timeslices for one timeframe | `QuotaFindings`, `Current` | #16338 (open) |
+| G/G2: an expired offer keeps its user; a consumer takes −1 from it, or two timeslices for one timeframe | `QuotaFindings`, `Current` | fixed, #16338 (merged) |
 | `consumeExistingInputsForTimeslice` keeps only payload 0 of a multi-payload part | `ArenaNull`, `Arena` | fixed, #16333 (merged) |
-| SlotArena in the relayer: an assert reads a span taken before the append ("Payload not found" with asserts on) | `ArenaFindings` | fixed in #16330 (open) |
-| SlotArena: exact first-arrival reserve, K² moves per timeslice for K inputs; interleaved arrivals relocate | `Cost`, `CostFix1`, `CostFix2` | fixed in #16330 (open) |
-| Q1: in a query, a `!` anywhere later in the string negates the current subspec | `QueryParse` | #16339 (open) |
+| SlotArena in the relayer: an assert reads a span taken before the append ("Payload not found" with asserts on) | `ArenaFindings`, `ArenaCurrent` | fixed in #16330 before the merge (merged) |
+| SlotArena: exact first-arrival reserve, K² moves per timeslice for K inputs; interleaved arrivals relocate | `Cost`, `CostFix1`, `CostFix2`, `ArenaCurrent` | fixed in #16330 before the merge (merged; both fixes folded in) |
+| Q1: in a query, a `!` anywhere later in the string negates the current subspec | `QueryParse` | fixed, #16339 (merged) |
 | F1: a reentrant / per-stream processor can pick a slot another stream has picked and not completed | `Findings` | not on `dev` (the labels are on an unmerged multithreading branch) |
 | M1: `splitPayloadParts = 2^31` hangs the receiver; M2: a truncated block passes the final check and `relay` reads past the parts; M3: out-of-range reads and null dereferences on malformed input | `MultipartFindings` | not fixed on `dev`; a fix is modelled in `MultipartFix` |
 | M4: `getNofParts` counts payloads in one span and parts in another; `cleanupRecord` skips inputs | `MultipartFindings` | not fixed on `dev` |
@@ -162,7 +177,8 @@ Pull request states as of 2026-12-12.
 | `consumeExisting` walks headers O(parts²) (pre-existing, not a regression) | `CostFindings` | open |
 
 Checked and found safe: a null first message in `processDanglingInputs` is unreachable
-(`dangling_never_null`), with the arena and with the vector cache.
+(`dangling_never_null`), with the arena and with the vector cache, and on the merged
+arena (`current_dangling_never_null`).
 
 ## Assumptions and what is not modelled
 
@@ -206,7 +222,7 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (394 entries in 62 O2
+`citations.json` lists every C++ citation of the doc comments (416 entries in 62 O2
 files): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
@@ -237,6 +253,7 @@ Lean model (and the line numbers in its comments) if the behaviour changed, keep
 scripts/check_drift.py --o2 path/to/O2 --target <rev> --update   # rewrites fingerprints, lines, pin
 ```
 
-Citations that are not on the pinned revision (code of open pull requests) are listed as
-`unpinned` and not checked. `scripts/gen_citations.py` built the first manifest from the
+Citations that are not on the pinned revision (code of open pull requests or of ktf's
+stack) and citations of code that is gone (`note` says "historical", e.g. the vector cache
+and the d02b8fc3be05 arena) are listed as `unpinned` and not checked. `scripts/gen_citations.py` built the first manifest from the
 comments; after that, edit `citations.json` by hand when you add a citation.

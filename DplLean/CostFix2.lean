@@ -3,6 +3,13 @@ import DplLean.Cost
 /-!
 # Fix for regression 2 of #16330: geometric per-cell slack
 
+**Status.** Folded into #16330 together with arenafix1 and merged as 0d267ec5d787:
+`sappend` is `SlotArena::appendToInput` on `dev` (0d267ec5d787 SlotArena.cxx:45-76),
+`sprepare`/`scold` are `prepareAppend` + `AppendRef::finish` (0d267ec5d787
+SlotArena.cxx:78-95; the relocation's reserve goes through arenafix1's `grow`, which
+changes only the capacity, not the layout modelled here). `ArenaCurrent` combines this file with
+the capacity hint of `CostFix1` and restates the guarantees for the merged code.
+
 `SlotArena::appendToInput` on d02b8fc3be05 relocates a cell to the tail whenever another
 cell was appended after it, so interleaved arrivals cost `≥ K·P(P−1)` moves per timeslice
 (`Cost.reloc_lower`, `Cost.relocLB_interleaved`). The fix (O2 session arenafix2) gives

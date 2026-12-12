@@ -12,10 +12,11 @@ becomes `totalTimeslicesStarted` instead of `totalTimeframesConsumed` (:510). Th
 diff against its parent 8b3e550f4c93 is exactly that line, the change modelled here
 (the PR head itself is not in the local repo; the model never depended on anything else).
 
-**Current (remote/dev 6d11296827de)** is `Version.after` × `Var.pr` × `Flags` with
-`q16334 = true` (#16334 merged as 8b3e550f4c93) and `gfix = false` (`handleExpired` still
-keeps `user`, ComputingQuotaEvaluator.cxx:299-339): `Var.current`, `Flags.current`, and
-the theorems in `DplLean.Current`. `Var.before` (offerConsumed = done) is historical: it
+**Current (remote/dev 0d267ec5d787)** is `Version.after` × `Var.pr` × `Flags` with
+`q16334 = true` (#16334 merged as 8b3e550f4c93) and `gfix = true` (the G follow-up, merged
+as 77566675517a: `handleExpired` resets `user`, ComputingQuotaEvaluator.cxx:299-341):
+`Var.current`, `Flags.current`, and the theorems in `DplLean.Current`. `Flags.at6d11`
+(`gfix = false`, 6d11296827de) is historical. `Var.before` (offerConsumed = done) is historical: it
 documents F2/F3 (`before_budget_eq`, `RateStartFindings.f2x`/`f3r`). `Var.fixC` is the
 model's candidate, not in O2.
 
@@ -149,9 +150,14 @@ structure Flags where
   cap : Int       -- in flight at which the reader is blocked on shared memory
 deriving DecidableEq, Repr
 
-/-- remote/dev 6d11296827de: #16334 merged (no B1/B2 loss), the G follow-up not merged.
-`eager`/`cap` describe the environment (part 3), not the code. -/
+/-- remote/dev 0d267ec5d787: #16334 merged (no B1/B2 loss) and the G follow-up merged
+(77566675517a: no `readG`/`readGx`, `Current.WithG.withG_started`). `eager`/`cap` describe
+the environment (part 3), not the code. -/
 def Flags.current (eager : Bool) (cap : Int) : Flags :=
+  { q16334 := true, gfix := true, eager := eager, cap := cap }
+
+/-- remote/dev 6d11296827de, **historical**: #16334 merged, the G follow-up not yet. -/
+def Flags.at6d11 (eager : Bool) (cap : Int) : Flags :=
   { q16334 := true, gfix := false, eager := eager, cap := cap }
 
 def RS.callback (v : Version) (w : Var) (L : Int) (s : RS) : RS :=

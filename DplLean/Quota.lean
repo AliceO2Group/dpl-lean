@@ -4,12 +4,17 @@
 Source of truth: O2 remote/dev 4e7653ba9d3a and AliceO2Group/AliceO2 #16334 (9950b3c61309).
 Read-only copies of the C++ are in ~/src/data/pr16334-20261211/src/.
 
-**Current (remote/dev 6d11296827de, 2026-12-12).** #16334 is merged as 8b3e550f4c93: the
+**Current (remote/dev 0d267ec5d787, 2026-12-12).** #16334 is merged as 8b3e550f4c93: the
 merged diff of ComputingQuotaEvaluator.cxx is the analysed one (`dispose`, :226-251, test
-`sharedMemory <= 0 && timeslices <= 0` at :244), so the current evaluator is
-`Version.current = .pr`. `Version.before` is **historical** (B1/B2 in `QuotaFindings`);
-`Version.full` is still a candidate: `handleExpired` (:299-339) still keeps `user`, so path
-G is present at 6d11296827de. Line numbers at 6d11296827de: constructor :31-54,
+`sharedMemory <= 0 && timeslices <= 0` at :244). The G follow-up (#16338, "DPL: forget the
+user of an expired offer") is merged as 77566675517a, the same diff as the analysed local
+commit 3a322f7bfbbb: `handleExpired` (0d267ec5d787 :299-341) sets `offer.user = -1`
+(0d267ec5d787 :301-302) before anything else. So the current evaluator is
+`Version.current = .full`. `Version.before` (B1/B2 in `QuotaFindings`) and
+`Version.pr = Version.at6d11` (path G, 6d11296827de) are **historical**. The line numbers
+below are those of 6d11296827de (`citations.json` has them at the pinned revision; in
+ComputingQuotaEvaluator.cxx the lines after :300 moved down by 2). Line numbers at
+6d11296827de: constructor :31-54,
 `selectOffer` :65-216 (the user/expiry tests :150-161), `consume` :218-223, `updateOffers`
 :254-297, `handleExpired` :299-339 (`totalExpiredTimeslices` :328);
 ComputingQuotaEvaluator.h:35 (`MAX_INFLIGHT_OFFERS = 32`); WSDriverClient.cxx:98, :123
@@ -97,16 +102,21 @@ def DriverOffer (p : Offer) : Bool :=
   p.mine == false && p.valid && p.runtime == 10000 && decide (0 ≤ p.shm) && decide (0 ≤ p.ts)
 
 /-- `before`: remote/dev 4e7653ba9d3a, **historical**. `pr`: #16334, merged as
-8b3e550f4c93, the current code. `full`: `pr` + `handleExpired` resetting `user`, a
-candidate (not in O2 at 6d11296827de). -/
+8b3e550f4c93, the code at 6d11296827de, **historical** since the G follow-up was merged.
+`full`: `pr` + `handleExpired` resetting `user` (#16338, merged as 77566675517a): the code
+on remote/dev 0d267ec5d787. -/
 inductive Version | before | pr | full
 deriving DecidableEq, Repr
 
-/-- The evaluator on remote/dev 6d11296827de. -/
-abbrev Version.current : Version := .pr
+/-- The evaluator on remote/dev 0d267ec5d787: #16334 and the G follow-up ("DPL: forget
+the user of an expired offer", 77566675517a: `offer.user = -1` at the top of the
+`handleExpired` loop, 0d267ec5d787 ComputingQuotaEvaluator.cxx:301-302). -/
+abbrev Version.current : Version := .full
 
-/-- The evaluator with the G follow-up ("DPL: forget the user of an expired offer",
-`offer.user = -1` at the top of the `handleExpired` loop), not merged yet. -/
+/-- The evaluator at 6d11296827de (#16334 without the G follow-up), **historical**. -/
+abbrev Version.at6d11 : Version := .pr
+
+/-- The evaluator with the G follow-up: since 77566675517a the same as `Version.current`. -/
 abbrev Version.currentWithG : Version := .full
 
 /-! ## updateOffers -/

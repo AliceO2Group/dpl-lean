@@ -38,4 +38,5 @@ import DplLean.Quota
 import DplLean.QuotaFindings
 import DplLean.RateStart
 import DplLean.RateStartFindings
+import DplLean.ArenaCurrent
 import DplLean.Current

@@ -14,7 +14,10 @@ into the C string.  The model follows it state by state:
   `'\x00'` past the end.
 
 `fixed = true` replaces the `strpbrk(cur, "!")` of `checkModifier` (:89) by
-`*cur == '!'`, the fix the survey proposes.
+`*cur == '!'`, the fix the survey proposes. It is merged as 600f9b8b6176 (#16339,
+2026-12-12): at 0d267ec5d787 `checkModifier` tests `*cur != '\0' && strchr(mod, *cur)`
+(DataDescriptorQueryBuilder.cxx:89), which for `mod = "!"` is `*cur == '!'`. So
+`parseFixed` is the current parser and `parse` (Q1) is **historical**.
 
 Finding Q1 (`strpbrk_corrupts`, `strpbrk_throws`, `strpbrk_attr`): a `!` anywhere later in the
 string negates the current subspec and drops its first digit.

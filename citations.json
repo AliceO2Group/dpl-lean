@@ -2,8 +2,8 @@
  "description": "C++ code cited by the Lean model (DplLean/*.lean), with fingerprints at the pinned O2 revision. Checked by scripts/check_drift.py.",
  "o2": "https://github.com/AliceO2Group/AliceO2",
  "pinned": {
-  "rev": "6d11296827de",
-  "full": "6d11296827de8505753dc1587e31138b232aa3af"
+  "rev": "0d267ec5d787",
+  "full": "0d267ec5d787d04bcbec2defa3c8bb3ef3ea97bb"
  },
  "fingerprint": "sha256 (16 hex digits) of the C++ tokens, comments and whitespace removed",
  "citations": [
@@ -723,7 +723,7 @@
    "cited_as": [
     "RateFindings.lean:70: AnalysisSupport/src/AODJAlienReaderHelpers.cxx",
     "RateLimit.lean:47: AnalysisSupport/src/AODJAlienReaderHelpers.cxx",
-    "RateStart.lean:31: AODJAlienReaderHelpers.cxx"
+    "RateStart.lean:32: AODJAlienReaderHelpers.cxx"
    ]
   },
   {
@@ -748,7 +748,7 @@
    ],
    "cited_as": [
     "Lifetime.lean:105: InputChannelInfo::oldestForChannel",
-    "Model.lean:85: InputChannelInfo::oldestForChannel"
+    "Model.lean:92: InputChannelInfo::oldestForChannel"
    ]
   },
   {
@@ -768,7 +768,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:96: InputChannelState::Completed"
+    "Model.lean:103: InputChannelState::Completed"
    ]
   },
   {
@@ -788,7 +788,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:27: CompletionPolicy::CompletionOp"
+    "Model.lean:34: CompletionPolicy::CompletionOp"
    ]
   },
   {
@@ -809,7 +809,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:15: ComputingQuotaEvaluator.h:35"
+    "Quota.lean:20: ComputingQuotaEvaluator.h:35"
    ]
   },
   {
@@ -824,7 +824,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:24: include/Framework/ComputingQuotaOffer.h"
+    "Quota.lean:29: include/Framework/ComputingQuotaOffer.h"
    ]
   },
   {
@@ -899,7 +899,7 @@
     }
    ],
    "cited_as": [
-    "Routing.lean:586: Op::Just"
+    "Routing.lean:587: Op::Just"
    ]
   },
   {
@@ -1159,7 +1159,7 @@
     }
    ],
    "cited_as": [
-    "Cost.lean:22: DataModelViews.h:69"
+    "Cost.lean:26: DataModelViews.h:69"
    ]
   },
   {
@@ -1335,7 +1335,7 @@
     }
    ],
    "cited_as": [
-    "ArenaFindings.lean:28: include/Framework/DataModelViews.h:211"
+    "ArenaFindings.lean:36: include/Framework/DataModelViews.h:211"
    ]
   },
   {
@@ -1379,7 +1379,7 @@
     }
    ],
    "cited_as": [
-    "MultipartFindings.lean:164: DataModelViews.h:124-129"
+    "MultipartFindings.lean:166: DataModelViews.h:124-129"
    ]
   },
   {
@@ -1398,7 +1398,7 @@
     }
    ],
    "cited_as": [
-    "Arena.lean:19: include/Framework/DataModelViews.h",
+    "Arena.lean:22: include/Framework/DataModelViews.h",
     "ViewWalk.lean:6: Framework/Core/include/Framework/DataModelViews.h"
    ]
   },
@@ -1528,8 +1528,8 @@
    "method": "function",
    "anchor": "DataRelayer::rescan",
    "lines": [
-    194,
-    194
+    197,
+    197
    ],
    "fingerprint": "8a9460c7e594688d",
    "users": [
@@ -1544,7 +1544,7 @@
    ],
    "cited_as": [
     "Findings.lean:25: DataRelayer::rescan",
-    "Model.lean:314: DataRelayer::rescan"
+    "Model.lean:321: DataRelayer::rescan"
    ]
   },
   {
@@ -1553,8 +1553,8 @@
    "method": "type",
    "anchor": "DataRelayer::RecordAction",
    "lines": [
-    79,
-    83
+    80,
+    84
    ],
    "fingerprint": "7a7600063d2d1452",
    "users": [
@@ -1564,7 +1564,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:58: DataRelayer::RecordAction"
+    "Model.lean:65: DataRelayer::RecordAction"
    ]
   },
   {
@@ -1573,8 +1573,8 @@
    "method": "decl",
    "anchor": "RelayChoice::Type::Invalid",
    "lines": [
-    58,
-    63
+    59,
+    64
    ],
    "fingerprint": "67f970f38a58f939",
    "users": [
@@ -1584,7 +1584,7 @@
     }
    ],
    "cited_as": [
-    "Routing.lean:465: RelayChoice::Type::Invalid"
+    "Routing.lean:466: RelayChoice::Type::Invalid"
    ]
   },
   {
@@ -1608,7 +1608,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:31: DeviceState::pendingOffers",
+    "Quota.lean:36: DeviceState::pendingOffers",
     "RateLimit.lean:67: DeviceState::pendingOffers"
    ]
   },
@@ -1624,7 +1624,7 @@
     }
    ],
    "cited_as": [
-    "Routing.lean:44: InputRoute.h"
+    "Routing.lean:45: InputRoute.h"
    ]
   },
   {
@@ -1644,7 +1644,7 @@
     }
    ],
    "cited_as": [
-    "MultipartFindings.lean:170: InputSpan::getNofParts"
+    "MultipartFindings.lean:172: InputSpan::getNofParts"
    ]
   },
   {
@@ -1802,10 +1802,10 @@
    "method": "function",
    "anchor": "AppendRef::finish",
    "lines": [
-    61,
-    61
+    64,
+    64
    ],
-   "fingerprint": "36e4fa9910d0b864",
+   "fingerprint": "cad97ef770d26184",
    "users": [
     {
      "module": "DplLean.CostFix2",
@@ -1814,11 +1814,22 @@
     {
      "module": "DplLean.CostFix2",
      "decl": "DPL.CostFix2.scold"
+    },
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Current",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "CostFix2.lean:25: AppendRef::finish",
-    "CostFix2.lean:377: AppendRef::finish"
+    "ArenaCurrent.lean:18: AppendRef::finish",
+    "CostFix2.lean:32: AppendRef::finish",
+    "CostFix2.lean:384: AppendRef::finish",
+    "CostFix2.lean:8: AppendRef::finish",
+    "Current.lean:548: AppendRef::finish"
    ]
   },
   {
@@ -1827,18 +1838,34 @@
    "method": "function",
    "anchor": "AppendRef::reserve",
    "lines": [
-    59,
-    59
+    62,
+    62
    ],
-   "fingerprint": "81ac75bf5f6674ac",
+   "fingerprint": "03149d94f57b771c",
    "users": [
     {
      "module": "DplLean.CostFix1",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Cost",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Cost",
+     "decl": "DPL.Cost.appendCost"
     }
    ],
    "cited_as": [
-    "CostFix1.lean:12: AppendRef::reserve"
+    "ArenaCurrent.lean:12: AppendRef::reserve",
+    "Cost.lean:222: SlotArena.h:59  [SlotArena.h:59-59 at 6d11296827de, not verbatim at the pin]",
+    "Cost.lean:63: SlotArena.h:59  [SlotArena.h:59-59 at 6d11296827de, not verbatim at the pin]",
+    "CostFix1.lean:21: AppendRef::reserve",
+    "CostFix1.lean:8: AppendRef::reserve"
    ]
   },
   {
@@ -1852,7 +1879,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "81ac75bf5f6674ac",
-   "note": "check by hand: no identifier of the surrounding comment occurs in these lines",
+   "note": "historical: d02b8fc3be05 AppendRef::reserve (exact) at 6d11296827de (lines 59-59 there); replaced by #16330 (merged as 0d267ec5d787); not checked",
    "users": [
     {
      "module": "DplLean.Cost",
@@ -1866,7 +1893,8 @@
    "cited_as": [
     "Cost.lean:59: SlotArena.h:59",
     "Cost.lean:218: SlotArena.h:59"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "SlotArena.h:60-60",
@@ -1879,7 +1907,7 @@
    ],
    "anchor_method": "type",
    "fingerprint": "e3b0c44298fc1c14",
-   "note": "cited next to std::move",
+   "note": "historical: d02b8fc3be05 AppendRef::push_back at 6d11296827de (lines 60-60 there); replaced by #16330 (merged as 0d267ec5d787); not checked",
    "users": [
     {
      "module": "DplLean.Cost",
@@ -1888,13 +1916,14 @@
    ],
    "cited_as": [
     "Cost.lean:219: :60"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "SlotArena.h",
    "path": "Framework/Core/include/Framework/SlotArena.h",
    "method": "file",
-   "fingerprint": "bce7d319c6d604f8",
+   "fingerprint": "519fb60bc31b9970",
    "users": [
     {
      "module": "DplLean.Arena",
@@ -1966,8 +1995,8 @@
     }
    ],
    "cited_as": [
-    "Model.lean:39: TimesliceIndex::mVariables",
-    "Routing.lean:102: TimesliceIndex::mVariables"
+    "Model.lean:46: TimesliceIndex::mVariables",
+    "Routing.lean:103: TimesliceIndex::mVariables"
    ]
   },
   {
@@ -1987,7 +2016,7 @@
     }
    ],
    "cited_as": [
-    "Routing.lean:66: TimesliceIndex::isValid"
+    "Routing.lean:67: TimesliceIndex::isValid"
    ]
   },
   {
@@ -2012,7 +2041,7 @@
    ],
    "cited_as": [
     "DataModel.lean:221: TimesliceIndex::markAsInvalid",
-    "Model.lean:42: TimesliceIndex::markAsInvalid"
+    "Model.lean:49: TimesliceIndex::markAsInvalid"
    ]
   },
   {
@@ -2032,7 +2061,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:181: TimesliceIndex::rescan"
+    "Model.lean:188: TimesliceIndex::rescan"
    ]
   },
   {
@@ -2052,7 +2081,7 @@
     }
    ],
    "cited_as": [
-    "Routing.lean:66: VariableContextHelpers::getTimeslice"
+    "Routing.lean:67: VariableContextHelpers::getTimeslice"
    ]
   },
   {
@@ -2148,7 +2177,7 @@
     }
    ],
    "cited_as": [
-    "Current.lean:15: ArrowSupport.cxx:510",
+    "Current.lean:17: ArrowSupport.cxx:510",
     "RateLimit.lean:13: :510",
     "RateStart.lean:11: :510"
    ]
@@ -2192,7 +2221,7 @@
     }
    ],
    "cited_as": [
-    "Cost.lean:414: :96"
+    "Cost.lean:418: :96"
    ]
   },
   {
@@ -2286,9 +2315,9 @@
     }
    ],
    "cited_as": [
-    "Cost.lean:24: ArrowSupport.cxx",
-    "CostFindings.lean:318: ArrowSupport.cxx",
-    "Quota.lean:29: ArrowSupport.cxx",
+    "Cost.lean:28: ArrowSupport.cxx",
+    "CostFindings.lean:320: ArrowSupport.cxx",
+    "Quota.lean:34: ArrowSupport.cxx",
     "RateLimit.lean:91: ArrowSupport.cxx",
     "RateLimit.lean:99: ArrowSupport.cxx"
    ]
@@ -2317,10 +2346,10 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:48: CommonDataProcessors.cxx",
+    "Quota.lean:53: CommonDataProcessors.cxx",
     "RateFindings.lean:61: src/CommonDataProcessors.cxx",
     "RateLimit.lean:49: src/CommonDataProcessors.cxx",
-    "RateStart.lean:34: CommonDataProcessors.cxx"
+    "RateStart.lean:35: CommonDataProcessors.cxx"
    ]
   },
   {
@@ -2352,10 +2381,10 @@
    ],
    "cited_as": [
     "Findings.lean:26: src/CommonServices.cxx",
-    "Model.lean:382: src/CommonServices.cxx",
+    "Model.lean:389: src/CommonServices.cxx",
     "RateFindings.lean:70: src/CommonServices.cxx",
     "RateLimit.lean:62: src/CommonServices.cxx",
-    "RateStart.lean:27: CommonServices.cxx"
+    "RateStart.lean:28: CommonServices.cxx"
    ]
   },
   {
@@ -2374,8 +2403,8 @@
     }
    ],
    "cited_as": [
-    "Model.lean:32: src/CompletionPolicyHelpers.cxx",
-    "Model.lean:108: src/CompletionPolicyHelpers.cxx"
+    "Model.lean:115: src/CompletionPolicyHelpers.cxx",
+    "Model.lean:39: src/CompletionPolicyHelpers.cxx"
    ]
   },
   {
@@ -2395,7 +2424,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:59: ComputingQuotaEvaluator::dispose"
+    "Quota.lean:64: ComputingQuotaEvaluator::dispose"
    ]
   },
   {
@@ -2405,9 +2434,9 @@
    "anchor": "ComputingQuotaEvaluator::handleExpired",
    "lines": [
     299,
-    339
+    341
    ],
-   "fingerprint": "9a6638590c7fc5f2",
+   "fingerprint": "d1b5dc411a426a18",
    "users": [
     {
      "module": "DplLean.Quota",
@@ -2419,7 +2448,8 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:54: ComputingQuotaEvaluator::handleExpired",
+    "Quota.lean:19: :299-339  [ComputingQuotaEvaluator.cxx:299-339 at 6d11296827de, not verbatim at the pin]",
+    "Quota.lean:59: ComputingQuotaEvaluator::handleExpired",
     "RateLimit.lean:56: ComputingQuotaEvaluator::handleExpired"
    ]
   },
@@ -2440,7 +2470,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:39: ComputingQuotaEvaluator::selectOffer"
+    "Quota.lean:44: ComputingQuotaEvaluator::selectOffer"
    ]
   },
   {
@@ -2460,7 +2490,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:33: ComputingQuotaEvaluator::updateOffers"
+    "Quota.lean:38: ComputingQuotaEvaluator::updateOffers"
    ]
   },
   {
@@ -2482,7 +2512,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:12: :31-54"
+    "Quota.lean:17: :31-54"
    ]
   },
   {
@@ -2504,7 +2534,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:13: :218-223"
+    "Quota.lean:18: :218-223"
    ]
   },
   {
@@ -2556,10 +2586,10 @@
    "anchor": "ComputingQuotaEvaluator::handleExpired",
    "lines": [
     299,
-    339
+    341
    ],
    "anchor_method": "function",
-   "fingerprint": "9a6638590c7fc5f2",
+   "fingerprint": "d1b5dc411a426a18",
    "users": [
     {
      "module": "DplLean.Current",
@@ -2579,7 +2609,8 @@
     "Quota.lean:11: :299-339",
     "Quota.lean:14: :299-339",
     "RateStart.lean:17: ComputingQuotaEvaluator.cxx:299-339"
-   ]
+   ],
+   "note": "lines set by hand to the whole function at 0d267ec5d787 (2026-12-12)"
   },
   {
    "id": "ComputingQuotaEvaluator.cxx:327-327",
@@ -2587,8 +2618,8 @@
    "method": "lines",
    "anchor": "ComputingQuotaEvaluator::handleExpired",
    "lines": [
-    327,
-    327
+    329,
+    329
    ],
    "anchor_method": "function",
    "fingerprint": "984e1aded34b4c8d",
@@ -2608,8 +2639,8 @@
    "method": "lines",
    "anchor": "ComputingQuotaEvaluator::handleExpired",
    "lines": [
-    328,
-    328
+    330,
+    330
    ],
    "anchor_method": "function",
    "fingerprint": "511b1bb77498b9b0",
@@ -2641,7 +2672,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:13: :65-216"
+    "Quota.lean:18: :65-216"
    ]
   },
   {
@@ -2662,7 +2693,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:13: :150-161"
+    "Quota.lean:18: :150-161"
    ]
   },
   {
@@ -2683,7 +2714,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:14: :254-297"
+    "Quota.lean:19: :254-297"
    ]
   },
   {
@@ -3409,7 +3440,7 @@
     55,
     366
    ],
-   "fingerprint": "55d2f0e3a8ca7d51",
+   "fingerprint": "408631fc549c4bce",
    "users": [
     {
      "module": "DplLean.QueryParse",
@@ -3418,11 +3449,20 @@
     {
      "module": "DplLean.QueryParse",
      "decl": "DPL.Data.Query.parseWith"
+    },
+    {
+     "module": "DplLean.QueryParse",
+     "decl": "DPL.Data.Query.step"
     }
    ],
    "cited_as": [
+    "QueryParse.lean:161: :87-101  [DataDescriptorQueryBuilder.cxx:87-101 at 10d9842c85ca, not verbatim at the pin]",
+    "QueryParse.lean:16: :89  [DataDescriptorQueryBuilder.cxx:89-89 at 10d9842c85ca, not verbatim at the pin]",
+    "QueryParse.lean:19: DataDescriptorQueryBuilder.cxx:89  [DataDescriptorQueryBuilder.cxx:89-89 at 10d9842c85ca, not verbatim at the pin]",
+    "QueryParse.lean:226: DataDescriptorQueryBuilder::parse",
+    "QueryParse.lean:293: :89  [DataDescriptorQueryBuilder.cxx:89-89 at 10d9842c85ca, not verbatim at the pin]",
     "QueryParse.lean:4: DataDescriptorQueryBuilder::parse",
-    "QueryParse.lean:223: DataDescriptorQueryBuilder::parse"
+    "QueryParse.lean:4: Framework/Core/src/DataDescriptorQueryBuilder.cxx:55-366  [DataDescriptorQueryBuilder.cxx:55-366 at 10d9842c85ca, not verbatim at the pin]"
    ]
   },
   {
@@ -3435,7 +3475,7 @@
     366
    ],
    "anchor_method": "function",
-   "fingerprint": "55d2f0e3a8ca7d51",
+   "fingerprint": "408631fc549c4bce",
    "note": "cited as DataDescriptorQueryBuilder.cxx:55-366 at 10d9842c85ca; verbatim at the pin as :55-366",
    "users": [
     {
@@ -3457,7 +3497,7 @@
     101
    ],
    "anchor_method": "function",
-   "fingerprint": "25a9d4d7e2c0aeb3",
+   "fingerprint": "fe973b5f637f369f",
    "note": "cited as DataDescriptorQueryBuilder.cxx:87-101 at 10d9842c85ca; verbatim at the pin as :87-101; check by hand: no identifier of the surrounding comment occurs in these lines",
    "users": [
     {
@@ -3479,7 +3519,7 @@
     89
    ],
    "anchor_method": "function",
-   "fingerprint": "2d6976a720e12de6",
+   "fingerprint": "941d20a1c9939c01",
    "note": "cited as DataDescriptorQueryBuilder.cxx:89-89 at 10d9842c85ca; verbatim at the pin as :89-89",
    "users": [
     {
@@ -3511,7 +3551,7 @@
     }
    ],
    "cited_as": [
-    "QueryParse.lean:91: :108-122"
+    "QueryParse.lean:94: :108-122"
    ]
   },
   {
@@ -3533,7 +3573,7 @@
     }
    ],
    "cited_as": [
-    "QueryParse.lean:98: :124-139"
+    "QueryParse.lean:101: :124-139"
    ]
   },
   {
@@ -3560,7 +3600,7 @@
    ],
    "cited_as": [
     "Matching.lean:165: DataDescriptorQueryBuilder.cxx:143-165",
-    "QueryParse.lean:113: :143-165"
+    "QueryParse.lean:116: :143-165"
    ]
   },
   {
@@ -3582,7 +3622,7 @@
     }
    ],
    "cited_as": [
-    "QueryParse.lean:107: :167-177"
+    "QueryParse.lean:110: :167-177"
    ]
   },
   {
@@ -3626,7 +3666,7 @@
     }
    ],
    "cited_as": [
-    "QueryParse.lean:121: :179-364"
+    "QueryParse.lean:124: :179-364"
    ]
   },
   {
@@ -3648,7 +3688,7 @@
     }
    ],
    "cited_as": [
-    "QueryParse.lean:171: :280-283"
+    "QueryParse.lean:174: :280-283"
    ]
   },
   {
@@ -3692,7 +3732,7 @@
     }
    ],
    "cited_as": [
-    "QueryParse.lean:25: :28-53"
+    "QueryParse.lean:28: :28-53"
    ]
   },
   {
@@ -3704,7 +3744,7 @@
     1208,
     1515
    ],
-   "fingerprint": "32af478e38d9dd6f",
+   "fingerprint": "6dfa25b1c2d8c1b5",
    "users": [
     {
      "module": "DplLean.Findings",
@@ -3722,9 +3762,9 @@
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
     1911,
-    2198
+    2199
    ],
-   "fingerprint": "a6ab0063c080625f",
+   "fingerprint": "6304c0c504e9606a",
    "users": [
     {
      "module": "DplLean.MultipartDevice",
@@ -3758,7 +3798,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:19: :1332"
+    "Quota.lean:24: :1332"
    ]
   },
   {
@@ -3779,7 +3819,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:19: :1390"
+    "Quota.lean:24: :1390"
    ]
   },
   {
@@ -3800,7 +3840,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:19: :1437"
+    "Quota.lean:24: :1437"
    ]
   },
   {
@@ -3821,7 +3861,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:20: :1502"
+    "Quota.lean:25: :1502"
    ]
   },
   {
@@ -3868,8 +3908,8 @@
     }
    ],
    "cited_as": [
-    "MultipartDevice.lean:9: :1936-1944",
-    "MultipartDevice.lean:46: :1936-1944"
+    "MultipartDevice.lean:47: :1936-1944",
+    "MultipartDevice.lean:9: :1936-1944"
    ]
   },
   {
@@ -3917,8 +3957,8 @@
     }
    ],
    "cited_as": [
-    "MultipartStack.lean:24: DataProcessingDevice.cxx:1948",
-    "MultipartStack.lean:178: DataProcessingDevice.cxx:1948"
+    "MultipartStack.lean:178: DataProcessingDevice.cxx:1948",
+    "MultipartStack.lean:24: DataProcessingDevice.cxx:1948"
    ]
   },
   {
@@ -3940,7 +3980,7 @@
     }
    ],
    "cited_as": [
-    "MultipartFindings.lean:138: DataProcessingDevice.cxx:1975"
+    "MultipartFindings.lean:140: DataProcessingDevice.cxx:1975"
    ]
   },
   {
@@ -4125,8 +4165,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
-    2087,
-    2088
+    2088,
+    2089
    ],
    "anchor_method": "function",
    "fingerprint": "4e6465a9b09d32f5",
@@ -4147,8 +4187,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2274,
-    2282
+    2268,
+    2276
    ],
    "anchor_method": "function",
    "fingerprint": "83813811a86550cb",
@@ -4169,8 +4209,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2274,
-    2274
+    2268,
+    2268
    ],
    "anchor_method": "function",
    "fingerprint": "b573b905cd4f6f69",
@@ -4191,8 +4231,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2274,
-    2289
+    2268,
+    2283
    ],
    "anchor_method": "function",
    "fingerprint": "a3c6995f348159c5",
@@ -4213,8 +4253,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2292,
-    2292
+    2286,
+    2286
    ],
    "anchor_method": "function",
    "fingerprint": "f0a41d2122464801",
@@ -4223,10 +4263,15 @@
     {
      "module": "DplLean.MultipartFindings",
      "decl": "DPL.Multipart.m4_nofParts"
+    },
+    {
+     "module": "DplLean.MultipartViews",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "MultipartFindings.lean:171: DataProcessingDevice.cxx:2292"
+    "MultipartFindings.lean:171: DataProcessingDevice.cxx:2292",
+    "MultipartViews.lean:18: DataProcessingDevice.cxx:2298"
    ]
   },
   {
@@ -4235,8 +4280,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2298,
-    2298
+    2292,
+    2292
    ],
    "anchor_method": "function",
    "fingerprint": "8290198ad94d069d",
@@ -4257,8 +4302,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2375,
-    2405
+    2368,
+    2398
    ],
    "anchor_method": "function",
    "fingerprint": "c6c7721de6038187",
@@ -4274,7 +4319,7 @@
     }
    ],
    "cited_as": [
-    "MultipartDevice.lean:18: DataProcessingDevice.cxx:2375-2405",
+    "MultipartDevice.lean:19: DataProcessingDevice.cxx:2375-2405",
     "MultipartFindings.lean:180: DataProcessingDevice.cxx:2375-2405"
    ]
   },
@@ -4284,8 +4329,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2403,
-    2403
+    2396,
+    2396
    ],
    "anchor_method": "function",
    "fingerprint": "2b612b1514c18e29",
@@ -4318,7 +4363,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:17: :234-278"
+    "Quota.lean:22: :234-278"
    ]
   },
   {
@@ -4339,7 +4384,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:17: :270-273"
+    "Quota.lean:22: :270-273"
    ]
   },
   {
@@ -4360,7 +4405,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:17: :274"
+    "Quota.lean:22: :274"
    ]
   },
   {
@@ -4382,7 +4427,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:17: :275"
+    "Quota.lean:22: :275"
    ]
   },
   {
@@ -4408,14 +4453,14 @@
    ],
    "cited_as": [
     "Current.lean:22: DataProcessingDevice.cxx:276",
-    "Quota.lean:18: :276"
+    "Quota.lean:23: :276"
    ]
   },
   {
    "id": "DataProcessingDevice.cxx",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "file",
-   "fingerprint": "9dfe214e18687ed9",
+   "fingerprint": "3f288e1f0e084749",
    "users": [
     {
      "module": "DplLean.Drain",
@@ -4438,7 +4483,7 @@
     "Drain.lean:6: src/DataProcessingDevice.cxx",
     "QuotaFindings.lean:85: DataProcessingDevice.cxx",
     "RateLimit.lean:54: src/DataProcessingDevice.cxx",
-    "RateStart.lean:37: DataProcessingDevice.cxx"
+    "RateStart.lean:38: DataProcessingDevice.cxx"
    ]
   },
   {
@@ -4450,7 +4495,7 @@
     269,
     377
    ],
-   "fingerprint": "79f628109d3cfbd5",
+   "fingerprint": "1b7d210e6225849c",
    "users": [
     {
      "module": "DplLean.MultipartDevice",
@@ -4458,7 +4503,7 @@
     }
    ],
    "cited_as": [
-    "MultipartDevice.lean:13: DataProcessingHelpers::routeForwardedMessages"
+    "MultipartDevice.lean:14: DataProcessingHelpers::routeForwardedMessages"
    ]
   },
   {
@@ -4469,7 +4514,7 @@
     269,
     387
    ],
-   "fingerprint": "64454fcdd5224e85",
+   "fingerprint": "18a924f7b708c9d3",
    "note": "cited as DataProcessingHelpers.cxx:269-387 at 4d9629c314bc; verbatim at the pin as :269-387",
    "users": [
     {
@@ -4478,7 +4523,7 @@
     }
    ],
    "cited_as": [
-    "MultipartDevice.lean:14: DataProcessingHelpers.cxx:269-387"
+    "MultipartDevice.lean:15: DataProcessingHelpers.cxx:269-387"
    ]
   },
   {
@@ -4544,7 +4589,7 @@
     }
    ],
    "cited_as": [
-    "MultipartFindings.lean:143: DataProcessingHelpers.cxx:309"
+    "MultipartFindings.lean:145: DataProcessingHelpers.cxx:309"
    ]
   },
   {
@@ -4610,7 +4655,7 @@
     }
    ],
    "cited_as": [
-    "MultipartFindings.lean:143: :364"
+    "MultipartFindings.lean:145: :364"
    ]
   },
   {
@@ -4632,7 +4677,7 @@
     }
    ],
    "cited_as": [
-    "MultipartFindings.lean:143: :372"
+    "MultipartFindings.lean:145: :372"
    ]
   },
   {
@@ -4653,7 +4698,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:340: DataProcessor::doSend"
+    "Model.lean:347: DataProcessor::doSend"
    ]
   },
   {
@@ -4674,7 +4719,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:340: DataProcessor::doSend"
+    "Model.lean:347: DataProcessor::doSend"
    ]
   },
   {
@@ -4695,7 +4740,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:340: DataProcessor::doSend"
+    "Model.lean:347: DataProcessor::doSend"
    ]
   },
   {
@@ -4716,7 +4761,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:20: DataProcessor.cxx:125-146"
+    "Quota.lean:25: DataProcessor.cxx:125-146"
    ]
   },
   {
@@ -4739,7 +4784,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:193: DataProcessor.cxx",
+    "Quota.lean:203: DataProcessor.cxx",
     "RateFindings.lean:144: src/DataProcessor.cxx",
     "RateLimit.lean:58: src/DataProcessor.cxx"
    ]
@@ -4750,10 +4795,10 @@
    "method": "function",
    "anchor": "DataRelayer::clear",
    "lines": [
-    1011,
-    1021
+    929,
+    939
    ],
-   "fingerprint": "0b31a261ee9bb4c5",
+   "fingerprint": "e9318884191fa07a",
    "users": [
     {
      "module": "DplLean.Complete",
@@ -4787,11 +4832,11 @@
    "cited_as": [
     "Complete.lean:12: DataRelayer::clear",
     "Complete.lean:238: DataRelayer::clear",
-    "Cost.lean:33: DataRelayer::clear",
-    "Cost.lean:401: DataRelayer::clear",
-    "Cost.lean:526: DataRelayer::clear",
-    "Model.lean:71: DataRelayer::clear",
-    "Model.lean:239: DataRelayer::clear"
+    "Cost.lean:37: DataRelayer::clear",
+    "Cost.lean:405: DataRelayer::clear",
+    "Cost.lean:530: DataRelayer::clear",
+    "Model.lean:246: DataRelayer::clear",
+    "Model.lean:78: DataRelayer::clear"
    ]
   },
   {
@@ -4800,18 +4845,33 @@
    "method": "function",
    "anchor": "DataRelayer::consumeAllInputsForTimeslice",
    "lines": [
-    911,
-    963
+    884,
+    900
    ],
-   "fingerprint": "9dd412aafe6c3bf5",
+   "fingerprint": "a8b5b369efbf02f8",
    "users": [
     {
      "module": "DplLean.Arena",
      "decl": "DPL.Arena.consumeAll"
+    },
+    {
+     "module": "DplLean.ArenaNull",
+     "decl": "DPL.Arena.kCurrent"
+    },
+    {
+     "module": "DplLean.Cost",
+     "decl": "DPL.Cost.oldFresh"
+    },
+    {
+     "module": "DplLean.ViewWalk",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "Arena.lean:248: DataRelayer::consumeAllInputsForTimeslice"
+    "Arena.lean:253: DataRelayer::consumeAllInputsForTimeslice",
+    "ArenaNull.lean:80: :920-922  [DataRelayer.cxx:920-922 at 6d11296827de, not verbatim at the pin]",
+    "Cost.lean:377: :950  [DataRelayer.cxx:950-950 at 4d9629c314bc, not verbatim at the pin]",
+    "ViewWalk.lean:10: :911-925  [DataRelayer.cxx:911-925 at 6d11296827de, not verbatim at the pin]"
    ]
   },
   {
@@ -4820,10 +4880,10 @@
    "method": "function",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    965,
-    1009
+    902,
+    927
    ],
-   "fingerprint": "878acd33dbbca286",
+   "fingerprint": "ef3ed767d32a6e07",
    "users": [
     {
      "module": "DplLean.CostFindings",
@@ -4832,10 +4892,26 @@
     {
      "module": "DplLean.ViewWalk",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.ArenaNull",
+     "decl": "DPL.Arena.kCurrent"
+    },
+    {
+     "module": "DplLean.CostFindings",
+     "decl": "DPL.Cost.ceCell"
+    },
+    {
+     "module": "DplLean.CostFindings",
+     "decl": "DPL.Cost.cePartFix"
     }
    ],
    "cited_as": [
+    "ArenaNull.lean:79: :996-998  [DataRelayer.cxx:996-998 at 6d11296827de, not verbatim at the pin]",
+    "ArenaNull.lean:79: DataRelayer.cxx:991-999  [DataRelayer.cxx:991-999 at d3a409de2754, not verbatim at the pin]",
+    "CostFindings.lean:248: :996-998  [DataRelayer.cxx:996-998 at 4ba89c85b794, not verbatim at the pin]",
     "CostFindings.lean:24: DataRelayer.cxx:991-999  [DataRelayer.cxx:991-999 at 4d9629c314bc, not verbatim at the pin]",
+    "CostFindings.lean:259: :991  [DataRelayer.cxx:991-991 at 6d11296827de, not verbatim at the pin]",
     "ViewWalk.lean:7: DataRelayer::consumeExistingInputsForTimeslice",
     "ViewWalk.lean:7: src/DataRelayer.cxx:991-997  [DataRelayer.cxx:991-997 at 4d9629c314bc, not verbatim at the pin]",
     "ViewWalk.lean:8: :991-999  [DataRelayer.cxx:991-999 at 4d9629c314bc, not verbatim at the pin]"
@@ -4847,10 +4923,10 @@
    "method": "function",
    "anchor": "DataRelayer::getReadyToProcess",
    "lines": [
-    743,
-    891
+    727,
+    864
    ],
-   "fingerprint": "bb8926a06e3917f7",
+   "fingerprint": "3289d67810354fc5",
    "users": [
     {
      "module": "DplLean.CostFindings",
@@ -4867,13 +4943,18 @@
     {
      "module": "DplLean.Model",
      "decl": "DPL.Relayer.visitOp"
+    },
+    {
+     "module": "DplLean.CostFindings",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "CostFindings.lean:54: DataRelayer.cxx:792-797  [DataRelayer.cxx:792-797 at c91efaa3b49a, not verbatim at the pin]",
+    "CostFindings.lean:14: DataRelayer.cxx:792-797  [DataRelayer.cxx:792-797 at 6d11296827de, not verbatim at the pin]",
+    "CostFindings.lean:56: DataRelayer.cxx:792-797  [DataRelayer.cxx:792-797 at c91efaa3b49a, not verbatim at the pin]",
     "Findings.lean:15: DataRelayer::getReadyToProcess",
-    "Model.lean:191: DataRelayer::getReadyToProcess",
-    "Model.lean:222: DataRelayer::getReadyToProcess"
+    "Model.lean:198: DataRelayer::getReadyToProcess",
+    "Model.lean:229: DataRelayer::getReadyToProcess"
    ]
   },
   {
@@ -4883,9 +4964,9 @@
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
     130,
-    271
+    267
    ],
-   "fingerprint": "3e78fa0a17682f87",
+   "fingerprint": "5ebdf8fd98c486e6",
    "users": [
     {
      "module": "DplLean.ArenaFindings",
@@ -4897,8 +4978,9 @@
     }
    ],
    "cited_as": [
-    "ArenaFindings.lean:6: DataRelayer::processDanglingInputs",
-    "ArenaFindings.lean:6: lines 187-260  [DataRelayer.cxx:187-260 at f03b07081aa9, not verbatim at the pin]",
+    "ArenaFindings.lean:14: DataRelayer::processDanglingInputs",
+    "ArenaFindings.lean:14: lines 187-260  [DataRelayer.cxx:187-260 at f03b07081aa9, not verbatim at the pin]",
+    "ArenaFindings.lean:8: DataRelayer.cxx:258-261  [DataRelayer.cxx:258-261 at f03b07081aa9, not verbatim at the pin]",
     "ArenaNull.lean:6: DataRelayer::processDanglingInputs"
    ]
   },
@@ -4908,10 +4990,10 @@
    "method": "function",
    "anchor": "DataRelayer::pruneCache",
    "lines": [
-    412,
-    461
+    406,
+    447
    ],
-   "fingerprint": "79f053c9aabe364d",
+   "fingerprint": "a40bd659bf37a8fe",
    "users": [
     {
      "module": "DplLean.Model",
@@ -4919,7 +5001,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:68: DataRelayer::pruneCache"
+    "Model.lean:75: DataRelayer::pruneCache"
    ]
   },
   {
@@ -4928,8 +5010,8 @@
    "method": "function",
    "anchor": "DataRelayer::prunePending",
    "lines": [
-    403,
-    410
+    397,
+    404
    ],
    "fingerprint": "8b963330b011146a",
    "users": [
@@ -4943,8 +5025,8 @@
     }
    ],
    "cited_as": [
-    "Model.lean:172: DataRelayer::prunePending",
-    "Model.lean:310: DataRelayer::prunePending"
+    "Model.lean:179: DataRelayer::prunePending",
+    "Model.lean:317: DataRelayer::prunePending"
    ]
   },
   {
@@ -4953,10 +5035,10 @@
    "method": "function",
    "anchor": "DataRelayer::relay",
    "lines": [
-    469,
-    741
+    455,
+    725
    ],
-   "fingerprint": "825fa59cc5954c37",
+   "fingerprint": "9981f6e4de3299bf",
    "users": [
     {
      "module": "DplLean.Arena",
@@ -5001,20 +5083,36 @@
     {
      "module": "DplLean.Routing",
      "decl": "DPL.Data.relay_std"
+    },
+    {
+     "module": "DplLean.Cost",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Cost",
+     "decl": "DPL.Cost.oldAppendC"
+    },
+    {
+     "module": "DplLean.MultipartFindings",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "Arena.lean:423: DataRelayer::relay",
-    "Cost.lean:233: DataRelayer::relay",
-    "Model.lean:127: DataRelayer::relay",
-    "Model.lean:304: DataRelayer::relay",
+    "Arena.lean:428: DataRelayer::relay",
+    "Cost.lean:237: DataRelayer::relay",
+    "Cost.lean:23: DataRelayer.cxx:563  [DataRelayer.cxx:563-563 at 4d9629c314bc, not verbatim at the pin]",
+    "Cost.lean:366: :563  [DataRelayer.cxx:563-563 at 6d11296827de, not verbatim at the pin]",
+    "Model.lean:134: DataRelayer::relay",
+    "Model.lean:311: DataRelayer::relay",
     "Multipart.lean:19: DataRelayer::relay",
     "MultipartDevice.lean:11: DataRelayer::relay",
+    "MultipartFindings.lean:109: DataRelayer.cxx:559-563  [DataRelayer.cxx:559-563 at 4d9629c314bc, not verbatim at the pin]",
+    "Routing.lean:102: DataRelayer::relay",
+    "Routing.lean:16: :470-718  [DataRelayer.cxx:470-718 at 10d9842c85ca, not verbatim at the pin]",
     "Routing.lean:16: DataRelayer::relay",
-    "Routing.lean:72: DataRelayer::relay",
-    "Routing.lean:101: DataRelayer::relay",
-    "Routing.lean:270: DataRelayer::relay",
-    "Routing.lean:457: DataRelayer::relay"
+    "Routing.lean:271: DataRelayer::relay",
+    "Routing.lean:458: DataRelayer::relay",
+    "Routing.lean:73: DataRelayer::relay"
    ]
   },
   {
@@ -5023,10 +5121,10 @@
    "method": "function",
    "anchor": "DataRelayer::setOldestPossibleInput",
    "lines": [
-    322,
-    396
+    318,
+    390
    ],
-   "fingerprint": "c1cd87ae36e9dd1b",
+   "fingerprint": "3ef73499f227c02b",
    "users": [
     {
      "module": "DplLean.Model",
@@ -5038,8 +5136,8 @@
     }
    ],
    "cited_as": [
-    "Model.lean:155: DataRelayer::setOldestPossibleInput",
-    "Model.lean:167: DataRelayer::setOldestPossibleInput"
+    "Model.lean:162: DataRelayer::setOldestPossibleInput",
+    "Model.lean:174: DataRelayer::setOldestPossibleInput"
    ]
   },
   {
@@ -5053,7 +5151,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "9c52617d308c795e",
-   "note": "cited as DataRelayer.cxx:950-950 at 4d9629c314bc; verbatim at the pin as :950-950",
+   "note": "historical: the vector cache consumeAllInputsForTimeslice at 6d11296827de (lines 950-950 there); replaced by #16330 (merged as 0d267ec5d787), where the corresponding code is DataRelayer.cxx:884-900; not checked",
    "users": [
     {
      "module": "DplLean.Cost",
@@ -5062,7 +5160,8 @@
    ],
    "cited_as": [
     "Cost.lean:373: :950"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataRelayer.cxx:991-999",
@@ -5075,7 +5174,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "2941de546e2658c8",
-   "note": "cited as DataRelayer.cxx:991-999 at 4ba89c85b794; verbatim at the pin as :991-999; check by hand: no identifier of the surrounding comment occurs in these lines",
+   "note": "historical: the vector cache consumeExistingInputsForTimeslice loop (d3a409de2754) at 6d11296827de (lines 991-999 there); replaced by #16330 (merged as 0d267ec5d787), where the corresponding code is DataRelayer.cxx:911-925; not checked",
    "users": [
     {
      "module": "DplLean.ArenaNull",
@@ -5084,7 +5183,8 @@
    ],
    "cited_as": [
     "ArenaNull.lean:75: DataRelayer.cxx:991-999"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataRelayer.cxx:991-991",
@@ -5105,7 +5205,9 @@
    ],
    "cited_as": [
     "CostFindings.lean:257: :991"
-   ]
+   ],
+   "pinned": false,
+   "note": "historical: the vector cache consumeExistingInputsForTimeslice loop at 6d11296827de (lines 991-991 there); replaced by #16330 (merged as 0d267ec5d787), where the corresponding code is DataRelayer.cxx:915; not checked"
   },
   {
    "id": "DataRelayer.cxx:993-993",
@@ -5113,8 +5215,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    993,
-    993
+    917,
+    917
    ],
    "anchor_method": "function",
    "fingerprint": "75e99e5d303c79ef",
@@ -5135,8 +5237,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    993,
-    994
+    917,
+    918
    ],
    "anchor_method": "function",
    "fingerprint": "65bb5e6384742ae8",
@@ -5156,8 +5258,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    994,
-    994
+    918,
+    918
    ],
    "anchor_method": "function",
    "fingerprint": "1586c1b22fc86f56",
@@ -5184,7 +5286,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "779bb1d9188360eb",
-   "note": "cited as DataRelayer.cxx:996-998 at d3a409de2754; verbatim at the pin as :996-998; check by hand: no identifier of the surrounding comment occurs in these lines",
+   "note": "historical: the vector cache payload loop (d3a409de2754) at 6d11296827de (lines 996-998 there); replaced by #16330 (merged as 0d267ec5d787), where the corresponding code is DataRelayer.cxx:920-922; not checked",
    "users": [
     {
      "module": "DplLean.ArenaNull",
@@ -5198,7 +5300,8 @@
    "cited_as": [
     "ArenaNull.lean:75: :996-998",
     "CostFindings.lean:246: :996-998"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataRelayer.cxx:746-746",
@@ -5206,8 +5309,8 @@
    "method": "lines",
    "anchor": "DataRelayer::getReadyToProcess",
    "lines": [
-    746,
-    746
+    85,
+    85
    ],
    "anchor_method": "function",
    "fingerprint": "447573aa1b3bee0c",
@@ -5241,7 +5344,9 @@
    ],
    "cited_as": [
     "CostFindings.lean:14: DataRelayer.cxx:792-797"
-   ]
+   ],
+   "pinned": false,
+   "note": "lines of ktf's MT stack c91efaa3b49a (the F1 skip in getReadyToProcess), not on dev; the enclosing DataRelayer::getReadyToProcess is checked by its own citation; not checked"
   },
   {
    "id": "DataRelayer.cxx:813-813",
@@ -5249,8 +5354,8 @@
    "method": "lines",
    "anchor": "DataRelayer::getReadyToProcess",
    "lines": [
-    813,
-    813
+    209,
+    209
    ],
    "anchor_method": "function",
    "fingerprint": "8d4847589cccb8b5",
@@ -5271,8 +5376,8 @@
    "method": "lines",
    "anchor": "DataRelayer::getReadyToProcess",
    "lines": [
-    817,
-    829
+    213,
+    225
    ],
    "anchor_method": "function",
    "fingerprint": "6229a2910ff21737",
@@ -5298,8 +5403,8 @@
    "method": "lines",
    "anchor": "DataRelayer::getReadyToProcess",
    "lines": [
-    821,
-    822
+    217,
+    218
    ],
    "anchor_method": "function",
    "fingerprint": "c7b670e998129b6b",
@@ -5320,8 +5425,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    216,
-    216
+    209,
+    209
    ],
    "anchor_method": "function",
    "fingerprint": "8d4847589cccb8b5",
@@ -5342,8 +5447,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    220,
-    232
+    213,
+    225
    ],
    "anchor_method": "function",
    "fingerprint": "6229a2910ff21737",
@@ -5369,8 +5474,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    224,
-    225
+    217,
+    218
    ],
    "anchor_method": "function",
    "fingerprint": "c7b670e998129b6b",
@@ -5391,8 +5496,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    236,
-    236
+    229,
+    229
    ],
    "anchor_method": "function",
    "fingerprint": "3bc0a6bd38312320",
@@ -5413,12 +5518,12 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    470,
-    718
+    455,
+    725
    ],
    "anchor_method": "function",
-   "fingerprint": "75c91a8ba9abd689",
-   "note": "cited as DataRelayer.cxx:470-718 at 10d9842c85ca; verbatim at the pin as :470-718",
+   "fingerprint": "9981f6e4de3299bf",
+   "note": "cited as DataRelayer.cxx:470-718 at 10d9842c85ca; verbatim at the pin as :470-718; lines set by hand to the whole function at 0d267ec5d787 (2026-12-12)",
    "users": [
     {
      "module": "DplLean.Routing",
@@ -5435,8 +5540,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    478,
-    478
+    85,
+    85
    ],
    "anchor_method": "function",
    "fingerprint": "447573aa1b3bee0c",
@@ -5467,8 +5572,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    489,
-    517
+    475,
+    501
    ],
    "anchor_method": "function",
    "fingerprint": "48bb2c638366f4a3",
@@ -5489,8 +5594,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    506,
-    508
+    492,
+    494
    ],
    "anchor_method": "function",
    "fingerprint": "61dd79f81d67b1cc",
@@ -5511,11 +5616,11 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    540,
-    567
+    526,
+    553
    ],
    "anchor_method": "function",
-   "fingerprint": "49638de485995a66",
+   "fingerprint": "3e5a20a2528b2a56",
    "note": "cited as DataRelayer.cxx:540-567 at 4d9629c314bc; verbatim at the pin as :540-567",
    "users": [
     {
@@ -5533,8 +5638,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    540,
-    543
+    526,
+    529
    ],
    "anchor_method": "function",
    "fingerprint": "09a01c88bf348f42",
@@ -5555,8 +5660,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    548,
-    548
+    534,
+    534
    ],
    "anchor_method": "function",
    "fingerprint": "75580366a026d556",
@@ -5564,9 +5669,19 @@
     {
      "module": "DplLean.Cost",
      "decl": "DPL.Cost.appendC"
+    },
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "DPL.ArenaCurrent.OpC.relay"
     }
    ],
    "cited_as": [
+    "ArenaCurrent.lean:157: DataRelayer.cxx:548",
+    "ArenaCurrent.lean:17: DataRelayer.cxx:548",
     "Cost.lean:235: :548"
    ]
   },
@@ -5576,11 +5691,11 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    559,
-    563
+    545,
+    549
    ],
    "anchor_method": "function",
-   "fingerprint": "e8f087bb099d141a",
+   "fingerprint": "c963e1f5388f1fca",
    "note": "cited as DataRelayer.cxx:559-563 at 4d9629c314bc; verbatim at the pin as :559-563; check by hand: no identifier of the surrounding comment occurs in these lines",
    "users": [
     {
@@ -5603,7 +5718,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "f0801edb5f410785",
-   "note": "check by hand: no identifier of the surrounding comment occurs in these lines",
+   "note": "historical: the vector cache saveInSlot emplace_back at 6d11296827de (lines 563-563 there); replaced by #16330 (merged as 0d267ec5d787), where the corresponding code is DataRelayer.cxx:548; not checked",
    "users": [
     {
      "module": "DplLean.Cost",
@@ -5618,7 +5733,8 @@
     "Cost.lean:8: :563",
     "Cost.lean:19: DataRelayer.cxx:563",
     "Cost.lean:362: :563"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataRelayer.cxx:607-619",
@@ -5626,8 +5742,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    607,
-    619
+    591,
+    603
    ],
    "anchor_method": "function",
    "fingerprint": "5939e2b1382563fd",
@@ -5648,8 +5764,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    623,
-    636
+    607,
+    620
    ],
    "anchor_method": "function",
    "fingerprint": "01862d591d026d4e",
@@ -5670,8 +5786,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    674,
-    681
+    658,
+    665
    ],
    "anchor_method": "function",
    "fingerprint": "fe5d4179a8f6457a",
@@ -5692,8 +5808,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    684,
-    691
+    668,
+    675
    ],
    "anchor_method": "function",
    "fingerprint": "825cc7267c9e0fcf",
@@ -5714,8 +5830,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    694,
-    694
+    429,
+    429
    ],
    "anchor_method": "function",
    "fingerprint": "a80822f2a4da9fce",
@@ -5736,8 +5852,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    732,
-    732
+    631,
+    631
    ],
    "anchor_method": "function",
    "fingerprint": "27b49f87bce18999",
@@ -5746,10 +5862,14 @@
     {
      "module": "DplLean.CostFindings",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CostFindings",
+     "decl": "DPL.Cost.hasDirtyC"
     }
    ],
    "cited_as": [
-    "CostFindings.lean:15: :732"
+    "CostFindings.lean:181: :732"
    ]
   },
   {
@@ -5758,8 +5878,8 @@
    "method": "lines",
    "anchor": "matchToContext",
    "lines": [
-    276,
-    290
+    272,
+    286
    ],
    "anchor_method": "function",
    "fingerprint": "acc68025fe5f96b7",
@@ -5780,8 +5900,8 @@
    "method": "lines",
    "anchor": "matchToContext",
    "lines": [
-    282,
-    288
+    278,
+    284
    ],
    "anchor_method": "function",
    "fingerprint": "0ec582e1ae6b20e5",
@@ -5802,8 +5922,8 @@
    "method": "lines",
    "anchor": "matchToContext",
    "lines": [
-    288,
-    288
+    284,
+    284
    ],
    "anchor_method": "function",
    "fingerprint": "32d2621978841b98",
@@ -5832,7 +5952,7 @@
     }
    ],
    "cited_as": [
-    "CostFindings.lean:178: DataRelayer.cxx:731"
+    "CostFindings.lean:180: DataRelayer.cxx:731"
    ]
   },
   {
@@ -5866,16 +5986,19 @@
     }
    ],
    "cited_as": [
-    "Model.lean:228: DataRelayer::completeSlot"
+    "Model.lean:235: DataRelayer::completeSlot"
    ]
   },
   {
-   "id": "DataRelayer.cxx:DataRelayer::mArenas",
-   "path": "Framework/Core/src/DataRelayer.cxx",
-   "method": "none",
+   "id": "DataRelayer.h:DataRelayer::mArenas",
+   "path": "Framework/Core/include/Framework/DataRelayer.h",
+   "method": "decl",
    "anchor": "DataRelayer::mArenas",
-   "pinned": false,
-   "note": "DataRelayer::mArenas is not in O2 at the pin (cited from another revision)",
+   "lines": [
+    214,
+    214
+   ],
+   "fingerprint": "d7c3063a547bb669",
    "users": [
     {
      "module": "DplLean.Model",
@@ -5883,16 +6006,16 @@
     }
    ],
    "cited_as": [
-    "Model.lean:40: DataRelayer::mArenas"
+    "Model.lean:47: DataRelayer::mArenas"
    ]
   },
   {
    "id": "DataRelayer.cxx:DataRelayer::mMutex",
-   "path": "Framework/Core/src/DataRelayer.cxx",
+   "path": "Framework/Core/include/Framework/DataRelayer.h",
    "method": "none",
    "anchor": "DataRelayer::mMutex",
    "pinned": false,
-   "note": "DataRelayer::mMutex is not in O2 at the pin (cited from another revision)",
+   "note": "declared through the O2_LOCKABLE_NAMED macro (0d267ec5d787 DataRelayer.h:229), which the anchor parser does not see; checked as the line citation DataRelayer.h:229-229",
    "users": [
     {
      "module": "DplLean.Model",
@@ -6012,7 +6135,7 @@
     }
    ],
    "cited_as": [
-    "QueryParse.lean:234: DataSpecUtils::asConcreteDataTypeMatcher"
+    "QueryParse.lean:237: DataSpecUtils::asConcreteDataTypeMatcher"
    ]
   },
   {
@@ -6033,7 +6156,7 @@
     }
    ],
    "cited_as": [
-    "QueryParse.lean:234: DataSpecUtils::asConcreteDataTypeMatcher"
+    "QueryParse.lean:237: DataSpecUtils::asConcreteDataTypeMatcher"
    ]
   },
   {
@@ -6162,7 +6285,7 @@
    ],
    "cited_as": [
     "DataModel.lean:489: DataSpecUtils::includes",
-    "QueryParse.lean:321: DataSpecUtils::includes"
+    "QueryParse.lean:324: DataSpecUtils::includes"
    ]
   },
   {
@@ -6658,7 +6781,7 @@
     }
    ],
    "cited_as": [
-    "QueryParse.lean:234: DataSpecUtils.cxx:437-451"
+    "QueryParse.lean:237: DataSpecUtils.cxx:437-451"
    ]
   },
   {
@@ -6790,7 +6913,7 @@
     }
    ],
    "cited_as": [
-    "QueryParse.lean:323: DataSpecUtils.cxx:790-794"
+    "QueryParse.lean:326: DataSpecUtils.cxx:790-794"
    ]
   },
   {
@@ -7094,7 +7217,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:273: DecongestionService::lastTimeslice"
+    "Model.lean:280: DecongestionService::lastTimeslice"
    ]
   },
   {
@@ -7118,8 +7241,8 @@
     }
    ],
    "cited_as": [
-    "Lifetime.lean:14: DecongestionService::nextEnumerationTimeslice",
-    "Lifetime.lean:101: DecongestionService::nextEnumerationTimeslice"
+    "Lifetime.lean:101: DecongestionService::nextEnumerationTimeslice",
+    "Lifetime.lean:14: DecongestionService::nextEnumerationTimeslice"
    ]
   },
   {
@@ -7139,7 +7262,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:86: DecongestionService::nextTimeslice"
+    "Model.lean:93: DecongestionService::nextTimeslice"
    ]
   },
   {
@@ -7227,7 +7350,7 @@
     }
    ],
    "cited_as": [
-    "Cost.lean:24: DevicesManager::queueMessage",
+    "Cost.lean:28: DevicesManager::queueMessage",
     "RateLimit.lean:66: DevicesManager::queueMessage"
    ]
   },
@@ -7250,7 +7373,7 @@
     }
    ],
    "cited_as": [
-    "MultipartDevice.lean:15: ExternalFairMQDeviceProxy.cxx:511-600"
+    "MultipartDevice.lean:16: ExternalFairMQDeviceProxy.cxx:511-600"
    ]
   },
   {
@@ -7294,7 +7417,7 @@
     }
    ],
    "cited_as": [
-    "MultipartFindings.lean:149: :563-567"
+    "MultipartFindings.lean:151: :563-567"
    ]
   },
   {
@@ -7360,7 +7483,7 @@
     }
    ],
    "cited_as": [
-    "MultipartDevice.lean:16: :223-240"
+    "MultipartDevice.lean:17: :223-240"
    ]
   },
   {
@@ -7426,7 +7549,7 @@
     }
    ],
    "cited_as": [
-    "MultipartFindings.lean:155: :282"
+    "MultipartFindings.lean:157: :282"
    ]
   },
   {
@@ -7448,7 +7571,7 @@
     }
    ],
    "cited_as": [
-    "MultipartDevice.lean:17: :285-345"
+    "MultipartDevice.lean:18: :285-345"
    ]
   },
   {
@@ -7470,7 +7593,7 @@
     }
    ],
    "cited_as": [
-    "MultipartDevice.lean:226: :290"
+    "MultipartDevice.lean:227: :290"
    ]
   },
   {
@@ -7492,7 +7615,7 @@
     }
    ],
    "cited_as": [
-    "MultipartDevice.lean:226: :296"
+    "MultipartDevice.lean:227: :296"
    ]
   },
   {
@@ -7514,7 +7637,7 @@
     }
    ],
    "cited_as": [
-    "MultipartFindings.lean:154: :309"
+    "MultipartFindings.lean:156: :309"
    ]
   },
   {
@@ -7536,7 +7659,7 @@
     }
    ],
    "cited_as": [
-    "MultipartDevice.lean:231: :316"
+    "MultipartDevice.lean:232: :316"
    ]
   },
   {
@@ -7558,7 +7681,7 @@
     }
    ],
    "cited_as": [
-    "MultipartFindings.lean:154: :319"
+    "MultipartFindings.lean:156: :319"
    ]
   },
   {
@@ -7580,7 +7703,7 @@
     }
    ],
    "cited_as": [
-    "MultipartFindings.lean:148: ExternalFairMQDeviceProxy.cxx:336-340"
+    "MultipartFindings.lean:150: ExternalFairMQDeviceProxy.cxx:336-340"
    ]
   },
   {
@@ -7624,7 +7747,7 @@
     }
    ],
    "cited_as": [
-    "MultipartDevice.lean:17: :208-221"
+    "MultipartDevice.lean:18: :208-221"
    ]
   },
   {
@@ -7646,7 +7769,7 @@
     }
    ],
    "cited_as": [
-    "MultipartFindings.lean:160: :213-216"
+    "MultipartFindings.lean:162: :213-216"
    ]
   },
   {
@@ -7678,10 +7801,10 @@
     }
    ],
    "cited_as": [
-    "IndexFind.lean:5: SingleBuilder::find",
-    "IndexFind.lean:47: SingleBuilder::find",
     "IndexFind.lean:254: SingleBuilder::find",
-    "IndexFind.lean:263: SingleBuilder::find"
+    "IndexFind.lean:263: SingleBuilder::find",
+    "IndexFind.lean:47: SingleBuilder::find",
+    "IndexFind.lean:5: SingleBuilder::find"
    ]
   },
   {
@@ -7709,9 +7832,9 @@
     }
    ],
    "cited_as": [
-    "IndexFind.lean:6: SliceBuilder::find",
     "IndexFind.lean:254: SliceBuilder::find",
-    "IndexFind.lean:269: SliceBuilder::find"
+    "IndexFind.lean:269: SliceBuilder::find",
+    "IndexFind.lean:6: SliceBuilder::find"
    ]
   },
   {
@@ -7732,7 +7855,7 @@
     }
    ],
    "cited_as": [
-    "MultipartFindings.lean:174: InputRecord::getByPos"
+    "MultipartFindings.lean:176: InputRecord::getByPos"
    ]
   },
   {
@@ -7753,7 +7876,7 @@
     }
    ],
    "cited_as": [
-    "MultipartFindings.lean:174: InputRecord::getByPos"
+    "MultipartFindings.lean:176: InputRecord::getByPos"
    ]
   },
   {
@@ -7775,7 +7898,7 @@
     }
    ],
    "cited_as": [
-    "MultipartFindings.lean:175: InputRecord.cxx:96-97"
+    "MultipartFindings.lean:177: InputRecord.cxx:96-97"
    ]
   },
   {
@@ -7909,8 +8032,8 @@
     }
    ],
    "cited_as": [
-    "Lifetime.lean:32: :165-174",
-    "Lifetime.lean:131: :165-174"
+    "Lifetime.lean:131: :165-174",
+    "Lifetime.lean:32: :165-174"
    ]
   },
   {
@@ -7951,7 +8074,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:41: ResourcePolicy.cxx",
+    "Quota.lean:46: ResourcePolicy.cxx",
     "RateLimit.lean:70: src/ResourcePolicy.cxx"
    ]
   },
@@ -7974,7 +8097,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:16: ResourcePolicyHelpers.cxx:43"
+    "Quota.lean:21: ResourcePolicyHelpers.cxx:43"
    ]
   },
   {
@@ -7983,10 +8106,10 @@
    "method": "function",
    "anchor": "SlotArena::appendToInput",
    "lines": [
-    43,
-    63
+    45,
+    76
    ],
-   "fingerprint": "7c4679008eecab26",
+   "fingerprint": "32abd6cd1c13aab8",
    "users": [
     {
      "module": "DplLean.Arena",
@@ -8007,14 +8130,27 @@
     {
      "module": "DplLean.CostFix2",
      "decl": "DPL.CostFix2.sappend"
+    },
+    {
+     "module": "DplLean.Cost",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Cost",
+     "decl": "DPL.Cost.appendCostG"
     }
    ],
    "cited_as": [
-    "Arena.lean:221: SlotArena::appendToInput",
-    "Cost.lean:212: SlotArena::appendToInput",
-    "CostFix1.lean:106: SlotArena::appendToInput",
-    "CostFix2.lean:6: SlotArena::appendToInput",
-    "CostFix2.lean:94: SlotArena::appendToInput"
+    "Arena.lean:225: SlotArena::appendToInput",
+    "Cost.lean:216: SlotArena.cxx:43-63  [SlotArena.cxx:43-63 at 6d11296827de, not verbatim at the pin]",
+    "Cost.lean:216: SlotArena::appendToInput",
+    "Cost.lean:222: :57  [SlotArena.cxx:57-57 at 6d11296827de, not verbatim at the pin]",
+    "Cost.lean:63: SlotArena.cxx:57  [SlotArena.cxx:57-57 at 6d11296827de, not verbatim at the pin]",
+    "Cost.lean:850: SlotArena.cxx:56-58  [SlotArena.cxx:56-58 at 6d11296827de, not verbatim at the pin]",
+    "CostFix1.lean:115: SlotArena::appendToInput",
+    "CostFix2.lean:101: SlotArena::appendToInput",
+    "CostFix2.lean:13: SlotArena::appendToInput",
+    "CostFix2.lean:7: SlotArena::appendToInput"
    ]
   },
   {
@@ -8024,8 +8160,8 @@
    "anchor": "SlotArena::cell",
    "overload": 0,
    "lines": [
-    29,
-    34
+    31,
+    36
    ],
    "fingerprint": "ddf52ede71dfec5e",
    "users": [
@@ -8035,7 +8171,7 @@
     }
    ],
    "cited_as": [
-    "Arena.lean:186: SlotArena::cell"
+    "Arena.lean:189: SlotArena::cell"
    ]
   },
   {
@@ -8045,8 +8181,8 @@
    "anchor": "SlotArena::cell",
    "overload": 1,
    "lines": [
-    36,
-    41
+    38,
+    43
    ],
    "fingerprint": "4726d1550c07a167",
    "users": [
@@ -8056,7 +8192,7 @@
     }
    ],
    "cited_as": [
-    "Arena.lean:186: SlotArena::cell"
+    "Arena.lean:189: SlotArena::cell"
    ]
   },
   {
@@ -8065,8 +8201,8 @@
    "method": "function",
    "anchor": "SlotArena::clear",
    "lines": [
-    136,
-    143
+    158,
+    165
    ],
    "fingerprint": "6176acbc5631ef8d",
    "users": [
@@ -8085,14 +8221,19 @@
     {
      "module": "DplLean.CostFix2",
      "decl": "DPL.CostFix2.sclear"
+    },
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "DPL.ArenaCurrent.OpC.prune"
     }
    ],
    "cited_as": [
-    "Arena.lean:245: SlotArena::clear",
-    "Cost.lean:22: SlotArena::clear",
-    "Cost.lean:32: SlotArena::clear",
-    "Cost.lean:400: SlotArena::clear",
-    "CostFix2.lean:556: SlotArena::clear"
+    "Arena.lean:250: SlotArena::clear",
+    "ArenaCurrent.lean:165: SlotArena::clear",
+    "Cost.lean:26: SlotArena::clear",
+    "Cost.lean:36: SlotArena::clear",
+    "Cost.lean:404: SlotArena::clear",
+    "CostFix2.lean:563: SlotArena::clear"
    ]
   },
   {
@@ -8101,8 +8242,8 @@
    "method": "function",
    "anchor": "SlotArena::clearInput",
    "lines": [
-    92,
-    109
+    114,
+    131
    ],
    "fingerprint": "7d132e87d5d04206",
    "users": [
@@ -8124,10 +8265,10 @@
     }
    ],
    "cited_as": [
-    "Arena.lean:227: SlotArena::clearInput",
-    "Cost.lean:22: SlotArena::clearInput",
-    "Cost.lean:412: SlotArena::clearInput",
-    "CostFix2.lean:473: SlotArena::clearInput"
+    "Arena.lean:232: SlotArena::clearInput",
+    "Cost.lean:26: SlotArena::clearInput",
+    "Cost.lean:416: SlotArena::clearInput",
+    "CostFix2.lean:480: SlotArena::clearInput"
    ]
   },
   {
@@ -8136,8 +8277,8 @@
    "method": "function",
    "anchor": "SlotArena::dropInput",
    "lines": [
-    82,
-    90
+    104,
+    112
    ],
    "fingerprint": "3b32940961f55f88",
    "users": [
@@ -8148,11 +8289,16 @@
     {
      "module": "DplLean.CostFix2",
      "decl": "DPL.CostFix2.sdropInput"
+    },
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "DPL.ArenaCurrent.OpC.drop"
     }
    ],
    "cited_as": [
-    "Arena.lean:239: SlotArena::dropInput",
-    "CostFix2.lean:448: SlotArena::dropInput"
+    "Arena.lean:244: SlotArena::dropInput",
+    "ArenaCurrent.lean:161: SlotArena::dropInput",
+    "CostFix2.lean:455: SlotArena::dropInput"
    ]
   },
   {
@@ -8161,10 +8307,10 @@
    "method": "function",
    "anchor": "SlotArena::prepareAppend",
    "lines": [
-    65,
-    80
+    78,
+    95
    ],
-   "fingerprint": "d3b227303bd5ac0f",
+   "fingerprint": "2e6910650b543f29",
    "users": [
     {
      "module": "DplLean.Arena",
@@ -8177,12 +8323,18 @@
     {
      "module": "DplLean.CostFix2",
      "decl": "DPL.CostFix2.sprepare"
+    },
+    {
+     "module": "DplLean.Cost",
+     "decl": "DPL.Cost.appendCost"
     }
    ],
    "cited_as": [
-    "Arena.lean:210: SlotArena::prepareAppend",
-    "ArenaNull.lean:27: SlotArena::prepareAppend",
-    "CostFix2.lean:367: SlotArena::prepareAppend"
+    "Arena.lean:213: SlotArena::prepareAppend",
+    "ArenaNull.lean:31: SlotArena::prepareAppend",
+    "Cost.lean:218: SlotArena.cxx:65-80  [SlotArena.cxx:65-80 at 6d11296827de, not verbatim at the pin]",
+    "Cost.lean:219: :73  [SlotArena.cxx:73-73 at 6d11296827de, not verbatim at the pin]",
+    "CostFix2.lean:374: SlotArena::prepareAppend"
    ]
   },
   {
@@ -8204,7 +8356,9 @@
    ],
    "cited_as": [
     "Cost.lean:212: SlotArena.cxx:43-63"
-   ]
+   ],
+   "pinned": false,
+   "note": "historical: d02b8fc3be05 appendToInput (exact reserve) at 6d11296827de (lines 43-63 there); replaced by #16330 (merged as 0d267ec5d787); not checked"
   },
   {
    "id": "SlotArena.cxx:56-58",
@@ -8225,7 +8379,9 @@
    ],
    "cited_as": [
     "Cost.lean:846: SlotArena.cxx:56-58"
-   ]
+   ],
+   "pinned": false,
+   "note": "historical: d02b8fc3be05 first-arrival reserve at 6d11296827de (lines 56-58 there); replaced by #16330 (merged as 0d267ec5d787); not checked"
   },
   {
    "id": "SlotArena.cxx:57-57",
@@ -8251,7 +8407,9 @@
    "cited_as": [
     "Cost.lean:59: SlotArena.cxx:57",
     "Cost.lean:218: :57"
-   ]
+   ],
+   "pinned": false,
+   "note": "historical: d02b8fc3be05 ref.reserve(src.size()) at 6d11296827de (lines 57-57 there); replaced by #16330 (merged as 0d267ec5d787); not checked"
   },
   {
    "id": "SlotArena.cxx:60-60",
@@ -8264,7 +8422,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "661e4841c70118fa",
-   "note": "cited next to std::move",
+   "note": "historical: d02b8fc3be05 ref.push_back at 6d11296827de (lines 60-60 there); replaced by #16330 (merged as 0d267ec5d787); not checked",
    "users": [
     {
      "module": "DplLean.Cost",
@@ -8273,7 +8431,8 @@
    ],
    "cited_as": [
     "Cost.lean:19: SlotArena.cxx:60"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "SlotArena.cxx:136-136",
@@ -8281,8 +8440,8 @@
    "method": "lines",
    "anchor": "SlotArena::clear",
    "lines": [
-    136,
-    136
+    158,
+    158
    ],
    "anchor_method": "function",
    "fingerprint": "3001fe2deeb264a1",
@@ -8302,8 +8461,8 @@
    "method": "lines",
    "anchor": "SlotArena::clear",
    "lines": [
-    136,
-    143
+    158,
+    165
    ],
    "anchor_method": "function",
    "fingerprint": "6176acbc5631ef8d",
@@ -8323,8 +8482,8 @@
    "method": "lines",
    "anchor": "SlotArena::clearInput",
    "lines": [
-    92,
-    109
+    114,
+    131
    ],
    "anchor_method": "function",
    "fingerprint": "7d132e87d5d04206",
@@ -8344,8 +8503,8 @@
    "method": "lines",
    "anchor": "SlotArena::clearInput",
    "lines": [
-    102,
-    102
+    124,
+    124
    ],
    "anchor_method": "function",
    "fingerprint": "9163de3f8bda97aa",
@@ -8378,7 +8537,9 @@
    ],
    "cited_as": [
     "Cost.lean:214: SlotArena.cxx:65-80"
-   ]
+   ],
+   "pinned": false,
+   "note": "historical: d02b8fc3be05 prepareAppend (exact reserve) at 6d11296827de (lines 65-80 there); replaced by #16330 (merged as 0d267ec5d787); not checked"
   },
   {
    "id": "SlotArena.cxx:73-73",
@@ -8399,7 +8560,9 @@
    ],
    "cited_as": [
     "Cost.lean:215: :73"
-   ]
+   ],
+   "pinned": false,
+   "note": "historical: d02b8fc3be05 messages.reserve(newOffset + c.count) at 6d11296827de (lines 73-73 there); replaced by #16330 (merged as 0d267ec5d787); not checked"
   },
   {
    "id": "SlotArena.cxx:75-75",
@@ -8407,8 +8570,8 @@
    "method": "lines",
    "anchor": "SlotArena::prepareAppend",
    "lines": [
-    75,
-    75
+    90,
+    90
    ],
    "anchor_method": "function",
    "fingerprint": "d6a404d274df616b",
@@ -8431,25 +8594,37 @@
    "id": "SlotArena.cxx",
    "path": "Framework/Core/src/SlotArena.cxx",
    "method": "file",
-   "fingerprint": "cff6452f737cf798",
+   "fingerprint": "e80477d2795548d2",
    "users": [
     {
      "module": "DplLean.Arena",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Current",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "Arena.lean:8: SlotArena.cxx"
+    "Arena.lean:8: SlotArena.cxx",
+    "Current.lean:25: SlotArena.cxx"
    ]
   },
   {
    "id": "SlotArena.cxx:SlotArena::grow",
    "path": "Framework/Core/src/SlotArena.cxx",
-   "method": "none",
+   "method": "function",
    "anchor": "SlotArena::grow",
-   "pinned": false,
-   "note": "SlotArena::grow is not in O2 at the pin (cited from another revision)",
+   "lines": [
+    97,
+    102
+   ],
+   "fingerprint": "2e7ad596453a20f7",
    "users": [
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "(module doc)"
+    },
     {
      "module": "DplLean.CostFix1",
      "decl": "(module doc)"
@@ -8460,8 +8635,10 @@
     }
    ],
    "cited_as": [
-    "CostFix1.lean:9: SlotArena::grow",
-    "CostFix1.lean:58: SlotArena::grow"
+    "ArenaCurrent.lean:10: SlotArena::grow",
+    "CostFix1.lean:18: SlotArena::grow",
+    "CostFix1.lean:67: SlotArena::grow",
+    "CostFix1.lean:7: SlotArena::grow"
    ]
   },
   {
@@ -8490,8 +8667,8 @@
    ],
    "cited_as": [
     "DataModel.lean:224: TimesliceIndex::associate",
-    "Lifetime.lean:15: TimesliceIndex::associate",
-    "Lifetime.lean:118: TimesliceIndex::associate"
+    "Lifetime.lean:118: TimesliceIndex::associate",
+    "Lifetime.lean:15: TimesliceIndex::associate"
    ]
   },
   {
@@ -8549,9 +8726,9 @@
    "cited_as": [
     "Invariants.lean:121: TimesliceIndex::setOldestPossibleInput",
     "Lifetime.lean:115: TimesliceIndex::setOldestPossibleInput",
-    "Model.lean:97: TimesliceIndex::setOldestPossibleInput",
-    "Model.lean:147: TimesliceIndex::setOldestPossibleInput",
-    "Model.lean:355: TimesliceIndex::setOldestPossibleInput"
+    "Model.lean:104: TimesliceIndex::setOldestPossibleInput",
+    "Model.lean:154: TimesliceIndex::setOldestPossibleInput",
+    "Model.lean:362: TimesliceIndex::setOldestPossibleInput"
    ]
   },
   {
@@ -8571,7 +8748,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:248: TimesliceIndex::updateOldestPossibleOutput"
+    "Model.lean:255: TimesliceIndex::updateOldestPossibleOutput"
    ]
   },
   {
@@ -8591,7 +8768,7 @@
     }
    ],
    "cited_as": [
-    "Model.lean:156: TimesliceIndex::validateSlot"
+    "Model.lean:163: TimesliceIndex::validateSlot"
    ]
   },
   {
@@ -8677,7 +8854,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:15: WSDriverClient.cxx:98"
+    "Quota.lean:20: WSDriverClient.cxx:98"
    ]
   },
   {
@@ -8699,7 +8876,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:15: :123"
+    "Quota.lean:20: :123"
    ]
   },
   {
@@ -8718,7 +8895,7 @@
     }
    ],
    "cited_as": [
-    "Quota.lean:91: WSDriverClient.cxx",
+    "Quota.lean:96: WSDriverClient.cxx",
     "RateLimit.lean:66: src/WSDriverClient.cxx"
    ]
   },
@@ -8990,7 +9167,7 @@
     }
    ],
    "cited_as": [
-    "ArenaFindings.lean:29: runDataProcessing.cxx"
+    "ArenaFindings.lean:37: runDataProcessing.cxx"
    ]
   },
   {
@@ -9059,9 +9236,9 @@
    "anchor": "TEST_CASE",
    "lines": [
     83,
-    1441
+    1521
    ],
-   "fingerprint": "9ed8dbb172ac04d4",
+   "fingerprint": "210f741cdcc0cc27",
    "users": [
     {
      "module": "DplLean.MultipartViews",
@@ -9098,7 +9275,7 @@
    "id": "test_DataRelayer.cxx",
    "path": "Framework/Core/test/test_DataRelayer.cxx",
    "method": "file",
-   "fingerprint": "782644432afdec82",
+   "fingerprint": "601cf6dfc287511e",
    "users": [
     {
      "module": "DplLean.Scenarios",
@@ -9114,7 +9291,7 @@
    "id": "test_SlotArena.cxx",
    "path": "Framework/Core/test/test_SlotArena.cxx",
    "method": "file",
-   "fingerprint": "bdb4147779f39ea4",
+   "fingerprint": "d8ac854b8f437acd",
    "users": [
     {
      "module": "DplLean.Arena",
@@ -9172,6 +9349,552 @@
    ],
    "cited_as": [
     "Scenarios.lean:128: test_MuxedProcessors.cxx"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "file",
+   "fingerprint": "65ee04beed78aba7",
+   "users": [
+    {
+     "module": "DplLean.Current",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Current.lean:16: ComputingQuotaEvaluator.cxx"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:299-341",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::handleExpired",
+   "lines": [
+    299,
+    341
+   ],
+   "anchor_method": "function",
+   "fingerprint": "d1b5dc411a426a18",
+   "note": "cited as ComputingQuotaEvaluator.cxx:299-341 at 3a322f7bfbbb; verbatim at the pin as :299-341",
+   "users": [
+    {
+     "module": "DplLean.Quota",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.RateStart",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Quota.lean:11: :299-341",
+    "RateStart.lean:17: ComputingQuotaEvaluator.cxx:299-341"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:301-302",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::handleExpired",
+   "lines": [
+    301,
+    302
+   ],
+   "anchor_method": "function",
+   "fingerprint": "a625d0a6ad2257c0",
+   "users": [
+    {
+     "module": "DplLean.Quota",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Quota",
+     "decl": "DPL.Quota.Version.current"
+    }
+   ],
+   "cited_as": [
+    "Quota.lean:113: ComputingQuotaEvaluator.cxx:301-302",
+    "Quota.lean:12: :301-302"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:187-189",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "anchor": "DataRelayer::processDanglingInputs",
+   "lines": [
+    187,
+    189
+   ],
+   "anchor_method": "function",
+   "fingerprint": "f0f88c8b4e302e15",
+   "note": "check by hand: no identifier of the surrounding comment occurs in these lines (checked: added 2026-12-12 at 0d267ec5d787)",
+   "users": [
+    {
+     "module": "DplLean.ArenaNull",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ArenaNull.lean:16: :187-189"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:250-261",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "anchor": "DataRelayer::processDanglingInputs",
+   "lines": [
+    250,
+    261
+   ],
+   "anchor_method": "function",
+   "fingerprint": "7aebffdbc0520309",
+   "users": [
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "DPL.ArenaCurrent.sexpire"
+    }
+   ],
+   "cited_as": [
+    "ArenaCurrent.lean:134: DataRelayer.cxx:250-261"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:258-261",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "anchor": "DataRelayer::processDanglingInputs",
+   "lines": [
+    258,
+    261
+   ],
+   "anchor_method": "function",
+   "fingerprint": "1410fac5b033b6c0",
+   "users": [
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ArenaCurrent.lean:36: DataRelayer.cxx:258-261"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:526-552",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "anchor": "DataRelayer::relay",
+   "lines": [
+    526,
+    552
+   ],
+   "anchor_method": "function",
+   "fingerprint": "a166af07c08f5bea",
+   "users": [
+    {
+     "module": "DplLean.MultipartDevice",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MultipartDevice.lean:13: :526-552"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:544-548",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "anchor": "DataRelayer::relay",
+   "lines": [
+    544,
+    548
+   ],
+   "anchor_method": "function",
+   "fingerprint": "cb010b0ab4ca05b0",
+   "users": [
+    {
+     "module": "DplLean.MultipartFindings",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MultipartFindings.lean:112: DataRelayer.cxx:544-548"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:884-900",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "anchor": "DataRelayer::consumeAllInputsForTimeslice",
+   "lines": [
+    884,
+    900
+   ],
+   "anchor_method": "function",
+   "fingerprint": "a8b5b369efbf02f8",
+   "note": "check by hand: no identifier of the surrounding comment occurs in these lines (checked: added 2026-12-12 at 0d267ec5d787)",
+   "users": [
+    {
+     "module": "DplLean.Arena",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "DPL.ArenaCurrent.sconsumeAllHintC"
+    },
+    {
+     "module": "DplLean.Current",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Arena.lean:17: DataRelayer.cxx:884-900",
+    "ArenaCurrent.lean:296: DataRelayer.cxx:884-900",
+    "Current.lean:550: DataRelayer.cxx:884-900"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:895-897",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "anchor": "DataRelayer::consumeAllInputsForTimeslice",
+   "lines": [
+    895,
+    897
+   ],
+   "anchor_method": "function",
+   "fingerprint": "2200f1b54d0373a3",
+   "users": [
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CostFix1",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ArenaCurrent.lean:14: DataRelayer.cxx:895-897",
+    "CostFix1.lean:10: DataRelayer.cxx:895-897"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:911-925",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
+   "lines": [
+    911,
+    925
+   ],
+   "anchor_method": "function",
+   "fingerprint": "d343fc9ee159d70c",
+   "note": "check by hand: no identifier of the surrounding comment occurs in these lines (checked: added 2026-12-12 at 0d267ec5d787)",
+   "users": [
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.ArenaNull",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.ArenaNull",
+     "decl": "DPL.Arena.kCurrent"
+    },
+    {
+     "module": "DplLean.CostFindings",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ArenaCurrent.lean:33: :911-925",
+    "ArenaNull.lean:17: :911-925",
+    "ArenaNull.lean:80: DataRelayer.cxx:911-925",
+    "CostFindings.lean:26: DataRelayer.cxx:911-925"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:920-922",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
+   "lines": [
+    920,
+    922
+   ],
+   "anchor_method": "function",
+   "fingerprint": "3ec19a59dd2dddfd",
+   "note": "check by hand: no identifier of the surrounding comment occurs in these lines (checked: added 2026-12-12 at 0d267ec5d787)",
+   "users": [
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ArenaCurrent.lean:33: :920-922"
+   ]
+  },
+  {
+   "id": "DataRelayer.h:214-214",
+   "path": "Framework/Core/include/Framework/DataRelayer.h",
+   "method": "lines",
+   "anchor": "DataRelayer",
+   "lines": [
+    214,
+    214
+   ],
+   "anchor_method": "type",
+   "fingerprint": "d7c3063a547bb669",
+   "users": [
+    {
+     "module": "DplLean.Current",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Model",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Current.lean:26: DataRelayer.h:214",
+    "Model.lean:23: DataRelayer.h:214"
+   ]
+  },
+  {
+   "id": "DataRelayer.h:229-229",
+   "path": "Framework/Core/include/Framework/DataRelayer.h",
+   "method": "lines",
+   "anchor": "DataRelayer",
+   "lines": [
+    229,
+    229
+   ],
+   "anchor_method": "type",
+   "fingerprint": "77c4e546eaa202bf",
+   "users": [
+    {
+     "module": "DplLean.Model",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Model.lean:23: DataRelayer.h:229"
+   ]
+  },
+  {
+   "id": "SlotArena.cxx:104-131",
+   "path": "Framework/Core/src/SlotArena.cxx",
+   "method": "lines",
+   "lines": [
+    104,
+    131
+   ],
+   "fingerprint": "95df9f3485fe18c4",
+   "note": "check by hand: no identifier of the surrounding comment occurs in these lines (checked: added 2026-12-12 at 0d267ec5d787)",
+   "users": [
+    {
+     "module": "DplLean.Arena",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Arena.lean:16: SlotArena.cxx:104-131"
+   ]
+  },
+  {
+   "id": "SlotArena.cxx:158-165",
+   "path": "Framework/Core/src/SlotArena.cxx",
+   "method": "lines",
+   "anchor": "SlotArena::clear",
+   "lines": [
+    158,
+    165
+   ],
+   "anchor_method": "function",
+   "fingerprint": "6176acbc5631ef8d",
+   "users": [
+    {
+     "module": "DplLean.Arena",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Cost",
+     "decl": "DPL.Cost.clearC"
+    }
+   ],
+   "cited_as": [
+    "Arena.lean:16: :158-165",
+    "Cost.lean:404: SlotArena.cxx:136-143"
+   ]
+  },
+  {
+   "id": "SlotArena.cxx:45-76",
+   "path": "Framework/Core/src/SlotArena.cxx",
+   "method": "lines",
+   "anchor": "SlotArena::appendToInput",
+   "lines": [
+    45,
+    76
+   ],
+   "anchor_method": "function",
+   "fingerprint": "32abd6cd1c13aab8",
+   "users": [
+    {
+     "module": "DplLean.Arena",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CostFix2",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Current",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Arena.lean:11: SlotArena.cxx:45-76",
+    "ArenaCurrent.lean:16: SlotArena.cxx:45-76",
+    "CostFix2.lean:7: SlotArena.cxx:45-76",
+    "Current.lean:548: SlotArena.cxx:45-76"
+   ]
+  },
+  {
+   "id": "SlotArena.cxx:78-95",
+   "path": "Framework/Core/src/SlotArena.cxx",
+   "method": "lines",
+   "anchor": "SlotArena::prepareAppend",
+   "lines": [
+    78,
+    95
+   ],
+   "anchor_method": "function",
+   "fingerprint": "2e6910650b543f29",
+   "users": [
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CostFix2",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Current",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ArenaCurrent.lean:17: SlotArena.cxx:78-95",
+    "CostFix2.lean:9: SlotArena.cxx:78-95",
+    "Current.lean:549: SlotArena.cxx:78-95"
+   ]
+  },
+  {
+   "id": "SlotArena.cxx:88-88",
+   "path": "Framework/Core/src/SlotArena.cxx",
+   "method": "lines",
+   "anchor": "SlotArena::prepareAppend",
+   "lines": [
+    88,
+    88
+   ],
+   "anchor_method": "function",
+   "fingerprint": "0ca8a6a16319bdd5",
+   "note": "check by hand: no identifier of the surrounding comment occurs in these lines (checked: added 2026-12-12 at 0d267ec5d787)",
+   "users": [
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ArenaCurrent.lean:12: SlotArena.cxx:88"
+   ]
+  },
+  {
+   "id": "SlotArena.cxx:97-102",
+   "path": "Framework/Core/src/SlotArena.cxx",
+   "method": "lines",
+   "anchor": "SlotArena::grow",
+   "lines": [
+    97,
+    102
+   ],
+   "anchor_method": "function",
+   "fingerprint": "2e7ad596453a20f7",
+   "users": [
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CostFix1",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ArenaCurrent.lean:10: SlotArena.cxx:97-102",
+    "CostFix1.lean:7: SlotArena.cxx:97-102"
+   ]
+  },
+  {
+   "id": "SlotArena.h:62-62",
+   "path": "Framework/Core/include/Framework/SlotArena.h",
+   "method": "lines",
+   "anchor": "AppendRef::reserve",
+   "lines": [
+    62,
+    62
+   ],
+   "anchor_method": "function",
+   "fingerprint": "03149d94f57b771c",
+   "users": [
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ArenaCurrent.lean:12: SlotArena.h:62"
+   ]
+  },
+  {
+   "id": "SlotArena.h:64-64",
+   "path": "Framework/Core/include/Framework/SlotArena.h",
+   "method": "lines",
+   "anchor": "AppendRef::finish",
+   "lines": [
+    64,
+    64
+   ],
+   "anchor_method": "function",
+   "fingerprint": "cad97ef770d26184",
+   "users": [
+    {
+     "module": "DplLean.ArenaCurrent",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Current",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ArenaCurrent.lean:18: SlotArena.h:64",
+    "Current.lean:549: SlotArena.h:64"
    ]
   }
  ]
