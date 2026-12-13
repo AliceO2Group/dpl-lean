@@ -104,6 +104,7 @@ Data model and routing:
 | `DataModel` | headers, specs, matcher trees, `DataDescriptorMatcher::match`, DataSpecUtils |
 | `Matching` | matching laws: a concrete matcher is field equality, a type matcher ignores the subspec; `extractMatcherInfo` as revised by O2 #16343 (order independent, error iff unsatisfiable) |
 | `QueryParse` | `DataDescriptorQueryBuilder::parse` and the `!` finding (Q1) |
+| `MatchFix` | the matcher fixes M1, M3, M4: no null dereference, type match and `includes` only lose wrong answers |
 | `Routing` | from a header stack to a relayer slot; real headers only take model steps |
 | `Topology` | `WorkflowHelpers::constructGraph`: every input is fed |
 | `Lifetime` | expiration handlers; the oldest-possible contract of timers and enumerations |
@@ -201,7 +202,7 @@ Pull request states as of 2026-12-12 (`gh pr view`).
 | V2-V6: a match without a timeslice commits its bindings into an invalid slot for ever; a variable used at two types or at positions 12-15 constrains wrongly; 20 pending updates overflow `mUpdates[16]`; an exception leaves pending updates in the slot | `Variables` | not fixed on `dev`; latent (no builder makes such trees) |
 | O1: two overlapping inputs fed by two outputs of one producer have the same sort key: `std::sort` decides which one wins (with the pending shadowed-input check: whether the topology is rejected) | `RouteOrder` | not fixed on `dev` |
 | O2: an input fed only by a forward from its own consumer passes the pending shadowed-input check and starves | `RouteOrder` | not fixed on `dev` |
-| R1, R2, L1, L4, matcher M1-M5, T2: smaller data-model issues (see the module docs) | `Routing`, `Lifetime`, `Matching` | not fixed on `dev`; mostly latent |
+| R1, R2, L1, L4, matcher M1-M5, T2: smaller data-model issues (see the module docs) | `Routing`, `Lifetime`, `Matching` | not fixed on `dev`; mostly latent; fixes of M1, M3, M4 modelled in `MatchFix` (O2 session `matchfix`) |
 | The index builders' cursor search misses a key 6 or more rows ahead | `IndexFind` | not fixed at the pinned revision |
 | `consumeExisting` walks headers O(parts²) (pre-existing, not a regression) | `CostFindings` | open |
 
