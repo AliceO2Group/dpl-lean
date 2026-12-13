@@ -18,6 +18,10 @@ import DplLean.DataModel
   subspec; `DataSpecUtils::match(InputSpec, ConcreteDataTypeMatcher)` (probe subspec
   0xffffffff) is exact for trees without a subspec leaf, and wrong otherwise
   (`matchIT_wrong_eq`, `matchIT_wrong_neg`).
+* `extractFix_perm`, `extractFix_hasError`, `extractFix_uniqueOrigin`: `extractMatcherInfo`
+  as revised by O2 #16343 (finding (c)) does not depend on the order of the leaves, has an
+  error iff the leaves cannot hold together, and a unique origin iff the literal origins
+  pin exactly one; wildcards (`ContextRef`) never make an error.
 -/
 
 namespace DPL.Data
@@ -352,7 +356,8 @@ theorem matchIT_wrong_neg :
     matchIT i (cdtm "TST" "A") = true ∧ matchIC i (cdm "TST" "A" 1) = false := by decide
 
 /-- (c) `extractMatcherInfo` (DataSpecUtils.cxx:351) resets `hasError` to false on a second
-origin, so `And(TST, ITS)` — which matches nothing — is reported as the concrete origin TST. -/
+origin, so `And(TST, ITS)` — which matches nothing — is reported as the concrete origin TST.
+O2 #16343 revises it: see `extractFix_hasError` below. -/
 def twoOrigins : M := chain [lo "TST".toList, lo "ITS".toList]
 
 theorem twoOrigins_info :
@@ -393,5 +398,409 @@ theorem noncanonical_origin :
     fields c h = true ∧ (h.dataOrigin = c.origin) = False := by
   refine ⟨by decide, ?_⟩
   simp [mkDesc]
+
+
+/-! ## (c) revised: `extractMatcherInfo` of O2 #16343
+
+`extractFix` (DataModel) reads the leaves outside any Or / Xor / Not and a mark per Or /
+Xor (`evs`), in the order the walker meets them; one leaf updates the state by `stepFix`,
+and any two steps commute. So the walk is the fold of `stepFix` over `evs` (`walkFix_eq`)
+and the result does not depend on the order of the leaves (`extractFix_perm`,
+`extractFix_chain_perm`). The fields are `Pin.add` folded over the literals
+(`extractFix_fields`); with NUL-free literals (`strncpy` and `mkDesc` agree) on canonical
+header fields: `extractFix_hasError` (an error iff an Or / Xor, or literals of one kind
+that no header field matches together) and `extractFix_uniqueOrigin` (a unique origin iff
+the literal origins pin exactly one canonical origin). A `ContextRef` leaf matches any
+value on a fresh context (`OriginValueMatcher::match`): it never makes an error and
+never pins. `fix_cases` replays the cases of the C++ test `TwoOriginsAreAnError`. -/
+
+/-- What the revised walker reads. -/
+inductive InfoEv where
+  | leaf (l : Leaf)
+  | orMark
+  deriving DecidableEq, Repr
+
+def stepFix (st : InfoFix) : InfoEv → InfoFix
+  | .leaf l => leafFix st l
+  | .orMark => { st with orErr := true }
+
+def evs : M → List InfoEv
+  | .leaf l => [.leaf l]
+  | .node op l r =>
+    if op = .or ∨ op = .xor then [.orMark]
+    else if op = .not then []
+    else if op = .just then evs l
+    else evs l ++ evs r
+
+theorem Pin.add_comm {α : Type} [DecidableEq α] (p : Pin α) (a b : α) :
+    (p.add a).add b = (p.add b).add a := by
+  cases p with
+  | none => by_cases h : a = b <;> simp [Pin.add, h] <;> exact fun e => h e.symm
+  | one o => by_cases ha : o = a <;> by_cases hb : o = b <;> simp_all [Pin.add]
+  | many => rfl
+
+theorem stepFix_comm (st : InfoFix) (x y : InfoEv) :
+    stepFix (stepFix st x) y = stepFix (stepFix st y) x := by
+  cases x with
+  | orMark => cases y with
+    | orMark => rfl
+    | leaf l => cases l with
+      | origin v => cases v <;> rfl
+      | desc v => cases v <;> rfl
+      | sub v => cases v <;> rfl
+      | _ => rfl
+  | leaf l => cases y with
+    | orMark => cases l with
+      | origin v => cases v <;> rfl
+      | desc v => cases v <;> rfl
+      | sub v => cases v <;> rfl
+      | _ => rfl
+    | leaf l' =>
+      cases l <;> cases l' <;> (try rename_i v w; cases v <;> cases w) <;>
+        (try rename_i v; cases v) <;> simp [stepFix, leafFix, Pin.add_comm]
+
+
+theorem foldl_stepFix_perm {L₁ L₂ : List InfoEv} (h : L₁.Perm L₂) (st : InfoFix) :
+    L₁.foldl stepFix st = L₂.foldl stepFix st :=
+  h.foldl_eq' (fun _ _ _ _ _ => stepFix_comm _ _ _) st
+
+def ssize (stack : List M) : Nat := (stack.map msize).sum
+
+theorem msize_pos (m : M) : 1 ≤ msize m := by cases m <;> simp [msize]
+
+set_option linter.unusedSimpArgs false in
+theorem walkFix_eq : ∀ (fuel : Nat) (stack : List M) (st : InfoFix), ssize stack ≤ fuel →
+    walkFix fuel stack st = (stack.flatMap evs).foldl stepFix st := by
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro stack st h
+    cases stack with
+    | nil => simp [walkFix]
+    | cons m rest => have := msize_pos m; simp [ssize] at h; omega
+  | succ fuel ih =>
+    intro stack st h
+    cases stack with
+    | nil => simp [walkFix]
+    | cons m rest =>
+      have hr : ssize rest + msize m ≤ fuel + 1 := by simp [ssize] at h ⊢; omega
+      cases m with
+      | leaf l =>
+        simp only [walkFix]
+        rw [ih rest _ (by simp [msize] at hr; omega)]
+        simp [evs, stepFix]
+      | node op l r =>
+        simp only [msize] at hr
+        have hl := msize_pos l
+        have hrr := msize_pos r
+        cases op with
+        | or =>
+          simp only [walkFix, reduceCtorEq, or_self, ne_eq, not_true_eq_false, not_false_eq_true, eq_self, ↓reduceIte]; rw [ih rest _ (by simp [ssize] at hr ⊢; omega)]; simp [evs, stepFix]
+        | xor =>
+          simp only [walkFix, reduceCtorEq, or_self, ne_eq, not_true_eq_false, not_false_eq_true, eq_self, ↓reduceIte]; rw [ih rest _ (by simp [ssize] at hr ⊢; omega)]; simp [evs, stepFix]
+        | not =>
+          simp only [walkFix, reduceCtorEq, or_self, ne_eq, not_true_eq_false, not_false_eq_true, eq_self, ↓reduceIte]; rw [ih rest st (by simp [ssize] at hr ⊢; omega)]; simp [evs]
+        | just =>
+          cases l with
+          | leaf a =>
+            simp only [walkFix, reduceCtorEq, or_self, ne_eq, not_true_eq_false, not_false_eq_true, eq_self, ↓reduceIte]; rw [ih rest (leafFix st a) (by simp [ssize] at hr ⊢; omega)]
+            simp [evs, stepFix]
+          | node o x y =>
+            simp only [walkFix, reduceCtorEq, or_self, ne_eq, not_true_eq_false, not_false_eq_true, eq_self, ↓reduceIte]; rw [ih (.node o x y :: rest) st (by simp [ssize, msize] at hr ⊢; omega)]
+            simp [evs]
+        | and =>
+          cases l with
+          | leaf a =>
+            cases r with
+            | leaf b =>
+              simp only [walkFix, reduceCtorEq, or_self, ne_eq, not_true_eq_false, not_false_eq_true, eq_self, ↓reduceIte]; rw [ih rest (leafFix (leafFix st b) a) (by simp [ssize] at hr ⊢; omega)]
+              have := foldl_stepFix_perm (List.Perm.swap (InfoEv.leaf a) (InfoEv.leaf b) []) st
+              simp only [List.foldl_cons, List.foldl_nil, stepFix] at this
+              simp [evs, stepFix, this]
+            | node o x y =>
+              simp only [walkFix, reduceCtorEq, or_self, ne_eq, not_true_eq_false, not_false_eq_true, eq_self, ↓reduceIte]; rw [ih (.node o x y :: rest) (leafFix st a) (by simp [ssize, msize] at hr ⊢; omega)]
+              simp [evs, stepFix]
+          | node o x y =>
+            cases r with
+            | leaf b =>
+              simp only [walkFix, reduceCtorEq, or_self, ne_eq, not_true_eq_false, not_false_eq_true, eq_self, ↓reduceIte]; rw [ih (.node o x y :: rest) (leafFix st b) (by simp [ssize, msize] at hr ⊢; omega)]
+              have := foldl_stepFix_perm (List.perm_middle (a := InfoEv.leaf b) (l₁ := evs (.node o x y)) (l₂ := [])) st
+              simp only [List.append_nil, List.foldl_cons, stepFix] at this
+              simp only [List.flatMap_cons, List.foldl_append, ← this]
+              simp [evs]
+            | node o' x' y' =>
+              simp only [walkFix, reduceCtorEq, or_self, ne_eq, not_true_eq_false, not_false_eq_true, eq_self, ↓reduceIte]; rw [ih (.node o x y :: .node o' x' y' :: rest) st (by simp [ssize, msize] at hr ⊢; omega)]
+              simp [evs, List.foldl_append]
+
+theorem extractFix_eq (m : M) : extractFix m = (evs m).foldl stepFix {} := by
+  unfold extractFix
+  rw [walkFix_eq _ [m] _ (by simp [ssize]; omega)]
+  simp
+
+/-- **The result does not depend on the order of the leaves**: two matchers whose leaves
+(outside any Or / Xor / Not) and Or / Xor marks are permutations of each other, e.g. the
+same leaves ANDed in any order or nesting, give the same `MatcherInfo`. -/
+theorem extractFix_perm (m m' : M) (h : (evs m).Perm (evs m')) : extractFix m = extractFix m' := by
+  rw [extractFix_eq, extractFix_eq, foldl_stepFix_perm h]
+
+theorem evs_chain (ns : List M) : evs (chain ns) = ns.flatMap evs ++ [.leaf (.start (.ref 0) 1)] := by
+  induction ns with
+  | nil => simp [chain, evs, ST0]
+  | cons n ns ih => simp [chain, evs, ih]
+
+theorem extractFix_chain_perm (ns ns' : List M) (h : ns.Perm ns') :
+    extractFix (chain ns) = extractFix (chain ns') :=
+  extractFix_perm _ _ (by rw [evs_chain, evs_chain]; exact (h.flatMap_right evs).append_right _)
+
+/-! The fields, from the leaves -/
+
+/-- The literal origins, descriptions and subspecs among the leaves. -/
+def oStrs : List InfoEv → List (List Char) := List.filterMap fun | .leaf (.origin (.lit s)) => some s | _ => none
+def dStrs : List InfoEv → List (List Char) := List.filterMap fun | .leaf (.desc (.lit s)) => some s | _ => none
+def sNums : List InfoEv → List Nat := List.filterMap fun | .leaf (.sub (.lit n)) => some n | _ => none
+
+theorem foldl_fields (es : List InfoEv) (st : InfoFix) :
+    (es.foldl stepFix st).origin = ((oStrs es).map (mkDesc 4)).foldl Pin.add st.origin ∧
+    (es.foldl stepFix st).description = ((dStrs es).map (mkDesc 16)).foldl Pin.add st.description ∧
+    (es.foldl stepFix st).subSpec = (sNums es).foldl Pin.add st.subSpec ∧
+    (es.foldl stepFix st).orErr = (st.orErr || es.contains .orMark) := by
+  induction es generalizing st with
+  | nil => simp [oStrs, dStrs, sNums]
+  | cons e es ih =>
+    obtain ⟨h1, h2, h3, h4⟩ := ih (stepFix st e)
+    simp only [List.foldl_cons, h1, h2, h3, h4]
+    cases e with
+    | orMark => simp [stepFix, oStrs, dStrs, sNums]
+    | leaf l =>
+      cases l with
+      | origin v => cases v <;> simp [stepFix, leafFix, oStrs, dStrs, sNums]
+      | desc v => cases v <;> simp [stepFix, leafFix, oStrs, dStrs, sNums]
+      | sub v => cases v <;> simp [stepFix, leafFix, oStrs, dStrs, sNums]
+      | start v sc => simp [stepFix, leafFix, oStrs, dStrs, sNums]
+      | const b => simp [stepFix, leafFix, oStrs, dStrs, sNums]
+
+/-! `Pin.add` folded over a list: none, the one value, or two different ones -/
+
+def pins {α : Type} [DecidableEq α] (vs : List α) : Pin α := vs.foldl Pin.add .none
+
+theorem foldl_add_many {α : Type} [DecidableEq α] (vs : List α) : vs.foldl Pin.add .many = .many := by
+  induction vs with
+  | nil => rfl
+  | cons v vs ih => simpa [Pin.add] using ih
+
+theorem foldl_add_one {α : Type} [DecidableEq α] (o : α) (vs : List α) :
+    vs.foldl Pin.add (.one o) = if ∀ v ∈ vs, v = o then .one o else .many := by
+  induction vs with
+  | nil => simp
+  | cons v vs ih =>
+    by_cases h : o = v
+    · subst h; simp [Pin.add, ih]
+    · simp only [List.foldl_cons, Pin.add, h, ite_false, foldl_add_many, List.mem_cons, forall_eq_or_imp]
+      simp only [eq_false (fun hc : v = o ∧ _ => h hc.1.symm), ↓reduceIte]
+
+theorem pins_one {α : Type} [DecidableEq α] (vs : List α) (o : α) :
+    pins vs = .one o ↔ vs ≠ [] ∧ ∀ v ∈ vs, v = o := by
+  cases vs with
+  | nil => simp [pins]
+  | cons v vs =>
+    simp only [pins, List.foldl_cons, Pin.add, foldl_add_one]
+    by_cases h : ∀ w ∈ vs, w = v
+    · simp only [eq_true h, ↓reduceIte]; simp only [Pin.one.injEq]
+      constructor
+      · intro e; subst e; simpa using h
+      · intro ⟨_, h'⟩; exact h' v (by simp) ▸ rfl
+    · simp only [eq_false h, ↓reduceIte]; simp only [reduceCtorEq, false_iff]
+      intro ⟨_, h'⟩
+      apply h; intro w hw
+      rw [h' w (by simp [hw]), h' v (by simp)]
+
+theorem pins_many {α : Type} [DecidableEq α] (vs : List α) :
+    pins vs = .many ↔ ∃ a ∈ vs, ∃ b ∈ vs, a ≠ b := by
+  cases vs with
+  | nil => simp [pins]
+  | cons v vs =>
+    simp only [pins, List.foldl_cons, Pin.add, foldl_add_one]
+    by_cases h : ∀ w ∈ vs, w = v
+    · simp only [eq_true h, ↓reduceIte]; simp only [reduceCtorEq, false_iff]
+      intro ⟨a, ha, b, hb, hab⟩
+      have ea : a = v := by rcases List.mem_cons.mp ha with e | e; exact e; exact h a e
+      have eb : b = v := by rcases List.mem_cons.mp hb with e | e; exact e; exact h b e
+      exact hab (ea.trans eb.symm)
+    · simp only [eq_false h, ↓reduceIte]; simp only [true_iff]
+      simp only [Classical.not_forall] at h
+      obtain ⟨w, hw, hne⟩ := h
+      exact ⟨w, by simp [hw], v, by simp, hne⟩
+
+
+/-! What a literal origin (description) pins: on a canonical header field, `strncmp`
+against a NUL-free literal is equality with its `Descriptor` (`strncpy` / `mkDesc`). -/
+
+theorem mkDesc_zero (s : List Char) : mkDesc 0 s = [] := by simp [mkDesc]
+
+theorem mkDesc_nil_succ (n : Nat) : mkDesc (n + 1) [] = '\x00' :: mkDesc n [] := by
+  simp [mkDesc, List.replicate_succ]
+
+theorem mkDesc_cons_succ (n : Nat) (c : Char) (s : List Char) :
+    mkDesc (n + 1) (c :: s) = c :: mkDesc n s := by
+  simp [mkDesc, List.take_succ_cons]
+
+theorem canon_mkDesc_nil (n : Nat) : canon n (mkDesc n []) = true := by
+  induction n with
+  | zero => simp [mkDesc, canon]
+  | succ n ih => rw [mkDesc_nil_succ]; simp [canon, mkDesc]
+
+theorem canon_mkDesc : ∀ (n : Nat) (s : List Char), '\x00' ∉ s → canon n (mkDesc n s) = true := by
+  intro n
+  induction n with
+  | zero => intro s _; simp [mkDesc, canon]
+  | succ n ih =>
+    intro s hs
+    cases s with
+    | nil => exact canon_mkDesc_nil _
+    | cons c s =>
+      rw [mkDesc_cons_succ]
+      have hc : c ≠ '\x00' := fun e => hs (e ▸ List.mem_cons_self ..)
+      simp only [canon, hc, ite_false]
+      exact ih s (fun h => hs (List.mem_cons_of_mem _ h))
+
+theorem strnEq_mkDesc : ∀ (n : Nat) (h s : List Char), canon n h = true → '\x00' ∉ s →
+    (strnEq n h s = true ↔ h = mkDesc n s) := by
+  intro n
+  induction n with
+  | zero =>
+    intro h s hh _
+    cases h with
+    | nil => simp [strnEq, mkDesc]
+    | cons x h => simp [canon] at hh
+  | succ n ih =>
+    intro h s hh hs
+    cases h with
+    | nil => simp [canon] at hh
+    | cons x h =>
+      cases s with
+      | nil =>
+        rw [mkDesc_nil_succ]
+        by_cases hx : x = '\x00'
+        · subst hx
+          simp only [canon, ite_true, beq_iff_eq] at hh
+          subst hh
+          have : mkDesc n [] = List.replicate n '\x00' := by simp [mkDesc]
+          simp [strnEq, this]
+        · simp [strnEq, hx]
+      | cons c s =>
+        rw [mkDesc_cons_succ]
+        have hc : c ≠ '\x00' := fun e => hs (e ▸ List.mem_cons_self ..)
+        by_cases hxc : x = c
+        · subst hxc
+          have hh' : canon n h = true := by simpa [canon, hc] using hh
+          simp [strnEq, hc, ih h s hh' (fun e => hs (List.mem_cons_of_mem _ e))]
+        · simp [strnEq, hxc]
+
+/-- Literals `S` of width `n` are jointly satisfiable: some canonical field matches them all. -/
+def Sat (n : Nat) (S : List (List Char)) : Prop := ∃ o, canon n o = true ∧ ∀ s ∈ S, strnEq n o s = true
+
+theorem pins_mkDesc_many (n : Nat) (S : List (List Char)) (hS : ∀ s ∈ S, '\x00' ∉ s) :
+    pins (S.map (mkDesc n)) = .many ↔ ¬ Sat n S := by
+  rw [pins_many]
+  constructor
+  · rintro ⟨a, ha, b, hb, hab⟩ ⟨o, hoc, hos⟩
+    obtain ⟨sa, hsa, rfl⟩ := List.mem_map.mp ha
+    obtain ⟨sb, hsb, rfl⟩ := List.mem_map.mp hb
+    have ea := (strnEq_mkDesc n o sa hoc (hS sa hsa)).mp (hos sa hsa)
+    have eb := (strnEq_mkDesc n o sb hoc (hS sb hsb)).mp (hos sb hsb)
+    exact hab (ea.symm.trans eb)
+  · intro hns
+    apply Classical.byContradiction
+    intro hall
+    apply hns
+    cases S with
+    | nil => exact ⟨mkDesc n [], canon_mkDesc_nil n, by simp⟩
+    | cons s0 S =>
+      have h0 : '\x00' ∉ s0 := hS s0 (by simp)
+      refine ⟨mkDesc n s0, canon_mkDesc n s0 h0, fun s hs => ?_⟩
+      rw [strnEq_mkDesc n _ s (canon_mkDesc n s0 h0) (hS s hs)]
+      apply Classical.byContradiction
+      intro hne
+      exact hall ⟨mkDesc n s0, List.mem_map.mpr ⟨s0, by simp, rfl⟩, mkDesc n s,
+        List.mem_map.mpr ⟨s, hs, rfl⟩, hne⟩
+
+theorem pins_mkDesc_one (n : Nat) (S : List (List Char)) (o : List Char) (hS : ∀ s ∈ S, '\x00' ∉ s) :
+    pins (S.map (mkDesc n)) = .one o ↔
+      S ≠ [] ∧ canon n o = true ∧ ∀ o', canon n o' = true → ((∀ s ∈ S, strnEq n o' s = true) ↔ o' = o) := by
+  rw [pins_one]
+  constructor
+  · rintro ⟨hne, hall⟩
+    have hne' : S ≠ [] := by intro e; subst e; simp at hne
+    obtain ⟨s0, S', rfl⟩ := List.exists_cons_of_ne_nil hne'
+    have e0 : mkDesc n s0 = o := hall _ (by simp)
+    refine ⟨hne', e0 ▸ canon_mkDesc n s0 (hS s0 (by simp)), fun o' ho' => ⟨fun h => ?_, fun h => ?_⟩⟩
+    · rw [← e0]; exact (strnEq_mkDesc n o' s0 ho' (hS s0 (by simp))).mp (h s0 (by simp))
+    · intro s hs
+      rw [strnEq_mkDesc n o' s ho' (hS s hs), h]
+      exact (hall _ (List.mem_map.mpr ⟨s, hs, rfl⟩)).symm
+  · rintro ⟨hne, hoc, hiff⟩
+    refine ⟨by simpa using hne, fun v hv => ?_⟩
+    obtain ⟨s, hs, rfl⟩ := List.mem_map.mp hv
+    exact ((strnEq_mkDesc n o s hoc (hS s hs)).mp (((hiff o hoc).mpr rfl) s hs)).symm
+
+/-! The revised `extractMatcherInfo`, from the leaves it reads -/
+
+theorem extractFix_fields (m : M) :
+    (extractFix m).origin = pins ((oStrs (evs m)).map (mkDesc 4)) ∧
+    (extractFix m).description = pins ((dStrs (evs m)).map (mkDesc 16)) ∧
+    (extractFix m).subSpec = pins (sNums (evs m)) ∧
+    (extractFix m).orErr = (evs m).contains .orMark := by
+  rw [extractFix_eq]
+  obtain ⟨h1, h2, h3, h4⟩ := foldl_fields (evs m) {}
+  exact ⟨h1, h2, h3, by simpa using h4⟩
+
+/-- **hasError iff the leaves cannot hold together**: an Or / Xor, or literal origins no
+origin matches (two different ones), or literal descriptions no description matches, or
+two different literal subspecs. Wildcards (`ContextRef`) never make an error. -/
+theorem extractFix_hasError (m : M) (hO : ∀ s ∈ oStrs (evs m), '\x00' ∉ s)
+    (hD : ∀ s ∈ dStrs (evs m), '\x00' ∉ s) :
+    (extractFix m).hasError = true ↔
+      (evs m).contains .orMark ∨ ¬ Sat 4 (oStrs (evs m)) ∨ ¬ Sat 16 (dStrs (evs m)) ∨
+      ∃ a ∈ sNums (evs m), ∃ b ∈ sNums (evs m), a ≠ b := by
+  obtain ⟨h1, h2, h3, h4⟩ := extractFix_fields m
+  simp only [InfoFix.hasError, h1, h2, h3, h4, Bool.or_eq_true, beq_iff_eq,
+    pins_mkDesc_many 4 _ hO, pins_mkDesc_many 16 _ hD, pins_many, or_assoc]
+
+/-- **hasUniqueOrigin iff the conjunction pins exactly one origin**: there is a literal
+origin, and `o` is the one canonical origin that matches all of them. -/
+theorem extractFix_uniqueOrigin (m : M) (o : List Char) (hO : ∀ s ∈ oStrs (evs m), '\x00' ∉ s) :
+    (extractFix m).uniqueOrigin = some o ↔
+      oStrs (evs m) ≠ [] ∧ canon 4 o = true ∧
+      ∀ o', canon 4 o' = true → ((∀ s ∈ oStrs (evs m), strnEq 4 o' s = true) ↔ o' = o) := by
+  rw [← pins_mkDesc_one 4 _ o hO, ← (extractFix_fields m).1]
+  unfold InfoFix.uniqueOrigin
+  split <;> simp_all
+
+
+/-! The cases of O2 #16343's test `TwoOriginsAreAnError`, both orders -/
+
+def lr (k : Nat) : M := .leaf (.origin (.ref k))
+def notO (s : List Char) : M := .node .not (lo s) cfalse
+def tst : List Char := "TST".toList
+def its : List Char := "ITS".toList
+
+theorem fix_cases :
+    -- two different origins: an error, no origin
+    (extractFix (chain [lo tst, lo its])).hasError = true ∧
+    (extractFix (chain [lo tst, lo its])).uniqueOrigin = none ∧
+    (extractFix (chain [lo its, lo tst, lo tst])).uniqueOrigin = none ∧
+    -- the same origin twice, or an origin and a wildcard, either order: that origin
+    (extractFix (chain [lo tst, lo tst])).uniqueOrigin = some (mkDesc 4 tst) ∧
+    (extractFix (chain [lo tst, lr 1])).uniqueOrigin = some (mkDesc 4 tst) ∧
+    (extractFix (chain [lr 1, lo tst])).uniqueOrigin = some (mkDesc 4 tst) ∧
+    (extractFix (chain [lr 1, lo tst])).hasError = false ∧
+    -- two wildcards, the same variable or not: no origin, no error
+    (extractFix (chain [lr 1, lr 2])).uniqueOrigin = none ∧
+    (extractFix (chain [lr 1, lr 2])).hasError = false ∧
+    (extractFix (chain [lr 1, lr 1])).hasError = false ∧
+    -- a negated origin pins none
+    (extractFix (chain [notO tst])).uniqueOrigin = none ∧
+    (extractFix (chain [notO tst, lo its])).uniqueOrigin = some (mkDesc 4 its) := by
+  decide
 
 end DPL.Data

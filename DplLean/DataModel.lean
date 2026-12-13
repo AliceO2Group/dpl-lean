@@ -486,6 +486,85 @@ def asConcreteOrigin (i : InputSpec) : Option (List Char) :=
   | .concrete c => some c.origin
   | .tree m => let st := extractInfo m; if st.hasUniqueOrigin then st.origin else none
 
+/-! ### extractMatcherInfo as revised by O2 #16343 (not on dev)
+
+The revised leaf walker (DataSpecUtils.cxx `extractMatcherInfo`, `pin`, at O2 #16343, b893160489b2):
+leaves of one kind are ANDed; a literal pins the value, a second, different literal is a
+conflict (`conflicts[i]`, `hasError`, no unique value) that no later leaf undoes; a
+`ContextRef` (a wildcard, or a variable bound by the message) sets `hasOrigin` and pins
+nothing. The node walker no longer stops at an error, and does not enter a `Not`. -/
+
+/-- What the revised walker knows of one kind of value: no literal (`hasUnique* = false`,
+`conflicts[i] = false`), one value (`hasUnique* = true`), or two different ones
+(`conflicts[i] = true`). -/
+inductive Pin (α : Type) where
+  | none
+  | one (a : α)
+  | many
+  deriving DecidableEq, Repr
+
+/-- `pin(value, unique, conflict, v)` of the revised `extractMatcherInfo`. -/
+def Pin.add {α : Type} [DecidableEq α] : Pin α → α → Pin α
+  | .none, v => .one v
+  | .one a, v => if a = v then .one a else .many
+  | .many, _ => .many
+
+/-- `MatcherInfo` as the revised walker fills it; `orErr` is the `hasError` an Or / Xor sets. -/
+structure InfoFix where
+  hasOrigin : Bool := false
+  hasDescription : Bool := false
+  hasSubSpec : Bool := false
+  origin : Pin (List Char) := .none
+  description : Pin (List Char) := .none
+  subSpec : Pin Nat := .none
+  orErr : Bool := false
+  deriving DecidableEq, Repr
+
+/-- `MatcherInfo::hasError`. -/
+def InfoFix.hasError (st : InfoFix) : Bool :=
+  st.orErr || st.origin == .many || st.description == .many || st.subSpec == .many
+
+/-- `hasUniqueOrigin ? origin : none`. -/
+def InfoFix.uniqueOrigin (st : InfoFix) : Option (List Char) :=
+  match st.origin with
+  | .one o => some o
+  | _ => none
+
+/-- The revised leaf walker. -/
+def leafFix (st : InfoFix) : Leaf → InfoFix
+  | .origin (.lit s) => { st with hasOrigin := true, origin := st.origin.add (mkDesc 4 s) }
+  | .origin (.ref _) => { st with hasOrigin := true }
+  | .desc (.lit s) => { st with hasDescription := true, description := st.description.add (mkDesc 16 s) }
+  | .desc (.ref _) => { st with hasDescription := true }
+  | .sub (.lit n) => { st with hasSubSpec := true, subSpec := st.subSpec.add n }
+  | .sub (.ref _) => { st with hasSubSpec := true }
+  | _ => st
+
+/-- The revised walk: `DataMatcherWalker::walk` (as `walkInfo`) with a node walker that
+answers VisitNone on Or / Xor (setting the error) and on Not, VisitLeft on Just,
+VisitBoth otherwise, whatever the error so far. -/
+def walkFix : Nat → List M → InfoFix → InfoFix
+  | 0, _, st => st
+  | _, [], st => st
+  | fuel + 1, m :: rest, st =>
+    match m with
+    | .leaf l => walkFix fuel rest (leafFix st l)
+    | .node op l r =>
+      if op = .or ∨ op = .xor then walkFix fuel rest { st with orErr := true }
+      else if op = .not then walkFix fuel rest st
+      else
+        let (st, stack) := if op ≠ .just then
+            match r with
+            | .leaf l => (leafFix st l, rest)
+            | t => (st, t :: rest)
+          else (st, rest)
+        let (st, stack) := match l with
+            | .leaf l => (leafFix st l, stack)
+            | t => (st, t :: stack)
+        walkFix fuel stack st
+
+def extractFix (m : M) : InfoFix := walkFix (2 * msize m + 2) [m] {}
+
 /-- `DataSpecUtils::includes(left, right)` (:776-801). -/
 def includes (left right : InputSpec) : Bool :=
   match right.matcher with

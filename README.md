@@ -102,7 +102,7 @@ Data model and routing:
 | module | content |
 |---|---|
 | `DataModel` | headers, specs, matcher trees, `DataDescriptorMatcher::match`, DataSpecUtils |
-| `Matching` | matching laws: a concrete matcher is field equality, a type matcher ignores the subspec |
+| `Matching` | matching laws: a concrete matcher is field equality, a type matcher ignores the subspec; `extractMatcherInfo` as revised by O2 #16343 (order independent, error iff unsatisfiable) |
 | `QueryParse` | `DataDescriptorQueryBuilder::parse` and the `!` finding (Q1) |
 | `Routing` | from a header stack to a relayer slot; real headers only take model steps |
 | `Topology` | `WorkflowHelpers::constructGraph`: every input is fed |

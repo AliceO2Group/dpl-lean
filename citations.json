@@ -3048,10 +3048,15 @@
     {
      "module": "DplLean.DataModel",
      "decl": "DPL.Data.strLeaf"
+    },
+    {
+     "module": "DplLean.Matching",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "DataModel.lean:244: OriginValueMatcher::match"
+    "DataModel.lean:244: OriginValueMatcher::match",
+    "Matching.lean:414: OriginValueMatcher::match"
    ]
   },
   {
@@ -3215,7 +3220,7 @@
     }
    ],
    "cited_as": [
-    "Matching.lean:380: :278-280"
+    "Matching.lean:385: :278-280"
    ]
   },
   {
@@ -3281,7 +3286,7 @@
     }
    ],
    "cited_as": [
-    "Matching.lean:380: DataDescriptorMatcher.cxx:322-338"
+    "Matching.lean:385: DataDescriptorMatcher.cxx:322-338"
    ]
   },
   {
@@ -3391,7 +3396,7 @@
     }
    ],
    "cited_as": [
-    "Matching.lean:137: DataDescriptorMatcher.cxx:131-139"
+    "Matching.lean:141: DataDescriptorMatcher.cxx:131-139"
    ]
   },
   {
@@ -3599,7 +3604,7 @@
     }
    ],
    "cited_as": [
-    "Matching.lean:165: DataDescriptorQueryBuilder.cxx:143-165",
+    "Matching.lean:169: DataDescriptorQueryBuilder.cxx:143-165",
     "QueryParse.lean:116: :143-165"
    ]
   },
@@ -3644,7 +3649,7 @@
     }
    ],
    "cited_as": [
-    "Matching.lean:103: DataDescriptorQueryBuilder.cxx:170-172"
+    "Matching.lean:107: DataDescriptorQueryBuilder.cxx:170-172"
    ]
   },
   {
@@ -6294,7 +6299,7 @@
     }
    ],
    "cited_as": [
-    "DataModel.lean:489: DataSpecUtils::includes",
+    "DataModel.lean:568: DataSpecUtils::includes",
     "QueryParse.lean:324: DataSpecUtils::includes"
    ]
   },
@@ -6349,8 +6354,8 @@
     "DataModel.lean:393: DataSpecUtils::match",
     "DataModel.lean:399: DataSpecUtils::match",
     "Matching.lean:18: DataSpecUtils::match",
-    "Matching.lean:261: DataSpecUtils::match",
-    "Matching.lean:305: DataSpecUtils::match",
+    "Matching.lean:265: DataSpecUtils::match",
+    "Matching.lean:309: DataSpecUtils::match",
     "Topology.lean:8: DataSpecUtils::match"
    ]
   },
@@ -6405,8 +6410,8 @@
     "DataModel.lean:393: DataSpecUtils::match",
     "DataModel.lean:399: DataSpecUtils::match",
     "Matching.lean:18: DataSpecUtils::match",
-    "Matching.lean:261: DataSpecUtils::match",
-    "Matching.lean:305: DataSpecUtils::match",
+    "Matching.lean:265: DataSpecUtils::match",
+    "Matching.lean:309: DataSpecUtils::match",
     "Topology.lean:8: DataSpecUtils::match"
    ]
   },
@@ -6461,8 +6466,8 @@
     "DataModel.lean:393: DataSpecUtils::match",
     "DataModel.lean:399: DataSpecUtils::match",
     "Matching.lean:18: DataSpecUtils::match",
-    "Matching.lean:261: DataSpecUtils::match",
-    "Matching.lean:305: DataSpecUtils::match",
+    "Matching.lean:265: DataSpecUtils::match",
+    "Matching.lean:309: DataSpecUtils::match",
     "Topology.lean:8: DataSpecUtils::match"
    ]
   },
@@ -6517,8 +6522,8 @@
     "DataModel.lean:393: DataSpecUtils::match",
     "DataModel.lean:399: DataSpecUtils::match",
     "Matching.lean:18: DataSpecUtils::match",
-    "Matching.lean:261: DataSpecUtils::match",
-    "Matching.lean:305: DataSpecUtils::match",
+    "Matching.lean:265: DataSpecUtils::match",
+    "Matching.lean:309: DataSpecUtils::match",
     "Topology.lean:8: DataSpecUtils::match"
    ]
   },
@@ -6573,8 +6578,8 @@
     "DataModel.lean:393: DataSpecUtils::match",
     "DataModel.lean:399: DataSpecUtils::match",
     "Matching.lean:18: DataSpecUtils::match",
-    "Matching.lean:261: DataSpecUtils::match",
-    "Matching.lean:305: DataSpecUtils::match",
+    "Matching.lean:265: DataSpecUtils::match",
+    "Matching.lean:309: DataSpecUtils::match",
     "Topology.lean:8: DataSpecUtils::match"
    ]
   },
@@ -6629,8 +6634,8 @@
     "DataModel.lean:393: DataSpecUtils::match",
     "DataModel.lean:399: DataSpecUtils::match",
     "Matching.lean:18: DataSpecUtils::match",
-    "Matching.lean:261: DataSpecUtils::match",
-    "Matching.lean:305: DataSpecUtils::match",
+    "Matching.lean:265: DataSpecUtils::match",
+    "Matching.lean:309: DataSpecUtils::match",
     "Topology.lean:8: DataSpecUtils::match"
    ]
   },
@@ -6685,8 +6690,8 @@
     "DataModel.lean:393: DataSpecUtils::match",
     "DataModel.lean:399: DataSpecUtils::match",
     "Matching.lean:18: DataSpecUtils::match",
-    "Matching.lean:261: DataSpecUtils::match",
-    "Matching.lean:305: DataSpecUtils::match",
+    "Matching.lean:265: DataSpecUtils::match",
+    "Matching.lean:309: DataSpecUtils::match",
     "Topology.lean:8: DataSpecUtils::match"
    ]
   },
@@ -6901,7 +6906,7 @@
     }
    ],
    "cited_as": [
-    "DataModel.lean:489: :776-801"
+    "DataModel.lean:568: :776-801"
    ]
   },
   {
@@ -7148,7 +7153,7 @@
    ],
    "cited_as": [
     "DataModel.lean:430: :351",
-    "Matching.lean:354: DataSpecUtils.cxx:351"
+    "Matching.lean:358: DataSpecUtils.cxx:351"
    ]
   },
   {
@@ -10975,6 +10980,44 @@
    ],
    "cited_as": [
     "EosReentrant.lean: DataProcessingDevice.cxx:2707-2712"
+   ]
+  },
+  {
+   "id": "DataSpecUtils.cxx:extractMatcherInfo@O2#16343",
+   "path": "Framework/Core/src/DataSpecUtils.cxx",
+   "method": "none",
+   "anchor": "extractMatcherInfo",
+   "pinned": false,
+   "note": "extractMatcherInfo as revised by O2 #16343 (commit b893160489b2, on e0117406d359), not on dev",
+   "users": [
+    {
+     "module": "DplLean.DataModel",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.DataModel",
+     "decl": "DPL.Data.Pin.add"
+    },
+    {
+     "module": "DplLean.DataModel",
+     "decl": "DPL.Data.InfoFix"
+    },
+    {
+     "module": "DplLean.DataModel",
+     "decl": "DPL.Data.leafFix"
+    },
+    {
+     "module": "DplLean.DataModel",
+     "decl": "DPL.Data.walkFix"
+    },
+    {
+     "module": "DplLean.Matching",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "DataModel.lean:491: DataSpecUtils.cxx `extractMatcherInfo`, `pin`, at O2 #16343",
+    "Matching.lean:403: `extractMatcherInfo` of O2 #16343"
    ]
   }
  ]
