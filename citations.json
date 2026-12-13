@@ -11729,6 +11729,1443 @@
    "cited_as": [
     "RouteOrder.lean: 5866582c71d2 createInputRouteIndex"
    ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:ChunkedArrayIterator::valueAt",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "function",
+   "anchor": "ChunkedArrayIterator::valueAt",
+   "overload": 0,
+   "lines": [
+    422,
+    431
+   ],
+   "fingerprint": "b99153fe97500644",
+   "users": [
+    {
+     "module": "DplLean.Chunked",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Chunked",
+     "decl": "Chunked.valueAt"
+    }
+   ],
+   "cited_as": [
+    "Chunked.lean: valueAt (dev :422-431)"
+   ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:ChunkedArrayIterator::nextChunk",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "function",
+   "anchor": "ChunkedArrayIterator::nextChunk",
+   "overload": 0,
+   "lines": [
+    400,
+    409
+   ],
+   "fingerprint": "5c2aa0bdfaa17722",
+   "users": [
+    {
+     "module": "DplLean.Chunked",
+     "decl": "Chunked.next"
+    }
+   ],
+   "cited_as": [
+    "Chunked.lean: nextChunk (dev :400-409)"
+   ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:ChunkedArrayIterator::prevChunk",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "function",
+   "anchor": "ChunkedArrayIterator::prevChunk",
+   "overload": 0,
+   "lines": [
+    411,
+    420
+   ],
+   "fingerprint": "105ddc07864effd8",
+   "users": [
+    {
+     "module": "DplLean.Chunked",
+     "decl": "Chunked.prevOld"
+    }
+   ],
+   "cited_as": [
+    "Chunked.lean: prevChunk on dev (:411-420)"
+   ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:38-63",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "lines",
+   "lines": [
+    38,
+    63
+   ],
+   "fingerprint": "1a636b858fbb96d8",
+   "users": [
+    {
+     "module": "DplLean.Chunked",
+     "decl": "Chunked.inv_init"
+    }
+   ],
+   "cited_as": [
+    "Chunked.lean: constructor and reset (dev :38-63)"
+   ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:ChunkedArrayIterator::prevChunk@aeaf24271700",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "function",
+   "anchor": "ChunkedArrayIterator::prevChunk",
+   "overload": 0,
+   "lines": [
+    390,
+    397
+   ],
+   "fingerprint": "df1b107553f22c0f",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "ktf's local commit aeaf24271700 (on remote/dev e0117406d359), not on dev; not checked; lines 390-397 there",
+   "users": [
+    {
+     "module": "DplLean.Chunked",
+     "decl": "Chunked.prevFix"
+    }
+   ],
+   "cited_as": [
+    "Chunked.lean: prevChunk on aeaf24271700 (:390-397)"
+   ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:ChunkedArrayIterator::valueAt@aeaf24271700",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "function",
+   "anchor": "ChunkedArrayIterator::valueAt",
+   "overload": 0,
+   "lines": [
+    399,
+    408
+   ],
+   "fingerprint": "b99153fe97500644",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "ktf's local commit aeaf24271700 (on remote/dev e0117406d359), not on dev; not checked; lines 399-408 there",
+   "users": [
+    {
+     "module": "DplLean.Chunked",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Chunked.lean: valueAt (aeaf24271700 :399-408)"
+   ]
+  },
+  {
+   "id": "AnalysisHelpers.cxx:IndexBuilder::makeBuilders",
+   "path": "Framework/Core/src/AnalysisHelpers.cxx",
+   "method": "function",
+   "anchor": "IndexBuilder::makeBuilders",
+   "overload": 0,
+   "lines": [
+    19,
+    34
+   ],
+   "fingerprint": "f1c236c3146d2dda",
+   "users": [
+    {
+     "module": "DplLean.IndexBuild",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "IndexBuild.lean: makeBuilders (:19-34)"
+   ]
+  },
+  {
+   "id": "AnalysisHelpers.cxx:IndexBuilder::resetBuilders",
+   "path": "Framework/Core/src/AnalysisHelpers.cxx",
+   "method": "function",
+   "anchor": "IndexBuilder::resetBuilders",
+   "overload": 0,
+   "lines": [
+    36,
+    45
+   ],
+   "fingerprint": "d89db46242868ef0",
+   "users": [
+    {
+     "module": "DplLean.IndexBuild",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "IndexBuild.lean: resetBuilders (:36-45)"
+   ]
+  },
+  {
+   "id": "AnalysisHelpers.cxx:Builder::materialize",
+   "path": "Framework/Core/src/AnalysisHelpers.cxx",
+   "method": "function",
+   "anchor": "Builder::materialize",
+   "overload": 0,
+   "lines": [
+    213,
+    223
+   ],
+   "fingerprint": "7e577e43390f644e",
+   "users": [
+    {
+     "module": "DplLean.IndexBuild",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "IndexBuild.lean: Builder::materialize (:213-223)"
+   ]
+  },
+  {
+   "id": "AnalysisHelpers.h:279-298",
+   "path": "Framework/Core/include/Framework/AnalysisHelpers.h",
+   "method": "lines",
+   "lines": [
+    279,
+    298
+   ],
+   "fingerprint": "4d2c24ca5886e56c",
+   "users": [
+    {
+     "module": "DplLean.IndexBuild",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "IndexBuild.lean: getIndexKind (AnalysisHelpers.h:279-298)"
+   ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:SingleBuilder::fill",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "function",
+   "anchor": "SingleBuilder::fill",
+   "overload": 0,
+   "lines": [
+    134,
+    145
+   ],
+   "fingerprint": "fac46d57ead2772d",
+   "users": [
+    {
+     "module": "DplLean.IndexBuild",
+     "decl": "IndexBuild.fillS"
+    }
+   ],
+   "cited_as": [
+    "IndexBuild.lean: SingleBuilder::fill"
+   ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:SliceBuilder::fill",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "function",
+   "anchor": "SliceBuilder::fill",
+   "overload": 0,
+   "lines": [
+    208,
+    220
+   ],
+   "fingerprint": "025730e5bfb49e92",
+   "users": [
+    {
+     "module": "DplLean.IndexBuild",
+     "decl": "IndexBuild.fillS"
+    },
+    {
+     "module": "DplLean.SlicingCost",
+     "decl": "SlicingCost.fillAdds"
+    }
+   ],
+   "cited_as": [
+    "IndexBuild.lean: SliceBuilder::fill (dev :208-220)"
+   ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:SliceBuilder::reset",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "function",
+   "anchor": "SliceBuilder::reset",
+   "overload": 0,
+   "lines": [
+    174,
+    185
+   ],
+   "fingerprint": "8252c627325def83",
+   "users": [
+    {
+     "module": "DplLean.IndexBuild",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "IndexBuild.lean: SliceBuilder::reset (dev :174-185)"
+   ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:232-249",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "lines",
+   "lines": [
+    232,
+    249
+   ],
+   "fingerprint": "a8cdef6e03922dce",
+   "users": [
+    {
+     "module": "DplLean.IndexBuild",
+     "decl": "IndexBuild.sVals"
+    }
+   ],
+   "cited_as": [
+    "IndexBuild.lean: preSlice (dev :232-249)"
+   ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:ArrayBuilder::reset",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "function",
+   "anchor": "ArrayBuilder::reset",
+   "overload": 0,
+   "lines": [
+    268,
+    278
+   ],
+   "fingerprint": "aa49cb28f8770880",
+   "users": [
+    {
+     "module": "DplLean.IndexBuild",
+     "decl": "IndexBuild.arrayReset"
+    }
+   ],
+   "cited_as": [
+    "IndexBuild.lean: ArrayBuilder::reset (dev :268-278)"
+   ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:ArrayBuilder::find",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "function",
+   "anchor": "ArrayBuilder::find",
+   "overload": 0,
+   "lines": [
+    280,
+    283
+   ],
+   "fingerprint": "2cf56426cb2a7cda",
+   "users": [
+    {
+     "module": "DplLean.IndexBuild",
+     "decl": "IndexBuild.findS"
+    },
+    {
+     "module": "DplLean.SlicingCost",
+     "decl": "SlicingCost.array_find_cmps"
+    }
+   ],
+   "cited_as": [
+    "IndexBuild.lean: ArrayBuilder::find (dev :280-283)"
+   ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:ArrayBuilder::fill",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "function",
+   "anchor": "ArrayBuilder::fill",
+   "overload": 0,
+   "lines": [
+    285,
+    293
+   ],
+   "fingerprint": "9fc02f30bbd15dc9",
+   "users": [
+    {
+     "module": "DplLean.IndexBuild",
+     "decl": "IndexBuild.fillS"
+    }
+   ],
+   "cited_as": [
+    "IndexBuild.lean: ArrayBuilder::fill (dev :285-293)"
+   ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:ArrayBuilder::preFind",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "function",
+   "anchor": "ArrayBuilder::preFind",
+   "overload": 0,
+   "lines": [
+    305,
+    333
+   ],
+   "fingerprint": "835f8c6e1a344652",
+   "users": [
+    {
+     "module": "DplLean.IndexBuild",
+     "decl": "IndexBuild.preFind"
+    }
+   ],
+   "cited_as": [
+    "IndexBuild.lean: preFind (dev :305-333)"
+   ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:SingleBuilder::find@aeaf24271700",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "function",
+   "anchor": "SingleBuilder::find",
+   "overload": 0,
+   "lines": [
+    113,
+    123
+   ],
+   "fingerprint": "34d3822d6a46156a",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "ktf's local commit aeaf24271700 (on remote/dev e0117406d359), not on dev; not checked; lines 113-123 there",
+   "users": [
+    {
+     "module": "DplLean.IndexBuild",
+     "decl": "IndexBuild.findS"
+    },
+    {
+     "module": "DplLean.SlicingCost",
+     "decl": "SlicingCost.findProbes"
+    }
+   ],
+   "cited_as": [
+    "IndexBuild.lean: SingleBuilder::find (aeaf24271700 :113-123)"
+   ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:SliceBuilder::find@aeaf24271700",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "function",
+   "anchor": "SliceBuilder::find",
+   "overload": 0,
+   "lines": [
+    178,
+    185
+   ],
+   "fingerprint": "e8da3e315616c3b6",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "ktf's local commit aeaf24271700 (on remote/dev e0117406d359), not on dev; not checked; lines 178-185 there",
+   "users": [
+    {
+     "module": "DplLean.IndexBuild",
+     "decl": "IndexBuild.findS"
+    }
+   ],
+   "cited_as": [
+    "IndexBuild.lean: SliceBuilder::find (aeaf24271700 :178-185)"
+   ]
+  },
+  {
+   "id": "IndexBuilderHelpers.cxx:SingleBuilder::fill@aeaf24271700",
+   "path": "Framework/Core/src/IndexBuilderHelpers.cxx",
+   "method": "function",
+   "anchor": "SingleBuilder::fill",
+   "overload": 0,
+   "lines": [
+    125,
+    136
+   ],
+   "fingerprint": "fac46d57ead2772d",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "ktf's local commit aeaf24271700 (on remote/dev e0117406d359), not on dev; not checked; lines 125-136 there",
+   "users": [
+    {
+     "module": "DplLean.IndexBuild",
+     "decl": "IndexBuild.fillS"
+    }
+   ],
+   "cited_as": [
+    "IndexBuild.lean: SingleBuilder::fill (aeaf24271700 :125-136)"
+   ]
+  },
+  {
+   "id": "AODReaderHelpers.cxx:AODReaderHelpers::indexBuilderCallback",
+   "path": "Framework/AnalysisSupport/src/AODReaderHelpers.cxx",
+   "method": "function",
+   "anchor": "AODReaderHelpers::indexBuilderCallback",
+   "overload": 0,
+   "lines": [
+    85,
+    97
+   ],
+   "fingerprint": "db1e37bce8e63c84",
+   "users": [
+    {
+     "module": "DplLean.IndexBuild",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "IndexBuild.lean: indexBuilderCallback"
+   ]
+  },
+  {
+   "id": "ArrowTableSlicingCache.cxx:SliceInfoPtr::getSliceFor",
+   "path": "Framework/Core/src/ArrowTableSlicingCache.cxx",
+   "method": "function",
+   "anchor": "SliceInfoPtr::getSliceFor",
+   "overload": 0,
+   "lines": [
+    59,
+    66
+   ],
+   "fingerprint": "436a039a3ba9eddb",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "Slicing.sortedSlice"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: SliceInfoPtr::getSliceFor (:59-66)"
+   ]
+  },
+  {
+   "id": "ArrowTableSlicingCache.cxx:SliceInfoUnsortedPtr::getSliceFor",
+   "path": "Framework/Core/src/ArrowTableSlicingCache.cxx",
+   "method": "function",
+   "anchor": "SliceInfoUnsortedPtr::getSliceFor",
+   "overload": 0,
+   "lines": [
+    68,
+    78
+   ],
+   "fingerprint": "81eeb2d78a36ca8b",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "Slicing.unsortedSlice"
+    },
+    {
+     "module": "DplLean.Slicing",
+     "decl": "Slicing.unsorted_neg_oob"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: SliceInfoUnsortedPtr::getSliceFor (:68-78)"
+   ]
+  },
+  {
+   "id": "ArrowTableSlicingCache.cxx:ArrowTableSlicingCache::updateCacheEntry",
+   "path": "Framework/Core/src/ArrowTableSlicingCache.cxx",
+   "method": "function",
+   "anchor": "ArrowTableSlicingCache::updateCacheEntry",
+   "overload": 0,
+   "lines": [
+    116,
+    173
+   ],
+   "fingerprint": "525c7bb66176ad46",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "Slicing.scRun"
+    },
+    {
+     "module": "DplLean.SlicingCost",
+     "decl": "SlicingCost.sortedBuild"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: updateCacheEntry (:116-173)"
+   ]
+  },
+  {
+   "id": "ArrowTableSlicingCache.cxx:ArrowTableSlicingCache::updateCacheEntryUnsorted",
+   "path": "Framework/Core/src/ArrowTableSlicingCache.cxx",
+   "method": "function",
+   "anchor": "ArrowTableSlicingCache::updateCacheEntryUnsorted",
+   "overload": 0,
+   "lines": [
+    175,
+    206
+   ],
+   "fingerprint": "92537cca3453b97f",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "Slicing.ucRun"
+    },
+    {
+     "module": "DplLean.SlicingCost",
+     "decl": "SlicingCost.ucCmps"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: updateCacheEntryUnsorted (:175-206)"
+   ]
+  },
+  {
+   "id": "ArrowTableSlicingCache.cxx:ArrowTableSlicingCache::validateOrder",
+   "path": "Framework/Core/src/ArrowTableSlicingCache.cxx",
+   "method": "function",
+   "anchor": "ArrowTableSlicingCache::validateOrder",
+   "overload": 0,
+   "lines": [
+    288,
+    326
+   ],
+   "fingerprint": "9324f7b305a69890",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "Slicing.voStep"
+    },
+    {
+     "module": "DplLean.Slicing",
+     "decl": "Slicing.validateOrder"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: validateOrder (:288-326)"
+   ]
+  },
+  {
+   "id": "ArrowTableSlicingCache.cxx:ArrowTableSlicingCache::getCachePosSortedFor",
+   "path": "Framework/Core/src/ArrowTableSlicingCache.cxx",
+   "method": "function",
+   "anchor": "ArrowTableSlicingCache::getCachePosSortedFor",
+   "overload": 0,
+   "lines": [
+    221,
+    228
+   ],
+   "fingerprint": "11611c642bf76d6e",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.devPos"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: getCachePosSortedFor (:221-228)"
+   ]
+  },
+  {
+   "id": "ArrowSupport.cxx:751-770",
+   "path": "Framework/Core/src/ArrowSupport.cxx",
+   "method": "lines",
+   "lines": [
+    751,
+    770
+   ],
+   "fingerprint": "bc6c9b98cea14d28",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: arrowTableSlicingCacheSpec preProcessing (ArrowSupport.cxx:751-770)"
+   ]
+  },
+  {
+   "id": "GroupSlicer.h:168-200",
+   "path": "Framework/Core/include/Framework/GroupSlicer.h",
+   "method": "lines",
+   "lines": [
+    168,
+    200
+   ],
+   "fingerprint": "555ed74dcf6df93c",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "Slicing.smallGroupsDev"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: GroupSlicer.h:168-200"
+   ]
+  },
+  {
+   "id": "GroupSlicer.h:202-236",
+   "path": "Framework/Core/include/Framework/GroupSlicer.h",
+   "method": "lines",
+   "lines": [
+    202,
+    236
+   ],
+   "fingerprint": "5744ab96018d416a",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "Slicing.gsFiltered"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: GroupSlicer.h:202-236"
+   ]
+  },
+  {
+   "id": "GroupSlicer.h:238-258",
+   "path": "Framework/Core/include/Framework/GroupSlicer.h",
+   "method": "lines",
+   "lines": [
+    238,
+    258
+   ],
+   "fingerprint": "c6fa90f9dc7c27d0",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "Slicing.rawSlice_count"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: GroupSlicer.h:238-258"
+   ]
+  },
+  {
+   "id": "ASoA.h:1527-1542",
+   "path": "Framework/Core/include/Framework/ASoA.h",
+   "method": "lines",
+   "lines": [
+    1527,
+    1542
+   ],
+   "fingerprint": "5789eef6d6512cbd",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: doSliceBy sorted (ASoA.h:1527-1542)"
+   ]
+  },
+  {
+   "id": "ASoA.h:1544-1578",
+   "path": "Framework/Core/include/Framework/ASoA.h",
+   "method": "lines",
+   "lines": [
+    1544,
+    1578
+   ],
+   "fingerprint": "bd4a7ca2cbc28af8",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "Slicing.unsortedFiltered_spec"
+    },
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.unsortedViewDev"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: doSliceByHelper / doSliceBy unsorted (ASoA.h:1544-1578)"
+   ]
+  },
+  {
+   "id": "ASoA.h:1583-1611",
+   "path": "Framework/Core/include/Framework/ASoA.h",
+   "method": "lines",
+   "lines": [
+    1583,
+    1611
+   ],
+   "fingerprint": "9d99218e324cd5c1",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "Slicing.filteredSlice"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: prepareFilteredSlice / doFilteredSliceBy (ASoA.h:1583-1611)"
+   ]
+  },
+  {
+   "id": "ASoA.h:1616-1656",
+   "path": "Framework/Core/include/Framework/ASoA.h",
+   "method": "lines",
+   "lines": [
+    1616,
+    1656
+   ],
+   "fingerprint": "94fd1880816224dc",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: doSliceByCached* (ASoA.h:1616-1656)"
+   ]
+  },
+  {
+   "id": "ASoA.h:2177-2180",
+   "path": "Framework/Core/include/Framework/ASoA.h",
+   "method": "lines",
+   "lines": [
+    2177,
+    2180
+   ],
+   "fingerprint": "19b2cb585a806030",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "Slicing.rawSlice_count"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: rawSlice (ASoA.h:2177-2180)"
+   ]
+  },
+  {
+   "id": "ASoA.h:3761-3769",
+   "path": "Framework/Core/include/Framework/ASoA.h",
+   "method": "lines",
+   "lines": [
+    3761,
+    3769
+   ],
+   "fingerprint": "6a92f9bc564c89ab",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "Slicing.unsortedFiltered_spec"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: intersectWithSelection (ASoA.h:3761-3769)"
+   ]
+  },
+  {
+   "id": "ASoA.cxx:sliceSelection",
+   "path": "Framework/Core/src/ASoA.cxx",
+   "method": "function",
+   "anchor": "sliceSelection",
+   "overload": 0,
+   "lines": [
+    58,
+    70
+   ],
+   "fingerprint": "e484ec6b05f90843",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "Slicing.sliceSel"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: sliceSelection (ASoA.cxx:58-70)"
+   ]
+  },
+  {
+   "id": "AnalysisTask.h:263-276",
+   "path": "Framework/Core/include/Framework/AnalysisTask.h",
+   "method": "lines",
+   "lines": [
+    263,
+    276
+   ],
+   "fingerprint": "dff7e146592bd3a4",
+   "users": [
+    {
+     "module": "DplLean.Slicing",
+     "decl": "Slicing.span"
+    }
+   ],
+   "cited_as": [
+    "Slicing.lean: extractFilteredFromRecord (AnalysisTask.h:263-276)"
+   ]
+  },
+  {
+   "id": "DataSpecUtils.cxx:DataSpecUtils::updateInputList",
+   "path": "Framework/Core/src/DataSpecUtils.cxx",
+   "method": "function",
+   "anchor": "DataSpecUtils::updateInputList",
+   "overload": 0,
+   "lines": [
+    803,
+    817
+   ],
+   "fingerprint": "fac1270a56b07472",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.Chosen"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: DataSpecUtils.cxx:803-817"
+   ]
+  },
+  {
+   "id": "InputSpec.cxx:93-96",
+   "path": "Framework/Core/src/InputSpec.cxx",
+   "method": "lines",
+   "lines": [
+    93,
+    96
+   ],
+   "fingerprint": "23a0747d1285ee07",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.Chosen"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: InputSpec.cxx:93-96"
+   ]
+  },
+  {
+   "id": "ArrowTableSlicingCache.cxx:114-115@O2#16281",
+   "path": "Framework/Core/src/ArrowTableSlicingCache.cxx",
+   "method": "lines",
+   "lines": [
+    114,
+    115
+   ],
+   "fingerprint": "b0997054d51111fe",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16281 head 9aec8575152d (open PR), not on dev; not checked; lines 114-115 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #16281 setCaches :114-115"
+   ]
+  },
+  {
+   "id": "ArrowTableSlicingCache.cxx:240-305@O2#16281",
+   "path": "Framework/Core/src/ArrowTableSlicingCache.cxx",
+   "method": "lines",
+   "lines": [
+    240,
+    305
+   ],
+   "fingerprint": "d2c38401f9a24dbb",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16281 head 9aec8575152d (open PR), not on dev; not checked; lines 240-305 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.prPos"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #16281 ArrowTableSlicingCache.cxx:240-305"
+   ]
+  },
+  {
+   "id": "ASoA.h:1728-1767@O2#16281",
+   "path": "Framework/Core/include/Framework/ASoA.h",
+   "method": "lines",
+   "lines": [
+    1728,
+    1767
+   ],
+   "fingerprint": "f08be58461449445",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16281 head 9aec8575152d (open PR), not on dev; not checked; lines 1728-1767 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.key"
+    },
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.prPos"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #16281 ASoA.h:1728-1767"
+   ]
+  },
+  {
+   "id": "ASoA.h:1624-1631@O2#16281",
+   "path": "Framework/Core/include/Framework/ASoA.h",
+   "method": "lines",
+   "lines": [
+    1624,
+    1631
+   ],
+   "fingerprint": "7b340c187fb35d63",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16281 head 9aec8575152d (open PR), not on dev; not checked; lines 1624-1631 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.unsortedView16281"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #16281 unsortedSliceRange ASoA.h:1624-1631"
+   ]
+  },
+  {
+   "id": "ASoA.h:1655-1676@O2#16281",
+   "path": "Framework/Core/include/Framework/ASoA.h",
+   "method": "lines",
+   "lines": [
+    1655,
+    1676
+   ],
+   "fingerprint": "4726fea0cfb95a66",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16281 head 9aec8575152d (open PR), not on dev; not checked; lines 1655-1676 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.unsortedView16281"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #16281 doSliceByHelper ASoA.h:1655-1676"
+   ]
+  },
+  {
+   "id": "ASoA.h:1694-1712@O2#16281",
+   "path": "Framework/Core/include/Framework/ASoA.h",
+   "method": "lines",
+   "lines": [
+    1694,
+    1712
+   ],
+   "fingerprint": "672c9b066fdf11b4",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16281 head 9aec8575152d (open PR), not on dev; not checked; lines 1694-1712 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.filteredEmpty_eq"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #16281 prepareFilteredSlice ASoA.h:1694-1712"
+   ]
+  },
+  {
+   "id": "ASoA.h:1801-1819@O2#16281",
+   "path": "Framework/Core/include/Framework/ASoA.h",
+   "method": "lines",
+   "lines": [
+    1801,
+    1819
+   ],
+   "fingerprint": "e8d66ff5a116eb8f",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16281 head 9aec8575152d (open PR), not on dev; not checked; lines 1801-1819 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #16281 doSliceByCachedUnsorted ASoA.h:1801-1819"
+   ]
+  },
+  {
+   "id": "GroupSlicer.h:168-197@O2#16281",
+   "path": "Framework/Core/include/Framework/GroupSlicer.h",
+   "method": "lines",
+   "lines": [
+    168,
+    197
+   ],
+   "fingerprint": "7688c912341a88fc",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16281 head 9aec8575152d (open PR), not on dev; not checked; lines 168-197 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.smallGroups16281"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #16281 GroupSlicer.h:168-197"
+   ]
+  },
+  {
+   "id": "GroupSlicer.h:202-235@O2#16281",
+   "path": "Framework/Core/include/Framework/GroupSlicer.h",
+   "method": "lines",
+   "lines": [
+    202,
+    235
+   ],
+   "fingerprint": "e14c6241015301fe",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16281 head 9aec8575152d (open PR), not on dev; not checked; lines 202-235 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.gs16281"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #16281 GroupSlicer.h:202-235"
+   ]
+  },
+  {
+   "id": "GroupSlicer.h:238-255@O2#16281",
+   "path": "Framework/Core/include/Framework/GroupSlicer.h",
+   "method": "lines",
+   "lines": [
+    238,
+    255
+   ],
+   "fingerprint": "900b3221ad310959",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16281 head 9aec8575152d (open PR), not on dev; not checked; lines 238-255 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #16281 GroupSlicer.h:238-255"
+   ]
+  },
+  {
+   "id": "GroupedCombinations.h:165-185@O2#16281",
+   "path": "Framework/Core/include/Framework/GroupedCombinations.h",
+   "method": "lines",
+   "lines": [
+    165,
+    185
+   ],
+   "fingerprint": "00f68c9df47d6f66",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16281 head 9aec8575152d (open PR), not on dev; not checked; lines 165-185 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.SlicingCost",
+     "decl": "SlicingCost.lookup16281"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #16281 GroupedCombinations.h:165-185"
+   ]
+  },
+  {
+   "id": "ArrowTableSlicingCache.cxx:inputForEntry@O2#15867",
+   "path": "Framework/Core/src/ArrowTableSlicingCache.cxx",
+   "method": "function",
+   "anchor": "inputForEntry",
+   "overload": 0,
+   "lines": [
+    96,
+    118
+   ],
+   "fingerprint": "385a4f4cabef6063",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #15867 head f6944f8dc25c (open PR), not on dev; not checked; lines 96-118 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.SReq"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #15867 inputForEntry :96-118"
+   ]
+  },
+  {
+   "id": "ArrowTableSlicingCache.cxx:matcherForMatcherAndKey@O2#15867",
+   "path": "Framework/Core/src/ArrowTableSlicingCache.cxx",
+   "method": "function",
+   "anchor": "matcherForMatcherAndKey",
+   "overload": 0,
+   "lines": [
+    125,
+    133
+   ],
+   "fingerprint": "814a6a59a19c1004",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #15867 head f6944f8dc25c (open PR), not on dev; not checked; lines 125-133 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.SReq"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #15867 matcherForMatcherAndKey :125-133"
+   ]
+  },
+  {
+   "id": "ArrowTableSlicingCache.cxx:SliceInfoPtr::getSliceFor@O2#15867",
+   "path": "Framework/Core/src/ArrowTableSlicingCache.cxx",
+   "method": "function",
+   "anchor": "SliceInfoPtr::getSliceFor",
+   "overload": 0,
+   "lines": [
+    145,
+    152
+   ],
+   "fingerprint": "436a039a3ba9eddb",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #15867 head f6944f8dc25c (open PR), not on dev; not checked; lines 145-152 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.sorted15867"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #15867 SliceInfoPtr::getSliceFor :145-152"
+   ]
+  },
+  {
+   "id": "ArrowTableSlicingCache.cxx:SliceInfoUnsortedPtr::getSliceFor@O2#15867",
+   "path": "Framework/Core/src/ArrowTableSlicingCache.cxx",
+   "method": "function",
+   "anchor": "SliceInfoUnsortedPtr::getSliceFor",
+   "overload": 0,
+   "lines": [
+    154,
+    160
+   ],
+   "fingerprint": "0b6a287b120d7282",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #15867 head f6944f8dc25c (open PR), not on dev; not checked; lines 154-160 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.unsorted15867"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #15867 SliceInfoUnsortedPtr::getSliceFor :154-160"
+   ]
+  },
+  {
+   "id": "ArrowTableSlicingCache.cxx:SliceInfo::makeSorted@O2#15867",
+   "path": "Framework/Core/src/ArrowTableSlicingCache.cxx",
+   "method": "function",
+   "anchor": "SliceInfo::makeSorted",
+   "overload": 0,
+   "lines": [
+    172,
+    185
+   ],
+   "fingerprint": "554325226728396b",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #15867 head f6944f8dc25c (open PR), not on dev; not checked; lines 172-185 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.makeSorted"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #15867 makeSorted :172-185"
+   ]
+  },
+  {
+   "id": "ArrowTableSlicingCache.cxx:SliceInfo::makeUnsorted@O2#15867",
+   "path": "Framework/Core/src/ArrowTableSlicingCache.cxx",
+   "method": "function",
+   "anchor": "SliceInfo::makeUnsorted",
+   "overload": 0,
+   "lines": [
+    187,
+    231
+   ],
+   "fingerprint": "3fa6e03eb4e9260c",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #15867 head f6944f8dc25c (open PR), not on dev; not checked; lines 187-231 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.fillRun"
+    },
+    {
+     "module": "DplLean.SlicingCost",
+     "decl": "SlicingCost.unsorted15867Cost"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #15867 makeUnsorted :187-231"
+   ]
+  },
+  {
+   "id": "ArrowTableSlicingCache.cxx:SliceInfo::readSorted@O2#15867",
+   "path": "Framework/Core/src/ArrowTableSlicingCache.cxx",
+   "method": "function",
+   "anchor": "SliceInfo::readSorted",
+   "overload": 0,
+   "lines": [
+    233,
+    244
+   ],
+   "fingerprint": "b68d0c62db16c2fe",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #15867 head f6944f8dc25c (open PR), not on dev; not checked; lines 233-244 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.sorted15867"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #15867 readSorted :233-244"
+   ]
+  },
+  {
+   "id": "ArrowTableSlicingCache.cxx:SliceInfo::readUnsorted@O2#15867",
+   "path": "Framework/Core/src/ArrowTableSlicingCache.cxx",
+   "method": "function",
+   "anchor": "SliceInfo::readUnsorted",
+   "overload": 0,
+   "lines": [
+    246,
+    257
+   ],
+   "fingerprint": "4042a3aa64397dfd",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #15867 head f6944f8dc25c (open PR), not on dev; not checked; lines 246-257 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.consume"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #15867 readUnsorted :246-257"
+   ]
+  },
+  {
+   "id": "ArrowSupport.cxx:767-792@O2#15867",
+   "path": "Framework/Core/src/ArrowSupport.cxx",
+   "method": "lines",
+   "lines": [
+    767,
+    792
+   ],
+   "fingerprint": "b42a764406f6ad29",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #15867 head f6944f8dc25c (open PR), not on dev; not checked; lines 767-792 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #15867 ArrowSupport.cxx:767-792"
+   ]
+  },
+  {
+   "id": "ArrowSupport.cxx:674-692@O2#15867",
+   "path": "Framework/Core/src/ArrowSupport.cxx",
+   "method": "lines",
+   "lines": [
+    674,
+    692
+   ],
+   "fingerprint": "e2b500583d658f43",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #15867 head f6944f8dc25c (open PR), not on dev; not checked; lines 674-692 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.Chosen"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #15867 ArrowSupport.cxx:676-682"
+   ]
+  },
+  {
+   "id": "AODSliceHelpers.cxx:26-65@O2#15867",
+   "path": "Framework/AnalysisSupport/src/AODSliceHelpers.cxx",
+   "method": "lines",
+   "lines": [
+    26,
+    65
+   ],
+   "fingerprint": "1fdb615ca9724f70",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #15867 head f6944f8dc25c (open PR), not on dev; not checked; lines 26-65 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "SlicingPR.Chosen"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #15867 AODSliceHelpers.cxx:26-65"
+   ]
+  },
+  {
+   "id": "AnalysisSupportHelpers.cxx:191-246@O2#15867",
+   "path": "Framework/Core/src/AnalysisSupportHelpers.cxx",
+   "method": "lines",
+   "lines": [
+    191,
+    246
+   ],
+   "fingerprint": "4415f6a429050b2d",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #15867 head f6944f8dc25c (open PR), not on dev; not checked; lines 191-246 there",
+   "users": [
+    {
+     "module": "DplLean.SlicingPR",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "SlicingPR.lean: #15867 AnalysisSupportHelpers.cxx:191-246"
+   ]
   }
  ]
 }

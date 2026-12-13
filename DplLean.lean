@@ -50,3 +50,8 @@ import DplLean.EosReentrant
 import DplLean.EosReentrantProofs
 import DplLean.Variables
 import DplLean.RouteOrder
+import DplLean.Chunked
+import DplLean.IndexBuild
+import DplLean.Slicing
+import DplLean.SlicingPR
+import DplLean.SlicingCost

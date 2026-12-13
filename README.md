@@ -20,7 +20,11 @@ It covers:
   device, the views, forwarding and the proxies, and the header-stack walk;
 - **the data model and routing**: `DataHeader`, `InputSpec`/`OutputSpec`,
   `DataDescriptorMatcher`, the query parser, routing to a relayer slot, topology building,
-  lifetimes (timers, enumerations).
+  lifetimes (timers, enumerations);
+- **analysis index building and table slicing**: `IndexBuilder::materialize` and its
+  Single/Slice/Array builders over chunked Arrow columns, the slicing cache (sorted and
+  unsorted), `sliceBy`/`sliceByCached`, `GroupSlicer`, with costs; and two open pull
+  requests that rework slicing (#16281, #15867), checked against dev's slicing spec.
 
 The model is **written by hand** from the C++. It is not extracted from it, and nothing
 forces it to follow O2. Every element carries a citation of the C++ it models
@@ -71,6 +75,16 @@ SlotArena and cost:
 | `ArenaCurrent` | the merged SlotArena (#16330 with both fixes): invariant, lookups, dangling check, expiry assert, cost |
 | `ViewWalk` | walking the parts of a message span once |
 | `IndexFind` | the cursor search of the AOD index builders |
+
+Analysis index building and slicing:
+
+| module | content |
+|---|---|
+| `Chunked` | `ChunkedArrayIterator::valueAt` over chunks of any lengths; the fixed `prevChunk` reads the right row (`valueAt_fix`, `reads_fix`), the old one does not (`old_wrong_row`) |
+| `IndexBuild` | `IndexBuilder::materialize` with several sources, Sparse/Exclusive, Single/Slice/Array builders, persistent across DFs; `materialize_spec` (fixed builder correct under `validateOrder` preconditions); `ArrayBuilder::reset` empties the builder (A1); `SliceBuilder` with a value in separate blocks (A2) and its fix `sliceFix` |
+| `Slicing` | `validateOrder` (sound), the sorted and unsorted slicing caches, `sliceBy`/`sliceByCached` (plain, filtered), `GroupSlicer` and its `starts` cursor; `sorted_spec`, `unsorted_spec`, `groupSlicer_sorted_spec`; `groups[-1]` (B1), SmallGroups empty filter (B2) |
+| `SlicingPR` | #16281 (head 9aec8575152d) and #15867 (head f6944f8dc25c) against `Slicing`: equivalences with their preconditions, and the first difference (P1) |
+| `SlicingCost` | costs of the index-builder searches (linear, galloping: `gallop_eq` and where it is wrong), `SliceBuilder::fill`, `ArrayBuilder::find`, the slicing caches (dev's `Θ(N·K)` unsorted build vs #15867), per-call lookups (#16281), per-group work |
 
 Rate limiting and quota:
 
@@ -203,7 +217,14 @@ Pull request states as of 2026-12-12 (`gh pr view`).
 | O1: two overlapping inputs fed by two outputs of one producer have the same sort key: `std::sort` decides which one wins (with the pending shadowed-input check: whether the topology is rejected) | `RouteOrder` | pending fix: O2 fb85e77a02c9 "DPL: sort topology edges deterministically" (session sortfix) |
 | O2: an input fed only by a forward from its own consumer passes the pending shadowed-input check and starves | `RouteOrder` | not fixed on `dev` |
 | R1, R2, L1, L4, matcher M1-M5, T2: smaller data-model issues (see the module docs) | `Routing`, `Lifetime`, `Matching` | not fixed on `dev`; mostly latent; fixes of M1, M3, M4 modelled in `MatchFix` (O2 session `matchfix`) |
-| The index builders' cursor search misses a key 6 or more rows ahead | `IndexFind` | not fixed at the pinned revision |
+| The index builders' cursor search misses a key 6 or more rows ahead | `IndexFind` | not fixed at the pinned revision; fixed by ktf's local aeaf24271700 (`IndexBuild.materialize_spec`) |
+| `ChunkedArrayIterator::prevChunk` subtracts the length of the chunk it leaves: wrong rows with chunks of unequal length | `Chunked` | not fixed on `dev`; fixed by aeaf24271700 |
+| A1: `ArrayBuilder::reset` clears `mValues`/`mIndices` right after `preFind` fills them: from the second DF, `*Multi` index tables (`MatchedBCCollisionsSparseMulti`/`ExclusiveMulti`) are empty | `IndexBuild` | not fixed on `dev` |
+| A2: `SliceBuilder` offsets are wrong when a value (e.g. `-1`) occurs in two separate blocks of the source column | `IndexBuild` | not fixed; fix modelled (`sliceFix`) |
+| B1: `SliceInfoUnsortedPtr::getSliceFor(-1)` reads `groups[-1]` | `Slicing` | not fixed on `dev`; fixed by #15867 (open) |
+| B2: a `SmallGroups` argument whose filter selects no row in a DF hands every group all its rows, unfiltered | `Slicing` | not fixed on `dev` nor in #16281 |
+| P1 (#15867, open): a table sliced sorted by one device and unsorted by another gets one slice-info table; one device reads it with the wrong layout | `SlicingPR` | open PR |
+| Galloping would be `O(log d)` per jump but is wrong with `-1` rows between non-negative ones | `SlicingCost` | design note |
 | `consumeExisting` walks headers O(parts²) (pre-existing, not a regression) | `CostFindings` | open |
 
 Checked and found safe on ktf's MT stack: through the outbound queue, with any number of
@@ -261,9 +282,9 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (494 entries in 70 O2
-files, pinned at e0117406d359; 431 checked, 63 not: 37 of ktf's stack, 4 of pending commits, 22 historical or
-from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
+`citations.json` lists every C++ citation of the doc comments (559 entries in 79 O2
+files, pinned at e0117406d359; 468 checked, 91 not: 37 of ktf's stack, 32 of pending commits and open
+pull requests (#16281, #15867, aeaf24271700), 22 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
 whitespace and comment changes do not count). Line numbers that an older module cited at
