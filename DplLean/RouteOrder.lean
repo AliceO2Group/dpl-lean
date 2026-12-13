@@ -35,6 +35,11 @@ Theorems:
   the check itself depends on the tie order (`tie_verdict`).
 * `selfForward_dead` (O2): the check passes, yet an input fed only by a forward from its
   own consumer starves.
+* The fix (O2 fb85e77a02c9, session sortfix): the comparator ends with the declaration
+  index, so the sort has one result (`sortKD_perm`, `pick_fixed`), unchanged where there
+  was no tie (`pick_fixed_old`), ties to the input declared first (`pick_fixed_decl`,
+  `tie_fixed`), and the check's verdict no longer depends on the tie order
+  (`fixed_checked`).
 * `fast_pick` / `fast_minUnique`: the hashed lookup of the pending O2 commit 5866582c71d2
   is the scan for whatever order the sort produced (`RoutingCost.fast_eq`), so it is
   order dependent exactly where the scan is.
@@ -325,6 +330,141 @@ theorem checked_indep (L1 L2 : List CR) (hp : L1.Perm L2) (h1 : NoShadow L1) (h2
           · exact n2 ⟨ht.symm, Or.inl hb2⟩
           · exact n1 ⟨ht, Or.inr (by rw [ha2, hb2])⟩
 
+/-! ## The fix: a total sort key
+
+O2 fb85e77a02c9 "DPL: sort topology edges deterministically" (session sortfix, on remote/dev
+e0117406d359): `inSorter` and `outSorter` (`WorkflowHelpers::sortEdges`) end with
+`consumerInputIndex, outputGlobalIndex`.  `constructGraph` adds one edge per (consumer,
+input, available output, time indices) and an output is available at most once at a time,
+so the whole key is unique to an edge: the comparator is a strict total order, and
+`std::sort` (stable or not, whatever the order of the edges it is given) has a single
+result.  The first edge of each input therefore comes in the order (key, declaration index),
+the declaration index being the route's `id` (`inputSpecIndex = consumerInputIndex`).
+
+* `kd_unique`: two orders of the same elements sorted by a key with an injective last
+  component are equal; `sortKD_perm`: the sort of any permutation is the same list.
+* `sortOfD_unique` / `pick_fixed`: one order of the routes, so every message goes to the
+  same input whatever the order of the edges.
+* `pick_fixed_old`: where the least key among the accepting routes is unique (no tie), the
+  fix routes as every order the old sort could produce (`sortOfD_sortOf`).
+* `pick_fixed_decl`: in a tie, the input declared first wins.
+* `fixed_checked`: the verdict of the shadowed-input check of 07a85e1d0b02 and the routing
+  are the same for every order the fixed sort may produce; so whenever one passes, every
+  pair of them satisfies `checked_indep`'s premise.
+* `Tie.tie_fixed`: on O1, every order of the edges sorts to `[e0, e1, e2]`, `B`'s routes
+  are `[a, b]`, and the check passes. -/
+
+/-- Lexicographic `(k, d)`. -/
+def leKD {α : Type} (k d : α → Nat) (a b : α) : Bool := k a < k b || (k a == k b && d a ≤ d b)
+
+theorem leKD_trans {α : Type} (k d : α → Nat) (a b c : α) :
+    leKD k d a b = true → leKD k d b c = true → leKD k d a c = true := by
+  simp only [leKD, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq]
+  intro h1 h2; omega
+
+theorem leKD_total {α : Type} (k d : α → Nat) (a b : α) : (leKD k d a b || leKD k d b a) = true := by
+  simp only [leKD, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq]
+  omega
+
+theorem inj_of_nodup_map {α : Type} (d : α → Nat) (L : List α) (hn : (L.map d).Nodup) (a b : α)
+    (ha : a ∈ L) (hb : b ∈ L) (he : d a = d b) : a = b := by
+  induction L with
+  | nil => simp at ha
+  | cons c L ih =>
+    simp only [List.map_cons, List.nodup_cons, List.mem_map] at hn
+    rcases List.mem_cons.1 ha with h1 | h1 <;> rcases List.mem_cons.1 hb with h2 | h2
+    · rw [h1, h2]
+    · exact absurd ⟨b, h2, by rw [← he, h1]⟩ hn.1
+    · exact absurd ⟨a, h1, by rw [he, h2]⟩ hn.1
+    · exact ih hn.2 h1 h2
+
+/-- **A total key has one sorted order**: two permutations of `L` sorted by `(k, d)`, `d`
+injective on `L`, are equal. -/
+theorem kd_unique {α : Type} (k d : α → Nat) (L L1 L2 : List α) (hn : (L.map d).Nodup)
+    (h1 : L1.Perm L) (s1 : L1.Pairwise fun a b => leKD k d a b = true)
+    (h2 : L2.Perm L) (s2 : L2.Pairwise fun a b => leKD k d a b = true) : L1 = L2 := by
+  apply List.Perm.eq_of_pairwise _ s1 s2 (h1.trans h2.symm)
+  intro a b ha hb hab hba
+  apply inj_of_nodup_map d L hn a b (h1.mem_iff.1 ha) (h2.mem_iff.1 hb)
+  simp only [leKD, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at hab hba
+  omega
+
+/-- The fixed sort. -/
+def sortKD {α : Type} (k d : α → Nat) (L : List α) : List α := L.mergeSort (leKD k d)
+
+theorem sortKD_sorted {α : Type} (k d : α → Nat) (L : List α) :
+    (sortKD k d L).Perm L ∧ (sortKD k d L).Pairwise fun a b => leKD k d a b = true :=
+  ⟨List.mergeSort_perm L _, List.pairwise_mergeSort (leKD_trans k d) (leKD_total k d) L⟩
+
+/-- **Deterministic**: the fixed sort of any permutation of the input is the same. -/
+theorem sortKD_perm {α : Type} (k d : α → Nat) (L L' : List α) (hn : (L.map d).Nodup) (hp : L'.Perm L) :
+    sortKD k d L' = sortKD k d L :=
+  kd_unique k d L _ _ hn ((sortKD_sorted k d L').1.trans hp) (sortKD_sorted k d L').2
+    (sortKD_sorted k d L).1 (sortKD_sorted k d L).2
+
+/-- `L'` is an order `std::sort` with the fixed comparator may produce from `L`: the
+routes by (key of the first edge, declaration index). -/
+def SortOfD {X : Type} (L L' : List (R X)) : Prop :=
+  L'.Perm L ∧ L'.Pairwise fun a b => leKD (·.key) (·.id) a b = true
+
+/-- **(c) The fix leaves one order.** -/
+theorem sortOfD_unique {X : Type} (L L1 L2 : List (R X)) (hn : (L.map (·.id)).Nodup)
+    (h1 : SortOfD L L1) (h2 : SortOfD L L2) : L1 = L2 :=
+  kd_unique _ _ L L1 L2 hn h1.1 h1.2 h2.1 h2.2
+
+/-- **Routing is deterministic**: whatever the order of the edges (`L'` any permutation of
+`L`), every message goes to the same input. -/
+theorem pick_fixed {X : Type} (L L' L1 L2 : List (R X)) (hn : (L.map (·.id)).Nodup) (hp : L'.Perm L)
+    (h1 : SortOfD L L1) (h2 : SortOfD L' L2) (x : X) : pick L1 x = pick L2 x := by
+  rw [sortOfD_unique L L1 L2 hn h1 ⟨h2.1.trans hp, h2.2⟩]
+
+/-- The fixed order is one the old sort could produce. -/
+theorem sortOfD_sortOf {X : Type} (L L' : List (R X)) (h : SortOfD L L') : SortOf L L' := by
+  refine ⟨h.1, h.2.imp ?_⟩
+  intro a b hab
+  simp only [leKD, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at hab
+  omega
+
+/-- **Unchanged without ties**: where among the routes accepting `x` exactly one has the
+least key, the fix routes `x` as every order of the old sort. -/
+theorem pick_fixed_old {X : Type} (L L1 L2 : List (R X)) (h1 : SortOfD L L1) (h2 : SortOf L L2) (x : X)
+    (hu : MinUnique L x) : pick L1 x = pick L2 x :=
+  pick_minUnique L L1 L2 (sortOfD_sortOf L L1 h1) h2 x hu
+
+/-- **In a tie, the input declared first wins**: `x` goes to the accepting route least by
+(key, declaration index). -/
+theorem pick_fixed_decl {X : Type} (L L1 : List (R X)) (hn : (L.map (·.id)).Nodup) (h1 : SortOfD L L1)
+    (x : X) (a : R X) (ha : a ∈ L) (hpa : a.acc x = true)
+    (hmin : ∀ c ∈ L, c.acc x = true → a.key < c.key ∨ (a.key = c.key ∧ a.id ≤ c.id)) :
+    pick L1 x = some a.id := by
+  unfold pick
+  cases e : L1.find? (·.acc x) with
+  | none =>
+    rw [List.find?_eq_none] at e
+    exact absurd hpa (e a (h1.1.mem_iff.2 ha))
+  | some b =>
+    have hb := h1.1.mem_iff.1 (List.mem_of_find?_eq_some e)
+    have hpb := List.find?_some e
+    have hab := hmin b hb hpb
+    rcases find?_pairwise _ _ _ h1.2 b e a (h1.1.mem_iff.2 ha) hpa with rfl | h
+    · rfl
+    · simp only [leKD, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at h
+      have : b.id = a.id := by omega
+      simp [inj_of_nodup_map _ L hn b a hb ha this]
+
+/-- **The check of 07a85e1d0b02 on top of the fix**: routes `CR` with the key `key` of their
+first edge; every two orders the fixed sort may produce are equal, so they get the same
+verdict and route alike, and when one passes the check the pair satisfies `checked_indep`'s
+premise. -/
+theorem fixed_checked (key : CR → Nat) (L L1 L2 : List CR) (hn : (L.map (·.id)).Nodup)
+    (h1 : L1.Perm L) (s1 : L1.Pairwise fun a b => leKD key (·.id) a b = true)
+    (h2 : L2.Perm L) (s2 : L2.Pairwise fun a b => leKD key (·.id) a b = true) :
+    L1 = L2 ∧ (NoShadow L1 ↔ NoShadow L2) ∧ (NoShadow L1 → NoShadow L1 ∧ NoShadow L2) ∧
+      ∀ x, pickC L1 x = pickC L2 x := by
+  have e := kd_unique key (·.id) L L1 L2 hn h1 s1 h2 s2
+  subst e
+  exact ⟨rfl, Iff.rfl, fun h => ⟨h, h⟩, fun _ => rfl⟩
+
 /-! ## Finding O1: a tie between overlapping inputs -/
 
 namespace Tie
@@ -434,6 +574,33 @@ theorem tie_noShadow : NoShadow [crA, crB] ∧ ¬ NoShadow [crB, crA] := by
     simp
   · simp only [NoShadow, List.pairwise_cons, shadows, crA, crB]
     simp
+
+/-! ### O1 with the fix -/
+
+/-- The fixed `inSorter` (no pipelining): `(consumer, producer, consumerInputIndex,
+outputGlobalIndex)`. -/
+def inLEFix (a b : Topo.Edge) : Bool :=
+  a.consumer < b.consumer || (a.consumer == b.consumer && (a.producer < b.producer ||
+    (a.producer == b.producer && (a.input < b.input || (a.input == b.input && a.uid ≤ b.uid)))))
+
+/-- An order of the edges `std::sort` with the fixed comparator may produce. -/
+def EdgeOrderFix (es es' : List Topo.Edge) : Prop := es'.Perm es ∧ es'.Pairwise fun a b => inLEFix a b = true
+
+/-- **O1 fixed**: whatever the order in which the edges are given (`es` any permutation of
+the graph's edges), the sort gives `[e0, e1, e2]`, `B`'s routes are `[a, b]` (declaration
+order), and the check passes (`tie_verdict`, `tie_noShadow`). -/
+theorem tie_fixed (es es' : List Topo.Edge) (hp : es.Perm [e0, e1, e2]) (h : EdgeOrderFix es es') :
+    es' = [e0, e1, e2] ∧ routesFor 1 es' = [0, 1] ∧
+    shadowedPairs ((deviceRoutes [0, 1]).map acceptedData) = [] := by
+  have anti : ∀ a ∈ [e0, e1, e2], ∀ b ∈ [e0, e1, e2], inLEFix a b = true → inLEFix b a = true → a = b := by
+    decide
+  have sorted : [e0, e1, e2].Pairwise fun a b => inLEFix a b = true := by decide
+  have hp' := h.1.trans hp
+  have e : es' = [e0, e1, e2] :=
+    List.Perm.eq_of_pairwise (fun a b ha _ hab hba => anti a (hp'.mem_iff.1 ha) b (by assumption) hab hba)
+      h.2 sorted hp'
+  subst e
+  exact ⟨rfl, by decide, by decide⟩
 
 /-! ### O2: an input fed only by a forward to itself passes the check and starves
 

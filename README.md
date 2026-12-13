@@ -111,7 +111,7 @@ Data model and routing:
 | `LifetimeFix` | the L2/L3 fixes: timers keep the contract without `didReceiveData`, one slot per timeslice |
 | `RoutingCost` | matcher calls per relay, and a faster lookup with the same answer |
 | `Variables` | `VariableContext` in full and matchers with `ContextRef` variables: a failed match leaves nothing behind; `relay_var` (the relayer's choice per slot with shared variables); findings V1-V6 |
-| `RouteOrder` | the unstable edge sort that orders a device's routes: which overlaps make routing depend on the tie order; the shadowed-input check and the hashed lookup under reordering; findings O1, O2 |
+| `RouteOrder` | the unstable edge sort that orders a device's routes: which overlaps make routing depend on the tie order; the shadowed-input check and the hashed lookup under reordering; findings O1, O2; the fix (total key: `sortKD_perm`, `pick_fixed`, `pick_fixed_old`, `pick_fixed_decl`, `fixed_checked`, `tie_fixed`) |
 
 ## `Current`: the model of O2 `dev`
 
@@ -200,7 +200,7 @@ Pull request states as of 2026-12-12 (`gh pr view`).
 | L2: before any data, a timer firing twice in one microsecond announces a lower oldest possible timeslice; L3: an enumeration with `repetitions > 1` puts one timeslice into two slots | `Lifetime` | not fixed on `dev`; a fix is modelled in `LifetimeFix` |
 | V1: inputs sharing a `ContextRef` variable never meet in a slot (o2DummyPopulatorWorkflow's `TS1`/`TS2`: every description and subspec opens its own slot) | `Variables` | not fixed on `dev`; one test workflow |
 | V2-V6: a match without a timeslice commits its bindings into an invalid slot for ever; a variable used at two types or at positions 12-15 constrains wrongly; 20 pending updates overflow `mUpdates[16]`; an exception leaves pending updates in the slot | `Variables` | not fixed on `dev`; latent (no builder makes such trees) |
-| O1: two overlapping inputs fed by two outputs of one producer have the same sort key: `std::sort` decides which one wins (with the pending shadowed-input check: whether the topology is rejected) | `RouteOrder` | not fixed on `dev` |
+| O1: two overlapping inputs fed by two outputs of one producer have the same sort key: `std::sort` decides which one wins (with the pending shadowed-input check: whether the topology is rejected) | `RouteOrder` | pending fix: O2 fb85e77a02c9 "DPL: sort topology edges deterministically" (session sortfix) |
 | O2: an input fed only by a forward from its own consumer passes the pending shadowed-input check and starves | `RouteOrder` | not fixed on `dev` |
 | R1, R2, L1, L4, matcher M1-M5, T2: smaller data-model issues (see the module docs) | `Routing`, `Lifetime`, `Matching` | not fixed on `dev`; mostly latent; fixes of M1, M3, M4 modelled in `MatchFix` (O2 session `matchfix`) |
 | The index builders' cursor search misses a key 6 or more rows ahead | `IndexFind` | not fixed at the pinned revision |
