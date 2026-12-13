@@ -6881,10 +6881,15 @@
     {
      "module": "DplLean.DataModel",
      "decl": "DPL.Data.ddmOrigin"
+    },
+    {
+     "module": "DplLean.Variables",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "DataModel.lean:358: :533-549"
+    "DataModel.lean:358: :533-549",
+    "Variables.lean: DataSpecUtils.cxx:533-549"
    ]
   },
   {
@@ -11018,6 +11023,711 @@
    "cited_as": [
     "DataModel.lean:491: DataSpecUtils.cxx `extractMatcherInfo`, `pin`, at O2 #16343",
     "Matching.lean:403: `extractMatcherInfo` of O2 #16343"
+   ]
+  },
+  {
+   "id": "DataDescriptorMatcher.h:VariableContext#0",
+   "path": "Framework/Core/include/Framework/DataDescriptorMatcher.h",
+   "method": "type",
+   "anchor": "VariableContext",
+   "overload": 0,
+   "lines": [
+    78,
+    116
+   ],
+   "fingerprint": "48d1712b7d2e75ce",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataDescriptorMatcher.h:75-116"
+   ]
+  },
+  {
+   "id": "DataDescriptorMatcher.h:ContextPos#0",
+   "path": "Framework/Core/include/Framework/DataDescriptorMatcher.h",
+   "method": "type",
+   "anchor": "ContextPos",
+   "overload": 0,
+   "lines": [
+    50,
+    56
+   ],
+   "fingerprint": "e08e7a8398efea21",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataDescriptorMatcher.h:50-56"
+   ]
+  },
+  {
+   "id": "DataDescriptorMatcher.h:75-76",
+   "path": "Framework/Core/include/Framework/DataDescriptorMatcher.h",
+   "method": "lines",
+   "lines": [
+    75,
+    76
+   ],
+   "anchor": "VariableContext",
+   "anchor_method": "type",
+   "fingerprint": "24fed096384def19",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "DPL.Data.Var.maxUpdates"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataDescriptorMatcher.h:76"
+   ]
+  },
+  {
+   "id": "DataDescriptorMatcher.cxx:VariableContext::get#0",
+   "path": "Framework/Core/src/DataDescriptorMatcher.cxx",
+   "method": "function",
+   "anchor": "VariableContext::get",
+   "overload": 0,
+   "lines": [
+    27,
+    37
+   ],
+   "fingerprint": "69620cac43f775b8",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataDescriptorMatcher.cxx:27-37 (:36)"
+   ]
+  },
+  {
+   "id": "DataDescriptorMatcher.cxx:VariableContext::commit#0",
+   "path": "Framework/Core/src/DataDescriptorMatcher.cxx",
+   "method": "function",
+   "anchor": "VariableContext::commit",
+   "overload": 0,
+   "lines": [
+    56,
+    64
+   ],
+   "fingerprint": "200c322d1fdd7400",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "DPL.Data.Var.commit_view"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataDescriptorMatcher.cxx:56-64"
+   ]
+  },
+  {
+   "id": "DataDescriptorMatcher.cxx:VariableContext::reset#0",
+   "path": "Framework/Core/src/DataDescriptorMatcher.cxx",
+   "method": "function",
+   "anchor": "VariableContext::reset",
+   "overload": 0,
+   "lines": [
+    66,
+    72
+   ],
+   "fingerprint": "21f95ff4e7ea2106",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataDescriptorMatcher.cxx:66-72"
+   ]
+  },
+  {
+   "id": "DataDescriptorMatcher.cxx:OriginValueMatcher::match#0",
+   "path": "Framework/Core/src/DataDescriptorMatcher.cxx",
+   "method": "function",
+   "anchor": "OriginValueMatcher::match",
+   "overload": 0,
+   "lines": [
+    74,
+    88
+   ],
+   "fingerprint": "78a39733352bbafd",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "DPL.Data.Var.stepA"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataDescriptorMatcher.cxx:74-145"
+   ]
+  },
+  {
+   "id": "DataDescriptorMatcher.cxx:DescriptionValueMatcher::match#0",
+   "path": "Framework/Core/src/DataDescriptorMatcher.cxx",
+   "method": "function",
+   "anchor": "DescriptionValueMatcher::match",
+   "overload": 0,
+   "lines": [
+    90,
+    104
+   ],
+   "fingerprint": "a9f2fcc0376f7e0e",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "DPL.Data.Var.stepA"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataDescriptorMatcher.cxx:74-145"
+   ]
+  },
+  {
+   "id": "DataDescriptorMatcher.cxx:SubSpecificationTypeValueMatcher::match#0",
+   "path": "Framework/Core/src/DataDescriptorMatcher.cxx",
+   "method": "function",
+   "anchor": "SubSpecificationTypeValueMatcher::match",
+   "overload": 0,
+   "lines": [
+    106,
+    119
+   ],
+   "fingerprint": "84d8af9c55104d7d",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "DPL.Data.Var.stepA"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataDescriptorMatcher.cxx:74-145"
+   ]
+  },
+  {
+   "id": "DataDescriptorMatcher.cxx:StartTimeValueMatcher::match#0",
+   "path": "Framework/Core/src/DataDescriptorMatcher.cxx",
+   "method": "function",
+   "anchor": "StartTimeValueMatcher::match",
+   "overload": 0,
+   "lines": [
+    124,
+    145
+   ],
+   "fingerprint": "64f8e74a85d1e895",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "DPL.Data.Var.bind0E"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataDescriptorMatcher.cxx:131-139"
+   ]
+  },
+  {
+   "id": "DataDescriptorMatcher.inc:VariableContext::put#0",
+   "path": "Framework/Core/include/Framework/DataDescriptorMatcher.inc",
+   "method": "function",
+   "anchor": "VariableContext::put",
+   "overload": 0,
+   "lines": [
+    20,
+    23
+   ],
+   "fingerprint": "3154386e67ec754a",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "DPL.Data.Var.overflow20"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataDescriptorMatcher.inc:20-23 (:22)"
+   ]
+  },
+  {
+   "id": "DataDescriptorMatcher.inc:VariableContext::discard#0",
+   "path": "Framework/Core/include/Framework/DataDescriptorMatcher.inc",
+   "method": "function",
+   "anchor": "VariableContext::discard",
+   "overload": 0,
+   "lines": [
+    25,
+    28
+   ],
+   "fingerprint": "31160f0ea564eaab",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataDescriptorMatcher.inc:25-28"
+   ]
+  },
+  {
+   "id": "TimesliceIndex.inc:TimesliceIndex::isValid#0",
+   "path": "Framework/Core/include/Framework/TimesliceIndex.inc",
+   "method": "function",
+   "anchor": "TimesliceIndex::isValid",
+   "overload": 0,
+   "lines": [
+    20,
+    29
+   ],
+   "fingerprint": "33c73ba87a177c5c",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: TimesliceIndex.inc:20-29"
+   ]
+  },
+  {
+   "id": "TimesliceIndex.inc:TimesliceIndex::markAsInvalid#0",
+   "path": "Framework/Core/include/Framework/TimesliceIndex.inc",
+   "method": "function",
+   "anchor": "TimesliceIndex::markAsInvalid",
+   "overload": 0,
+   "lines": [
+    50,
+    54
+   ],
+   "fingerprint": "914aead97d523c28",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "DPL.Data.Var.leak_commit"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: TimesliceIndex.inc:50-54"
+   ]
+  },
+  {
+   "id": "TimesliceIndex.inc:TimesliceIndex::getVariablesForSlot#0",
+   "path": "Framework/Core/include/Framework/TimesliceIndex.inc",
+   "method": "function",
+   "anchor": "TimesliceIndex::getVariablesForSlot",
+   "overload": 0,
+   "lines": [
+    62,
+    66
+   ],
+   "fingerprint": "e125d67d3bed3d29",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: TimesliceIndex.inc:62-66"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:matchToContext#0",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "function",
+   "anchor": "matchToContext",
+   "overload": 0,
+   "lines": [
+    272,
+    287
+   ],
+   "fingerprint": "236433cd1a9596df",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "DPL.Data.Var.mtc_independent"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataRelayer.cxx:272-287"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:591-622",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "lines": [
+    591,
+    622
+   ],
+   "anchor": "DataRelayer::relay",
+   "anchor_method": "function",
+   "fingerprint": "c88dc0a6dcd6f507",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "DPL.Data.Var.passC"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataRelayer.cxx:591-622"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:475-501",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "lines": [
+    475,
+    501
+   ],
+   "anchor": "DataRelayer::relay",
+   "anchor_method": "function",
+   "fingerprint": "48bb2c638366f4a3",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataRelayer.cxx:475-501"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:591-644",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "lines": [
+    591,
+    644
+   ],
+   "anchor": "DataRelayer::relay",
+   "anchor_method": "function",
+   "fingerprint": "142698bb70fa8663",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "DPL.Data.Var.relayC"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataRelayer.cxx:591-644"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1970-1990",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "lines": [
+    1970,
+    1990
+   ],
+   "anchor": "DataProcessingDevice::handleData",
+   "anchor_method": "function",
+   "fingerprint": "083af392a18a9d9e",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataProcessingDevice.cxx:1970-1990"
+   ]
+  },
+  {
+   "id": "DataSpecUtils.cxx:551-566",
+   "path": "Framework/Core/src/DataSpecUtils.cxx",
+   "method": "lines",
+   "lines": [
+    551,
+    566
+   ],
+   "anchor": "DataSpecUtils::dataDescriptorMatcherFrom",
+   "anchor_method": "function",
+   "fingerprint": "8e8e481a04e2b710",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataSpecUtils.cxx:551-566"
+   ]
+  },
+  {
+   "id": "InputSpec.cxx:59-68",
+   "path": "Framework/Core/src/InputSpec.cxx",
+   "method": "lines",
+   "lines": [
+    59,
+    68
+   ],
+   "anchor": "InputSpec::InputSpec",
+   "anchor_method": "function",
+   "fingerprint": "02b6ff15002f7cf4",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: InputSpec.cxx:59-68"
+   ]
+  },
+  {
+   "id": "AnalysisSupportHelpers.cxx:198-198",
+   "path": "Framework/Core/src/AnalysisSupportHelpers.cxx",
+   "method": "lines",
+   "lines": [
+    198,
+    198
+   ],
+   "anchor": "AnalysisSupportHelpers::getOutputObjHistSink",
+   "anchor_method": "function",
+   "fingerprint": "a6414585a47ba5f5",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: AnalysisSupportHelpers.cxx:198"
+   ]
+  },
+  {
+   "id": "o2DummyPopulatorWorkflow.cxx:69-69",
+   "path": "Framework/TestWorkflows/src/o2DummyPopulatorWorkflow.cxx",
+   "method": "lines",
+   "lines": [
+    69,
+    69
+   ],
+   "anchor": "defineDataProcessing",
+   "anchor_method": "function",
+   "fingerprint": "4d4bae902956f613",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "DPL.Data.Var.populator"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: o2DummyPopulatorWorkflow.cxx:69"
+   ]
+  },
+  {
+   "id": "DataDescriptorQueryBuilder.cxx:146-146",
+   "path": "Framework/Core/src/DataDescriptorQueryBuilder.cxx",
+   "method": "lines",
+   "lines": [
+    146,
+    146
+   ],
+   "anchor": "DataDescriptorQueryBuilder::parse",
+   "anchor_method": "function",
+   "fingerprint": "46fe0f9eb42837d6",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: DataDescriptorQueryBuilder.cxx:146"
+   ]
+  },
+  {
+   "id": "WorkflowSerializationHelpers.cxx:840-851",
+   "path": "Framework/Core/src/WorkflowSerializationHelpers.cxx",
+   "method": "lines",
+   "lines": [
+    840,
+    851
+   ],
+   "anchor": "WorkflowImporter::Uint",
+   "anchor_method": "function",
+   "fingerprint": "4d99180f4b2466b4",
+   "users": [
+    {
+     "module": "DplLean.Variables",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Variables.lean: WorkflowSerializationHelpers.cxx:840-851"
+   ]
+  },
+  {
+   "id": "WorkflowHelpers.cxx:WorkflowHelpers::sortEdges#0",
+   "path": "Framework/Core/src/WorkflowHelpers.cxx",
+   "method": "function",
+   "anchor": "WorkflowHelpers::sortEdges",
+   "overload": 0,
+   "lines": [
+    937,
+    961
+   ],
+   "fingerprint": "853074ab551cba07",
+   "users": [
+    {
+     "module": "DplLean.RouteOrder",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "RouteOrder.lean: WorkflowHelpers.cxx:937-961"
+   ]
+  },
+  {
+   "id": "DeviceSpecHelpers.cxx:955-999",
+   "path": "Framework/Core/src/DeviceSpecHelpers.cxx",
+   "method": "lines",
+   "lines": [
+    955,
+    999
+   ],
+   "anchor": "DeviceSpecHelpers::processInEdgeActions",
+   "anchor_method": "function",
+   "fingerprint": "4b5e584f659a6722",
+   "users": [
+    {
+     "module": "DplLean.RouteOrder",
+     "decl": "DPL.Data.RO.Tie.routesFor"
+    }
+   ],
+   "cited_as": [
+    "RouteOrder.lean: DeviceSpecHelpers.cxx:955-999"
+   ]
+  },
+  {
+   "id": "DeviceSpecHelpers.cxx:1006-1030",
+   "path": "Framework/Core/src/DeviceSpecHelpers.cxx",
+   "method": "lines",
+   "lines": [
+    1006,
+    1030
+   ],
+   "anchor": "DeviceSpecHelpers::processInEdgeActions",
+   "anchor_method": "function",
+   "fingerprint": "98d9ed796324ac56",
+   "users": [
+    {
+     "module": "DplLean.RouteOrder",
+     "decl": "DPL.Data.RO.Tie.routesFor"
+    }
+   ],
+   "cited_as": [
+    "RouteOrder.lean: DeviceSpecHelpers.cxx:1006-1030"
+   ]
+  },
+  {
+   "id": "DeviceSpecHelpers.cxx:DeviceSpecHelpers::shadowedInputRoutes#0@pending",
+   "path": "Framework/Core/src/DeviceSpecHelpers.cxx",
+   "method": "function",
+   "anchor": "DeviceSpecHelpers::shadowedInputRoutes",
+   "overload": 0,
+   "lines": [
+    515,
+    531
+   ],
+   "fingerprint": "854c819a596a9a6e",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "ktf's pending commit 07a85e1d0b02 (on 6d11296827de), not on dev; not checked; lines 515-531 there",
+   "users": [
+    {
+     "module": "DplLean.RouteOrder",
+     "decl": "DPL.Data.RO.Tie.shadowedPairs"
+    }
+   ],
+   "cited_as": [
+    "RouteOrder.lean: 07a85e1d0b02 shadowedInputRoutes"
+   ]
+  },
+  {
+   "id": "DeviceSpecHelpers.cxx:acceptedData#0@pending",
+   "path": "Framework/Core/src/DeviceSpecHelpers.cxx",
+   "method": "function",
+   "anchor": "acceptedData",
+   "overload": 0,
+   "lines": [
+    495,
+    512
+   ],
+   "fingerprint": "423ade7d0a4db59f",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "ktf's pending commit 07a85e1d0b02 (on 6d11296827de), not on dev; not checked; lines 495-512 there",
+   "users": [
+    {
+     "module": "DplLean.RouteOrder",
+     "decl": "DPL.Data.RO.Tie.acceptedData"
+    }
+   ],
+   "cited_as": [
+    "RouteOrder.lean: 07a85e1d0b02 acceptedData"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:matchToContext#0@pending",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "function",
+   "anchor": "matchToContext",
+   "overload": 0,
+   "lines": [
+    282,
+    320
+   ],
+   "fingerprint": "8b334bd190afacd6",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "ktf's pending commit 5866582c71d2 (hashed routing), not on dev; not checked; lines 282-320 there",
+   "users": [
+    {
+     "module": "DplLean.RouteOrder",
+     "decl": "DPL.Data.RO.fast_pick"
+    }
+   ],
+   "cited_as": [
+    "RouteOrder.lean: 5866582c71d2 matchToContext"
+   ]
+  },
+  {
+   "id": "DataRelayerHelpers.cxx:DataRelayerHelpers::createInputRouteIndex#0@pending",
+   "path": "Framework/Core/src/DataRelayerHelpers.cxx",
+   "method": "function",
+   "anchor": "DataRelayerHelpers::createInputRouteIndex",
+   "overload": 0,
+   "lines": [
+    75,
+    94
+   ],
+   "fingerprint": "c81abf056a177034",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "ktf's pending commit 5866582c71d2 (hashed routing), not on dev; not checked; lines 75-94 there",
+   "users": [
+    {
+     "module": "DplLean.RouteOrder",
+     "decl": "DPL.Data.RO.fast_pick"
+    }
+   ],
+   "cited_as": [
+    "RouteOrder.lean: 5866582c71d2 createInputRouteIndex"
    ]
   }
  ]

@@ -109,6 +109,8 @@ Data model and routing:
 | `Lifetime` | expiration handlers; the oldest-possible contract of timers and enumerations |
 | `LifetimeFix` | the L2/L3 fixes: timers keep the contract without `didReceiveData`, one slot per timeslice |
 | `RoutingCost` | matcher calls per relay, and a faster lookup with the same answer |
+| `Variables` | `VariableContext` in full and matchers with `ContextRef` variables: a failed match leaves nothing behind; `relay_var` (the relayer's choice per slot with shared variables); findings V1-V6 |
+| `RouteOrder` | the unstable edge sort that orders a device's routes: which overlaps make routing depend on the tie order; the shadowed-input check and the hashed lookup under reordering; findings O1, O2 |
 
 ## `Current`: the model of O2 `dev`
 
@@ -195,6 +197,10 @@ Pull request states as of 2026-12-12 (`gh pr view`).
 | M5: a header with `headerSize = 0` and the next flag makes `get<T>` loop | `MultipartStack` | not fixed on `dev` |
 | R0/T1: overlapping inputs are accepted; the first route wins and the other input starves | `Routing`, `Topology` | not fixed on `dev` |
 | L2: before any data, a timer firing twice in one microsecond announces a lower oldest possible timeslice; L3: an enumeration with `repetitions > 1` puts one timeslice into two slots | `Lifetime` | not fixed on `dev`; a fix is modelled in `LifetimeFix` |
+| V1: inputs sharing a `ContextRef` variable never meet in a slot (o2DummyPopulatorWorkflow's `TS1`/`TS2`: every description and subspec opens its own slot) | `Variables` | not fixed on `dev`; one test workflow |
+| V2-V6: a match without a timeslice commits its bindings into an invalid slot for ever; a variable used at two types or at positions 12-15 constrains wrongly; 20 pending updates overflow `mUpdates[16]`; an exception leaves pending updates in the slot | `Variables` | not fixed on `dev`; latent (no builder makes such trees) |
+| O1: two overlapping inputs fed by two outputs of one producer have the same sort key: `std::sort` decides which one wins (with the pending shadowed-input check: whether the topology is rejected) | `RouteOrder` | not fixed on `dev` |
+| O2: an input fed only by a forward from its own consumer passes the pending shadowed-input check and starves | `RouteOrder` | not fixed on `dev` |
 | R1, R2, L1, L4, matcher M1-M5, T2: smaller data-model issues (see the module docs) | `Routing`, `Lifetime`, `Matching` | not fixed on `dev`; mostly latent |
 | The index builders' cursor search misses a key 6 or more rows ahead | `IndexFind` | not fixed at the pinned revision |
 | `consumeExisting` walks headers O(parts²) (pre-existing, not a regression) | `CostFindings` | open |
@@ -219,8 +225,12 @@ arena (`current_dangling_never_null`).
   no data arrives older than it) is a precondition of each step; the C++ only logs it.
 - The driver model takes any stale metric values the devices may have published, in any
   order; expiry is over-approximated ("only while the reader is blocked").
-- Routing assumes the matchers the framework builds (concrete, type, origin chains); route
-  order is taken as given.
+- Routing: `relay_std` (Routing) covers the matchers without variables, `relay_var`
+  (Variables) every chain with `ContextRef` variables 1-11 used at one type (all the
+  builders make, and the relayer's `fromConcreteMatcher`); other trees are covered by the
+  stateful `relayC`, not by a closed form.
+  Route order: any order the unstable edge sort may produce (`RouteOrder`); the
+  standard library's actual tie order is not modelled.
 - Open obligations are listed in the module docs, e.g. a simulation of the quota evaluator
   `Quota.Q` into the driver model `RS`.
 
@@ -250,8 +260,8 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (456 entries in 65 O2
-files, pinned at e0117406d359; 402 checked, 54 not: 33 of ktf's stack, 21 historical or
+`citations.json` lists every C++ citation of the doc comments (494 entries in 70 O2
+files, pinned at e0117406d359; 431 checked, 63 not: 37 of ktf's stack, 4 of pending commits, 22 historical or
 from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
