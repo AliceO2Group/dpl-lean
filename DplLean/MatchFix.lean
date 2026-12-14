@@ -18,7 +18,9 @@ Source: O2 remote/dev e0117406d359 plus the session `matchfix` commits. M4 is on
   probes subspec `0xffffffff` otherwise (`matchITFix`).
 * M3, 30fa8c86808a "DPL: honour negation in DataSpecUtils::includes": a left tree whose
   `extractMatcherInfo` has an error (an Or, or a Xor: the `!` of the query builder)
-  includes nothing (`includesFix`).
+  includes nothing (`includesFix`, over the `extractMatcherInfo` before #16343). The same
+  diff is O2 #16360 (head f8c9b1d10166, open, with M1 as 71b64fe6b25b), on the walker of
+  #16343: `IncludesPR` models and proves it there (`pr_sound`), with what it still misses.
 
 Results:
 

@@ -6306,10 +6306,15 @@
     {
      "module": "DplLean.DataModel",
      "decl": "DPL.Data.ddmConcrete"
+    },
+    {
+     "module": "DplLean.IncludesPR",
+     "decl": "DPL.Data.Inc.ddmDesc"
     }
    ],
    "cited_as": [
-    "DataModel.lean:348: DataSpecUtils::dataDescriptorMatcherFrom"
+    "DataModel.lean:348: DataSpecUtils::dataDescriptorMatcherFrom",
+    "IncludesPR.lean: DataSpecUtils.cxx:549-565 at 73f2b83c8f62"
    ]
   },
   {
@@ -6330,11 +6335,20 @@
     {
      "module": "DplLean.QueryParse",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.IncludesPR",
+     "decl": "DPL.Data.Inc.includesV"
+    },
+    {
+     "module": "DplLean.IncludesPR",
+     "decl": "DPL.Data.Inc.includesDev"
     }
    ],
    "cited_as": [
     "DataModel.lean:568: DataSpecUtils::includes",
-    "QueryParse.lean:324: DataSpecUtils::includes"
+    "QueryParse.lean:324: DataSpecUtils::includes",
+    "IncludesPR.lean: DataSpecUtils.cxx:774-799 at 73f2b83c8f62"
    ]
   },
   {
@@ -13380,6 +13394,142 @@
    ],
    "cited_as": [
     "EosReentrant.lean: DataProcessingDevice::doHousekeeping"
+   ]
+  },
+  {
+   "id": "DataSpecUtils.cxx:DataSpecUtils::includes@O2#16360",
+   "path": "Framework/Core/src/DataSpecUtils.cxx",
+   "method": "function",
+   "anchor": "DataSpecUtils::includes",
+   "overload": 0,
+   "lines": [
+    784,
+    810
+   ],
+   "fingerprint": "251437238019041f",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16360 head f8c9b1d10166 (open PR), not on dev; not checked; lines 784-809 there",
+   "users": [
+    {
+     "module": "DplLean.IncludesPR",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.IncludesPR",
+     "decl": "DPL.Data.Inc.includesV"
+    },
+    {
+     "module": "DplLean.IncludesPR",
+     "decl": "DPL.Data.Inc.includesPR"
+    }
+   ],
+   "cited_as": [
+    "IncludesPR.lean: DataSpecUtils.cxx:784-809 at f8c9b1d10166"
+   ]
+  },
+  {
+   "id": "unittest_DataSpecUtils.cxx:448-479@O2#16360",
+   "path": "Framework/Core/test/unittest_DataSpecUtils.cxx",
+   "method": "lines",
+   "lines": [
+    448,
+    479
+   ],
+   "fingerprint": "5acf499f48ceb53b",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16360 head f8c9b1d10166 (open PR): the test \"Includes\"; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.IncludesPR",
+     "decl": "DPL.Data.Inc.pr_tests"
+    }
+   ],
+   "cited_as": [
+    "IncludesPR.lean: unittest_DataSpecUtils.cxx:448-479 at f8c9b1d10166"
+   ]
+  },
+  {
+   "id": "Dispatcher.cxx:Dispatcher::getInputSpecs",
+   "path": "Utilities/DataSampling/src/Dispatcher.cxx",
+   "method": "function",
+   "anchor": "Dispatcher::getInputSpecs",
+   "overload": 0,
+   "lines": [
+    212,
+    243
+   ],
+   "fingerprint": "304d8ddeb8ae89b2",
+   "note": "added 2026-12-14 at 73f2b83c8f62: the caller of includes",
+   "users": [
+    {
+     "module": "DplLean.IncludesPR",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "IncludesPR.lean: Dispatcher.cxx:212-243"
+   ]
+  },
+  {
+   "id": "DataHeader.h:564-564",
+   "path": "DataFormats/Headers/include/Headers/DataHeader.h",
+   "method": "lines",
+   "lines": [
+    564,
+    564
+   ],
+   "fingerprint": "06ca683b98e5a3e1",
+   "note": "added 2026-12-14 at 73f2b83c8f62: gDataOriginInvalid",
+   "users": [
+    {
+     "module": "DplLean.IncludesPR",
+     "decl": "DPL.Data.Inc.dO"
+    }
+   ],
+   "cited_as": [
+    "IncludesPR.lean: DataHeader.h:564"
+   ]
+  },
+  {
+   "id": "DataHeader.h:600-600",
+   "path": "DataFormats/Headers/include/Headers/DataHeader.h",
+   "method": "lines",
+   "lines": [
+    600,
+    600
+   ],
+   "fingerprint": "c0344cd8f8da00cf",
+   "note": "added 2026-12-14 at 73f2b83c8f62: gDataDescriptionInvalid",
+   "users": [
+    {
+     "module": "DplLean.IncludesPR",
+     "decl": "DPL.Data.Inc.dD"
+    }
+   ],
+   "cited_as": [
+    "IncludesPR.lean: DataHeader.h:600"
+   ]
+  },
+  {
+   "id": "WorkflowSerializationHelpers.cxx:780-781",
+   "path": "Framework/Core/src/WorkflowSerializationHelpers.cxx",
+   "method": "lines",
+   "lines": [
+    780,
+    781
+   ],
+   "fingerprint": "53314c2c90479851",
+   "note": "added 2026-12-14 at 73f2b83c8f62: \"not\" read as Op::Not",
+   "users": [
+    {
+     "module": "DplLean.IncludesPR",
+     "decl": "DPL.Data.Inc.notL"
+    }
+   ],
+   "cited_as": [
+    "IncludesPR.lean: WorkflowSerializationHelpers.cxx:780"
    ]
   }
  ]

@@ -121,6 +121,7 @@ Data model and routing:
 | `Matching` | matching laws: a concrete matcher is field equality, a type matcher ignores the subspec; `extractMatcherInfo` as revised by O2 #16343 (order independent, error iff unsatisfiable) |
 | `QueryParse` | `DataDescriptorQueryBuilder::parse` and the `!` finding (Q1) |
 | `MatchFix` | the matcher fixes M1, M3, M4: no null dereference, type match and `includes` only lose wrong answers |
+| `IncludesPR` | O2 #16360 (M3 on the walker of #16343): `includes` on dev is unsound with a negated left query, the PR's is sound for left trees without Not and right trees without wildcards (`pr_sound`); still unsound with a left `Not` or a right `ContextRef` field (U1, U2), needlessly incomplete for wildcards and negated queries (I1, I2) |
 | `Routing` | from a header stack to a relayer slot; real headers only take model steps |
 | `Topology` | `WorkflowHelpers::constructGraph`: every input is fed |
 | `Lifetime` | expiration handlers; the oldest-possible contract of timers and enumerations |
@@ -229,7 +230,8 @@ Pull request states as of 2026-12-14 (`gh pr view`).
 | V2-V6: a match without a timeslice commits its bindings into an invalid slot for ever; a variable used at two types or at positions 12-15 constrains wrongly; 20 pending updates overflow `mUpdates[16]`; an exception leaves pending updates in the slot | `Variables` | not fixed on `dev`; latent (no builder makes such trees) |
 | O1: two overlapping inputs fed by two outputs of one producer have the same sort key: `std::sort` decides which one wins (with the pending shadowed-input check: whether the topology is rejected) | `RouteOrder` | fixed, #16351 (fb85e77a02c9, merged as 73f2b83c8f62) |
 | O2: an input fed only by a forward from its own consumer passes the pending shadowed-input check and starves | `RouteOrder` | not fixed on `dev` |
-| R1, R2, L1, L4, matcher M1-M5, T2: smaller data-model issues (see the module docs) | `Routing`, `Lifetime`, `Matching` | mostly latent; matcher M4 fixed, #16352 (merged as f28ca846483c), and `extractMatcherInfo` (c), #16343 (merged as 0c22ed2a901e); the rest not fixed on `dev`; fixes of M1, M3 modelled in `MatchFix` (M3 is #16360, open) |
+| R1, R2, L1, L4, matcher M1-M5, T2: smaller data-model issues (see the module docs) | `Routing`, `Lifetime`, `Matching` | mostly latent; matcher M4 fixed, #16352 (merged as f28ca846483c), and `extractMatcherInfo` (c), #16343 (merged as 0c22ed2a901e); the rest not fixed on `dev`; fixes of M1, M3 modelled in `MatchFix` (both are #16360, open: `IncludesPR`) |
+| #16360 (open): a left `Op::Not` is no error since #16343, so `includes(TST/A/Not(1), TST/A/1)` stays true (U1); a right `ContextRef` field compares as the default (NIL, INVALID_DESC, 0), so `includes(TST/A/0, TST/A/<ref>)` is true (U2, also on `dev`); `InputSpec{DataOrigin}` includes nothing with a description (I1, also on `dev`); a negated query includes nothing, itself included (I2, new) | `IncludesPR` | U1, U2 latent (no builder makes a Not; U2 with builders needs a NIL / INVALID_DESC literal); I2 duplicates a repeated negated `DataSampling` path |
 | The index builders' cursor search misses a key 6 or more rows ahead | `IndexFind` | not fixed at the pinned revision; fixed by ktf's local aeaf24271700 (`IndexBuild.materialize_spec`) |
 | `ChunkedArrayIterator::prevChunk` subtracts the length of the chunk it leaves: wrong rows with chunks of unequal length | `Chunked` | not fixed on `dev`; fixed by aeaf24271700 |
 | A1: `ArrayBuilder::reset` clears `mValues`/`mIndices` right after `preFind` fills them: from the second DF, `*Multi` index tables (`MatchedBCCollisionsSparseMulti`/`ExclusiveMulti`) are empty | `IndexBuild` | not fixed on `dev` |
@@ -295,9 +297,9 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (565 entries in 79 O2
-files, pinned at 73f2b83c8f62; 430 checked, 135 not: 32 of ktf's stack, 30 of pending commits and open
-pull requests (07a85e1d0b02, #16281, #15867, aeaf24271700), 73 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
+`citations.json` lists every C++ citation of the doc comments (571 entries in 81 O2
+files, pinned at 73f2b83c8f62; 434 checked, 137 not: 32 of ktf's stack, 32 of pending commits and open
+pull requests (07a85e1d0b02, #16281, #15867, #16360, aeaf24271700), 73 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
 whitespace and comment changes do not count). Line numbers that an older module cited at
