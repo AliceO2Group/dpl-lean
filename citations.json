@@ -3768,10 +3768,15 @@
     {
      "module": "DplLean.Findings",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "Findings.lean:24: DataProcessingDevice::Run"
+    "Findings.lean:24: DataProcessingDevice::Run",
+    "EventLoop.lean: DataProcessingDevice::Run()"
    ]
   },
   {
@@ -3836,10 +3841,15 @@
     {
      "module": "DplLean.Quota",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "Quota.lean:24: :1390"
+    "Quota.lean:24: :1390",
+    "EventLoop.lean: selectOffer, :1390"
    ]
   },
   {
@@ -4387,10 +4397,15 @@
     {
      "module": "DplLean.Quota",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "Quota.lean:22: :234-278"
+    "Quota.lean:22: :234-278",
+    "EventLoop.lean: run_completion (DataProcessingDevice.cxx:234-278)"
    ]
   },
   {
@@ -4476,11 +4491,16 @@
     {
      "module": "DplLean.Quota",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
     "Current.lean:23: DataProcessingDevice.cxx:276",
-    "Quota.lean:23: :276"
+    "Quota.lean:23: :276",
+    "EventLoop.lean: DataProcessingDevice.cxx:276"
    ]
   },
   {
@@ -8011,11 +8031,16 @@
     {
      "module": "DplLean.LifetimeFix",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
     "Lifetime.lean:11: LifetimeHelpers::timeDrivenCreation",
-    "LifetimeFix.lean:9: LifetimeHelpers::timeDrivenCreation"
+    "LifetimeFix.lean:9: LifetimeHelpers::timeDrivenCreation",
+    "EventLoop.lean: LifetimeHelpers::timeDrivenCreation"
    ]
   },
   {
@@ -13530,6 +13555,349 @@
    ],
    "cited_as": [
     "IncludesPR.lean: WorkflowSerializationHelpers.cxx:780"
+   ]
+  },
+  {
+   "id": "DeviceSpecHelpers.cxx:timer_callback",
+   "path": "Framework/Core/src/DeviceSpecHelpers.cxx",
+   "method": "function",
+   "anchor": "timer_callback",
+   "lines": [
+    67,
+    76
+   ],
+   "fingerprint": "8b8ed9286cac5bdc",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: detail::timer_callback (DeviceSpecHelpers.cxx:67-76)"
+   ]
+  },
+  {
+   "id": "DeviceSpecHelpers.cxx:timer_fired",
+   "path": "Framework/Core/src/DeviceSpecHelpers.cxx",
+   "method": "function",
+   "anchor": "timer_fired",
+   "lines": [
+    78,
+    84
+   ],
+   "fingerprint": "3b3d9649ac1f114b",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: detail::timer_fired (:78-84)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1284-1284",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1284,
+    1284
+   ],
+   "anchor_method": "function",
+   "fingerprint": "5aea35e528391ccd",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: firedTimers.clear(), :1284"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1314-1314",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1314,
+    1314
+   ],
+   "anchor_method": "function",
+   "fingerprint": "c041d6aa55afd074",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: uv_run, :1314"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1349-1349",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1349,
+    1349
+   ],
+   "anchor_method": "function",
+   "fingerprint": "077ee07e1d98557d",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: doPrepare, :1349"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1353-1361",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1353,
+    1361
+   ],
+   "anchor_method": "function",
+   "fingerprint": "56052c7179de5ce7",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: stream selection, :1353-1361"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1448-1454",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1448,
+    1454
+   ],
+   "anchor_method": "function",
+   "fingerprint": "5ae7065594bf15d0",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: uv_queue_work / inline, :1448-1454"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:DataProcessingDevice::doHousekeeping",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "DataProcessingDevice::doHousekeeping",
+   "lines": [
+    1715,
+    1835
+   ],
+   "fingerprint": "ed1a36b93dc66853",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: DataProcessingDevice::doHousekeeping (:1715-)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1733-1733",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::doHousekeeping",
+   "lines": [
+    1733,
+    1733
+   ],
+   "anchor_method": "function",
+   "fingerprint": "056b5569b4a1916a",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: processDanglingInputs, :1733"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1738-1738",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::doHousekeeping",
+   "lines": [
+    1738,
+    1738
+   ],
+   "anchor_method": "function",
+   "fingerprint": "76a397982607bcc9",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: tryDispatchComputation, :1738"
+   ]
+  },
+  {
+   "id": "LifetimeHelpers.cxx:135-135",
+   "path": "Framework/Core/src/LifetimeHelpers.cxx",
+   "method": "lines",
+   "anchor": "LifetimeHelpers::timeDrivenCreation",
+   "lines": [
+    135,
+    135
+   ],
+   "anchor_method": "function",
+   "fingerprint": "02ac5dab78afb22c",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: timer_fired() asked, LifetimeHelpers.cxx:135"
+   ]
+  },
+  {
+   "id": "LifetimeHelpers.cxx:151-155",
+   "path": "Framework/Core/src/LifetimeHelpers.cxx",
+   "method": "lines",
+   "anchor": "LifetimeHelpers::timeDrivenCreation",
+   "lines": [
+    151,
+    155
+   ],
+   "anchor_method": "function",
+   "fingerprint": "d3515f0c782951ff",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: INVALID without a fire, :151-155"
+   ]
+  },
+  {
+   "id": "DeviceSpecHelpers.cxx:timer_fired@b0c31e2d24a0",
+   "path": "Framework/Core/src/DeviceSpecHelpers.cxx",
+   "method": "function",
+   "anchor": "timer_fired",
+   "lines": [
+    80,
+    86
+   ],
+   "fingerprint": "99f518b9b02932d4",
+   "pinned": false,
+   "unchecked": "local",
+   "note": "O2 b0c31e2d24a0 (local, on 2c04b85249f8, on remote/dev 73f2b83c8f62; not a pull request), lines 80-86 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: b0c31e2d24a0 timer_fired (std::erase)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1213-1213@b0c31e2d24a0",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1213,
+    1213
+   ],
+   "anchor_method": "function",
+   "fingerprint": "5aea35e528391ccd",
+   "pinned": false,
+   "unchecked": "local",
+   "note": "O2 b0c31e2d24a0 (local, on 2c04b85249f8, on remote/dev 73f2b83c8f62; not a pull request), lines 1213-1213 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: b0c31e2d24a0 firedTimers.clear() at Run() start, :1213"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:DataRelayer::hasDirtySlots@0bee99571bbb",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "function",
+   "anchor": "DataRelayer::hasDirtySlots",
+   "lines": [
+    757,
+    766
+   ],
+   "fingerprint": "db063793787ed8b8",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack: dbc84df08a89, rebased as 0bee99571bbb (after PR 2), lines 757-766 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: 0bee99571bbb DataRelayer::hasDirtySlots (:757-766)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1449-1449@0bee99571bbb",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1449,
+    1449
+   ],
+   "anchor_method": "function",
+   "fingerprint": "2d18aa8b9f683e6b",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack: dbc84df08a89, rebased as 0bee99571bbb (after PR 2), lines 1449-1449 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: 0bee99571bbb the hasDirtySlots() condition, :1449"
    ]
   }
  ]

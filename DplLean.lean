@@ -56,3 +56,4 @@ import DplLean.IndexBuild
 import DplLean.Slicing
 import DplLean.SlicingPR
 import DplLean.SlicingCost
+import DplLean.EventLoop

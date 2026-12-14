@@ -50,6 +50,7 @@ Relaying and scheduling (multithreading, mux):
 | `Drain` | the end-of-stream drain terminates |
 | `Scenarios` | replays of the C++ unit tests (`#guard`) |
 | `Findings` | F1: traces of the reentrant / per-stream double pick |
+| `EventLoop` | liveness of `Run()`'s loop with a libuv pool, in libuv's phase order (clear, `uv__io_poll` completions, timers, inline dispatch): dev loses every timer fire and never sleeps (`dev_starves`, `never_idle`); dbc84df08a89's guard alone still loses them under steady data (`guard_loses`); the fix b0c31e2d24a0 sees every fire exactly once for any pool size, guard or not (`fix_live`, `fix_every_fire`, `fix_at_most_once`) and changes nothing at pool 0 (`pool0_same`) |
 
 ktf's multithreading stack (O2 b3a495d5ee98, 31 commits on remote/dev 73f2b83c8f62: ae4d36d2fb3d rebased). Its root
 #16342 (e0117406d359) and PR 1, #16359 (the `CompletedSlots` hand-off, 9ea9593f8437 and f70f73558d58, not modelled),
@@ -241,6 +242,7 @@ Pull request states as of 2026-12-14 (`gh pr view`).
 | P1 (#15867, open): a table sliced sorted by one device and unsorted by another gets one slice-info table; one device reads it with the wrong layout | `SlicingPR` | open PR |
 | Galloping would be `O(log d)` per jump but is wrong with `-1` rows between non-negative ones | `SlicingCost` | design note |
 | `consumeExisting` walks headers O(parts²) (pre-existing, not a regression) | `CostFindings` | open |
+| TP: with `DPL_THREADPOOL_SIZE>0`, `firedTimers` is cleared at the top of every iteration and pool completions run in `uv__io_poll`, before the timers of the same `uv_run`: no expiration handler ever sees a timer fire (timer-driven producers never run), and each empty dispatch wakes the loop again (it never sleeps) | `EventLoop` | not fixed on `dev`; ktf's dbc84df08a89 (MT stack, 0bee99571bbb) hides it only when nothing is dirty (`guard_loses`); fixed by O2 b0c31e2d24a0 (local, not a PR: `timer_fired` consumes the fire, cleared once at `Run()` start), which does not stop the spin without the guard |
 
 Checked and found safe on ktf's MT stack: through the outbound queue, with any number of
 streams and announcing threads, an oldest possible announcement never goes out before
@@ -297,9 +299,9 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (571 entries in 81 O2
-files, pinned at 73f2b83c8f62; 434 checked, 137 not: 32 of ktf's stack, 32 of pending commits and open
-pull requests (07a85e1d0b02, #16281, #15867, #16360, aeaf24271700), 73 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
+`citations.json` lists every C++ citation of the doc comments (587 entries in 81 O2
+files, pinned at 73f2b83c8f62; 446 checked, 141 not: 34 of ktf's stack, 34 of pending or local commits and open
+pull requests (07a85e1d0b02, #16281, #15867, #16360, aeaf24271700, b0c31e2d24a0), 73 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
 whitespace and comment changes do not count). Line numbers that an older module cited at
