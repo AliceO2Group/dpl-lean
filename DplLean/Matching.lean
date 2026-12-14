@@ -19,7 +19,7 @@ import DplLean.DataModel
   0xffffffff) is exact for trees without a subspec leaf, and wrong otherwise
   (`matchIT_wrong_eq`, `matchIT_wrong_neg`).
 * `extractFix_perm`, `extractFix_hasError`, `extractFix_uniqueOrigin`: `extractMatcherInfo`
-  as revised by O2 #16343 (finding (c)) does not depend on the order of the leaves, has an
+  as revised by O2 #16343 (finding (c); on dev since 0c22ed2a901e) does not depend on the order of the leaves, has an
   error iff the leaves cannot hold together, and a unique origin iff the literal origins
   pin exactly one; wildcards (`ContextRef`) never make an error.
 -/
@@ -400,7 +400,7 @@ theorem noncanonical_origin :
   simp [mkDesc]
 
 
-/-! ## (c) revised: `extractMatcherInfo` of O2 #16343
+/-! ## (c) revised: `extractMatcherInfo` of O2 #16343 (merged as 0c22ed2a901e, on dev)
 
 `extractFix` (DataModel) reads the leaves outside any Or / Xor / Not and a mark per Or /
 Xor (`evs`), in the order the walker meets them; one leaf updates the state by `stepFix`,

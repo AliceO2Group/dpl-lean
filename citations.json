@@ -2,8 +2,8 @@
  "description": "C++ code cited by the Lean model (DplLean/*.lean), with fingerprints at the pinned O2 revision. Checked by scripts/check_drift.py.",
  "o2": "https://github.com/AliceO2Group/AliceO2",
  "pinned": {
-  "rev": "e0117406d359",
-  "full": "e0117406d359eef1d02b1d61b39eb721a9831eb7"
+  "rev": "73f2b83c8f62",
+  "full": "73f2b83c8f62e8651b0f36e3fab29c4f089af1a0"
  },
  "fingerprint": "sha256 (16 hex digits) of the C++ tokens, comments and whitespace removed",
  "citations": [
@@ -1528,8 +1528,8 @@
    "method": "function",
    "anchor": "DataRelayer::rescan",
    "lines": [
-    205,
-    205
+    217,
+    217
    ],
    "fingerprint": "8a9460c7e594688d",
    "users": [
@@ -1553,8 +1553,8 @@
    "method": "type",
    "anchor": "DataRelayer::RecordAction",
    "lines": [
-    80,
-    84
+    92,
+    96
    ],
    "fingerprint": "7a7600063d2d1452",
    "users": [
@@ -1573,8 +1573,8 @@
    "method": "decl",
    "anchor": "RelayChoice::Type::Invalid",
    "lines": [
-    59,
-    64
+    71,
+    76
    ],
    "fingerprint": "67f970f38a58f939",
    "users": [
@@ -2976,9 +2976,9 @@
    "overload": 4,
    "lines": [
     245,
-    355
+    373
    ],
-   "fingerprint": "bc0d6d10aa9ca8f7",
+   "fingerprint": "ecc664386b5c03c9",
    "users": [
     {
      "module": "DplLean.DataModel",
@@ -3003,6 +3003,10 @@
     {
      "module": "DplLean.RoutingCost",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.MatchFix",
+     "decl": "DPL.Data.evalFix"
     }
    ],
    "cited_as": [
@@ -3011,8 +3015,10 @@
     "DataModel.lean:324: DataDescriptorMatcher::match",
     "DataModel.lean:369: DataDescriptorMatcher::match",
     "Matching.lean:4: DataDescriptorMatcher::match",
-    "RoutingCost.lean:7: DataDescriptorMatcher::match"
-   ]
+    "RoutingCost.lean:7: DataDescriptorMatcher::match",
+    "MatchFix.lean: DataDescriptorMatcher::match"
+   ],
+   "note": "#16352 (f28ca846483c) added the null checks of the right child (M4): MatchFix.evalFix models the code at 73f2b83c8f62, DataModel.eval the code before"
   },
   {
    "id": "DataDescriptorMatcher.cxx:DescriptionValueMatcher::match",
@@ -3186,19 +3192,24 @@
    "anchor": "DataDescriptorMatcher::match",
    "lines": [
     245,
-    355
+    373
    ],
    "anchor_method": "function",
-   "fingerprint": "e56051baecb1f161",
-   "note": "cited as DataDescriptorMatcher.cxx:245-355 at 10d9842c85ca; verbatim at the pin as :245-355",
+   "fingerprint": "29e84edf88cab6f9",
+   "note": "cited as DataDescriptorMatcher.cxx:245-355 at 10d9842c85ca; verbatim at the pin as :245-355; at 73f2b83c8f62 the whole function with the null checks of #16352 (f28ca846483c): DataModel.eval is the code before, MatchFix.evalFix the code now (evalFix_agree)",
    "users": [
     {
      "module": "DplLean.DataModel",
      "decl": "DPL.Data.eval"
+    },
+    {
+     "module": "DplLean.MatchFix",
+     "decl": "DPL.Data.evalFix"
     }
    ],
    "cited_as": [
-    "DataModel.lean:306: :245-355"
+    "DataModel.lean:306: :245-355",
+    "MatchFix.lean: DataDescriptorMatcher.cxx:245-373 at 73f2b83c8f62"
    ]
   },
   {
@@ -3256,7 +3267,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "c1fc3b80ef690a93",
-   "note": "cited as DataDescriptorMatcher.cxx:322-339 at 10d9842c85ca; verbatim at the pin as :322-339",
+   "note": "historical: the code at e0117406d359 (lines 322-339 there), which the module models; changed by #16352 (merged as f28ca846483c, \"throw on a missing header in the right child of a matcher\") at 73f2b83c8f62; not checked; earlier: cited as DataDescriptorMatcher.cxx:322-339 at 10d9842c85ca; verbatim at the pin as :322-339",
    "users": [
     {
      "module": "DplLean.DataModel",
@@ -3265,7 +3276,8 @@
    ],
    "cited_as": [
     "DataModel.lean:278: :322-339"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataDescriptorMatcher.cxx:322-338",
@@ -3278,7 +3290,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "684bd7e91aabd767",
-   "note": "cited as DataDescriptorMatcher.cxx:322-338 at 10d9842c85ca; verbatim at the pin as :322-338",
+   "note": "historical: the code at e0117406d359 (lines 322-338 there), which the module models; changed by #16352 (merged as f28ca846483c, \"throw on a missing header in the right child of a matcher\") at 73f2b83c8f62; not checked; earlier: cited as DataDescriptorMatcher.cxx:322-338 at 10d9842c85ca; verbatim at the pin as :322-338",
    "users": [
     {
      "module": "DplLean.Matching",
@@ -3287,7 +3299,8 @@
    ],
    "cited_as": [
     "Matching.lean:385: DataDescriptorMatcher.cxx:322-338"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataDescriptorMatcher.cxx:324-338",
@@ -3300,7 +3313,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "c59d776641372a6b",
-   "note": "cited as DataDescriptorMatcher.cxx:324-338 at 10d9842c85ca; verbatim at the pin as :324-338; check by hand: no identifier of the surrounding comment occurs in these lines",
+   "note": "historical: the code at e0117406d359 (lines 324-338 there), which the module models; changed by #16352 (merged as f28ca846483c, \"throw on a missing header in the right child of a matcher\") at 73f2b83c8f62; not checked; earlier: cited as DataDescriptorMatcher.cxx:324-338 at 10d9842c85ca; verbatim at the pin as :324-338; check by hand: no identifier of the surrounding comment occurs in these lines",
    "users": [
     {
      "module": "DplLean.DataModel",
@@ -3309,7 +3322,8 @@
    ],
    "cited_as": [
     "DataModel.lean:237: :324-338"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataDescriptorMatcher.cxx:342-353",
@@ -3317,8 +3331,8 @@
    "method": "lines",
    "anchor": "DataDescriptorMatcher::match",
    "lines": [
-    342,
-    353
+    360,
+    371
    ],
    "anchor_method": "function",
    "fingerprint": "b676714b2e4658c4",
@@ -3425,7 +3439,7 @@
    "id": "DataDescriptorMatcher.cxx",
    "path": "Framework/Core/src/DataDescriptorMatcher.cxx",
    "method": "file",
-   "fingerprint": "441f08e7cbd932f3",
+   "fingerprint": "fb0803f4fd9ca975",
    "users": [
     {
      "module": "DplLean.DataModel",
@@ -3767,9 +3781,9 @@
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
     1911,
-    2199
+    2220
    ],
-   "fingerprint": "6304c0c504e9606a",
+   "fingerprint": "d45222f35383bb82",
    "users": [
     {
      "module": "DplLean.MultipartDevice",
@@ -3783,7 +3797,8 @@
    "cited_as": [
     "MultipartDevice.lean:8: DataProcessingDevice::handleData",
     "MultipartFix.lean:11: DataProcessingDevice::handleData"
-   ]
+   ],
+   "note": "#16354 (22b846f5a206): getInputTypes is MultipartFix.getInputTypesFix; MultipartDevice models the code before (e0117406d359)"
   },
   {
    "id": "DataProcessingDevice.cxx:1332-1332",
@@ -3901,7 +3916,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "8c06a91034bfa26b",
-   "note": "cited as DataProcessingDevice.cxx:1936-1944 at 4d9629c314bc; verbatim at the pin as :1936-1944",
+   "note": "historical: the code at e0117406d359 (lines 1936-1944 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as DataProcessingDevice.cxx:1936-1944 at 4d9629c314bc; verbatim at the pin as :1936-1944",
    "users": [
     {
      "module": "DplLean.MultipartDevice",
@@ -3915,7 +3930,8 @@
    "cited_as": [
     "MultipartDevice.lean:47: :1936-1944",
     "MultipartDevice.lean:9: :1936-1944"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingDevice.cxx:1946-2018",
@@ -3928,7 +3944,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "0f53d3acd432b74e",
-   "note": "cited as DataProcessingDevice.cxx:1946-2018 at 4d9629c314bc; verbatim at the pin as :1946-2018",
+   "note": "historical: the code at e0117406d359 (lines 1946-2018 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as DataProcessingDevice.cxx:1946-2018 at 4d9629c314bc; verbatim at the pin as :1946-2018",
    "users": [
     {
      "module": "DplLean.MultipartDevice",
@@ -3937,7 +3953,8 @@
    ],
    "cited_as": [
     "MultipartDevice.lean:9: DataProcessingDevice.cxx:1946-2018"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingDevice.cxx:1948-1948",
@@ -3945,8 +3962,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
-    1948,
-    1948
+    1954,
+    1954
    ],
    "anchor_method": "function",
    "fingerprint": "905951ffcb3bcbdb",
@@ -3977,7 +3994,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "92de877a1ea441a7",
-   "note": "cited as DataProcessingDevice.cxx:1975-1975 at 4d9629c314bc; verbatim at the pin as :1975-1975",
+   "note": "historical: the code at e0117406d359 (lines 1975-1975 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as DataProcessingDevice.cxx:1975-1975 at 4d9629c314bc; verbatim at the pin as :1975-1975",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -3986,7 +4003,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:140: DataProcessingDevice.cxx:1975"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingDevice.cxx:1992-1992",
@@ -3994,8 +4012,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
-    1992,
-    1992
+    1998,
+    1998
    ],
    "anchor_method": "function",
    "fingerprint": "e0acfd09c09c99ce",
@@ -4021,7 +4039,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "cc21fd5c800ad677",
-   "note": "cited as DataProcessingDevice.cxx:1992-1996 at 4d9629c314bc; verbatim at the pin as :1992-1996",
+   "note": "historical: the code at e0117406d359 (lines 1992-1996 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as DataProcessingDevice.cxx:1992-1996 at 4d9629c314bc; verbatim at the pin as :1992-1996",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -4030,7 +4048,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:106: :1992-1996"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingDevice.cxx:2002-2002",
@@ -4043,7 +4062,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "c83b93a6ef9ccd40",
-   "note": "cited as DataProcessingDevice.cxx:2002-2002 at 4d9629c314bc; verbatim at the pin as :2002-2002",
+   "note": "historical: the code at e0117406d359 (lines 2002-2002 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as DataProcessingDevice.cxx:2002-2002 at 4d9629c314bc; verbatim at the pin as :2002-2002",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -4052,7 +4071,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:20: DataProcessingDevice.cxx:2002"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingDevice.cxx:2003-2003",
@@ -4065,7 +4085,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "ead5162a434d5bd7",
-   "note": "cited as DataProcessingDevice.cxx:2003-2003 at 4d9629c314bc; verbatim at the pin as :2003-2003; check by hand: no identifier of the surrounding comment occurs in these lines",
+   "note": "historical: the code at e0117406d359 (lines 2003-2003 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as DataProcessingDevice.cxx:2003-2003 at 4d9629c314bc; verbatim at the pin as :2003-2003; check by hand: no identifier of the surrounding comment occurs in these lines",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -4074,7 +4094,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:106: :2003"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingDevice.cxx:2014-2014",
@@ -4087,7 +4108,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "71d67405fe4b118b",
-   "note": "cited as DataProcessingDevice.cxx:2014-2014 at 4d9629c314bc; verbatim at the pin as :2014-2014",
+   "note": "historical: the code at e0117406d359 (lines 2014-2014 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as DataProcessingDevice.cxx:2014-2014 at 4d9629c314bc; verbatim at the pin as :2014-2014",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -4096,7 +4117,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:103: DataProcessingDevice.cxx:2014"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingDevice.cxx:2047-2070",
@@ -4104,8 +4126,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
-    2047,
-    2070
+    2067,
+    2090
    ],
    "anchor_method": "function",
    "fingerprint": "45c17b47a0f275d5",
@@ -4126,8 +4148,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
-    2065,
-    2065
+    2085,
+    2085
    ],
    "anchor_method": "function",
    "fingerprint": "210c45851c351c5a",
@@ -4148,8 +4170,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
-    2067,
-    2067
+    2087,
+    2087
    ],
    "anchor_method": "function",
    "fingerprint": "f6bfd8c20efbd859",
@@ -4170,8 +4192,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
-    2088,
-    2089
+    2108,
+    2109
    ],
    "anchor_method": "function",
    "fingerprint": "4e6465a9b09d32f5",
@@ -4192,8 +4214,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2267,
-    2275
+    2311,
+    2319
    ],
    "anchor_method": "function",
    "fingerprint": "83813811a86550cb",
@@ -4214,8 +4236,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2267,
-    2267
+    2311,
+    2311
    ],
    "anchor_method": "function",
    "fingerprint": "b573b905cd4f6f69",
@@ -4236,8 +4258,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2267,
-    2282
+    2311,
+    2326
    ],
    "anchor_method": "function",
    "fingerprint": "a3c6995f348159c5",
@@ -4258,8 +4280,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2285,
-    2285
+    2329,
+    2329
    ],
    "anchor_method": "function",
    "fingerprint": "f0a41d2122464801",
@@ -4285,8 +4307,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2291,
-    2291
+    2335,
+    2335
    ],
    "anchor_method": "function",
    "fingerprint": "8290198ad94d069d",
@@ -4307,8 +4329,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2367,
-    2397
+    2411,
+    2441
    ],
    "anchor_method": "function",
    "fingerprint": "c6c7721de6038187",
@@ -4334,8 +4356,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2395,
-    2395
+    2439,
+    2439
    ],
    "anchor_method": "function",
    "fingerprint": "2b612b1514c18e29",
@@ -4465,7 +4487,7 @@
    "id": "DataProcessingDevice.cxx",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "file",
-   "fingerprint": "b1927e8f0886ffe3",
+   "fingerprint": "5c380b828ff59707",
    "users": [
     {
      "module": "DplLean.Drain",
@@ -4509,7 +4531,9 @@
    ],
    "cited_as": [
     "MultipartDevice.lean:14: DataProcessingHelpers::routeForwardedMessages"
-   ]
+   ],
+   "pinned": false,
+   "note": "historical: the code at e0117406d359 (lines 269-377 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked"
   },
   {
    "id": "DataProcessingHelpers.cxx:269-387",
@@ -4520,7 +4544,7 @@
     387
    ],
    "fingerprint": "18a924f7b708c9d3",
-   "note": "cited as DataProcessingHelpers.cxx:269-387 at 4d9629c314bc; verbatim at the pin as :269-387",
+   "note": "historical: the code at e0117406d359 (lines 269-387 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as DataProcessingHelpers.cxx:269-387 at 4d9629c314bc; verbatim at the pin as :269-387",
    "users": [
     {
      "module": "DplLean.MultipartDevice",
@@ -4529,7 +4553,8 @@
    ],
    "cited_as": [
     "MultipartDevice.lean:15: DataProcessingHelpers.cxx:269-387"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingHelpers.cxx:414-414",
@@ -4542,7 +4567,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "29261370e64d04f5",
-   "note": "cited as DataProcessingHelpers.cxx:414-414 at 4d9629c314bc; verbatim at the pin as :414-414",
+   "note": "historical: the code at e0117406d359 (lines 414-414 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as DataProcessingHelpers.cxx:414-414 at 4d9629c314bc; verbatim at the pin as :414-414",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -4551,7 +4576,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:73: :414"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingHelpers.cxx:418-418",
@@ -4564,7 +4590,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "71bf176d83ad9889",
-   "note": "cited as DataProcessingHelpers.cxx:418-418 at 4d9629c314bc; verbatim at the pin as :418-418; check by hand: no identifier of the surrounding comment occurs in these lines",
+   "note": "historical: the code at e0117406d359 (lines 418-418 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as DataProcessingHelpers.cxx:418-418 at 4d9629c314bc; verbatim at the pin as :418-418; check by hand: no identifier of the surrounding comment occurs in these lines",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -4573,7 +4599,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:28: :418"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingHelpers.cxx:309-309",
@@ -4586,7 +4613,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "451e9d1d6369243a",
-   "note": "cited as DataProcessingHelpers.cxx:309-309 at 4d9629c314bc; verbatim at the pin as :309-309",
+   "note": "historical: the code at e0117406d359 (lines 309-309 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as DataProcessingHelpers.cxx:309-309 at 4d9629c314bc; verbatim at the pin as :309-309",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -4595,7 +4622,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:145: DataProcessingHelpers.cxx:309"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingHelpers.cxx:315-315",
@@ -4608,7 +4636,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "29261370e64d04f5",
-   "note": "cited as DataProcessingHelpers.cxx:315-315 at 4d9629c314bc; verbatim at the pin as :315-315; check by hand: no identifier of the surrounding comment occurs in these lines",
+   "note": "historical: the code at e0117406d359 (lines 315-315 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as DataProcessingHelpers.cxx:315-315 at 4d9629c314bc; verbatim at the pin as :315-315; check by hand: no identifier of the surrounding comment occurs in these lines",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -4617,7 +4645,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:72: DataProcessingHelpers.cxx:315"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingHelpers.cxx:319-319",
@@ -4630,7 +4659,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "71bf176d83ad9889",
-   "note": "cited as DataProcessingHelpers.cxx:319-319 at 4d9629c314bc; verbatim at the pin as :319-319",
+   "note": "historical: the code at e0117406d359 (lines 319-319 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as DataProcessingHelpers.cxx:319-319 at 4d9629c314bc; verbatim at the pin as :319-319",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -4639,7 +4668,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:27: DataProcessingHelpers.cxx:319"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingHelpers.cxx:364-364",
@@ -4652,7 +4682,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "5c7437c7885d3208",
-   "note": "cited as DataProcessingHelpers.cxx:364-364 at 4d9629c314bc; verbatim at the pin as :364-364",
+   "note": "historical: the code at e0117406d359 (lines 364-364 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as DataProcessingHelpers.cxx:364-364 at 4d9629c314bc; verbatim at the pin as :364-364",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -4661,7 +4691,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:145: :364"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingHelpers.cxx:372-372",
@@ -4674,7 +4705,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "91b73af07ac145f9",
-   "note": "cited as DataProcessingHelpers.cxx:372-372 at 4d9629c314bc; verbatim at the pin as :372-372",
+   "note": "historical: the code at e0117406d359 (lines 372-372 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as DataProcessingHelpers.cxx:372-372 at 4d9629c314bc; verbatim at the pin as :372-372",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -4683,7 +4714,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:145: :372"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessor.cxx:DataProcessor::doSend#0",
@@ -4800,8 +4832,8 @@
    "method": "function",
    "anchor": "DataRelayer::clear",
    "lines": [
-    944,
-    954
+    974,
+    984
    ],
    "fingerprint": "e9318884191fa07a",
    "users": [
@@ -4850,8 +4882,8 @@
    "method": "function",
    "anchor": "DataRelayer::consumeAllInputsForTimeslice",
    "lines": [
-    899,
-    915
+    929,
+    945
    ],
    "fingerprint": "a8b5b369efbf02f8",
    "users": [
@@ -4885,8 +4917,8 @@
    "method": "function",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    917,
-    942
+    947,
+    972
    ],
    "fingerprint": "ef3ed767d32a6e07",
    "users": [
@@ -4928,8 +4960,8 @@
    "method": "function",
    "anchor": "DataRelayer::getReadyToProcess",
    "lines": [
-    727,
-    864
+    757,
+    894
    ],
    "fingerprint": "3289d67810354fc5",
    "users": [
@@ -4968,8 +5000,8 @@
    "method": "function",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    130,
-    267
+    131,
+    268
    ],
    "fingerprint": "5ebdf8fd98c486e6",
    "users": [
@@ -4995,8 +5027,8 @@
    "method": "function",
    "anchor": "DataRelayer::pruneCache",
    "lines": [
-    406,
-    447
+    435,
+    476
    ],
    "fingerprint": "a40bd659bf37a8fe",
    "users": [
@@ -5015,8 +5047,8 @@
    "method": "function",
    "anchor": "DataRelayer::prunePending",
    "lines": [
-    397,
-    404
+    426,
+    433
    ],
    "fingerprint": "8b963330b011146a",
    "users": [
@@ -5040,10 +5072,10 @@
    "method": "function",
    "anchor": "DataRelayer::relay",
    "lines": [
-    455,
-    725
+    484,
+    755
    ],
-   "fingerprint": "9981f6e4de3299bf",
+   "fingerprint": "3a57287086a3d535",
    "users": [
     {
      "module": "DplLean.Arena",
@@ -5118,7 +5150,8 @@
     "Routing.lean:271: DataRelayer::relay",
     "Routing.lean:458: DataRelayer::relay",
     "Routing.lean:73: DataRelayer::relay"
-   ]
+   ],
+   "note": "#16353 (48d52e16c427): only the getInputTimeslice lambda changed (it passes mInputRouteIndex)"
   },
   {
    "id": "DataRelayer.cxx:DataRelayer::setOldestPossibleInput",
@@ -5126,8 +5159,8 @@
    "method": "function",
    "anchor": "DataRelayer::setOldestPossibleInput",
    "lines": [
-    318,
-    390
+    347,
+    419
    ],
    "fingerprint": "3ef73499f227c02b",
    "users": [
@@ -5220,8 +5253,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    932,
-    932
+    962,
+    962
    ],
    "anchor_method": "function",
    "fingerprint": "75e99e5d303c79ef",
@@ -5242,8 +5275,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    932,
-    933
+    962,
+    963
    ],
    "anchor_method": "function",
    "fingerprint": "65bb5e6384742ae8",
@@ -5264,8 +5297,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    933,
-    933
+    963,
+    963
    ],
    "anchor_method": "function",
    "fingerprint": "1586c1b22fc86f56",
@@ -5315,8 +5348,8 @@
    "method": "lines",
    "anchor": "DataRelayer::getReadyToProcess",
    "lines": [
-    85,
-    85
+    760,
+    760
    ],
    "anchor_method": "function",
    "fingerprint": "447573aa1b3bee0c",
@@ -5360,8 +5393,8 @@
    "method": "lines",
    "anchor": "DataRelayer::getReadyToProcess",
    "lines": [
-    209,
-    209
+    816,
+    816
    ],
    "anchor_method": "function",
    "fingerprint": "8d4847589cccb8b5",
@@ -5382,8 +5415,8 @@
    "method": "lines",
    "anchor": "DataRelayer::getReadyToProcess",
    "lines": [
-    213,
-    225
+    820,
+    832
    ],
    "anchor_method": "function",
    "fingerprint": "6229a2910ff21737",
@@ -5409,8 +5442,8 @@
    "method": "lines",
    "anchor": "DataRelayer::getReadyToProcess",
    "lines": [
-    217,
-    218
+    824,
+    825
    ],
    "anchor_method": "function",
    "fingerprint": "c7b670e998129b6b",
@@ -5431,8 +5464,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    209,
-    209
+    210,
+    210
    ],
    "anchor_method": "function",
    "fingerprint": "8d4847589cccb8b5",
@@ -5453,8 +5486,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    213,
-    225
+    214,
+    226
    ],
    "anchor_method": "function",
    "fingerprint": "6229a2910ff21737",
@@ -5480,8 +5513,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    217,
-    218
+    218,
+    219
    ],
    "anchor_method": "function",
    "fingerprint": "c7b670e998129b6b",
@@ -5502,8 +5535,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    229,
-    229
+    230,
+    230
    ],
    "anchor_method": "function",
    "fingerprint": "3bc0a6bd38312320",
@@ -5524,12 +5557,12 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    455,
-    725
+    484,
+    755
    ],
    "anchor_method": "function",
-   "fingerprint": "9981f6e4de3299bf",
-   "note": "cited as DataRelayer.cxx:470-718 at 10d9842c85ca; verbatim at the pin as :470-718; lines set by hand to the whole function at 0d267ec5d787 (2026-12-12)",
+   "fingerprint": "3a57287086a3d535",
+   "note": "cited as DataRelayer.cxx:470-718 at 10d9842c85ca; verbatim at the pin as :470-718; lines set by hand to the whole function at 0d267ec5d787 (2026-12-12); the whole relay at 73f2b83c8f62",
    "users": [
     {
      "module": "DplLean.Routing",
@@ -5546,8 +5579,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    85,
-    85
+    493,
+    493
    ],
    "anchor_method": "function",
    "fingerprint": "447573aa1b3bee0c",
@@ -5578,12 +5611,12 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    475,
-    501
+    504,
+    531
    ],
    "anchor_method": "function",
-   "fingerprint": "48bb2c638366f4a3",
-   "note": "cited as DataRelayer.cxx:489-517 at 10d9842c85ca; verbatim at the pin as :489-517",
+   "fingerprint": "4ca727abcb45cb88",
+   "note": "cited as DataRelayer.cxx:489-517 at 10d9842c85ca; verbatim at the pin as :489-517; #16353 (48d52e16c427) passes mInputRouteIndex to matchToContext",
    "users": [
     {
      "module": "DplLean.Routing",
@@ -5600,8 +5633,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    492,
-    494
+    522,
+    524
    ],
    "anchor_method": "function",
    "fingerprint": "61dd79f81d67b1cc",
@@ -5622,8 +5655,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    526,
-    553
+    556,
+    583
    ],
    "anchor_method": "function",
    "fingerprint": "3e5a20a2528b2a56",
@@ -5644,8 +5677,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    526,
-    529
+    556,
+    559
    ],
    "anchor_method": "function",
    "fingerprint": "09a01c88bf348f42",
@@ -5666,8 +5699,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    534,
-    534
+    564,
+    564
    ],
    "anchor_method": "function",
    "fingerprint": "75580366a026d556",
@@ -5697,8 +5730,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    545,
-    549
+    575,
+    579
    ],
    "anchor_method": "function",
    "fingerprint": "c963e1f5388f1fca",
@@ -5748,8 +5781,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    591,
-    603
+    621,
+    633
    ],
    "anchor_method": "function",
    "fingerprint": "5939e2b1382563fd",
@@ -5770,8 +5803,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    607,
-    620
+    637,
+    650
    ],
    "anchor_method": "function",
    "fingerprint": "01862d591d026d4e",
@@ -5792,8 +5825,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    658,
-    665
+    688,
+    695
    ],
    "anchor_method": "function",
    "fingerprint": "fe5d4179a8f6457a",
@@ -5814,8 +5847,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    668,
-    675
+    698,
+    705
    ],
    "anchor_method": "function",
    "fingerprint": "825cc7267c9e0fcf",
@@ -5836,8 +5869,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    429,
-    429
+    542,
+    542
    ],
    "anchor_method": "function",
    "fingerprint": "a80822f2a4da9fce",
@@ -5858,8 +5891,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    631,
-    631
+    661,
+    661
    ],
    "anchor_method": "function",
    "fingerprint": "27b49f87bce18999",
@@ -5884,12 +5917,12 @@
    "method": "lines",
    "anchor": "matchToContext",
    "lines": [
-    272,
-    286
+    273,
+    316
    ],
    "anchor_method": "function",
-   "fingerprint": "acc68025fe5f96b7",
-   "note": "cited as DataRelayer.cxx:276-290 at 10d9842c85ca; verbatim at the pin as :276-290",
+   "fingerprint": "8b334bd190afacd6",
+   "note": "cited as DataRelayer.cxx:276-290 at 10d9842c85ca; verbatim at the pin as :276-290; #16353 (48d52e16c427) replaced the scan by the hashed lookup of RoutingCost.fast_eq / RouteOrder.fast_pick, which return what the scan returned",
    "users": [
     {
      "module": "DplLean.Routing",
@@ -5911,7 +5944,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "0ec582e1ae6b20e5",
-   "note": "cited as DataRelayer.cxx:282-288 at 10d9842c85ca; verbatim at the pin as :282-288",
+   "note": "historical: the code at e0117406d359 (lines 278-284 there), which the module models; changed by #16353 (merged as 48d52e16c427, \"route incoming messages with a lookup instead of a scan\") at 73f2b83c8f62; not checked; earlier: cited as DataRelayer.cxx:282-288 at 10d9842c85ca; verbatim at the pin as :282-288",
    "users": [
     {
      "module": "DplLean.RoutingCost",
@@ -5920,7 +5953,8 @@
    ],
    "cited_as": [
     "RoutingCost.lean:8: DataRelayer.cxx:282-288"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataRelayer.cxx:288-288",
@@ -5928,8 +5962,8 @@
    "method": "lines",
    "anchor": "matchToContext",
    "lines": [
-    284,
-    284
+    289,
+    289
    ],
    "anchor_method": "function",
    "fingerprint": "32d2621978841b98",
@@ -6000,8 +6034,8 @@
    ],
    "fingerprint": "7ba4c3a624153d89",
    "lines": [
-    884,
-    897
+    914,
+    927
    ]
   },
   {
@@ -6010,8 +6044,8 @@
    "method": "decl",
    "anchor": "DataRelayer::mArenas",
    "lines": [
-    222,
-    222
+    234,
+    234
    ],
    "fingerprint": "d7c3063a547bb669",
    "users": [
@@ -6047,8 +6081,8 @@
    "method": "function",
    "anchor": "DataRelayerHelpers::createDistinctRouteIndex",
    "lines": [
-    41,
-    52
+    43,
+    54
    ],
    "fingerprint": "53555422be3aef92",
    "users": [
@@ -6067,8 +6101,8 @@
    "method": "lines",
    "anchor": "DataRelayerHelpers::createDistinctRouteIndex",
    "lines": [
-    41,
-    52
+    43,
+    54
    ],
    "anchor_method": "function",
    "fingerprint": "53555422be3aef92",
@@ -6089,8 +6123,8 @@
    "method": "lines",
    "anchor": "DataRelayerHelpers::createInputMatchers",
    "lines": [
-    57,
-    71
+    59,
+    73
    ],
    "anchor_method": "function",
    "fingerprint": "b1f2acf9ffe71211",
@@ -6116,8 +6150,8 @@
    "method": "lines",
    "anchor": "fromConcreteMatcher",
    "lines": [
-    24,
-    38
+    26,
+    40
    ],
    "anchor_method": "function",
    "fingerprint": "5a58224bdd316dd2",
@@ -6139,8 +6173,8 @@
    "anchor": "DataSpecUtils::asConcreteDataTypeMatcher",
    "overload": 0,
    "lines": [
-    429,
-    435
+    427,
+    433
    ],
    "fingerprint": "e2d55e9c49da882e",
    "users": [
@@ -6160,8 +6194,8 @@
    "anchor": "DataSpecUtils::asConcreteDataTypeMatcher",
    "overload": 1,
    "lines": [
-    437,
-    451
+    435,
+    449
    ],
    "fingerprint": "f3b473a58cabdf5e",
    "users": [
@@ -6180,8 +6214,8 @@
    "method": "function",
    "anchor": "DataSpecUtils::asConcreteOrigin",
    "lines": [
-    453,
-    467
+    451,
+    465
    ],
    "fingerprint": "eacb54b226949eee",
    "users": [
@@ -6201,8 +6235,8 @@
    "anchor": "DataSpecUtils::dataDescriptorMatcherFrom",
    "overload": 0,
    "lines": [
-    504,
-    518
+    502,
+    516
    ],
    "fingerprint": "50149060bf2d0ce0",
    "users": [
@@ -6222,8 +6256,8 @@
    "anchor": "DataSpecUtils::dataDescriptorMatcherFrom",
    "overload": 1,
    "lines": [
-    520,
-    531
+    518,
+    529
    ],
    "fingerprint": "d049e438edb88228",
    "users": [
@@ -6243,8 +6277,8 @@
    "anchor": "DataSpecUtils::dataDescriptorMatcherFrom",
    "overload": 2,
    "lines": [
-    533,
-    549
+    531,
+    547
    ],
    "fingerprint": "5cdf3d8763836274",
    "users": [
@@ -6264,8 +6298,8 @@
    "anchor": "DataSpecUtils::dataDescriptorMatcherFrom",
    "overload": 3,
    "lines": [
-    551,
-    567
+    549,
+    565
    ],
    "fingerprint": "3db7e95dbc16c91b",
    "users": [
@@ -6284,8 +6318,8 @@
    "method": "function",
    "anchor": "DataSpecUtils::includes",
    "lines": [
-    776,
-    801
+    774,
+    799
    ],
    "fingerprint": "8cf4b26169d1e370",
    "users": [
@@ -6766,7 +6800,7 @@
     392
    ],
    "fingerprint": "7f5efc1d8eff585d",
-   "note": "cited as DataSpecUtils.cxx:305-392 at 10d9842c85ca; verbatim at the pin as :305-392",
+   "note": "historical: the code at e0117406d359 (lines 305-392 there), which the module models; changed by #16343 (merged as 0c22ed2a901e, \"AND the origins of a matcher, wildcards included\") at 73f2b83c8f62; not checked; earlier: cited as DataSpecUtils.cxx:305-392 at 10d9842c85ca; verbatim at the pin as :305-392",
    "users": [
     {
      "module": "DplLean.DataModel",
@@ -6775,7 +6809,8 @@
    ],
    "cited_as": [
     "DataModel.lean:414: DataSpecUtils.cxx:305-392"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataSpecUtils.cxx:437-451",
@@ -6783,8 +6818,8 @@
    "method": "lines",
    "anchor": "DataSpecUtils::asConcreteDataTypeMatcher",
    "lines": [
-    437,
-    451
+    435,
+    449
    ],
    "anchor_method": "function",
    "fingerprint": "f3b473a58cabdf5e",
@@ -6805,8 +6840,8 @@
    "method": "lines",
    "anchor": "DataSpecUtils::asConcreteOrigin",
    "lines": [
-    453,
-    467
+    451,
+    465
    ],
    "anchor_method": "function",
    "fingerprint": "eacb54b226949eee",
@@ -6827,8 +6862,8 @@
    "method": "lines",
    "anchor": "DataSpecUtils::dataDescriptorMatcherFrom",
    "lines": [
-    504,
-    518
+    502,
+    516
    ],
    "anchor_method": "function",
    "fingerprint": "50149060bf2d0ce0",
@@ -6849,8 +6884,8 @@
    "method": "lines",
    "anchor": "DataSpecUtils::dataDescriptorMatcherFrom",
    "lines": [
-    520,
-    531
+    518,
+    529
    ],
    "anchor_method": "function",
    "fingerprint": "d049e438edb88228",
@@ -6871,8 +6906,8 @@
    "method": "lines",
    "anchor": "DataSpecUtils::dataDescriptorMatcherFrom",
    "lines": [
-    533,
-    549
+    531,
+    547
    ],
    "anchor_method": "function",
    "fingerprint": "5cdf3d8763836274",
@@ -6898,8 +6933,8 @@
    "method": "lines",
    "anchor": "DataSpecUtils::includes",
    "lines": [
-    776,
-    801
+    774,
+    799
    ],
    "anchor_method": "function",
    "fingerprint": "8cf4b26169d1e370",
@@ -6920,8 +6955,8 @@
    "method": "lines",
    "anchor": "DataSpecUtils::includes",
    "lines": [
-    790,
-    794
+    788,
+    792
    ],
    "anchor_method": "function",
    "fingerprint": "66c47fd3b9a50bb9",
@@ -7101,7 +7136,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "55f42405380ae3fe",
-   "note": "cited as DataSpecUtils.cxx:323-338 at 10d9842c85ca; verbatim at the pin as :323-338",
+   "note": "historical: the code at e0117406d359 (lines 323-338 there), which the module models; changed by #16343 (merged as 0c22ed2a901e, \"AND the origins of a matcher, wildcards included\") at 73f2b83c8f62; not checked; earlier: cited as DataSpecUtils.cxx:323-338 at 10d9842c85ca; verbatim at the pin as :323-338",
    "users": [
     {
      "module": "DplLean.DataModel",
@@ -7110,7 +7145,8 @@
    ],
    "cited_as": [
     "DataModel.lean:451: :323-338"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataSpecUtils.cxx:340-389",
@@ -7123,7 +7159,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "ea66a67fc2ffc5b7",
-   "note": "cited as DataSpecUtils.cxx:340-389 at 10d9842c85ca; verbatim at the pin as :340-389",
+   "note": "historical: the code at e0117406d359 (lines 340-389 there), which the module models; changed by #16343 (merged as 0c22ed2a901e, \"AND the origins of a matcher, wildcards included\") at 73f2b83c8f62; not checked; earlier: cited as DataSpecUtils.cxx:340-389 at 10d9842c85ca; verbatim at the pin as :340-389",
    "users": [
     {
      "module": "DplLean.DataModel",
@@ -7132,7 +7168,8 @@
    ],
    "cited_as": [
     "DataModel.lean:430: :340-389"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataSpecUtils.cxx:351-351",
@@ -7145,7 +7182,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "6ac59738eca73672",
-   "note": "cited as DataSpecUtils.cxx:351-351 at 10d9842c85ca; verbatim at the pin as :351-351",
+   "note": "historical: the code at e0117406d359 (lines 351-351 there), which the module models; changed by #16343 (merged as 0c22ed2a901e, \"AND the origins of a matcher, wildcards included\") at 73f2b83c8f62; not checked; earlier: cited as DataSpecUtils.cxx:351-351 at 10d9842c85ca; verbatim at the pin as :351-351",
    "users": [
     {
      "module": "DplLean.DataModel",
@@ -7159,7 +7196,8 @@
    "cited_as": [
     "DataModel.lean:430: :351",
     "Matching.lean:358: DataSpecUtils.cxx:351"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataSpecUtils.cxx:365-365",
@@ -7172,7 +7210,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "71964c5a3b39c6a6",
-   "note": "cited as DataSpecUtils.cxx:365-365 at 10d9842c85ca; verbatim at the pin as :365-365",
+   "note": "historical: the code at e0117406d359 (lines 365-365 there), which the module models; changed by #16343 (merged as 0c22ed2a901e, \"AND the origins of a matcher, wildcards included\") at 73f2b83c8f62; not checked; earlier: cited as DataSpecUtils.cxx:365-365 at 10d9842c85ca; verbatim at the pin as :365-365",
    "users": [
     {
      "module": "DplLean.DataModel",
@@ -7181,7 +7219,8 @@
    ],
    "cited_as": [
     "DataModel.lean:431: :365"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataSpecUtils.cxx:378-378",
@@ -7194,7 +7233,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "71964c5a3b39c6a6",
-   "note": "cited as DataSpecUtils.cxx:378-378 at 10d9842c85ca; verbatim at the pin as :378-378",
+   "note": "historical: the code at e0117406d359 (lines 378-378 there), which the module models; changed by #16343 (merged as 0c22ed2a901e, \"AND the origins of a matcher, wildcards included\") at 73f2b83c8f62; not checked; earlier: cited as DataSpecUtils.cxx:378-378 at 10d9842c85ca; verbatim at the pin as :378-378",
    "users": [
     {
      "module": "DplLean.DataModel",
@@ -7203,13 +7242,14 @@
    ],
    "cited_as": [
     "DataModel.lean:431: :378"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataSpecUtils.cxx",
    "path": "Framework/Core/src/DataSpecUtils.cxx",
    "method": "file",
-   "fingerprint": "d1fb7e7e38abbcf1",
+   "fingerprint": "a015ad0f58e70b36",
    "users": [
     {
      "module": "DplLean.DataModel",
@@ -7385,7 +7425,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "5ec2dffd9f88014a",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:511-600 at 4d9629c314bc; verbatim at the pin as :511-600",
+   "note": "historical: the code at e0117406d359 (lines 511-600 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:511-600 at 4d9629c314bc; verbatim at the pin as :511-600",
    "users": [
     {
      "module": "DplLean.MultipartDevice",
@@ -7394,7 +7434,8 @@
    ],
    "cited_as": [
     "MultipartDevice.lean:16: ExternalFairMQDeviceProxy.cxx:511-600"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:563-563",
@@ -7407,7 +7448,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "97a098710479fd08",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:563-563 at 4d9629c314bc; verbatim at the pin as :563-563; check by hand: no identifier of the surrounding comment occurs in these lines",
+   "note": "historical: the code at e0117406d359 (lines 563-563 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:563-563 at 4d9629c314bc; verbatim at the pin as :563-563; check by hand: no identifier of the surrounding comment occurs in these lines",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -7416,7 +7457,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:74: :563"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:563-567",
@@ -7429,7 +7471,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "bd7ec927f815654b",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:563-567 at 4d9629c314bc; verbatim at the pin as :563-567; check by hand: no identifier of the surrounding comment occurs in these lines",
+   "note": "historical: the code at e0117406d359 (lines 563-567 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:563-567 at 4d9629c314bc; verbatim at the pin as :563-567; check by hand: no identifier of the surrounding comment occurs in these lines",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -7438,7 +7480,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:151: :563-567"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:588-590",
@@ -7451,7 +7494,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "6d07ff7760a2a113",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:588-590 at 4d9629c314bc; verbatim at the pin as :588-590; check by hand: no identifier of the surrounding comment occurs in these lines",
+   "note": "historical: the code at e0117406d359 (lines 588-590 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:588-590 at 4d9629c314bc; verbatim at the pin as :588-590; check by hand: no identifier of the surrounding comment occurs in these lines",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -7460,7 +7503,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:29: :588-590"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:588-588",
@@ -7473,7 +7517,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "b148d3e033cefb2c",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:588-588 at 4d9629c314bc; verbatim at the pin as :588-588",
+   "note": "historical: the code at e0117406d359 (lines 588-588 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:588-588 at 4d9629c314bc; verbatim at the pin as :588-588",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -7482,7 +7526,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:74: :588"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:223-240",
@@ -7495,7 +7540,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "fdca46a5b29a96ac",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:223-240 at 4d9629c314bc; verbatim at the pin as :223-240",
+   "note": "historical: the code at e0117406d359 (lines 223-240 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:223-240 at 4d9629c314bc; verbatim at the pin as :223-240",
    "users": [
     {
      "module": "DplLean.MultipartDevice",
@@ -7504,7 +7549,8 @@
    ],
    "cited_as": [
     "MultipartDevice.lean:17: :223-240"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:236-236",
@@ -7517,7 +7563,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "459c231c0bdb7dc1",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:236-236 at 4d9629c314bc; verbatim at the pin as :236-236; check by hand: no identifier of the surrounding comment occurs in these lines",
+   "note": "historical: the code at e0117406d359 (lines 236-236 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:236-236 at 4d9629c314bc; verbatim at the pin as :236-236; check by hand: no identifier of the surrounding comment occurs in these lines",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -7526,7 +7572,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:29: ExternalFairMQDeviceProxy.cxx:236"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:238-238",
@@ -7539,7 +7586,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "78264a41564b691e",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:238-238 at 4d9629c314bc; verbatim at the pin as :238-238",
+   "note": "historical: the code at e0117406d359 (lines 238-238 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:238-238 at 4d9629c314bc; verbatim at the pin as :238-238",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -7548,7 +7595,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:30: :238"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:282-282",
@@ -7561,7 +7609,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "2a1e2d8c5e18723d",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:282-282 at 4d9629c314bc; verbatim at the pin as :282-282",
+   "note": "historical: the code at e0117406d359 (lines 282-282 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:282-282 at 4d9629c314bc; verbatim at the pin as :282-282",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -7570,7 +7618,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:157: :282"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:285-345",
@@ -7583,7 +7632,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "d19e4d65fcc60ec0",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:285-345 at 4d9629c314bc; verbatim at the pin as :285-345",
+   "note": "historical: the code at e0117406d359 (lines 285-345 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:285-345 at 4d9629c314bc; verbatim at the pin as :285-345",
    "users": [
     {
      "module": "DplLean.MultipartDevice",
@@ -7592,7 +7641,8 @@
    ],
    "cited_as": [
     "MultipartDevice.lean:18: :285-345"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:290-290",
@@ -7605,7 +7655,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "d7285a5fa3cc570b",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:290-290 at 4d9629c314bc; verbatim at the pin as :290-290",
+   "note": "historical: the code at e0117406d359 (lines 290-290 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:290-290 at 4d9629c314bc; verbatim at the pin as :290-290",
    "users": [
     {
      "module": "DplLean.MultipartDevice",
@@ -7614,7 +7664,8 @@
    ],
    "cited_as": [
     "MultipartDevice.lean:227: :290"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:296-296",
@@ -7627,7 +7678,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "d10b36aa74a59bcf",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:296-296 at 4d9629c314bc; verbatim at the pin as :296-296",
+   "note": "historical: the code at e0117406d359 (lines 296-296 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:296-296 at 4d9629c314bc; verbatim at the pin as :296-296",
    "users": [
     {
      "module": "DplLean.MultipartDevice",
@@ -7636,7 +7687,8 @@
    ],
    "cited_as": [
     "MultipartDevice.lean:227: :296"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:309-309",
@@ -7649,7 +7701,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "bd06fd5f2e190cbe",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:309-309 at 4d9629c314bc; verbatim at the pin as :309-309",
+   "note": "historical: the code at e0117406d359 (lines 309-309 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:309-309 at 4d9629c314bc; verbatim at the pin as :309-309",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -7658,7 +7710,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:156: :309"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:316-316",
@@ -7671,7 +7724,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "d7285a5fa3cc570b",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:316-316 at 4d9629c314bc; verbatim at the pin as :316-316",
+   "note": "historical: the code at e0117406d359 (lines 316-316 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:316-316 at 4d9629c314bc; verbatim at the pin as :316-316",
    "users": [
     {
      "module": "DplLean.MultipartDevice",
@@ -7680,7 +7733,8 @@
    ],
    "cited_as": [
     "MultipartDevice.lean:232: :316"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:319-319",
@@ -7693,7 +7747,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "bd06fd5f2e190cbe",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:319-319 at 4d9629c314bc; verbatim at the pin as :319-319",
+   "note": "historical: the code at e0117406d359 (lines 319-319 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:319-319 at 4d9629c314bc; verbatim at the pin as :319-319",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -7702,7 +7756,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:156: :319"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:336-340",
@@ -7715,7 +7770,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "a2189e3c7be823bc",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:336-340 at 4d9629c314bc; verbatim at the pin as :336-340",
+   "note": "historical: the code at e0117406d359 (lines 336-340 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:336-340 at 4d9629c314bc; verbatim at the pin as :336-340",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -7724,7 +7779,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:150: ExternalFairMQDeviceProxy.cxx:336-340"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:424-424",
@@ -7732,8 +7788,8 @@
    "method": "lines",
    "anchor": "injectMissingData",
    "lines": [
-    424,
-    424
+    436,
+    436
    ],
    "anchor_method": "function",
    "fingerprint": "4c15431c24136424",
@@ -7759,7 +7815,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "05eb4689afc7ad60",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:208-221 at 4d9629c314bc; verbatim at the pin as :208-221",
+   "note": "historical: the code at e0117406d359 (lines 208-221 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:208-221 at 4d9629c314bc; verbatim at the pin as :208-221",
    "users": [
     {
      "module": "DplLean.MultipartDevice",
@@ -7768,7 +7824,8 @@
    ],
    "cited_as": [
     "MultipartDevice.lean:18: :208-221"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "ExternalFairMQDeviceProxy.cxx:213-216",
@@ -7781,7 +7838,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "d19643b55762b73c",
-   "note": "cited as ExternalFairMQDeviceProxy.cxx:213-216 at 4d9629c314bc; verbatim at the pin as :213-216",
+   "note": "historical: the code at e0117406d359 (lines 213-216 there), which the module models; changed by #16354 (merged as 22b846f5a206, \"validate multipart layouts where they enter a device\") at 73f2b83c8f62; not checked; earlier: cited as ExternalFairMQDeviceProxy.cxx:213-216 at 4d9629c314bc; verbatim at the pin as :213-216",
    "users": [
     {
      "module": "DplLean.MultipartFindings",
@@ -7790,7 +7847,8 @@
    ],
    "cited_as": [
     "MultipartFindings.lean:162: :213-216"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "IndexBuilderHelpers.cxx:SingleBuilder::find",
@@ -7927,8 +7985,8 @@
    "method": "function",
    "anchor": "LifetimeHelpers::timeDrivenCreation",
    "lines": [
-    112,
-    199
+    118,
+    205
    ],
    "fingerprint": "81eaa85e502d14a5",
    "users": [
@@ -7957,21 +8015,18 @@
    ],
    "anchor_method": "function",
    "fingerprint": "1627bc8a5c714a6f",
-   "note": "cited as LifetimeHelpers.cxx:71-110 at 10d9842c85ca; verbatim at the pin as :71-110",
+   "note": "historical: the code at e0117406d359 (lines 71-110 there), which the module models; changed by #16346 (merged as 168289c32bf3, \"hand out one repetition of an enumeration at a time\") at 73f2b83c8f62; not checked; earlier: cited as LifetimeHelpers.cxx:71-110 at 10d9842c85ca; verbatim at the pin as :71-110",
    "users": [
     {
      "module": "DplLean.Lifetime",
-     "decl": "(module doc)"
-    },
-    {
-     "module": "DplLean.LifetimeFix",
      "decl": "(module doc)"
     }
    ],
    "cited_as": [
     "Lifetime.lean:12: :71-110",
     "LifetimeFix.lean:15: :71-110"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "LifetimeHelpers.cxx:84-104",
@@ -7979,8 +8034,8 @@
    "method": "lines",
    "anchor": "LifetimeHelpers::enumDrivenCreation",
    "lines": [
-    84,
-    104
+    90,
+    110
    ],
    "anchor_method": "function",
    "fingerprint": "7a91eab51ac3dbad",
@@ -8001,8 +8056,8 @@
    "method": "lines",
    "anchor": "LifetimeHelpers::timeDrivenCreation",
    "lines": [
-    112,
-    199
+    118,
+    205
    ],
    "anchor_method": "function",
    "fingerprint": "81eaa85e502d14a5",
@@ -8023,8 +8078,8 @@
    "method": "lines",
    "anchor": "LifetimeHelpers::timeDrivenCreation",
    "lines": [
-    130,
-    135
+    136,
+    141
    ],
    "anchor_method": "function",
    "fingerprint": "5960c4c2cc4df808",
@@ -8045,8 +8100,8 @@
    "method": "lines",
    "anchor": "LifetimeHelpers::timeDrivenCreation",
    "lines": [
-    165,
-    174
+    171,
+    180
    ],
    "anchor_method": "function",
    "fingerprint": "08b16af68154fe5a",
@@ -8072,8 +8127,8 @@
    "method": "lines",
    "anchor": "LifetimeHelpers::uvDrivenCreation",
    "lines": [
-    255,
-    306
+    261,
+    312
    ],
    "anchor_method": "function",
    "fingerprint": "e7c248bcf458e359",
@@ -9265,8 +9320,8 @@
    "method": "function",
    "anchor": "TEST_CASE",
    "lines": [
-    83,
-    1521
+    87,
+    1525
    ],
    "fingerprint": "210f741cdcc0cc27",
    "users": [
@@ -9285,8 +9340,8 @@
    "method": "lines",
    "anchor": "TEST_CASE",
    "lines": [
-    745,
-    783
+    749,
+    787
    ],
    "anchor_method": "function",
    "fingerprint": "c26fd52324ae4402",
@@ -9305,7 +9360,7 @@
    "id": "test_DataRelayer.cxx",
    "path": "Framework/Core/test/test_DataRelayer.cxx",
    "method": "file",
-   "fingerprint": "601cf6dfc287511e",
+   "fingerprint": "ab1bbd5cf776f715",
    "users": [
     {
      "module": "DplLean.Scenarios",
@@ -9455,8 +9510,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    187,
-    189
+    188,
+    190
    ],
    "anchor_method": "function",
    "fingerprint": "f0f88c8b4e302e15",
@@ -9477,8 +9532,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    250,
-    261
+    251,
+    262
    ],
    "anchor_method": "function",
    "fingerprint": "7aebffdbc0520309",
@@ -9498,8 +9553,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    258,
-    261
+    259,
+    262
    ],
    "anchor_method": "function",
    "fingerprint": "1410fac5b033b6c0",
@@ -9519,8 +9574,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    526,
-    552
+    556,
+    582
    ],
    "anchor_method": "function",
    "fingerprint": "a166af07c08f5bea",
@@ -9540,8 +9595,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    544,
-    548
+    574,
+    578
    ],
    "anchor_method": "function",
    "fingerprint": "cb010b0ab4ca05b0",
@@ -9561,8 +9616,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeAllInputsForTimeslice",
    "lines": [
-    899,
-    915
+    929,
+    945
    ],
    "anchor_method": "function",
    "fingerprint": "a8b5b369efbf02f8",
@@ -9593,8 +9648,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeAllInputsForTimeslice",
    "lines": [
-    910,
-    912
+    940,
+    942
    ],
    "anchor_method": "function",
    "fingerprint": "2200f1b54d0373a3",
@@ -9620,8 +9675,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    926,
-    940
+    956,
+    970
    ],
    "anchor_method": "function",
    "fingerprint": "d343fc9ee159d70c",
@@ -9657,8 +9712,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    935,
-    937
+    965,
+    967
    ],
    "anchor_method": "function",
    "fingerprint": "3ec19a59dd2dddfd",
@@ -9679,8 +9734,8 @@
    "method": "lines",
    "anchor": "DataRelayer",
    "lines": [
-    222,
-    222
+    234,
+    234
    ],
    "anchor_method": "type",
    "fingerprint": "d7c3063a547bb669",
@@ -9706,8 +9761,8 @@
    "method": "lines",
    "anchor": "DataRelayer",
    "lines": [
-    237,
-    237
+    250,
+    250
    ],
    "anchor_method": "type",
    "fingerprint": "77c4e546eaa202bf",
@@ -9937,9 +9992,9 @@
    "anchor": "LifetimeHelpers::enumDrivenCreation",
    "lines": [
     71,
-    110
+    116
    ],
-   "fingerprint": "1627bc8a5c714a6f",
+   "fingerprint": "8513f5591405ed36",
    "users": [
     {
      "module": "DplLean.LifetimeFix",
@@ -9948,7 +10003,8 @@
    ],
    "cited_as": [
     "LifetimeFix.lean:15: LifetimeHelpers::enumDrivenCreation"
-   ]
+   ],
+   "note": "#16346 (168289c32bf3) is the L3 half of LifetimeFix (enumCallF), merged unchanged"
   },
   {
    "id": "LifetimeHelpers.cxx:129-138",
@@ -9956,8 +10012,8 @@
    "method": "lines",
    "anchor": "LifetimeHelpers::timeDrivenCreation",
    "lines": [
-    129,
-    138
+    135,
+    144
    ],
    "anchor_method": "function",
    "fingerprint": "8e9f8e53eabc3481",
@@ -9997,10 +10053,10 @@
     32,
     58
    ],
-   "fingerprint": "169ddf87428b6a30",
+   "fingerprint": null,
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 32-58 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 32-58 there; as cited since 410a01e526cc (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10020,10 +10076,10 @@
     85,
     112
    ],
-   "fingerprint": "95dba291957f83bf",
+   "fingerprint": null,
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 85-112 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 85-112 there; as cited since c04a874af982 (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10046,7 +10102,7 @@
    "fingerprint": "64e33d1117671bdc",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 56-72 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 56-72 there; as cited since c04a874af982 (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10069,7 +10125,7 @@
    "fingerprint": "c69526eeb28fd5ee",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 74-77 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 74-77 there; as cited since 796807fa3586 (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10092,7 +10148,7 @@
    "fingerprint": "798d0c34a3faf025",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 103-107 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 103-107 there; as cited since d5c35657da94 (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10115,7 +10171,7 @@
    "fingerprint": "9cbc939051a62d6f",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 110-122 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 110-122 there; as cited since 410a01e526cc (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10138,7 +10194,7 @@
    "fingerprint": "8a65ccee0feda0a7",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 127-189 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 127-189 there; as cited since 3dd6000d946b (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10166,7 +10222,7 @@
    "fingerprint": "bee11eb63af0fa64",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 61-80 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 61-80 there; as cited since 7ad513a8588d (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10194,7 +10250,7 @@
    "fingerprint": "4a6cc26e6d209980",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 333-353 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 333-353 there; as cited since 7ad513a8588d (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10217,7 +10273,7 @@
    "fingerprint": "082cae1c4c6ab4c0",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 355-369 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 355-369 there; as cited since 683e8ebcb2df (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10246,7 +10302,7 @@
    "fingerprint": "199ac291ca97e00b",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 371-383 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 371-383 there; as cited since 683e8ebcb2df (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10263,18 +10319,16 @@
    ]
   },
   {
-   "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::broadcastOldestPossibleTimeslice#0@stack",
+   "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::broadcastOldestPossibleTimeslice#0",
    "path": "Framework/Core/src/DataProcessingHelpers.cxx",
    "method": "function",
    "anchor": "DataProcessingHelpers::broadcastOldestPossibleTimeslice",
    "lines": [
-    385,
-    393
+    111,
+    119
    ],
    "fingerprint": "a9b2cb836f35c58f",
-   "pinned": false,
-   "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 385-393 there; not on dev; not checked",
+   "note": "cited at ktf's MT stack (ae4d36d2fb3d); the same code is on remote/dev 73f2b83c8f62 (the stack does not change it), so checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10297,7 +10351,7 @@
    "fingerprint": "bb4d128459f37d8b",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 39-62 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 39-62 there; as cited since d5c35657da94 (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10320,7 +10374,7 @@
    "fingerprint": "802e17b8e6ed29f6",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 210-219 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 210-219 there; as cited since 02b4c4998837 (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10348,7 +10402,7 @@
    "fingerprint": "aa9341311a0517d8",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 221-265 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 221-265 there; as cited since 02b4c4998837 (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10376,7 +10430,7 @@
    "fingerprint": "e69b83fd13769e80",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 193-208 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 193-208 there; as cited since 8237733a0738 (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10393,13 +10447,13 @@
    "method": "lines",
    "anchor": "2529-2540",
    "lines": [
-    2529,
-    2540
+    2561,
+    2572
    ],
    "fingerprint": "c0c8ece976a2da71",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 2529-2540 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 2561-2572 there; as cited since 9e532ddd7915 (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10421,7 +10475,7 @@
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:DataProcessingDevice::tryDispatchComputation#0@stack",
+   "id": "DataProcessingDevice.cxx:DataProcessingDevice::tryDispatchComputation#0@ae4d36d2fb3d",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "function",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
@@ -10431,8 +10485,7 @@
    ],
    "fingerprint": "63c273e6beb1fb9d",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 2514-2999 there; not on dev; not checked",
+   "note": "historical: the old stack tip ae4d36d2fb3d before the F-EoS fix, lines 2514-2999 there (EosReentrant Sys.tip); the rebased stack has the fix from 9e532ddd7915 on, so this code is on no current revision; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10460,7 +10513,7 @@
    "fingerprint": "246dfcb4bb744ff4",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 294-314 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 294-314 there; as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10483,7 +10536,7 @@
    "fingerprint": "285789a79c6791c7",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 761-768 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 761-768 there; as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10495,7 +10548,7 @@
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:2006-2058#0@stack",
+   "id": "DataProcessingDevice.cxx:2006-2058#0@ae4d36d2fb3d",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "lines",
    "anchor": "2006-2058",
@@ -10505,8 +10558,7 @@
    ],
    "fingerprint": "fcae5cd8af961945",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 2006-2058 there; not on dev; not checked",
+   "note": "historical: the old stack tip ae4d36d2fb3d before the F-EoS fix, lines 2006-2058 there (EosReentrant Sys.tip); the rebased stack has the fix from 9e532ddd7915 on, so this code is on no current revision; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10523,13 +10575,13 @@
    "method": "lines",
    "anchor": "2060-2072",
    "lines": [
-    2060,
-    2072
+    2070,
+    2082
    ],
    "fingerprint": "9e29c13f0f88775b",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 2060-2072 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 2070-2082 there; as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10541,7 +10593,7 @@
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:DataProcessingDevice::doHousekeeping#0@stack",
+   "id": "DataProcessingDevice.cxx:DataProcessingDevice::doHousekeeping#0@ae4d36d2fb3d",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "function",
    "anchor": "DataProcessingDevice::doHousekeeping",
@@ -10551,8 +10603,7 @@
    ],
    "fingerprint": "06deb961ddfe06b5",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 1949-2099 there; not on dev; not checked",
+   "note": "historical: the old stack tip ae4d36d2fb3d before the F-EoS fix, lines 1949-2099 there (EosReentrant Sys.tip); the rebased stack has the fix from 9e532ddd7915 on, so this code is on no current revision; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10564,18 +10615,16 @@
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:DataProcessingDevice::doRun#0@stack",
+   "id": "DataProcessingDevice.cxx:DataProcessingDevice::doRun#0",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "function",
    "anchor": "DataProcessingDevice::doRun",
    "lines": [
-    1928,
-    1944
+    1694,
+    1710
    ],
    "fingerprint": "e5f2afb857408eaa",
-   "pinned": false,
-   "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 1928-1944 there; not on dev; not checked",
+   "note": "cited at ktf's MT stack (ae4d36d2fb3d); the same code is on remote/dev 73f2b83c8f62 (the stack does not change it), so checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10598,7 +10647,7 @@
    "fingerprint": "3b061e461b7521a6",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 267-277 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 267-277 there; as cited since 35f512436e7d (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10621,7 +10670,7 @@
    "fingerprint": "7a973cd5650e1003",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 1640-1650 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 1640-1650 there; as cited since 0bee99571bbb (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10633,7 +10682,7 @@
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:2696-2711#0@stack",
+   "id": "DataProcessingDevice.cxx:2696-2711#0@ae4d36d2fb3d",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "lines",
    "anchor": "2696-2711",
@@ -10643,8 +10692,7 @@
    ],
    "fingerprint": "50c494e690dcedf3",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 2696-2711 there; not on dev; not checked",
+   "note": "historical: the old stack tip ae4d36d2fb3d before the F-EoS fix, lines 2696-2711 there (EosReentrant Sys.tip); the rebased stack has the fix from 9e532ddd7915 on, so this code is on no current revision; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10661,13 +10709,13 @@
    "method": "function",
    "anchor": "DataRelayer::hasDirtySlots",
    "lines": [
-    728,
-    737
+    758,
+    767
    ],
    "fingerprint": "d2fcfd96cf21beea",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 728-737 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 758-767 there; as cited since 9e532ddd7915 (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10684,13 +10732,13 @@
    "method": "function",
    "anchor": "DataRelayer::getReadyToProcess",
    "lines": [
-    739,
-    889
+    780,
+    930
    ],
    "fingerprint": "662d050fed073884",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 739-889 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 780-930 there; as cited since 9e532ddd7915 (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10712,13 +10760,13 @@
    "method": "function",
    "anchor": "DataRelayer::completeSlot",
    "lines": [
-    909,
-    926
+    950,
+    967
    ],
    "fingerprint": "a5b25ea56170f516",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 909-926 there; not on dev; not checked; its root c79879ebe587 is merged as #16342 (e0117406d359): the completeSlot without the timeslice check is on dev and checked as DataRelayer.cxx:DataRelayer::completeSlot; this one (with the F1 timeslice check) is not",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 950-967 there; as cited since 9e532ddd7915 (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10740,13 +10788,13 @@
    "method": "function",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    947,
-    973
+    988,
+    1014
    ],
    "fingerprint": "b7ce3bf056f96fa2",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 947-973 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 988-1014 there; as cited since 8237733a0738 (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10763,13 +10811,13 @@
    "method": "function",
    "anchor": "DataRelayer::clear",
    "lines": [
-    975,
-    1019
+    1016,
+    1060
    ],
    "fingerprint": "f0a6015ae827d490",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 975-1019 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 1016-1060 there; as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10781,18 +10829,16 @@
    ]
   },
   {
-   "id": "CompletionPolicyHelpers.cxx:CompletionPolicyHelpers::processWhenAny#0@stack",
+   "id": "CompletionPolicyHelpers.cxx:CompletionPolicyHelpers::processWhenAny#0",
    "path": "Framework/Core/src/CompletionPolicyHelpers.cxx",
    "method": "function",
    "anchor": "CompletionPolicyHelpers::processWhenAny",
    "lines": [
-    394,
-    411
+    386,
+    403
    ],
    "fingerprint": "c08a158fbc9ba649",
-   "pinned": false,
-   "unchecked": "stack",
-   "note": "ktf's MT stack, tip ae4d36d2fb3d (33 commits on 0d267ec5d787, root c79879ebe587 = #16342), lines 394-411 there; not on dev; not checked",
+   "note": "cited at ktf's MT stack (ae4d36d2fb3d); the same code is on remote/dev 73f2b83c8f62 (the stack does not change it), so checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10809,8 +10855,8 @@
    "method": "lines",
    "anchor": "DataRelayer::completeSlot",
    "lines": [
-    884,
-    897
+    914,
+    927
    ],
    "anchor_method": "function",
    "fingerprint": "7ba4c3a624153d89",
@@ -10835,8 +10881,8 @@
    "method": "lines",
    "anchor": "DataRelayer",
    "lines": [
-    164,
-    164
+    176,
+    176
    ],
    "anchor_method": "type",
    "fingerprint": "3ac3050f6003b8b9",
@@ -10862,7 +10908,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "0d7bf58740880f83",
-   "note": "added 2026-12-12 at e0117406d359 (#16342)",
+   "note": "historical: the code at e0117406d359 (lines 2261-2264 there), which the module models; changed by #16359 (merged as 9ea9593f8437, \"route completions through a per-processor queue\") at 73f2b83c8f62; not checked; earlier: added 2026-12-12 at e0117406d359 (#16342)",
    "users": [
     {
      "module": "DplLean.CurrentComplete",
@@ -10871,7 +10917,8 @@
    ],
    "cited_as": [
     "CurrentComplete.lean: DataProcessingDevice.cxx:2261-2264 at e0117406d359"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingDevice.cxx:2496-2496",
@@ -10884,7 +10931,7 @@
    ],
    "anchor_method": "function",
    "fingerprint": "15ebcfa0f1f808fc",
-   "note": "added 2026-12-12 at e0117406d359 (#16342)",
+   "note": "historical: the code at e0117406d359 (lines 2496-2496 there), which the module models; changed by #16359 (merged as 9ea9593f8437, \"route completions through a per-processor queue\") at 73f2b83c8f62; not checked; earlier: added 2026-12-12 at e0117406d359 (#16342)",
    "users": [
     {
      "module": "DplLean.CurrentComplete",
@@ -10893,21 +10940,22 @@
    ],
    "cited_as": [
     "CurrentComplete.lean: :2496 at e0117406d359"
-   ]
+   ],
+   "pinned": false
   },
   {
-   "id": "DataRelayer.cxx:DataRelayer::hasPickedSlots#0@fix",
+   "id": "DataRelayer.cxx:DataRelayer::hasPickedSlots#1@stack",
    "path": "Framework/Core/src/DataRelayer.cxx",
    "method": "function",
    "anchor": "DataRelayer::hasPickedSlots",
    "lines": [
-    739,
-    748
+    769,
+    778
    ],
    "fingerprint": "91046908dc73f599",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack with the F-EoS fix, O2 85d371b220bc (on the tip ae4d36d2fb3d), lines 739-748 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 769-778 there; as cited since 9e532ddd7915 (after PR 2); the F-EoS fix of 85d371b220bc, folded into 9e532ddd7915; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10919,7 +10967,7 @@
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:2010-2024#0@fix",
+   "id": "DataProcessingDevice.cxx:2010-2024#1@stack",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "lines",
    "anchor": "2010-2024",
@@ -10930,7 +10978,7 @@
    "fingerprint": "31d396a0fffece51",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack with the F-EoS fix, O2 85d371b220bc (on the tip ae4d36d2fb3d), lines 2010-2024 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 2010-2024 there; as cited since d4c92a651d5a (after PR 2); the F-EoS fix of 85d371b220bc, folded into 9e532ddd7915; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10942,7 +10990,7 @@
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:2057-2083#0@fix",
+   "id": "DataProcessingDevice.cxx:2057-2083#1@stack",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "lines",
    "anchor": "2057-2083",
@@ -10953,7 +11001,7 @@
    "fingerprint": "e9e77753f46ba237",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack with the F-EoS fix, O2 85d371b220bc (on the tip ae4d36d2fb3d), lines 2057-2083 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 2057-2083 there; as cited since d4c92a651d5a (after PR 2); the F-EoS fix of 85d371b220bc, folded into 9e532ddd7915; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10965,18 +11013,18 @@
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:2707-2712#0@fix",
+   "id": "DataProcessingDevice.cxx:2707-2712#1@stack",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "lines",
    "anchor": "2707-2712",
    "lines": [
-    2707,
-    2712
+    2728,
+    2733
    ],
    "fingerprint": "92cd1ccf5deb43e3",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack with the F-EoS fix, O2 85d371b220bc (on the tip ae4d36d2fb3d), lines 2707-2712 there; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 2728-2733 there; as cited since 9e532ddd7915 (after PR 2); the F-EoS fix of 85d371b220bc, folded into 9e532ddd7915; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10988,12 +11036,11 @@
    ]
   },
   {
-   "id": "DataSpecUtils.cxx:extractMatcherInfo@O2#16343",
+   "id": "DataSpecUtils.cxx:extractMatcherInfo#0",
    "path": "Framework/Core/src/DataSpecUtils.cxx",
-   "method": "none",
+   "method": "function",
    "anchor": "extractMatcherInfo",
-   "pinned": false,
-   "note": "extractMatcherInfo as revised by O2 #16343 (commit b893160489b2, on e0117406d359), not on dev",
+   "note": "extractMatcherInfo as revised by O2 #16343 (b893160489b2), merged unchanged as 0c22ed2a901e",
    "users": [
     {
      "module": "DplLean.DataModel",
@@ -11023,6 +11070,12 @@
    "cited_as": [
     "DataModel.lean:491: DataSpecUtils.cxx `extractMatcherInfo`, `pin`, at O2 #16343",
     "Matching.lean:403: `extractMatcherInfo` of O2 #16343"
+   ],
+   "overload": 0,
+   "fingerprint": "649fd3c241f2ab8b",
+   "lines": [
+    318,
+    390
    ]
   },
   {
@@ -11347,27 +11400,38 @@
    "anchor": "matchToContext",
    "overload": 0,
    "lines": [
-    272,
-    287
+    278,
+    316
    ],
-   "fingerprint": "236433cd1a9596df",
+   "fingerprint": "8b334bd190afacd6",
    "users": [
     {
      "module": "DplLean.Variables",
      "decl": "DPL.Data.Var.mtc_independent"
+    },
+    {
+     "module": "DplLean.RouteOrder",
+     "decl": "DPL.Data.RO.fast_pick"
+    },
+    {
+     "module": "DplLean.RoutingCost",
+     "decl": "DPL.Data.RC.fastRoute"
     }
    ],
    "cited_as": [
-    "Variables.lean: DataRelayer.cxx:272-287"
-   ]
+    "Variables.lean: DataRelayer.cxx:272-287",
+    "RouteOrder.lean: 5866582c71d2 matchToContext",
+    "RoutingCost.lean: matchToContext at 73f2b83c8f62"
+   ],
+   "note": "#16353 (48d52e16c427): the lookup tries the routes through tryRoute, which keeps commit-on-success / discard-after-failure per route (mtc_independent)"
   },
   {
    "id": "DataRelayer.cxx:591-622",
    "path": "Framework/Core/src/DataRelayer.cxx",
    "method": "lines",
    "lines": [
-    591,
-    622
+    621,
+    652
    ],
    "anchor": "DataRelayer::relay",
    "anchor_method": "function",
@@ -11387,12 +11451,12 @@
    "path": "Framework/Core/src/DataRelayer.cxx",
    "method": "lines",
    "lines": [
-    475,
-    501
+    504,
+    531
    ],
    "anchor": "DataRelayer::relay",
    "anchor_method": "function",
-   "fingerprint": "48bb2c638366f4a3",
+   "fingerprint": "4ca727abcb45cb88",
    "users": [
     {
      "module": "DplLean.Variables",
@@ -11401,15 +11465,16 @@
    ],
    "cited_as": [
     "Variables.lean: DataRelayer.cxx:475-501"
-   ]
+   ],
+   "note": "#16353 (48d52e16c427) passes mInputRouteIndex to matchToContext"
   },
   {
    "id": "DataRelayer.cxx:591-644",
    "path": "Framework/Core/src/DataRelayer.cxx",
    "method": "lines",
    "lines": [
-    591,
-    644
+    621,
+    674
    ],
    "anchor": "DataRelayer::relay",
    "anchor_method": "function",
@@ -11429,8 +11494,8 @@
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "lines",
    "lines": [
-    1970,
-    1990
+    1976,
+    1996
    ],
    "anchor": "DataProcessingDevice::handleData",
    "anchor_method": "function",
@@ -11450,8 +11515,8 @@
    "path": "Framework/Core/src/DataSpecUtils.cxx",
    "method": "lines",
    "lines": [
-    551,
-    566
+    549,
+    564
    ],
    "anchor": "DataSpecUtils::dataDescriptorMatcherFrom",
    "anchor_method": "function",
@@ -11572,7 +11637,7 @@
    ]
   },
   {
-   "id": "WorkflowHelpers.cxx:WorkflowHelpers::sortEdges#0",
+   "id": "WorkflowHelpers.cxx:WorkflowHelpers::sortEdges#0@e0117406d359",
    "path": "Framework/Core/src/WorkflowHelpers.cxx",
    "method": "function",
    "anchor": "WorkflowHelpers::sortEdges",
@@ -11590,7 +11655,9 @@
    ],
    "cited_as": [
     "RouteOrder.lean: WorkflowHelpers.cxx:937-961"
-   ]
+   ],
+   "pinned": false,
+   "note": "historical: the code at e0117406d359 (lines 937-961 there), which the module models; changed by #16351 (merged as 73f2b83c8f62, \"sort topology edges deterministically\") at 73f2b83c8f62; not checked"
   },
   {
    "id": "DeviceSpecHelpers.cxx:955-999",
@@ -11683,31 +11750,7 @@
    ]
   },
   {
-   "id": "DataRelayer.cxx:matchToContext#0@pending",
-   "path": "Framework/Core/src/DataRelayer.cxx",
-   "method": "function",
-   "anchor": "matchToContext",
-   "overload": 0,
-   "lines": [
-    282,
-    320
-   ],
-   "fingerprint": "8b334bd190afacd6",
-   "pinned": false,
-   "unchecked": "pending",
-   "note": "ktf's pending commit 5866582c71d2 (hashed routing), not on dev; not checked; lines 282-320 there",
-   "users": [
-    {
-     "module": "DplLean.RouteOrder",
-     "decl": "DPL.Data.RO.fast_pick"
-    }
-   ],
-   "cited_as": [
-    "RouteOrder.lean: 5866582c71d2 matchToContext"
-   ]
-  },
-  {
-   "id": "DataRelayerHelpers.cxx:DataRelayerHelpers::createInputRouteIndex#0@pending",
+   "id": "DataRelayerHelpers.cxx:DataRelayerHelpers::createInputRouteIndex#0",
    "path": "Framework/Core/src/DataRelayerHelpers.cxx",
    "method": "function",
    "anchor": "DataRelayerHelpers::createInputRouteIndex",
@@ -11717,17 +11760,20 @@
     94
    ],
    "fingerprint": "c81abf056a177034",
-   "pinned": false,
-   "unchecked": "pending",
-   "note": "ktf's pending commit 5866582c71d2 (hashed routing), not on dev; not checked; lines 75-94 there",
+   "note": "ktf's 5866582c71d2, merged unchanged as #16353 (48d52e16c427)",
    "users": [
     {
      "module": "DplLean.RouteOrder",
      "decl": "DPL.Data.RO.fast_pick"
+    },
+    {
+     "module": "DplLean.RoutingCost",
+     "decl": "DPL.Data.RC.fastRoute"
     }
    ],
    "cited_as": [
-    "RouteOrder.lean: 5866582c71d2 createInputRouteIndex"
+    "RouteOrder.lean: 5866582c71d2 createInputRouteIndex",
+    "RoutingCost.lean: createInputRouteIndex at 73f2b83c8f62"
    ]
   },
   {
@@ -12600,8 +12646,8 @@
    "anchor": "DataSpecUtils::updateInputList",
    "overload": 0,
    "lines": [
-    803,
-    817
+    801,
+    815
    ],
    "fingerprint": "fac1270a56b07472",
    "users": [
@@ -13165,6 +13211,175 @@
    ],
    "cited_as": [
     "SlicingPR.lean: #15867 AnalysisSupportHelpers.cxx:191-246"
+   ]
+  },
+  {
+   "id": "WorkflowHelpers.cxx:WorkflowHelpers::sortEdges#0",
+   "path": "Framework/Core/src/WorkflowHelpers.cxx",
+   "method": "function",
+   "anchor": "WorkflowHelpers::sortEdges",
+   "overload": 0,
+   "lines": [
+    937,
+    961
+   ],
+   "fingerprint": "0d833cb1df68d558",
+   "users": [
+    {
+     "module": "DplLean.RouteOrder",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.RouteOrder",
+     "decl": "DPL.Data.RO.sortKD_perm"
+    }
+   ],
+   "cited_as": [
+    "RouteOrder.lean: WorkflowHelpers.cxx:937-961 (the fix, fb85e77a02c9)"
+   ],
+   "note": "the fix of O1, fb85e77a02c9, merged unchanged as #16351 (73f2b83c8f62)"
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2282-2308",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::tryDispatchComputation",
+   "lines": [
+    2282,
+    2308
+   ],
+   "anchor_method": "function",
+   "note": "added 2026-12-14 at 73f2b83c8f62 (#16359): getInputSpan with the CompletedSlots round trip, which CurrentComplete does not model (open: getInputSpan_eq holds if the pop returns the arena just pushed)",
+   "users": [
+    {
+     "module": "DplLean.CurrentComplete",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CurrentComplete.lean: DataProcessingDevice.cxx:2282-2308 at 73f2b83c8f62"
+   ],
+   "fingerprint": "a4a7dc0ac00c525f"
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2540-2540",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::tryDispatchComputation",
+   "lines": [
+    2540,
+    2540
+   ],
+   "anchor_method": "function",
+   "note": "added 2026-12-14 at 73f2b83c8f62 (#16359): the call getInputSpan(action.slot, action.op, action.timeslice.value)",
+   "users": [
+    {
+     "module": "DplLean.CurrentComplete",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CurrentComplete.lean: :2540 at 73f2b83c8f62"
+   ],
+   "fingerprint": "8491167d51a699dc"
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1926-2039",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::handleData",
+   "lines": [
+    1926,
+    2039
+   ],
+   "anchor_method": "function",
+   "note": "added 2026-12-14 at 73f2b83c8f62: getInputTypes as validated by #16354 (22b846f5a206)",
+   "users": [
+    {
+     "module": "DplLean.MultipartFix",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.MultipartFix",
+     "decl": "DPL.Multipart.gitStepFix"
+    }
+   ],
+   "cited_as": [
+    "MultipartFix.lean: DataProcessingDevice.cxx:1926-2039 at 73f2b83c8f62"
+   ],
+   "fingerprint": "6c510a2b97c00527"
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2215-2215",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::handleData",
+   "lines": [
+    2215,
+    2215
+   ],
+   "anchor_method": "function",
+   "note": "added 2026-12-14 at 73f2b83c8f62: a rejected multipart is dropped (#16354)",
+   "users": [
+    {
+     "module": "DplLean.MultipartFix",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MultipartFix.lean: :2215 at 73f2b83c8f62"
+   ],
+   "fingerprint": "54821057fd610c9b"
+  },
+  {
+   "id": "DataProcessingDevice.cxx:DataProcessingDevice::tryDispatchComputation#0@stack",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "DataProcessingDevice::tryDispatchComputation",
+   "lines": [
+    2546,
+    3035
+   ],
+   "fingerprint": "223f16118a37038d",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 2546-3035 there; with the F-EoS fix (85d371b220bc, folded into 9e532ddd7915); as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Outbound",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Outbound.lean: DataProcessingDevice::tryDispatchComputation",
+    "EosReentrant.lean: DataProcessingDevice::tryDispatchComputation"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:DataProcessingDevice::doHousekeeping#0@stack",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "DataProcessingDevice::doHousekeeping",
+   "lines": [
+    1949,
+    2110
+   ],
+   "fingerprint": "06ddbba414609dd6",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 1949-2110 there; with the F-EoS fix (85d371b220bc, folded into 9e532ddd7915); as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.EosReentrant",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EosReentrant.lean: DataProcessingDevice::doHousekeeping"
    ]
   }
  ]

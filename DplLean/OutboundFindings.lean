@@ -7,7 +7,7 @@ Each trace runs `step` from a fresh device. With the flags of the stack tip
 (`Flags.current`) the same events either give an order which `no_overtake` /
 `ann_monotone` allow, or are not possible.
 
-* `t43` (without 43aa6e2da3c8, `hold := false`): a stream has freed slot 5 and not
+* `t43` (without 02b4c4998837, `hold := false`): a stream has freed slot 5 and not
   yet queued its outputs; the oldest possible input moves to 9; an announcer reads
   no valid slot and announces 9; then the data of 5 is queued and goes out after
   it. Downstream drops it as too old. This is the race of the commit message.
@@ -15,10 +15,10 @@ Each trace runs `step` from a fresh device. With the flags of the stack tip
   `getInputSpan`): the same with the hold in place, in the window between freeing
   the slot and marking the dispatch. The comment "Before the slot is freed: the loop
   must never see it free and this unset" is load-bearing.
-* `tCas` (without de07ebc4ab28, `cas := false`): two announcers, one holding 7 and one
+* `tCas` (without 683e8ebcb2df, `cas := false`): two announcers, one holding 7 and one
   9, both pass the unlocked check `oldestForChannel < v`; 9 goes out, then 7, and
   `oldestForChannel` ends at 7 (so 8 and 9 can be announced again later).
-* `tDp` (without b0d01fd83b4f, `asQueuer := false`): the item queued by data
+* `tDp` (without 410a01e526cc, `asQueuer := false`): the item queued by data
   processor 1 is sent with the services (proxy, DataSender) of data processor 0,
   which drains it.
 -/
@@ -78,7 +78,7 @@ def evCas : List Ev :=
 
 def tCas : Option Sys := (mkSys { cas := false } 0 0).run evCas
 
-/-- Without de07ebc4ab28: 9 then 7 on channel 0, and the record ends at 7. -/
+/-- Without 683e8ebcb2df: 9 then 7 on channel 0, and the record ends at 7. -/
 theorem tCas_backwards :
     sentOf tCas = some [{ kind := .oldest, ch := 0, v := 9 }, { kind := .oldest, ch := 0, v := 7 }] ∧
     tCas.map (fun s => s.lastSent 0) = some 7 := by decide
@@ -91,7 +91,7 @@ theorem tCas_current :
 
 def evDp : List Ev := [.relay 0 3, .pick 1 0, .mark 1, .free 1, .out 1 0, .drain 0]
 
-/-- Without b0d01fd83b4f the item of data processor 1 goes out as data processor 0's. -/
+/-- Without 410a01e526cc the item of data processor 1 goes out as data processor 0's. -/
 theorem tDp_wrong_dp :
     ((mkSys { asQueuer := false } 1 2 (fun i => i)).run evDp).map (fun s => s.sent) =
       some [(0, { kind := .data, ch := 0, v := 3, dp := 1 })] ∧

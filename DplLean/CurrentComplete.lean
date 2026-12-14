@@ -15,6 +15,21 @@ where a dispatch completes its slot through `completeSlot` (`OpD`, `current_aren
 
 It is a separate module because `Model` and the rate-limit modules that `Current` opens
 both declare `Ev` and `TS`.
+
+**Since #16359 (merged as 9ea9593f8437 and f70f73558d58, on remote/dev 73f2b83c8f62;
+ktf's MT stack PR 1, aab8d7a006ec and 32df56de4b19 there) the arena makes a round trip
+before the action gets it**: `getInputSpan(slot, op, timeslice)`
+(DataProcessingDevice.cxx:2282-2308 at 73f2b83c8f62, the call :2540) takes
+`relayer.completeSlot(slot, op)`, pushes it with a `CompletedSlot` description into the
+processor's `CompletedSlots` ring (a fixed array of arenas, an index travels through an x9
+ring), pops a description at once and moves `queue.arena(taken.arena)` into
+`currentSetOfInputs`, all under the per-processor `completedSlotsMutex`, with
+`assert(queued)` and `assert(got)`. The round trip is **not modelled**: the theorems below
+are about the code of e0117406d359, and they carry over to 73f2b83c8f62 if the pop hands
+back the arena just pushed. That holds when the ring is empty at the push, which the
+mutex is there to ensure (every push in the device is followed by its pop under the same
+lock), but it is not proved here: an open obligation. Nothing else of `completeSlot` or of
+the arena changed.
 -/
 
 namespace DPL.Current
@@ -77,7 +92,8 @@ def getInputSpanOld (op : DPL.Op) (a : SArena) : SArena × SArena :=
   if shouldConsume then sconsumeAll a else (sconsumeExistingCopy a, sconsumeExisting a)
 
 open DPL.Arena DPL.CostFix2 DPL.ArenaCurrent in
-/-- `getInputSpan(slot, op)` on `dev`: `relayer.completeSlot(slot, op)`. -/
+/-- `getInputSpan(slot, op)` at e0117406d359: `relayer.completeSlot(slot, op)` (since #16359
+the arena goes through `CompletedSlots` first, not modelled: see the module doc). -/
 def getInputSpan (op : DPL.Op) (a : SArena) : SArena × SArena := scompleteSlot op a
 
 open DPL.Arena DPL.CostFix2 DPL.ArenaCurrent in

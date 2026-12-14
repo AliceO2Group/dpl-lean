@@ -4,15 +4,48 @@ import DplLean.Basic
 # The outbound hand-off of ktf's MT stack (part 1)
 
 Model of the device's outbound queue and of what is put on it, at the
-granularity of the C++ locks, at the tip of ktf's MT stack, O2 ae4d36d2fb3d
-(33 commits on remote/dev 0d267ec5d787; root c79879ebe587 = PR #16342).
-The C++ is not on dev, so every citation here is `unchecked: stack` in
-citations.json.
+granularity of the C++ locks, at the tip of ktf's MT stack, O2 b3a495d5ee98:
+31 commits on remote/dev 73f2b83c8f62, the stack of ae4d36d2fb3d rebased (same trees
+apart from dev's own changes; the commit hashes below are those of the rebased stack).
+
+What is where (2026-12-14):
+
+* **On dev** (remote/dev 73f2b83c8f62): the root #16342 (`DataRelayer::completeSlot`,
+  e0117406d359) and PR 1, #16359 (9ea9593f8437 "route completions through a
+  per-processor queue" and f70f73558d58 "add a bounded hand-off for completed slots", the
+  stack's aab8d7a006ec / 32df56de4b19): the `CompletedSlots` round trip in
+  `getInputSpan`, which this model does not need (it sits between `completeSlot` and the
+  action, on the stream). `DataProcessingHelpers::broadcastOldestPossibleTimeslice`,
+  `DataProcessingDevice::doRun` and `CompletionPolicyHelpers::processWhenAny` are cited
+  here but the stack does not change them: they are checked at dev.
+* **PR 2** (796807fa3586..6cda3f547ed0, not on dev): the outbound queue and everything
+  this module routes through it: `OutboundQueue` (796807fa3586; `push`, and the queue as
+  cited, from c04a874af982 "make the hand-off queues safe for many threads"), the outputs
+  (`DataProcessor::doSend`, d5c35657da94), forwarding (adc221a95ed0), the oldest possible
+  timeslice (924f638fb56a), the end of stream (970ff54cdb0d), `Flags.cas` (683e8ebcb2df),
+  `Flags.hold` and `Flags.markFirst` with `markAsDispatching` /
+  `updateOldestPossibleOutput` (02b4c4998837), the early dispatch (6cda3f547ed0).
+* **Only on the stack, after PR 2**: `Flags.asQueuer` (410a01e526cc, with
+  `OutboundItem::dataProcessorId` and `queueOutbound` as cited), the picked slots that
+  `validateSlot` never drops (8237733a0738) and that the pick skips (the F1 fix,
+  `getReadyToProcess`, `completeSlot` with the timeslice check: 9e532ddd7915, which also
+  brings the reentrant streams), and `drainOutbound`, `sendEndOfStream`,
+  `doSendOldestPossibleTimeframe` as cited (later versions from 3dd6000d946b and
+  7ad513a8588d; PR 2 has earlier ones).
+
+The theorems are proved for the tip (`Flags.current`, all flags set); PR 2 alone is not
+modelled separately. Every citation of stack code is `unchecked: stack` in citations.json,
+with the commit from which the cited code is as cited and whether that is in PR 2.
+Old hashes (ae4d36d2fb3d stack) → rebased: 38cc0180e029 → 796807fa3586, c1893654c5b8 →
+c04a874af982, 89859b31d935 → d5c35657da94, d0496e52e833 → adc221a95ed0, 3ac3a16e1a0c →
+970ff54cdb0d, de07ebc4ab28 → 683e8ebcb2df, 43aa6e2da3c8 → 02b4c4998837, cf6226d58ae9 →
+6cda3f547ed0, b0d01fd83b4f → 410a01e526cc, 0bf60bcc50f5 → 8237733a0738, 16e8cec36d6f →
+9e532ddd7915, 083fad271611 → 8baaf10db471.
 
 C++ elements and the steps which stand for them:
 
 * `OutboundQueue` (include/Framework/OutboundQueue.h, src/OutboundQueue.cxx,
-  38cc0180e029, c1893654c5b8): a FIFO. `OutboundQueue::push` and
+  796807fa3586, c04a874af982): a FIFO. `OutboundQueue::push` and
   `OutboundQueue::pop` are only ever called under the device-wide recursive
   `outboundMutex` (src/DataProcessingHelpers.cxx, anonymous namespace), held by
   `DataProcessingHelpers::queueOutbound` and `DataProcessingHelpers::drainOutbound`.
@@ -22,10 +55,10 @@ C++ elements and the steps which stand for them:
   `while (outbound.pop(item))` loop, so the model has more interleavings
   (sound for the safety properties below).
 * `OutboundItem::dataProcessorId` and `drainOutbound`'s
-  `drainer.forDataProcessor(item.dataProcessorId)` (b0d01fd83b4f): `Flags.asQueuer`.
+  `drainer.forDataProcessor(item.dataProcessorId)` (410a01e526cc): `Flags.asQueuer`.
 * Producers of data items (`Kind.data`): `DataProcessor::doSend` (src/DataProcessor.cxx,
-  89859b31d935), `forwardInputs` (src/DataProcessingDevice.cxx, d0496e52e833),
-  the early dispatch outputs (cf6226d58ae9). All of them run on the stream which
+  d5c35657da94), `forwardInputs` (src/DataProcessingDevice.cxx, adc221a95ed0),
+  the early dispatch outputs (6cda3f547ed0). All of them run on the stream which
   dispatches the action, after `getInputSpan` (= `markAsDispatching` +
   `DataRelayer::completeSlot`) and before the end-of-batch
   `markAsDispatching({INVALID}, dispatching)` in
@@ -33,9 +66,9 @@ C++ elements and the steps which stand for them:
 * Oldest possible announcements (`Kind.oldest`): `TimesliceIndex::updateOldestPossibleOutput`
   (src/TimesliceIndex.cxx) computes the value: first the oldest possible input,
   then a scan of the valid slots (`Ev.scan`), then, under `mDispatchingMutex`,
-  the oldest of `mDispatching` (`Ev.readD`, 43aa6e2da3c8, `Flags.hold`). The
+  the oldest of `mDispatching` (`Ev.readD`, 02b4c4998837, `Flags.hold`). The
   value is then announced per channel by `DataProcessingHelpers::sendOldestPossibleTimeframe`
-  (both overloads), which since de07ebc4ab28 checks `state.oldestForChannel`,
+  (both overloads), which since 683e8ebcb2df checks `state.oldestForChannel`,
   queues (`doSendOldestPossibleTimeframe`) and records under `outboundMutex`
   (`Ev.ann`, `Flags.cas`); before it, check (`Ev.check`), queue (`Ev.pushA`)
   and record (`Ev.setA`) were three steps. The announcer may be the loop
@@ -45,14 +78,14 @@ C++ elements and the steps which stand for them:
   hold a computed value for any time before announcing it (cached
   `getOldestPossibleOutput()` values passed to `forwardInputs`), so stale values
   are covered.
-* The stream side of 43aa6e2da3c8: `TimesliceIndex::markAsDispatching` before
+* The stream side of 02b4c4998837: `TimesliceIndex::markAsDispatching` before
   `completeSlot` in `getInputSpan` ("Before the slot is freed", `Flags.markFirst`).
   One action per dispatch is modelled; in a batch, the next action's
   `markAsDispatching(ts', ts)` replaces `ts` only after `ts`'s outputs were
   queued (they are queued in the FinaliseOutputs callbacks of the action), which
   is what `Ev.fin` does.
-* `DataProcessingHelpers::sendEndOfStream` (3ac3a16e1a0c): `Ev.eos`.
-* Slots: `TimesliceIndex` valid / picked (0bf60bcc50f5), relayed by
+* `DataProcessingHelpers::sendEndOfStream` (970ff54cdb0d): `Ev.eos`.
+* Slots: `TimesliceIndex` valid / picked (8237733a0738), relayed by
   `DataRelayer::relay` (`Ev.relay`, upstream contract: not older than the
   oldest possible input), dropped by `TimesliceIndex::validateSlot` (`Ev.drop`:
   never a picked one), picked by `DataRelayer::getReadyToProcess` (`Ev.pick`, F1
@@ -79,17 +112,17 @@ structure Item where
   deriving DecidableEq, Repr
 
 structure Flags where
-  /-- 43aa6e2da3c8: the oldest possible output is held at the oldest dispatch in flight. -/
+  /-- 02b4c4998837: the oldest possible output is held at the oldest dispatch in flight. -/
   hold : Bool := true
   /-- getInputSpan marks the dispatch before `completeSlot` frees the slot. -/
   markFirst : Bool := true
-  /-- de07ebc4ab28: check and record the last value sent, under `outboundMutex`. -/
+  /-- 683e8ebcb2df: check and record the last value sent, under `outboundMutex`. -/
   cas : Bool := true
-  /-- b0d01fd83b4f: drain an item as the data processor which queued it. -/
+  /-- 410a01e526cc: drain an item as the data processor which queued it. -/
   asQueuer : Bool := true
   deriving DecidableEq, Repr
 
-/-- The flags at the stack tip ae4d36d2fb3d. -/
+/-- The flags at the stack tip b3a495d5ee98 (old tip ae4d36d2fb3d). -/
 def Flags.current : Flags := {}
 
 structure Slot where
@@ -344,7 +377,7 @@ theorem drain_terminates (d : Nat) : ∀ (s : Sys), ∃ s', drainN d s.queue.len
       · simp [drainN, hs1, h1]
       · rw [h3]; simp [s1]
 
-/-- **b0d01fd83b4f**: every item goes out with the services of the data processor which
+/-- **410a01e526cc**: every item goes out with the services of the data processor which
 queued it, whoever drains. -/
 theorem drained_as_queuer {s : Sys} (h : Reach s) (hf : s.f.asQueuer = true) :
     ∀ p ∈ s.sent, p.1 = p.2.dp := by

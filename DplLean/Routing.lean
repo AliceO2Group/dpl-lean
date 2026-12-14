@@ -12,7 +12,10 @@ C++ (O2 remote/dev 10d9842c85ca, Framework/Core/src/DataRelayer.cxx):
 * `createInputMatchers` (:57-71): `fromConcreteMatcher` for a concrete InputSpec, the
   tree itself otherwise (`routeMatcher`).
 * `matchToContext` (DataRelayer.cxx:276-290): linear scan over the distinct routes,
-  first match wins, `commit` on success, `discard` after each failure (`mtc`).
+  first match wins, `commit` on success, `discard` after each failure (`mtc`). Since
+  #16353 (48d52e16c427, on remote/dev 73f2b83c8f62: DataRelayer.cxx:273-316) it looks the
+  concrete routes up in a map, with the same result (`RoutingCost.fast_eq`) and the same
+  commit / discard per route tried.
 * `DataRelayer::relay` (:470-718): first a pass over the *valid* slots of the lane,
   matching against each slot's VariableContext (`getInputTimeslice`, :489-517: the
   timeslice is variable 0 after the match), then a pass over the invalid slots, then the

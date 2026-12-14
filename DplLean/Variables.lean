@@ -19,7 +19,12 @@ C++ (O2 remote/dev e0117406d359):
   TimesliceIndex.inc:62-66); a slot is valid iff variable 0 holds a `uint64_t`
   (`isValid`, TimesliceIndex.inc:20-29); `markAsInvalid` = `reset` (:50-54).
 * `matchToContext` (DataRelayer.cxx:272-287) matches the routes in order *in the slot's
-  context*: `commit` on the first success, `discard` after every failure.
+  context*: `commit` on the first success, `discard` after every failure. Since #16353
+  (on remote/dev 73f2b83c8f62, DataRelayer.cxx:278-316) it tries only the first concrete
+  route with the header's key and the non-concrete routes, in route order, through
+  `tryRoute`, which keeps the commit / discard per route; the routes it skips are concrete
+  routes of another key, which cannot match (`RoutingCost.fast_eq`, for matchers that
+  do not throw).
   `DataRelayer::relay` (:591-622) runs it on every valid slot, then every invalid slot,
   and uses the slot only if variable 0 holds a timeslice afterwards (`getInputTimeslice`,
   :475-501); a success without a timeslice has *already committed* into that slot's

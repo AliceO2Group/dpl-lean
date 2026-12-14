@@ -20,6 +20,14 @@ Source: O2 remote/dev 4d9629c314bc (copies in ~/src/data/multipart-20261211/src/
 
 `Parts::At` is checked (`look true`), `std::span::operator[]` and the raw pointer
 handed to `relay` are not.
+
+**Before #16354.** O2 #16354 ("DPL: validate multipart layouts where they enter a device",
+merged as 22b846f5a206, on remote/dev 73f2b83c8f62) changed `getInputTypes`, the
+forwarding walk and the four proxy functions. This module is the code before it
+(remote/dev up to e0117406d359; its citations of those functions are historical in
+citations.json). `getInputTypes` on dev is `MultipartFix.getInputTypesFix`; the bound and
+null-header checks #16354 adds to `routeFwd`, `cleanFwd`, `proxy`, `injectMissing` and
+`o2Adaptor` are not modelled. `hvm`, `relayChunks` and `cleanupRecord` are unchanged.
 -/
 
 namespace DPL.Multipart

@@ -3,9 +3,11 @@ import DplLean.QueryParse
 /-!
 # The fixes of the matcher findings M1, M3, M4
 
-Source: O2 remote/dev e0117406d359 plus the session `matchfix` commits (not on dev):
+Source: O2 remote/dev e0117406d359 plus the session `matchfix` commits. M4 is on dev
+(#16352, merged unchanged as f28ca846483c, in remote/dev 73f2b83c8f62); M1 and M3 are not.
 
-* M4, f9949d68ea27 "DPL: throw on a missing header in the right child of a matcher": in
+* M4, f9949d68ea27 "DPL: throw on a missing header in the right child of a matcher" (on
+  dev, DataDescriptorMatcher.cxx:245-373 at 73f2b83c8f62): in
   `DataDescriptorMatcher::match(char const*, ..)` the right child checks the DataHeader
   (and, for a `StartTimeValueMatcher`, the DataProcessingHeader) as the left child does,
   and a `StartTimeValueMatcher` checks its DataHeader on both sides: a leaf on a missing

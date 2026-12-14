@@ -15,6 +15,15 @@ cites the C++ it models.
   `headerSize ≥ 32` that is what `MultipartStack.getT_stack` proves the byte walk does.
 * Payloads, FairMQ, `flagsNextHeader` / `headerSize` layout (see Multipart*.lean) are
   left out here.
+
+## On remote/dev 73f2b83c8f62
+Two of the functions modelled here changed on dev since; both models are kept:
+* `DataDescriptorMatcher::match`: #16352 (f28ca846483c) checks the headers of the right
+  child too (finding M4). `eval` is the code before (its `nullDeref` is no longer
+  reachable on dev), `MatchFix.evalFix` the code on dev; they agree wherever `eval` does
+  not return `nullDeref` (`evalFix_agree`).
+* `extractMatcherInfo`: #16343 (0c22ed2a901e) is the revised walker `extractFix` below;
+  `extractInfo` is the code before.
 -/
 
 namespace DPL.Data
@@ -411,7 +420,10 @@ def validateI (i : InputSpec) : Bool :=
                    c.origin != mkDesc 4 [] && c.origin != mkDesc 4 "NIL".toList
   | .tree _ => true
 
-/-! ### extractMatcherInfo (DataSpecUtils.cxx:305-392) and the walker (DataMatcherWalker.h) -/
+/-! ### extractMatcherInfo (DataSpecUtils.cxx:305-392) and the walker (DataMatcherWalker.h)
+
+The code before #16343 (on remote/dev up to e0117406d359); on dev since 73f2b83c8f62 it is
+`extractFix` (next section). -/
 
 /-- `MatcherInfo` (:305-316). `origin/description` stay "Invalid" (`none`) unless unique. -/
 structure Info where
@@ -486,9 +498,10 @@ def asConcreteOrigin (i : InputSpec) : Option (List Char) :=
   | .concrete c => some c.origin
   | .tree m => let st := extractInfo m; if st.hasUniqueOrigin then st.origin else none
 
-/-! ### extractMatcherInfo as revised by O2 #16343 (not on dev)
+/-! ### extractMatcherInfo as revised by O2 #16343 (on dev)
 
-The revised leaf walker (DataSpecUtils.cxx `extractMatcherInfo`, `pin`, at O2 #16343, b893160489b2):
+The revised leaf walker (DataSpecUtils.cxx `extractMatcherInfo`, `pin`, at O2 #16343, b893160489b2,
+merged unchanged as 0c22ed2a901e; DataSpecUtils.cxx:318-390 at remote/dev 73f2b83c8f62):
 leaves of one kind are ANDed; a literal pins the value, a second, different literal is a
 conflict (`conflicts[i]`, `hasError`, no unique value) that no later leaf undoes; a
 `ContextRef` (a wildcard, or a variable bound by the message) sets `hasOrigin` and pins

@@ -7,6 +7,11 @@ disagrees with the spec
 Every statement is checked by the kernel (`decide`) or proved; C++ lines are on O2
 remote/dev 4d9629c314bc. `Hd sp si` is a header message whose stack is
 DataHeader(sp, si) + DataProcessingHeader, as every DPL producer writes it.
+
+**Status.** M1-M3 are fixed on remote/dev by #16354 (22b846f5a206, in 73f2b83c8f62): the
+traces below are of the code before it (e0117406d359 and earlier). For `getInputTypes`
+the fix is modelled (`MultipartFix`: every list here is rejected); for the forwarding walk
+and the proxy it is not. M4 (`getNofParts`, `cleanupRecord`) is not fixed.
 -/
 
 namespace DPL.Multipart

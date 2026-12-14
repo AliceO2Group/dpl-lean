@@ -13,6 +13,10 @@ import DplLean.EosReentrant
 * `drain_terminates`: from the end of stream on, every step decreases
   (dirty valid slots, stream work, phase) lexicographically, so the drain stops,
   at the stack tip and with the fix, whatever the policy.
+
+"The stack tip" is the old tip ae4d36d2fb3d (`fix = false`); "the fix" (`fix = true`) is
+the code of the rebased stack b3a495d5ee98, where it is part of 9e532ddd7915 (after PR 2;
+not on dev). See `EosReentrant`.
 -/
 
 namespace DPL.EosR

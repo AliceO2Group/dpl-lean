@@ -51,14 +51,16 @@ Relaying and scheduling (multithreading, mux):
 | `Scenarios` | replays of the C++ unit tests (`#guard`) |
 | `Findings` | F1: traces of the reentrant / per-stream double pick |
 
-ktf's multithreading stack (O2 ae4d36d2fb3d, 33 commits on 0d267ec5d787; the first, #16342, is merged as
-e0117406d359, the other 32 are not on `dev`):
+ktf's multithreading stack (O2 b3a495d5ee98, 31 commits on remote/dev 73f2b83c8f62: ae4d36d2fb3d rebased). Its root
+#16342 (e0117406d359) and PR 1, #16359 (the `CompletedSlots` hand-off, 9ea9593f8437 and f70f73558d58, not modelled),
+are merged; PR 2 (796807fa3586..6cda3f547ed0: the outbound queue, `hold`, `markFirst`, `cas`) and the rest (`asQueuer`,
+picked slots, reentrant streams with the F-EoS fix) are not on `dev`. `Outbound` says which part is where:
 
 | module | content |
 |---|---|
 | `Outbound` | the outbound queue, its producers (streams, announcers, EoS) and drain, at lock granularity; FIFO, exactly once, drain terminates, drained as the queuer |
 | `OutboundOrder` | `no_overtake` (an oldest possible announcement never overtakes data of an older timeslice on its channel), `announced_le_pending`, `ann_monotone` |
-| `OutboundFindings` | what breaks without 43aa6e2da3c8, the mark before `completeSlot`, de07ebc4ab28, b0d01fd83b4f |
+| `OutboundFindings` | what breaks without 02b4c4998837, the mark before `completeSlot`, 683e8ebcb2df, 410a01e526cc |
 | `EosReentrant` | the end-of-stream drain with a reentrant processor; traces F-EoS-a/b and the fix |
 | `EosReentrantProofs` | the fix: nothing pending dropped, nothing after the EoS; consumeWhenAll drops only incomplete slots; the drain terminates |
 
@@ -131,13 +133,20 @@ Data model and routing:
 
 Most modules analysed a pull request with a *before* and an *after* version. Those
 versions are kept (marked historical). `Current.lean` selects the versions that are on
-O2 `dev` at **`e0117406d359`** (2026-12-12), the revision pinned in `citations.json`:
+O2 `dev` at **`73f2b83c8f62`** (2026-12-14), the revision pinned in `citations.json`:
 `RL.Version.current` (#16324), `Quota.Version.current` (#16334 and #16338),
 `RS.Var.current` (#16335), `RS.Flags.current` (#16334, #16338), `Arena.kCurrent` (#16333),
 `Data.Query.parseFixed` (#16339) and the SlotArena of #16330 (`ArenaCurrent`:
 `CostFix2.sappend` with the `CostFix1` capacity hint), and #16342, where every dispatch
-completes its slot through `DataRelayer::completeSlot(slot, op)` (`CurrentComplete`). It
-restates the main guarantees for that code:
+completes its slot through `DataRelayer::completeSlot(slot, op)` (`CurrentComplete`).
+Since e0117406d359 the fixes of seven findings are merged too, each as analysed:
+`extractMatcherInfo` (#16343: `Data.extractFix`), the enumeration's L3 (#16346:
+`Life.enumCallF`), the matcher's M4 (#16352: `Data.evalFix`), the hashed route lookup
+(#16353: `RC.fastRoute`, = the scan by `fast_eq`), the multipart ingress (#16354:
+`Multipart.getInputTypesFix`), the deterministic edge sort (#16351, O1: `RO.sortKD`), and
+PR 1 of ktf's MT stack (#16359: the `CompletedSlots` round trip in `getInputSpan`, not
+modelled; see below). `Current.lean` has the table. It restates the main guarantees for
+that code:
 
 - **The rate limit holds**: timeframes in flight + offers held + offers in transit ≤ the
   limit L, whatever the order and staleness of the metrics the driver sees
@@ -174,6 +183,10 @@ restates the main guarantees for that code:
   with completion through `completeSlot` (`current_arena_inv_D`, `current_lookups_total_D`,
   `current_dangling_never_null_D`). The merged `completeSlot` is the one of ktf's stack at
   296e1c06bedb that `Relayer.completeSlot` models (without the stack tip's timeslice check).
+  **Open since #16359**: on `dev` the arena goes through the processor's `CompletedSlots`
+  (push, then pop at once, under a per-processor mutex) before the action gets it. The
+  round trip is not modelled; `getInputSpan_eq` is about the code of e0117406d359 and
+  carries over if the pop returns the arena just pushed.
 
 The relaying theorems (`Reach`, `Complete`, `Drain`) are stated for the model of
 `Model.lean`, and `Routing.hreach_reach` carries them to devices driven by real header
@@ -192,7 +205,7 @@ stacks:
 ## Findings
 
 Bugs the model found, each with a trace checked by the Lean kernel (`decide` / `#guard`).
-Pull request states as of 2026-12-12 (`gh pr view`).
+Pull request states as of 2026-12-14 (`gh pr view`).
 
 | finding | module | O2 status |
 |---|---|---|
@@ -206,17 +219,17 @@ Pull request states as of 2026-12-12 (`gh pr view`).
 | SlotArena: exact first-arrival reserve, K² moves per timeslice for K inputs; interleaved arrivals relocate | `Cost`, `CostFix1`, `CostFix2`, `ArenaCurrent` | fixed in #16330 before the merge (merged; both fixes folded in) |
 | Q1: in a query, a `!` anywhere later in the string negates the current subspec | `QueryParse` | fixed, #16339 (merged) |
 | F1: a reentrant / per-stream processor can pick a slot another stream has picked and not completed | `Findings` | not on `dev` (the labels are on an unmerged multithreading branch) |
-| F-EoS: a reentrant processor's end-of-stream drain ends while another stream still has a Process in flight: the Consume which that slot then needs is dropped silently at `clear()` (a), and a pool dispatch queued earlier can send its output after the end of stream (b) | `EosReentrant` | not on `dev` (ktf's MT stack, ae4d36d2fb3d); a fix is modelled and proved in `EosReentrantProofs`, and is O2 85d371b220bc on top of the stack |
-| M1: `splitPayloadParts = 2^31` hangs the receiver; M2: a truncated block passes the final check and `relay` reads past the parts; M3: out-of-range reads and null dereferences on malformed input | `MultipartFindings` | not fixed on `dev`; a fix is modelled in `MultipartFix` |
+| F-EoS: a reentrant processor's end-of-stream drain ends while another stream still has a Process in flight: the Consume which that slot then needs is dropped silently at `clear()` (a), and a pool dispatch queued earlier can send its output after the end of stream (b) | `EosReentrant` | never on `dev`: it was on ktf's old MT stack tip ae4d36d2fb3d; the fix, modelled and proved in `EosReentrantProofs` (O2 85d371b220bc), is folded into 9e532ddd7915 of the rebased stack (b3a495d5ee98, after PR 2), which brings the reentrant streams |
+| M1: `splitPayloadParts = 2^31` hangs the receiver; M2: a truncated block passes the final check and `relay` reads past the parts; M3: out-of-range reads and null dereferences on malformed input | `MultipartFindings` | fixed, #16354 (merged as 22b846f5a206); `getInputTypes` as fixed is `MultipartFix`, the checks it adds to forwarding and the proxy are not modelled |
 | M4: `getNofParts` counts payloads in one span and parts in another; `cleanupRecord` skips inputs | `MultipartFindings` | not fixed on `dev` |
 | M5: a header with `headerSize = 0` and the next flag makes `get<T>` loop | `MultipartStack` | not fixed on `dev` |
 | R0/T1: overlapping inputs are accepted; the first route wins and the other input starves | `Routing`, `Topology` | not fixed on `dev` |
-| L2: before any data, a timer firing twice in one microsecond announces a lower oldest possible timeslice; L3: an enumeration with `repetitions > 1` puts one timeslice into two slots | `Lifetime` | not fixed on `dev`; a fix is modelled in `LifetimeFix` |
+| L2: before any data, a timer firing twice in one microsecond announces a lower oldest possible timeslice; L3: an enumeration with `repetitions > 1` puts one timeslice into two slots | `Lifetime` | L3 fixed, #16346 (merged as 168289c32bf3, `LifetimeFix.enumCallF`); L2 not fixed on `dev`, a fix is modelled in `LifetimeFix` |
 | V1: inputs sharing a `ContextRef` variable never meet in a slot (o2DummyPopulatorWorkflow's `TS1`/`TS2`: every description and subspec opens its own slot) | `Variables` | not fixed on `dev`; one test workflow |
 | V2-V6: a match without a timeslice commits its bindings into an invalid slot for ever; a variable used at two types or at positions 12-15 constrains wrongly; 20 pending updates overflow `mUpdates[16]`; an exception leaves pending updates in the slot | `Variables` | not fixed on `dev`; latent (no builder makes such trees) |
-| O1: two overlapping inputs fed by two outputs of one producer have the same sort key: `std::sort` decides which one wins (with the pending shadowed-input check: whether the topology is rejected) | `RouteOrder` | pending fix: O2 fb85e77a02c9 "DPL: sort topology edges deterministically" (session sortfix) |
+| O1: two overlapping inputs fed by two outputs of one producer have the same sort key: `std::sort` decides which one wins (with the pending shadowed-input check: whether the topology is rejected) | `RouteOrder` | fixed, #16351 (fb85e77a02c9, merged as 73f2b83c8f62) |
 | O2: an input fed only by a forward from its own consumer passes the pending shadowed-input check and starves | `RouteOrder` | not fixed on `dev` |
-| R1, R2, L1, L4, matcher M1-M5, T2: smaller data-model issues (see the module docs) | `Routing`, `Lifetime`, `Matching` | not fixed on `dev`; mostly latent; fixes of M1, M3, M4 modelled in `MatchFix` (O2 session `matchfix`) |
+| R1, R2, L1, L4, matcher M1-M5, T2: smaller data-model issues (see the module docs) | `Routing`, `Lifetime`, `Matching` | mostly latent; matcher M4 fixed, #16352 (merged as f28ca846483c), and `extractMatcherInfo` (c), #16343 (merged as 0c22ed2a901e); the rest not fixed on `dev`; fixes of M1, M3 modelled in `MatchFix` (M3 is #16360, open) |
 | The index builders' cursor search misses a key 6 or more rows ahead | `IndexFind` | not fixed at the pinned revision; fixed by ktf's local aeaf24271700 (`IndexBuild.materialize_spec`) |
 | `ChunkedArrayIterator::prevChunk` subtracts the length of the chunk it leaves: wrong rows with chunks of unequal length | `Chunked` | not fixed on `dev`; fixed by aeaf24271700 |
 | A1: `ArrayBuilder::reset` clears `mValues`/`mIndices` right after `preFind` fills them: from the second DF, `*Multi` index tables (`MatchedBCCollisionsSparseMulti`/`ExclusiveMulti`) are empty | `IndexBuild` | not fixed on `dev` |
@@ -282,9 +295,9 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (559 entries in 79 O2
-files, pinned at e0117406d359; 468 checked, 91 not: 37 of ktf's stack, 32 of pending commits and open
-pull requests (#16281, #15867, aeaf24271700), 22 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
+`citations.json` lists every C++ citation of the doc comments (565 entries in 79 O2
+files, pinned at 73f2b83c8f62; 430 checked, 135 not: 32 of ktf's stack, 30 of pending commits and open
+pull requests (07a85e1d0b02, #16281, #15867, aeaf24271700), 73 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
 whitespace and comment changes do not count). Line numbers that an older module cited at

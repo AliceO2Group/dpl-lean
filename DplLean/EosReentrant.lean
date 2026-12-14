@@ -3,8 +3,20 @@ import DplLean.Basic
 /-!
 # The end-of-stream drain of a reentrant processor (part 2)
 
+**Where this is.** `Sys.tip` (the finding F-EoS) is the old tip of ktf's MT stack, O2
+ae4d36d2fb3d, which the rebased stack (tip b3a495d5ee98, on remote/dev 73f2b83c8f62)
+replaces: there the fix below is folded into 9e532ddd7915 "run the process callbacks of a
+reentrant processor on several streams", the commit that brings the reentrant streams, so
+the bug is on no current revision and the citations of the unfixed code are historical.
+`Sys.fix` is the code of the rebased stack, after PR 2 (796807fa3586..6cda3f547ed0):
+`hasPickedSlots` (DataRelayer.cxx:769-778 at b3a495d5ee98, from 9e532ddd7915), the drain
+(DataProcessingDevice.cxx:2010-2024), the end of stream (:2057-2083) and the early return
+of `tryDispatchComputation` (:2728-2733). None of it is on dev; `doRun` and
+`processWhenAny` are the same as on dev. The line numbers in the rest of this comment are
+those of ae4d36d2fb3d / 85d371b220bc.
+
 At the tip of ktf's MT stack (O2 ae4d36d2fb3d), a processor labelled "reentrant"
-holds `dispatchMutex` only while it picks (16e8cec36d6f): its streams run their
+holds `dispatchMutex` only while it picks (9e532ddd7915): its streams run their
 actions concurrently, and a picked slot is skipped by every other pick until its
 `completeSlot` (the F1 fix in `DataRelayer::getReadyToProcess`, and
 `DataRelayer::hasDirtySlots`). The end of stream, in
@@ -17,7 +29,7 @@ actions concurrently, and a picked slot is skipped by every other pick until its
 3. the EoS callbacks, then `inFlight.unlock()` (`Ev.cb`);
 4. `dropAndAnnounceBeforeEndOfStream`, then `DataProcessingHelpers::sendEndOfStream`
    per channel (`Ev.sendEos`; queued and drained through the outbound queue,
-   3ac3a16e1a0c, so its position in `out` is its position on the channel);
+   970ff54cdb0d, so its position in `out` is its position on the channel);
 5. `relayer.clear()` (`Ev.clear`, `DataRelayer::clear`), `endOfStreamDone`, Idle.
 
 Pool streams run `run_callback` → `DataProcessingDevice::doRun` → `tryDispatchComputation`
@@ -42,14 +54,15 @@ Ghosts recorded by `DataRelayer::clear` (`Ev.clear`):
   Wait: a pick would have dispatched them, and nothing ever will;
 * `dropReady`: valid slots for which the policy would not Wait (for consumeWhenAll:
   the complete ones);
-* `warned`: slots with payloads never handed out, which 083fad271611 reports as
+* `warned`: slots with payloads never handed out, which 8baaf10db471 reports as
   "never processed". A slot whose payloads a Process already took is cleared
   without a word.
 
 `Sys.fix` is the fix (`exitDrain` waits until no slot is picked; the
 in-flight lock is kept from the EoS callbacks to `clear`, and a dispatch which
 gets the lock after the end of stream does nothing). It is O2 85d371b220bc, on
-top of ae4d36d2fb3d (src/DataProcessingDevice.cxx and src/DataRelayer.cxx there):
+top of ae4d36d2fb3d (src/DataProcessingDevice.cxx and src/DataRelayer.cxx there), and
+part of 9e532ddd7915 in the rebased stack:
 * the drain's `waitForOtherStreams` (DataProcessingDevice.cxx:2010-2024), a third
   alternative of the drain's condition: for a reentrant processor with a slot
   picked (`DataRelayer::hasPickedSlots`), take `inFlightMutex` exclusively, i.e.

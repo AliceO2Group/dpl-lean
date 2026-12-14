@@ -5,7 +5,10 @@ import DplLean.MultipartAgreeDevice
 # The validated ingress (fix for M1-M3)
 
 Source: O2 remote/dev 10d9842c85ca plus the session `mpingress` change
-"DPL: validate multipart layouts where they enter a device".
+"DPL: validate multipart layouts where they enter a device". **On dev**: merged as #16354
+(head a9de7441ee88, merge 22b846f5a206, in remote/dev 73f2b83c8f62); the `getInputTypes`
+lambda there (DataProcessingDevice.cxx:1926-2039) is `getInputTypesFix`, and a rejected
+multipart is dropped (`info.parts.fParts.clear()`, :2215).
 
 `getInputTypesFix` is the fixed `getInputTypes` lambda of
 `DataProcessingDevice::handleData`:

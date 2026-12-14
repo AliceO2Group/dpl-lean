@@ -3,7 +3,13 @@ import DplLean.Lifetime
 /-!
 # The fixed timer and enumeration creators (fix for L2 and L3)
 
-Source: O2 remote/dev 0d267ec5d787 plus the session `lifetimefix` changes (not on dev):
+Source: O2 remote/dev 0d267ec5d787 plus the session `lifetimefix` changes. The L3 half is
+on remote/dev since 73f2b83c8f62: #16346 (head 51e07ba6a560, the same diff as 1711e585444f)
+is merged as 168289c32bf3 (`enumDrivenCreation`, LifetimeHelpers.cxx:71-116 there). The L2
+half (00a35233b7ba) is not on dev: there the timer is still `Lifetime`'s `timerCall`, so
+`Version.fixed` is not the code of dev, its enumeration (`enumCallF`) is. The theorems
+about the enumeration alone (`enum_contract_fixed`, `enum_repetitions_fixed`) hold on dev;
+`fixed_one_slot` is stated for both fixes together.
 
 * L2, 00a35233b7ba "DPL: keep the oldest possible timeslice of a timer monotonic": the randomisation of
   `LifetimeHelpers::timeDrivenCreation` (LifetimeHelpers.cxx:129-138) no longer lowers

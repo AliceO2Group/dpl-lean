@@ -32,6 +32,13 @@ that comes before it.
   `naive_eq`: it agrees when every non-concrete route comes after every concrete one.
 * `fastN_le`: the fast lookup costs one map probe plus at most the number `F` of
   non-concrete routes, against up to `K` for the scan.
+
+**On dev.** The fast lookup is O2 #16353 (5866582c71d2, merged unchanged as 48d52e16c427 on
+remote/dev 73f2b83c8f62): `InputRouteIndex` (`createInputRouteIndex`,
+DataRelayerHelpers.cxx:75-94: the first route per concrete key, the other routes in order)
+and `matchToContext` (DataRelayer.cxx:273-316 there: the other routes before the hit, the
+hit, the other routes after it). The scan whose cost `mtcN` counts (DataRelayer.cxx:282-288)
+is the code of e0117406d359 and before.
 -/
 
 namespace DPL.Data.RC

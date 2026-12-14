@@ -4,7 +4,7 @@ import DplLean.RoutingCost
 /-!
 # Route order: the unstable edge sort and which input wins an overlap
 
-C++ (O2 remote/dev e0117406d359):
+C++ (O2 remote/dev e0117406d359; the sort is fixed on remote/dev 73f2b83c8f62, see below):
 * `WorkflowHelpers::sortEdges` (WorkflowHelpers.cxx:937-961): `std::sort` (not stable) of
   the logical edges for the inputs, by `(consumer, timeIndex, producer, producerTimeIndex)`
   (`inSorter`, :952-957).  Edges with the same key — one consumer fed twice by the same
@@ -35,13 +35,14 @@ Theorems:
   the check itself depends on the tie order (`tie_verdict`).
 * `selfForward_dead` (O2): the check passes, yet an input fed only by a forward from its
   own consumer starves.
-* The fix (O2 fb85e77a02c9, session sortfix): the comparator ends with the declaration
+* The fix (O2 fb85e77a02c9, **on dev**: merged unchanged as #16351, 73f2b83c8f62): the
+  comparator ends with the declaration
   index, so the sort has one result (`sortKD_perm`, `pick_fixed`), unchanged where there
   was no tie (`pick_fixed_old`), ties to the input declared first (`pick_fixed_decl`,
   `tie_fixed`), and the check's verdict no longer depends on the tie order
   (`fixed_checked`).
-* `fast_pick` / `fast_minUnique`: the hashed lookup of the pending O2 commit 5866582c71d2
-  is the scan for whatever order the sort produced (`RoutingCost.fast_eq`), so it is
+* `fast_pick` / `fast_minUnique`: the hashed lookup of O2 5866582c71d2 (on dev: merged
+  unchanged as #16353, 48d52e16c427) is the scan for whatever order the sort produced (`RoutingCost.fast_eq`), so it is
   order dependent exactly where the scan is.
 
 Finding O1 (`tie_example`, `tie_verdict`, `tie_routing`): `A` outputs `TST/A/1` and
@@ -49,9 +50,11 @@ Finding O1 (`tie_example`, `tie_verdict`, `tie_routing`): `A` outputs `TST/A/1` 
 `A→B(a, TST/A/1)`, `A→B(b, TST/A/2)`, `B→B(b, forward of TST/A/1)`; the first two have the
 same sort key, so `B`'s routes are `[a, b]` or `[b, a]`.  `[a, b]`: `TST/A/1` → `a`,
 `TST/A/2` → `b`, and the check passes.  `[b, a]`: on `dev`, `b` takes both and `a`
-starves; with 07a85e1d0b02 the topology is rejected.  Which one happens is up to the
+starves; with 07a85e1d0b02 the topology is rejected.  Which one happened was up to the
 standard library's `std::sort` (both libstdc++ and libc++ use introsort, which does not
-keep equal keys in order once the range is above the small-sort cutoff).
+keep equal keys in order once the range is above the small-sort cutoff).  On dev since
+73f2b83c8f62 (#16351) the order is `[a, b]` whatever the sort (`Tie.tie_fixed`); O2 (the
+self-forward) and the shadowed-input check 07a85e1d0b02 are not on dev.
 -/
 
 namespace DPL.Data.RO
@@ -255,7 +258,7 @@ theorem firstFrom_pick (L : List (R (DataHeader × DPH))) (ri : Nat) (h : DataHe
         have e : i - ri = (i - (ri + 1)) + 1 := by omega
         simp [e]
 
-/-- A route as the hashed lookup of 5866582c71d2 sees it. -/
+/-- A route as the hashed lookup of 5866582c71d2 (#16353, on dev) sees it. -/
 structure RR where
   rk : RC.RK
   id : Nat
@@ -333,7 +336,8 @@ theorem checked_indep (L1 L2 : List CR) (hp : L1.Perm L2) (h1 : NoShadow L1) (h2
 /-! ## The fix: a total sort key
 
 O2 fb85e77a02c9 "DPL: sort topology edges deterministically" (session sortfix, on remote/dev
-e0117406d359): `inSorter` and `outSorter` (`WorkflowHelpers::sortEdges`) end with
+e0117406d359; merged unchanged as #16351, 73f2b83c8f62, now on dev: WorkflowHelpers.cxx:937-961
+there): `inSorter` and `outSorter` (`WorkflowHelpers::sortEdges`) end with
 `consumerInputIndex, outputGlobalIndex`.  `constructGraph` adds one edge per (consumer,
 input, available output, time indices) and an output is available at most once at a time,
 so the whole key is unique to an edge: the comparator is a strict total order, and

@@ -4,7 +4,7 @@ import DplLean.ArenaNull
 import DplLean.ArenaCurrent
 
 /-!
-# The current code: O2 remote/dev e0117406d359 (2026-12-12)
+# The current code: O2 remote/dev 73f2b83c8f62 (2026-12-14)
 
 The modules analysed the rate limiting of the AOD reader and the SlotArena as a sequence
 of PRs, each with a "before" and an "after" version. All of them are now merged on
@@ -20,6 +20,23 @@ remote/dev:
 | #16338 forget the user of an expired offer (the G follow-up) | 77566675517a | 3a322f7bfbbb (identical diff) | `Quota.Version.current = .full`, `RS.Flags.current` (`gfix = true`) |
 | #16330 store relayed messages in a SlotArena | 0d267ec5d787 | d103d53f27f5 (identical diff; folds arenafix1 + arenafix2) | `ArenaCurrent`: `CostFix2.SArena`/`sappend`, the `CostFix1` capacity hint |
 | #16342 route every slot completion through one call | e0117406d359 | the root c79879ebe587 of ktf's MT stack; `DataRelayer::completeSlot` as at 296e1c06bedb | `Relayer.completeSlot`, `scompleteSlot`, `OpD.complete` (`CurrentComplete`) |
+
+Since e0117406d359 (2026-12-13/14) the fixes of seven findings of the data-model and
+routing modules are merged too, each the commit the model analysed (same diff):
+
+| PR | merged as | analysed as | model of the merged code |
+|---|---|---|---|
+| #16343 AND the origins of a matcher | 0c22ed2a901e | b893160489b2 | `Data.extractFix` (DataModel, Matching (c) revised); `extractInfo` is the code before |
+| #16346 one repetition of an enumeration at a time (L3) | 168289c32bf3 | 51e07ba6a560 (= 1711e585444f) | `Life.enumCallF` (the L3 half of `LifetimeFix`; the timer fix L2 is not merged) |
+| #16352 throw on a missing header in the right child (M4) | f28ca846483c | f9949d68ea27 | `Data.evalFix` (MatchFix); `Data.eval` is the code before |
+| #16353 route incoming messages with a lookup | 48d52e16c427 | 5866582c71d2 | `RC.fastRoute` (`RC.fast_eq`: what the scan returned), `RO.fastPick` |
+| #16354 validate multipart layouts where they enter a device | 22b846f5a206 | a9de7441ee88 | `Multipart.getInputTypesFix` (MultipartFix); the bound checks it adds to the forwarding walk and the proxy are not modelled |
+| #16351 sort topology edges deterministically (O1) | 73f2b83c8f62 | fb85e77a02c9 | `RO.sortKD`, `RO.pick_fixed` (RouteOrder, the fix) |
+| #16359 route completions through a per-processor queue (MT PR 1) | 9ea9593f8437, f70f73558d58 | aab8d7a006ec, 32df56de4b19 of ktf's MT stack | not modelled: see `CurrentComplete` |
+
+The modules that model the code before these fixes (`Lifetime`, `MultipartDevice`,
+`MultipartFindings`, the scan of `RoutingCost`, `extractInfo`, `eval`) keep their
+citations of e0117406d359, marked historical in citations.json.
 
 #16327 (23012edecbb4, run only the dispatch on a worker thread) and #16328 (c9b1f7c42db4,
 the SlotArena data structure as in d02b8fc3be05) are merged too; #16330 rewrote

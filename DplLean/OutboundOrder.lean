@@ -7,13 +7,13 @@ import DplLean.Outbound
 through the outbound queue, with several streams of a reentrant processor and any
 number of announcing threads: per channel, an oldest possible announcement `v`
 is queued, and so sent (`fifo`), after every data item of a timeslice `< v`.
-It needs `Flags.hold` (43aa6e2da3c8) and `Flags.markFirst` (getInputSpan marks the
+It needs `Flags.hold` (02b4c4998837) and `Flags.markFirst` (getInputSpan marks the
 dispatch before `completeSlot` frees the slot), and nothing else. That the scan
 in `TimesliceIndex::updateOldestPossibleOutput` reads the slots *before*
 `mDispatching` is what makes the two-step read sound: a timeslice moves from its
 slot into `mDispatching` (mark, then free), never back.
 
-`ann_monotone`: with `Flags.cas` (de07ebc4ab28) the announced values on a channel
+`ann_monotone`: with `Flags.cas` (683e8ebcb2df) the announced values on a channel
 are strictly increasing, whatever the announcing threads and whatever stale
 values they hold.
 
@@ -487,7 +487,7 @@ theorem reach_oinv {s : Sys} (h : Reach s) (hmf : s.f.markFirst = true) (hh : s.
     rw [hf] at hmf hh
     exact oinv_step hmf hh (ih hmf hh) hs
 
-/-- **No announcement overtakes the data it describes** (43aa6e2da3c8 with the mark
+/-- **No announcement overtakes the data it describes** (02b4c4998837 with the mark
 before `completeSlot`): per channel, a data item queued after an oldest possible
 announcement `v` has timeslice `≥ v`. With `fifo`, the same holds for what went out
 on the channel, in the order it went out. -/
@@ -501,7 +501,7 @@ theorem no_overtake_sent {s : Sys} (h : Reach s) (hmf : s.f.markFirst = true) (h
   exact (List.pairwise_append.mp this).1
 
 /-- **"Do not announce a timeslice past one whose outputs are still to come"**
-(43aa6e2da3c8), as the property it enforces: every oldest possible value ever queued
+(02b4c4998837), as the property it enforces: every oldest possible value ever queued
 is at most the timeslice of every dispatch still in flight (picked, marked, or freed
 with outputs still to queue), of every valid slot, and of the oldest possible input.
 So no data a stream has yet to queue can be older than an announcement already queued. -/
@@ -525,7 +525,7 @@ theorem no_overtake_idx {s : Sys} (h : Reach s) (hmf : s.f.markFirst = true) (hh
     obtain ⟨hjl, rfl⟩ := List.getElem?_eq_some_iff.mp hj
     exact absurd (hp i j hil hjl hji ha hb hch) (Nat.not_le.mpr hlt)
 
-/-- **The end of stream goes out behind everything queued before it** (3ac3a16e1a0c): the
+/-- **The end of stream goes out behind everything queued before it** (970ff54cdb0d): the
 `i`-th item sent is the `i`-th item pushed, so when the end of stream pushed at position
 `j` has gone out, every item pushed before it went out before it. (That nothing is
 pushed after it is a property of the end-of-stream protocol, EosReentrant.lean.) -/
@@ -533,7 +533,7 @@ theorem sent_in_push_order {s : Sys} (h : Reach s) (i : Nat) (hi : i < s.sent.le
     (s.sent.map Prod.snd)[i]? = s.log[i]? := by
   rw [← fifo h, List.getElem?_append_left (by simpa using hi)]
 
-/-! ## Monotone announcements per channel (de07ebc4ab28) -/
+/-! ## Monotone announcements per channel (683e8ebcb2df) -/
 
 def MonoR (a b : Item) : Prop := a.kind = .oldest → b.kind = .oldest → a.ch = b.ch → a.v < b.v
 
@@ -611,7 +611,7 @@ theorem step_mono {s s' : Sys} {e : Ev} (hcas : s.f.cas = true) (hI : MInv s)
     (repeat' first | (split at hs) | (cases hs)) <;> exact ⟨hI.le, hI.mono, hI.nochk⟩
 
 /-- **The oldest possible values announced on a channel strictly increase** once the
-check and the record are one step under the queue lock (de07ebc4ab28), whatever the
+check and the record are one step under the queue lock (683e8ebcb2df), whatever the
 announcing threads and the values they hold. -/
 theorem ann_monotone {s : Sys} (h : Reach s) (hcas : s.f.cas = true) : s.log.Pairwise MonoR := by
   suffices MInv s from this.mono

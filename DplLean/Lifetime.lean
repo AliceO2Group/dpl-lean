@@ -31,7 +31,9 @@ is a ghost flag that records whether that held on every `setOldestPossibleInput`
   with `timerHasFired` (:130-135); if the current microsecond is already a slot (the duplicate check,
   :165-174) it announces that randomised value, below the last one.
 * Finding L3 (`enum_repetitions`): with `repetitions = 2` the same timeslice is associated
-  to two slots, which `Relayer.relay` never does (one slot per timeslice).
+  to two slots, which `Relayer.relay` never does (one slot per timeslice). Fixed on
+  remote/dev by #16346 (168289c32bf3, in 73f2b83c8f62): `LifetimeFix.enumCallF`; the
+  `enumDrivenCreation` here is the code before (e0117406d359 and earlier).
 * Finding L4 (`timer_then_enum`): a timer and an enumeration in one device share
   `nextEnumerationTimeslice`: the enumeration continues from the timer's microseconds.
 -/
