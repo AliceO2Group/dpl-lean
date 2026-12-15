@@ -105,6 +105,7 @@ Rate limiting and quota:
 | `RateStartFindings` | traces for #16335 |
 | `Current` | **the code on O2 `dev` today**, see below |
 | `CurrentComplete` | #16342: every slot completion goes through `DataRelayer::completeSlot`; no behaviour change |
+| `CompletedSlots` | #16359: `getInputSpan`'s round trip through the processor's `CompletedSlots` (free stack, x9 ring); the queue is idle between calls, every call gets its own arena (`getInputSpanDev_eq`, `runDev_eq`); a full queue (unreachable) drops or swaps arenas (`tFull`, `tBehind`, `tZero`) |
 
 Multipart layout:
 
@@ -139,7 +140,7 @@ Data model and routing:
 
 Most modules analysed a pull request with a *before* and an *after* version. Those
 versions are kept (marked historical). `Current.lean` selects the versions that are on
-O2 `dev` at **`73f2b83c8f62`** (2026-12-14), the revision pinned in `citations.json`:
+O2 `dev` at **`57bee18751eb`** (2026-12-15), the revision pinned in `citations.json`:
 `RL.Version.current` (#16324), `Quota.Version.current` (#16334 and #16338),
 `RS.Var.current` (#16335), `RS.Flags.current` (#16334, #16338), `Arena.kCurrent` (#16333),
 `Data.Query.parseFixed` (#16339) and the SlotArena of #16330 (`ArenaCurrent`:
@@ -150,8 +151,10 @@ Since e0117406d359 the fixes of seven findings are merged too, each as analysed:
 `Life.enumCallF`), the matcher's M4 (#16352: `Data.evalFix`), the hashed route lookup
 (#16353: `RC.fastRoute`, = the scan by `fast_eq`), the multipart ingress (#16354:
 `Multipart.getInputTypesFix`), the deterministic edge sort (#16351, O1: `RO.sortKD`), and
-PR 1 of ktf's MT stack (#16359: the `CompletedSlots` round trip in `getInputSpan`, not
-modelled; see below). `Current.lean` has the table. It restates the main guarantees for
+PR 1 of ktf's MT stack (#16359: the `CompletedSlots` round trip in `getInputSpan`,
+`CompletedSlots`). Since 73f2b83c8f62 dev gained only the `OutboundQueue` (57bee18751eb,
+the first commit of MT PR 2, #16365), which nothing on dev uses yet. `Current.lean` has
+the table. It restates the main guarantees for
 that code:
 
 - **The rate limit holds**: timeframes in flight + offers held + offers in transit ≤ the
@@ -189,10 +192,15 @@ that code:
   with completion through `completeSlot` (`current_arena_inv_D`, `current_lookups_total_D`,
   `current_dangling_never_null_D`). The merged `completeSlot` is the one of ktf's stack at
   296e1c06bedb that `Relayer.completeSlot` models (without the stack tip's timeslice check).
-  **Open since #16359**: on `dev` the arena goes through the processor's `CompletedSlots`
-  (push, then pop at once, under a per-processor mutex) before the action gets it. The
-  round trip is not modelled; `getInputSpan_eq` is about the code of e0117406d359 and
-  carries over if the pop returns the arena just pushed.
+- **#16359's round trip changes nothing either**: on `dev` the arena goes through the
+  processor's `CompletedSlots` (push, then pop at once, under `completedSlotsMutex`)
+  before the action gets it. With the x9 inbox modelled as its ring and the free stack as
+  in the C++, the queue is idle between calls, so the push never fails and the pop
+  returns the arena just pushed: every call gets the arena it completed and the slot
+  keeps the same, as at 0d267ec5d787 (`getInputSpanDev_eq`, `runDev_eq`, `runRT_fresh`:
+  nothing lost, duplicated or handed to another call). With asserts off, a full or
+  non-empty queue would drop the call's arena or hand over another's (`tFull`, `tBehind`,
+  `tZero`); that is unreachable on `dev`.
 
 The relaying theorems (`Reach`, `Complete`, `Drain`) are stated for the model of
 `Model.lean`, and `Routing.hreach_reach` carries them to devices driven by real header
@@ -310,8 +318,8 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (599 entries in 81 O2
-files, pinned at 73f2b83c8f62; 446 checked, 153 not: 34 of ktf's stack, 46 of pending or local commits and open
+`citations.json` lists every C++ citation of the doc comments (610 entries in 85 O2
+files, pinned at 57bee18751eb; 458 checked, 152 not: 33 of ktf's stack, 46 of pending or local commits and open
 pull requests (07a85e1d0b02, #16281, #15867, #16360, #16365, aeaf24271700, b0c31e2d24a0), 73 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so

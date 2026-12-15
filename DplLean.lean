@@ -44,6 +44,7 @@ import DplLean.RateStartFindings
 import DplLean.ArenaCurrent
 import DplLean.Current
 import DplLean.CurrentComplete
+import DplLean.CompletedSlots
 import DplLean.Outbound
 import DplLean.OutboundOrder
 import DplLean.OutboundFindings

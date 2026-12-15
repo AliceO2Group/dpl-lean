@@ -2,8 +2,8 @@
  "description": "C++ code cited by the Lean model (DplLean/*.lean), with fingerprints at the pinned O2 revision. Checked by scripts/check_drift.py.",
  "o2": "https://github.com/AliceO2Group/AliceO2",
  "pinned": {
-  "rev": "73f2b83c8f62",
-  "full": "73f2b83c8f62e8651b0f36e3fab29c4f089af1a0"
+  "rev": "57bee18751eb",
+  "full": "57bee18751ebf48c606b8990cdb513cf113a7588"
  },
  "fingerprint": "sha256 (16 hex digits) of the C++ tokens, comments and whitespace removed",
  "citations": [
@@ -10153,18 +10153,16 @@
    ]
   },
   {
-   "id": "OutboundQueue.cxx:OutboundQueue::pop#0@stack",
+   "id": "OutboundQueue.cxx:OutboundQueue::pop#0",
    "path": "Framework/Core/src/OutboundQueue.cxx",
    "method": "function",
    "anchor": "OutboundQueue::pop",
    "lines": [
-    74,
-    77
+    89,
+    92
    ],
    "fingerprint": "c69526eeb28fd5ee",
-   "pinned": false,
-   "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 74-77 there; as cited since 796807fa3586 (in PR 2); not on dev; not checked",
+   "note": "on dev since 57bee18751eb (ktf's 796807fa3586, the first commit of MT PR 2); unchanged by the rest of the stack (tip b3a495d5ee98 / f52f9a0cc06f); checked from 57bee18751eb on",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -13288,15 +13286,20 @@
     2308
    ],
    "anchor_method": "function",
-   "note": "added 2026-12-14 at 73f2b83c8f62 (#16359): getInputSpan with the CompletedSlots round trip, which CurrentComplete does not model (open: getInputSpan_eq holds if the pop returns the arena just pushed)",
+   "note": "added 2026-12-14 at 73f2b83c8f62 (#16359): getInputSpan with the CompletedSlots round trip; modelled since 2026-12-15 by CompletedSlots (Completed.roundTrip, getInputSpanDev_eq)",
    "users": [
     {
      "module": "DplLean.CurrentComplete",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "CurrentComplete.lean: DataProcessingDevice.cxx:2282-2308 at 73f2b83c8f62"
+    "CurrentComplete.lean: DataProcessingDevice.cxx:2282-2308 at 73f2b83c8f62",
+    "CompletedSlots.lean: DataProcessingDevice.cxx:2282-2308 at 57bee18751eb"
    ],
    "fingerprint": "a4a7dc0ac00c525f"
   },
@@ -13315,10 +13318,15 @@
     {
      "module": "DplLean.CurrentComplete",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "CurrentComplete.lean: :2540 at 73f2b83c8f62"
+    "CurrentComplete.lean: :2540 at 73f2b83c8f62",
+    "CompletedSlots.lean: DataProcessingDevice.cxx:2540 at 57bee18751eb"
    ],
    "fingerprint": "8491167d51a699dc"
   },
@@ -14176,6 +14184,288 @@
    ],
    "cited_as": [
     "OutboundPR2.lean: OutboundItem"
+   ]
+  },
+  {
+   "id": "CompletedSlots.h:CompletedSlot#0",
+   "path": "Framework/Core/include/Framework/CompletedSlots.h",
+   "method": "type",
+   "anchor": "CompletedSlot",
+   "overload": 0,
+   "lines": [
+    36,
+    42
+   ],
+   "fingerprint": "de38ae2dd18ed695",
+   "note": "added 2026-12-15 at 57bee18751eb (#16359, f70f73558d58)",
+   "users": [
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "DPL.Completed.CS"
+    }
+   ],
+   "cited_as": [
+    "CompletedSlots.lean: CompletedSlot"
+   ]
+  },
+  {
+   "id": "CompletedSlots.h:CompletedSlots#0",
+   "path": "Framework/Core/include/Framework/CompletedSlots.h",
+   "method": "type",
+   "anchor": "CompletedSlots",
+   "overload": 0,
+   "lines": [
+    69,
+    103
+   ],
+   "fingerprint": "fa22cb7df961264a",
+   "note": "added 2026-12-15 at 57bee18751eb (#16359, f70f73558d58)",
+   "users": [
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "DPL.Completed.CS"
+    }
+   ],
+   "cited_as": [
+    "CompletedSlots.lean: CompletedSlots"
+   ]
+  },
+  {
+   "id": "CompletedSlots.cxx:CompletedSlots::CompletedSlots#0",
+   "path": "Framework/Core/src/CompletedSlots.cxx",
+   "method": "function",
+   "anchor": "CompletedSlots::CompletedSlots",
+   "overload": 0,
+   "lines": [
+    47,
+    61
+   ],
+   "fingerprint": "92165a5a13ffbfac",
+   "note": "added 2026-12-15 at 57bee18751eb (#16359, f70f73558d58)",
+   "users": [
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "DPL.Completed.CS.fresh"
+    }
+   ],
+   "cited_as": [
+    "CompletedSlots.lean: CompletedSlots::CompletedSlots"
+   ]
+  },
+  {
+   "id": "CompletedSlots.cxx:evenCapacity#0",
+   "path": "Framework/Core/src/CompletedSlots.cxx",
+   "method": "function",
+   "anchor": "evenCapacity",
+   "overload": 0,
+   "lines": [
+    41,
+    44
+   ],
+   "fingerprint": "2cfc2d032864cb25",
+   "note": "added 2026-12-15 at 57bee18751eb (#16359, f70f73558d58)",
+   "users": [
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "DPL.Completed.CS.fresh"
+    }
+   ],
+   "cited_as": [
+    "CompletedSlots.lean: evenCapacity"
+   ]
+  },
+  {
+   "id": "CompletedSlots.cxx:CompletedSlots::push#0",
+   "path": "Framework/Core/src/CompletedSlots.cxx",
+   "method": "function",
+   "anchor": "CompletedSlots::push",
+   "overload": 0,
+   "lines": [
+    70,
+    87
+   ],
+   "fingerprint": "596032badedb70c9",
+   "note": "added 2026-12-15 at 57bee18751eb (#16359, f70f73558d58)",
+   "users": [
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "DPL.Completed.CS.push"
+    }
+   ],
+   "cited_as": [
+    "CompletedSlots.lean: CompletedSlots::push"
+   ]
+  },
+  {
+   "id": "CompletedSlots.cxx:CompletedSlots::pop#0",
+   "path": "Framework/Core/src/CompletedSlots.cxx",
+   "method": "function",
+   "anchor": "CompletedSlots::pop",
+   "overload": 0,
+   "lines": [
+    89,
+    93
+   ],
+   "fingerprint": "c505279c24fb3211",
+   "note": "added 2026-12-15 at 57bee18751eb (#16359, f70f73558d58)",
+   "users": [
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "DPL.Completed.CS.pop"
+    }
+   ],
+   "cited_as": [
+    "CompletedSlots.lean: CompletedSlots::pop"
+   ]
+  },
+  {
+   "id": "CompletedSlots.cxx:CompletedSlots::release#0",
+   "path": "Framework/Core/src/CompletedSlots.cxx",
+   "method": "function",
+   "anchor": "CompletedSlots::release",
+   "overload": 0,
+   "lines": [
+    95,
+    102
+   ],
+   "fingerprint": "c680bb43c098a7a4",
+   "note": "added 2026-12-15 at 57bee18751eb (#16359, f70f73558d58)",
+   "users": [
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "DPL.Completed.CS.release"
+    }
+   ],
+   "cited_as": [
+    "CompletedSlots.lean: CompletedSlots::release"
+   ]
+  },
+  {
+   "id": "x9.c:x9_write_to_inbox#0",
+   "path": "Framework/Foundation/3rdparty/x9/x9.c",
+   "method": "function",
+   "anchor": "x9_write_to_inbox",
+   "overload": 0,
+   "lines": [
+    302,
+    318
+   ],
+   "fingerprint": "3da1dc8740f2ffcb",
+   "note": "added 2026-12-15 at 57bee18751eb: the third-party x9 inbox behind CompletedSlots (#16359)",
+   "users": [
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "DPL.Completed.X9.write"
+    }
+   ],
+   "cited_as": [
+    "CompletedSlots.lean: x9_write_to_inbox"
+   ]
+  },
+  {
+   "id": "x9.c:x9_read_from_shared_inbox#0",
+   "path": "Framework/Foundation/3rdparty/x9/x9.c",
+   "method": "function",
+   "anchor": "x9_read_from_shared_inbox",
+   "overload": 0,
+   "lines": [
+    390,
+    412
+   ],
+   "fingerprint": "d04fb9a476db7e96",
+   "note": "added 2026-12-15 at 57bee18751eb: the third-party x9 inbox behind CompletedSlots (#16359)",
+   "users": [
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "DPL.Completed.X9.read"
+    }
+   ],
+   "cited_as": [
+    "CompletedSlots.lean: x9_read_from_shared_inbox"
+   ]
+  },
+  {
+   "id": "x9.c:x9_load_idx#0",
+   "path": "Framework/Foundation/3rdparty/x9/x9.c",
+   "method": "function",
+   "anchor": "x9_load_idx",
+   "overload": 0,
+   "lines": [
+    93,
+    101
+   ],
+   "fingerprint": "3b420c0d3b3dc072",
+   "note": "added 2026-12-15 at 57bee18751eb: the third-party x9 inbox behind CompletedSlots (#16359)",
+   "users": [
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "DPL.Completed.X9"
+    }
+   ],
+   "cited_as": [
+    "CompletedSlots.lean: x9_load_idx"
+   ]
+  },
+  {
+   "id": "DataProcessingContext.h:49-57",
+   "path": "Framework/Core/include/Framework/DataProcessingContext.h",
+   "method": "lines",
+   "anchor": "DataProcessorContext",
+   "lines": [
+    49,
+    57
+   ],
+   "anchor_method": "type",
+   "fingerprint": "8a62b8c5563de1f1",
+   "note": "added 2026-12-15 at 57bee18751eb (#16359, f70f73558d58)",
+   "users": [
+    {
+     "module": "DplLean.CompletedSlots",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CompletedSlots.lean: DataProcessingContext.h:49-57"
    ]
   }
  ]

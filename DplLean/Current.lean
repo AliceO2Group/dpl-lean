@@ -4,7 +4,7 @@ import DplLean.ArenaNull
 import DplLean.ArenaCurrent
 
 /-!
-# The current code: O2 remote/dev 73f2b83c8f62 (2026-12-14)
+# The current code: O2 remote/dev 57bee18751eb (2026-12-15)
 
 The modules analysed the rate limiting of the AOD reader and the SlotArena as a sequence
 of PRs, each with a "before" and an "after" version. All of them are now merged on
@@ -32,7 +32,10 @@ routing modules are merged too, each the commit the model analysed (same diff):
 | #16353 route incoming messages with a lookup | 48d52e16c427 | 5866582c71d2 | `RC.fastRoute` (`RC.fast_eq`: what the scan returned), `RO.fastPick` |
 | #16354 validate multipart layouts where they enter a device | 22b846f5a206 | a9de7441ee88 | `Multipart.getInputTypesFix` (MultipartFix); the bound checks it adds to the forwarding walk and the proxy are not modelled |
 | #16351 sort topology edges deterministically (O1) | 73f2b83c8f62 | fb85e77a02c9 | `RO.sortKD`, `RO.pick_fixed` (RouteOrder, the fix) |
-| #16359 route completions through a per-processor queue (MT PR 1) | 9ea9593f8437, f70f73558d58 | aab8d7a006ec, 32df56de4b19 of ktf's MT stack | not modelled: see `CurrentComplete` |
+| #16359 route completions through a per-processor queue (MT PR 1) | 9ea9593f8437, f70f73558d58 | aab8d7a006ec, 32df56de4b19 of ktf's MT stack | `Completed.roundTrip`, `getInputSpanDev` (`CompletedSlots`: `getInputSpanDev_eq`, `runDev_eq`) |
+
+remote/dev moved from 73f2b83c8f62 to 57bee18751eb with one commit, the `OutboundQueue`
+of ktf's MT stack (796807fa3586), which nothing on dev uses yet: no cited code changed.
 
 The modules that model the code before these fixes (`Lifetime`, `MultipartDevice`,
 `MultipartFindings`, the scan of `RoutingCost`, `extractInfo`, `eval`) keep their
@@ -62,7 +65,10 @@ existing ones:
   `current_interleaved_moves`, `current_steady_no_alloc`, `current_timeslice_allocs`;
 * slot completion (#16342, in `CurrentComplete`): `completeSlot_eq`, `scompleteSlot_eq`,
   `getInputSpan_eq` (no behaviour change), and the arena theorems for the operations of
-  `dev`, where the dispatch hands a slot out through `completeSlot` (`OpD`).
+  `dev`, where the dispatch hands a slot out through `completeSlot` (`OpD`);
+* the `CompletedSlots` round trip of #16359 (in `CompletedSlots`): `getInputSpanDev_eq`,
+  `runDev_eq` (every call gets the arena it completed, the slot keeps the same; the queue
+  is idle between calls, so it never refuses: `runRT_fresh`).
 -/
 
 namespace DPL.Current

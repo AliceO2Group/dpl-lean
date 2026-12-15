@@ -24,12 +24,11 @@ before the action gets it**: `getInputSpan(slot, op, timeslice)`
 processor's `CompletedSlots` ring (a fixed array of arenas, an index travels through an x9
 ring), pops a description at once and moves `queue.arena(taken.arena)` into
 `currentSetOfInputs`, all under the per-processor `completedSlotsMutex`, with
-`assert(queued)` and `assert(got)`. The round trip is **not modelled**: the theorems below
-are about the code of e0117406d359, and they carry over to 73f2b83c8f62 if the pop hands
-back the arena just pushed. That holds when the ring is empty at the push, which the
-mutex is there to ensure (every push in the device is followed by its pop under the same
-lock), but it is not proved here: an open obligation. Nothing else of `completeSlot` or of
-the arena changed.
+`assert(queued)` and `assert(got)`. The theorems below are about the code of e0117406d359;
+CompletedSlots.lean models the round trip (at remote/dev 57bee18751eb, the same code) and
+proves that they carry over: the pop hands back the arena just pushed, because the queue
+is idle at every push (`getInputSpanDev_eq`, `runDev_eq`). Nothing else of `completeSlot`
+or of the arena changed.
 -/
 
 namespace DPL.Current
@@ -93,7 +92,7 @@ def getInputSpanOld (op : DPL.Op) (a : SArena) : SArena × SArena :=
 
 open DPL.Arena DPL.CostFix2 DPL.ArenaCurrent in
 /-- `getInputSpan(slot, op)` at e0117406d359: `relayer.completeSlot(slot, op)` (since #16359
-the arena goes through `CompletedSlots` first, not modelled: see the module doc). -/
+the arena goes through `CompletedSlots` first: `Completed.getInputSpanDev`). -/
 def getInputSpan (op : DPL.Op) (a : SArena) : SArena × SArena := scompleteSlot op a
 
 open DPL.Arena DPL.CostFix2 DPL.ArenaCurrent in
