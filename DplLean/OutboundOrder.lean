@@ -8,7 +8,10 @@ through the outbound queue, with several streams of a reentrant processor and an
 number of announcing threads: per channel, an oldest possible announcement `v`
 is queued, and so sent (`fifo`), after every data item of a timeslice `< v`.
 It needs `Flags.hold` (02b4c4998837) and `Flags.markFirst` (getInputSpan marks the
-dispatch before `completeSlot` frees the slot), and nothing else. That the scan
+dispatch before `completeSlot` frees the slot), and that a picked slot is neither dropped
+(`Flags.keepPicked`, 8237733a0738) nor handed to a second stream (`Flags.noRepick`, the F1
+fix 9e532ddd7915 and the `dispatchMutex` of 61e9fff9e543). The last two come after PR 2:
+OutboundPR2.lean has the traces without them. That the scan
 in `TimesliceIndex::updateOldestPossibleOutput` reads the slots *before*
 `mDispatching` is what makes the two-step read sound: a timeslice moves from its
 slot into `mDispatching` (mark, then free), never back.
@@ -203,7 +206,7 @@ theorem pairwise_snoc {l : List Item} {x : Item} (h : l.Pairwise OrdR) (hx : ∀
 
 /-- `OInv` is preserved: the inductive step of `no_overtake`. -/
 theorem oinv_step {s s' : Sys} {e : Ev} (hmf : s.f.markFirst = true) (hh : s.f.hold = true)
-    (hI : OInv s) (hs : step s e = some s') : OInv s' := by
+    (hkp : s.f.keepPicked = true) (hnr : s.f.noRepick = true) (hI : OInv s) (hs : step s e = some s') : OInv s' := by
   have hg := step_grows hs
   -- the parts which only need `Grows`
   have hlog : ∀ it ∈ s.log, it.kind = .oldest → safe s' it.v := fun it h k => safe_grows hg (hI.log it h k)
@@ -229,13 +232,21 @@ theorem oinv_step {s s' : Sys} {e : Ev} (hmf : s.f.markFirst = true) (hh : s.f.h
       refine ⟨hlog, fun a v h => safe_grows hg (hI.ann a v h), fun a m h => scanOk_grows hg (hI.scan a m h),
         fun i hi ho => ?_, hI.uniq, hI.mkd, hI.ord⟩
       obtain ⟨h1, h2, h3, h4⟩ := hI.own i hi ho
-      have hne : (s.streams i).slot ≠ k := fun he => by rw [he] at h3; simp [hc.2.2.1] at h3
+      have hnp : (s.slots k).picked = false := by
+        rcases hc.2.2.1 with h | h
+        · exact h
+        · rw [hkp] at h; cases h
+      have hne : (s.streams i).slot ≠ k := fun he => by rw [he] at h3; simp [hnp] at h3
       simp only [upd, hne, ite_false]; exact ⟨h1, h2, h3, h4⟩
     · cases hs
   | pick i k =>
     simp only [step] at hs; split at hs
     · rename_i hc; cases hs
       obtain ⟨hi, hk, hidle, hv, hnp⟩ := hc
+      replace hnp : (s.slots k).picked = false := by
+        rcases hnp with h | h
+        · exact h
+        · rw [hnr] at h; cases h
       have hne : ∀ j, j < s.nStreams → Owns s j → (s.streams j).slot ≠ k := fun j hj ho he => by
         have := (hI.own j hj ho).2.2.1; rw [he] at this; simp [hnp] at this
       have hni : ¬ Owns s i := fun h => by rcases h with h | h <;> simp [hidle] at h
@@ -479,24 +490,27 @@ theorem oinv_step {s s' : Sys} {e : Ev} (hmf : s.f.markFirst = true) (hh : s.f.h
 theorem step_f {s s' : Sys} {e : Ev} (hs : step s e = some s') : s'.f = s.f := (step_grows hs).2.2.2.1
 
 /-- All reachable states with `f` fixed satisfy `OInv`. -/
-theorem reach_oinv {s : Sys} (h : Reach s) (hmf : s.f.markFirst = true) (hh : s.f.hold = true) : OInv s := by
+theorem reach_oinv {s : Sys} (h : Reach s) (hmf : s.f.markFirst = true) (hh : s.f.hold = true)
+    (hkp : s.f.keepPicked = true) (hnr : s.f.noRepick = true) : OInv s := by
   induction h with
   | init hi => exact Init.oinv hi
   | step _ hs ih =>
     have hf := step_f hs
-    rw [hf] at hmf hh
-    exact oinv_step hmf hh (ih hmf hh) hs
+    rw [hf] at hmf hh hkp hnr
+    exact oinv_step hmf hh hkp hnr (ih hmf hh hkp hnr) hs
 
 /-- **No announcement overtakes the data it describes** (02b4c4998837 with the mark
 before `completeSlot`): per channel, a data item queued after an oldest possible
 announcement `v` has timeslice `≥ v`. With `fifo`, the same holds for what went out
 on the channel, in the order it went out. -/
-theorem no_overtake {s : Sys} (h : Reach s) (hmf : s.f.markFirst = true) (hh : s.f.hold = true) :
-    s.log.Pairwise OrdR := (reach_oinv h hmf hh).ord
+theorem no_overtake {s : Sys} (h : Reach s) (hmf : s.f.markFirst = true) (hh : s.f.hold = true)
+    (hkp : s.f.keepPicked = true) (hnr : s.f.noRepick = true) :
+    s.log.Pairwise OrdR := (reach_oinv h hmf hh hkp hnr).ord
 
-theorem no_overtake_sent {s : Sys} (h : Reach s) (hmf : s.f.markFirst = true) (hh : s.f.hold = true) :
+theorem no_overtake_sent {s : Sys} (h : Reach s) (hmf : s.f.markFirst = true) (hh : s.f.hold = true)
+    (hkp : s.f.keepPicked = true) (hnr : s.f.noRepick = true) :
     (s.sent.map Prod.snd).Pairwise OrdR := by
-  have := no_overtake h hmf hh
+  have := no_overtake h hmf hh hkp hnr
   rw [← fifo h] at this
   exact (List.pairwise_append.mp this).1
 
@@ -505,18 +519,20 @@ theorem no_overtake_sent {s : Sys} (h : Reach s) (hmf : s.f.markFirst = true) (h
 is at most the timeslice of every dispatch still in flight (picked, marked, or freed
 with outputs still to queue), of every valid slot, and of the oldest possible input.
 So no data a stream has yet to queue can be older than an announcement already queued. -/
-theorem announced_le_pending {s : Sys} (h : Reach s) (hmf : s.f.markFirst = true) (hh : s.f.hold = true) :
+theorem announced_le_pending {s : Sys} (h : Reach s) (hmf : s.f.markFirst = true) (hh : s.f.hold = true)
+    (hkp : s.f.keepPicked = true) (hnr : s.f.noRepick = true) :
     ∀ it ∈ s.log, it.kind = .oldest →
       (∀ i, i < s.nStreams → (s.streams i).ph ≠ .idle → it.v ≤ (s.streams i).ts) ∧
       (∀ k, k < s.nSlots → (s.slots k).valid = true → it.v ≤ (s.slots k).ts) ∧ it.v ≤ s.oldestIn :=
-  fun it hit hk => let h := (reach_oinv h hmf hh).log it hit hk; ⟨h.2.2, h.2.1, h.1⟩
+  fun it hit hk => let h := (reach_oinv h hmf hh hkp hnr).log it hit hk; ⟨h.2.2, h.2.1, h.1⟩
 
 /-- Index form: if the `i`-th item sent is an announcement of `v` on channel `ch` and the
 `j`-th a data item of timeslice `t < v` on the same channel, then `j < i`. -/
 theorem no_overtake_idx {s : Sys} (h : Reach s) (hmf : s.f.markFirst = true) (hh : s.f.hold = true)
+    (hkp : s.f.keepPicked = true) (hnr : s.f.noRepick = true)
     (i j : Nat) (a b : Item) (hi : (s.sent.map Prod.snd)[i]? = some a) (hj : (s.sent.map Prod.snd)[j]? = some b)
     (ha : a.kind = .oldest) (hb : b.kind = .data) (hch : a.ch = b.ch) (hlt : b.v < a.v) : j < i := by
-  have hp := no_overtake_sent h hmf hh
+  have hp := no_overtake_sent h hmf hh hkp hnr
   rw [List.pairwise_iff_getElem] at hp
   rcases Nat.lt_trichotomy j i with hji | rfl | hji
   · exact hji

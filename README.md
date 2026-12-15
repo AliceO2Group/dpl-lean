@@ -52,16 +52,20 @@ Relaying and scheduling (multithreading, mux):
 | `Findings` | F1: traces of the reentrant / per-stream double pick |
 | `EventLoop` | liveness of `Run()`'s loop with a libuv pool, in libuv's phase order (clear, `uv__io_poll` completions, timers, inline dispatch): dev loses every timer fire and never sleeps (`dev_starves`, `never_idle`); dbc84df08a89's guard alone still loses them under steady data (`guard_loses`); the fix b0c31e2d24a0 sees every fire exactly once for any pool size, guard or not (`fix_live`, `fix_every_fire`, `fix_at_most_once`) and changes nothing at pool 0 (`pool0_same`) |
 
-ktf's multithreading stack (O2 b3a495d5ee98, 31 commits on remote/dev 73f2b83c8f62: ae4d36d2fb3d rebased). Its root
-#16342 (e0117406d359) and PR 1, #16359 (the `CompletedSlots` hand-off, 9ea9593f8437 and f70f73558d58, not modelled),
-are merged; PR 2 (796807fa3586..6cda3f547ed0: the outbound queue, `hold`, `markFirst`, `cas`) and the rest (`asQueuer`,
-picked slots, reentrant streams with the F-EoS fix) are not on `dev`. `Outbound` says which part is where:
+ktf's multithreading stack (O2 b3a495d5ee98, 31 commits on remote/dev 73f2b83c8f62: ae4d36d2fb3d rebased; rebased again
+since as f52f9a0cc06f on 57bee18751eb, same tree; the modules cite the b3a495d5ee98 hashes). Its root
+#16342 (e0117406d359) and PR 1, #16359 (the `CompletedSlots` hand-off, 9ea9593f8437 and f70f73558d58), are merged, and
+so is the `OutboundQueue` (796807fa3586, as 57bee18751eb). PR 2 is O2 #16365 (open, head 91f193b9116c: the rest of
+796807fa3586..6cda3f547ed0, i.e. the queue's users, `hold`, `markFirst`, `cas`); the rest of the stack (`asQueuer`,
+picked slots, the `dispatchMutex`, reentrant streams with the F-EoS fix) is not on `dev`. `Outbound` says which part is
+where, `OutboundPR2` which theorems hold at PR 2:
 
 | module | content |
 |---|---|
 | `Outbound` | the outbound queue, its producers (streams, announcers, EoS) and drain, at lock granularity; FIFO, exactly once, drain terminates, drained as the queuer |
-| `OutboundOrder` | `no_overtake` (an oldest possible announcement never overtakes data of an older timeslice on its channel), `announced_le_pending`, `ann_monotone` |
+| `OutboundOrder` | `no_overtake` (an oldest possible announcement never overtakes data of an older timeslice on its channel; needs `hold`, `markFirst`, `keepPicked`, `noRepick`), `announced_le_pending`, `ann_monotone` (needs `cas`) |
 | `OutboundFindings` | what breaks without 02b4c4998837, the mark before `completeSlot`, 683e8ebcb2df, 410a01e526cc |
+| `OutboundPR2` | the theorems at PR 2 (#16365, `Flags.pr2`: `hold`, `markFirst`, `cas`; not `asQueuer`, `keepPicked`, `noRepick`): `fifo`, `drain_terminates`, `ann_monotone` hold; `no_overtake` holds for runs which never drop nor re-pick a picked slot (`pr2_no_overtake_guarded`: e.g. without a pool) and fails with a pool (`tKeep_pr2`, `tRepick_pr2`, `pr2_overtakes`); `asQueuer` changes only the attribution (`pr2_same_items`), which is right with one data processor per device (`one_dp_drained_as_queuer`), the only case at PR 2 |
 | `EosReentrant` | the end-of-stream drain with a reentrant processor; traces F-EoS-a/b and the fix |
 | `EosReentrantProofs` | the fix: nothing pending dropped, nothing after the EoS; consumeWhenAll drops only incomplete slots; the drain terminates |
 
@@ -220,7 +224,7 @@ Pull request states as of 2026-12-14 (`gh pr view`).
 | SlotArena in the relayer: an assert reads a span taken before the append ("Payload not found" with asserts on) | `ArenaFindings`, `ArenaCurrent` | fixed in #16330 before the merge (merged) |
 | SlotArena: exact first-arrival reserve, K² moves per timeslice for K inputs; interleaved arrivals relocate | `Cost`, `CostFix1`, `CostFix2`, `ArenaCurrent` | fixed in #16330 before the merge (merged; both fixes folded in) |
 | Q1: in a query, a `!` anywhere later in the string negates the current subspec | `QueryParse` | fixed, #16339 (merged) |
-| F1: a reentrant / per-stream processor can pick a slot another stream has picked and not completed | `Findings` | not on `dev` (the labels are on an unmerged multithreading branch) |
+| F1: a reentrant / per-stream processor can pick a slot another stream has picked and not completed | `Findings` | the labels are not on `dev`, but neither is the `dispatchMutex` (61e9fff9e543, MT stack): with `DPL_THREADPOOL_SIZE>0` the pool streams dispatch one processor concurrently on `dev` and at PR 2 (#16365), the reentrant case (read in the C++, not traced on `dev`; 61e9fff9e543's probe saw no overlap in the Framework tests); the ordering consequence at PR 2 is `OutboundPR2.tRepick_pr2`; fixed on the stack (9e532ddd7915, 61e9fff9e543) |
 | F-EoS: a reentrant processor's end-of-stream drain ends while another stream still has a Process in flight: the Consume which that slot then needs is dropped silently at `clear()` (a), and a pool dispatch queued earlier can send its output after the end of stream (b) | `EosReentrant` | never on `dev`: it was on ktf's old MT stack tip ae4d36d2fb3d; the fix, modelled and proved in `EosReentrantProofs` (O2 85d371b220bc), is folded into 9e532ddd7915 of the rebased stack (b3a495d5ee98, after PR 2), which brings the reentrant streams |
 | M1: `splitPayloadParts = 2^31` hangs the receiver; M2: a truncated block passes the final check and `relay` reads past the parts; M3: out-of-range reads and null dereferences on malformed input | `MultipartFindings` | fixed, #16354 (merged as 22b846f5a206); `getInputTypes` as fixed is `MultipartFix`, the checks it adds to forwarding and the proxy are not modelled |
 | M4: `getNofParts` counts payloads in one span and parts in another; `cleanupRecord` skips inputs | `MultipartFindings` | not fixed on `dev` |
@@ -248,6 +252,13 @@ Checked and found safe on ktf's MT stack: through the outbound queue, with any n
 streams and announcing threads, an oldest possible announcement never goes out before
 data of an older timeslice on its channel (`no_overtake`), and the values announced on a
 channel strictly increase (`ann_monotone`); each needs its commit (`OutboundFindings`).
+At PR 2 (#16365) alone, `ann_monotone` and the FIFO hold, and `no_overtake` holds without a
+thread pool. With `DPL_THREADPOOL_SIZE>0` it does not: PR 2 has neither 8237733a0738 (a
+picked slot is not dropped) nor the F1 fix and `dispatchMutex` (no second stream gets a
+picked slot), and either window lets an announcement pass a dispatch in flight
+(`tKeep_pr2`, `tRepick_pr2`). Without 410a01e526cc (`asQueuer`) an item is drained with
+the drainer's services; that changes nothing while a device runs one data processor, which
+is all PR 2 has (several per device come with 35f512436e7d, after it).
 
 Checked and found safe: a null first message in `processDanglingInputs` is unreachable
 (`dangling_never_null`), with the arena and with the vector cache, and on the merged
@@ -299,9 +310,9 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (587 entries in 81 O2
-files, pinned at 73f2b83c8f62; 446 checked, 141 not: 34 of ktf's stack, 34 of pending or local commits and open
-pull requests (07a85e1d0b02, #16281, #15867, #16360, aeaf24271700, b0c31e2d24a0), 73 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
+`citations.json` lists every C++ citation of the doc comments (599 entries in 81 O2
+files, pinned at 73f2b83c8f62; 446 checked, 153 not: 34 of ktf's stack, 46 of pending or local commits and open
+pull requests (07a85e1d0b02, #16281, #15867, #16360, #16365, aeaf24271700, b0c31e2d24a0), 73 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
 whitespace and comment changes do not count). Line numbers that an older module cited at

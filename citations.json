@@ -10095,7 +10095,7 @@
    "fingerprint": null,
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 32-58 there; as cited since 410a01e526cc (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 32-58 there; as cited since 410a01e526cc (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10118,7 +10118,7 @@
    "fingerprint": null,
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 85-112 there; as cited since c04a874af982 (in PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 85-112 there; as cited since c04a874af982 (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10141,7 +10141,7 @@
    "fingerprint": "64e33d1117671bdc",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 56-72 there; as cited since c04a874af982 (in PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 56-72 there; as cited since c04a874af982 (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10164,7 +10164,7 @@
    "fingerprint": "c69526eeb28fd5ee",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 74-77 there; as cited since 796807fa3586 (in PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 74-77 there; as cited since 796807fa3586 (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10187,7 +10187,7 @@
    "fingerprint": "798d0c34a3faf025",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 103-107 there; as cited since d5c35657da94 (in PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 103-107 there; as cited since d5c35657da94 (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10210,7 +10210,7 @@
    "fingerprint": "9cbc939051a62d6f",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 110-122 there; as cited since 410a01e526cc (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 110-122 there; as cited since 410a01e526cc (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10233,7 +10233,7 @@
    "fingerprint": "8a65ccee0feda0a7",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 127-189 there; as cited since 3dd6000d946b (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 127-189 there; as cited since 3dd6000d946b (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10261,7 +10261,7 @@
    "fingerprint": "bee11eb63af0fa64",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 61-80 there; as cited since 7ad513a8588d (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 61-80 there; as cited since 7ad513a8588d (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10289,7 +10289,7 @@
    "fingerprint": "4a6cc26e6d209980",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 333-353 there; as cited since 7ad513a8588d (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 333-353 there; as cited since 7ad513a8588d (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10312,7 +10312,7 @@
    "fingerprint": "082cae1c4c6ab4c0",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 355-369 there; as cited since 683e8ebcb2df (in PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 355-369 there; as cited since 683e8ebcb2df (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10341,7 +10341,7 @@
    "fingerprint": "199ac291ca97e00b",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 371-383 there; as cited since 683e8ebcb2df (in PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 371-383 there; as cited since 683e8ebcb2df (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10390,7 +10390,7 @@
    "fingerprint": "bb4d128459f37d8b",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 39-62 there; as cited since d5c35657da94 (in PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 39-62 there; as cited since d5c35657da94 (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10413,7 +10413,7 @@
    "fingerprint": "802e17b8e6ed29f6",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 210-219 there; as cited since 02b4c4998837 (in PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 210-219 there; as cited since 02b4c4998837 (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10441,7 +10441,7 @@
    "fingerprint": "aa9341311a0517d8",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 221-265 there; as cited since 02b4c4998837 (in PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 221-265 there; as cited since 02b4c4998837 (in PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10469,7 +10469,7 @@
    "fingerprint": "e69b83fd13769e80",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 193-208 there; as cited since 8237733a0738 (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 193-208 there; as cited since 8237733a0738 (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10492,7 +10492,7 @@
    "fingerprint": "c0c8ece976a2da71",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 2561-2572 there; as cited since 9e532ddd7915 (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 2561-2572 there; as cited since 9e532ddd7915 (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10552,7 +10552,7 @@
    "fingerprint": "246dfcb4bb744ff4",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 294-314 there; as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 294-314 there; as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10575,7 +10575,7 @@
    "fingerprint": "285789a79c6791c7",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 761-768 there; as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 761-768 there; as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10620,7 +10620,7 @@
    "fingerprint": "9e29c13f0f88775b",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 2070-2082 there; as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 2070-2082 there; as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10686,7 +10686,7 @@
    "fingerprint": "3b061e461b7521a6",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 267-277 there; as cited since 35f512436e7d (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 267-277 there; as cited since 35f512436e7d (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10709,7 +10709,7 @@
    "fingerprint": "7a973cd5650e1003",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 1640-1650 there; as cited since 0bee99571bbb (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 1640-1650 there; as cited since 0bee99571bbb (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10754,7 +10754,7 @@
    "fingerprint": "d2fcfd96cf21beea",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 758-767 there; as cited since 9e532ddd7915 (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 758-767 there; as cited since 9e532ddd7915 (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10777,7 +10777,7 @@
    "fingerprint": "662d050fed073884",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 780-930 there; as cited since 9e532ddd7915 (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 780-930 there; as cited since 9e532ddd7915 (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10805,7 +10805,7 @@
    "fingerprint": "a5b25ea56170f516",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 950-967 there; as cited since 9e532ddd7915 (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 950-967 there; as cited since 9e532ddd7915 (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -10833,7 +10833,7 @@
    "fingerprint": "b7ce3bf056f96fa2",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 988-1014 there; as cited since 8237733a0738 (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 988-1014 there; as cited since 8237733a0738 (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10856,7 +10856,7 @@
    "fingerprint": "f0a6015ae827d490",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 1016-1060 there; as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 1016-1060 there; as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -10994,7 +10994,7 @@
    "fingerprint": "91046908dc73f599",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 769-778 there; as cited since 9e532ddd7915 (after PR 2); the F-EoS fix of 85d371b220bc, folded into 9e532ddd7915; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 769-778 there; as cited since 9e532ddd7915 (after PR 2); the F-EoS fix of 85d371b220bc, folded into 9e532ddd7915; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -11017,7 +11017,7 @@
    "fingerprint": "31d396a0fffece51",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 2010-2024 there; as cited since d4c92a651d5a (after PR 2); the F-EoS fix of 85d371b220bc, folded into 9e532ddd7915; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 2010-2024 there; as cited since d4c92a651d5a (after PR 2); the F-EoS fix of 85d371b220bc, folded into 9e532ddd7915; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -11040,7 +11040,7 @@
    "fingerprint": "e9e77753f46ba237",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 2057-2083 there; as cited since d4c92a651d5a (after PR 2); the F-EoS fix of 85d371b220bc, folded into 9e532ddd7915; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 2057-2083 there; as cited since d4c92a651d5a (after PR 2); the F-EoS fix of 85d371b220bc, folded into 9e532ddd7915; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -11063,7 +11063,7 @@
    "fingerprint": "92cd1ccf5deb43e3",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 2728-2733 there; as cited since 9e532ddd7915 (after PR 2); the F-EoS fix of 85d371b220bc, folded into 9e532ddd7915; not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 2728-2733 there; as cited since 9e532ddd7915 (after PR 2); the F-EoS fix of 85d371b220bc, folded into 9e532ddd7915; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -13382,7 +13382,7 @@
    "fingerprint": "223f16118a37038d",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 2546-3035 there; with the F-EoS fix (85d371b220bc, folded into 9e532ddd7915); as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 2546-3035 there; with the F-EoS fix (85d371b220bc, folded into 9e532ddd7915); as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.Outbound",
@@ -13410,7 +13410,7 @@
    "fingerprint": "06ddbba414609dd6",
    "pinned": false,
    "unchecked": "stack",
-   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0), lines 1949-2110 there; with the F-EoS fix (85d371b220bc, folded into 9e532ddd7915); as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
+   "note": "ktf's MT stack, tip b3a495d5ee98 (31 commits on remote/dev 73f2b83c8f62, rebased; PR 2 = 796807fa3586..6cda3f547ed0, submitted as O2 #16365, head 91f193b9116c on remote/dev 57bee18751eb; the stack since rebased as f52f9a0cc06f, same tree), lines 1949-2110 there; with the F-EoS fix (85d371b220bc, folded into 9e532ddd7915); as cited since d4c92a651d5a (after PR 2); not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EosReentrant",
@@ -13898,6 +13898,284 @@
    ],
    "cited_as": [
     "EventLoop.lean: 0bee99571bbb the hasDirtySlots() condition, :1449"
+   ]
+  },
+  {
+   "id": "TimesliceIndex.cxx:TimesliceIndex::updateOldestPossibleOutput#0@O2#16365",
+   "path": "Framework/Core/src/TimesliceIndex.cxx",
+   "method": "function",
+   "anchor": "TimesliceIndex::updateOldestPossibleOutput",
+   "lines": [
+    216,
+    260
+   ],
+   "fingerprint": "aa9341311a0517d8",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (open PR, ktf's MT PR 2, on remote/dev 57bee18751eb), not on dev; not checked; lines 216-260 there; hold: lowered to the oldest of mDispatching",
+   "users": [
+    {
+     "module": "DplLean.OutboundPR2",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OutboundPR2.lean: TimesliceIndex::updateOldestPossibleOutput"
+   ]
+  },
+  {
+   "id": "TimesliceIndex.cxx:TimesliceIndex::validateSlot#0@O2#16365",
+   "path": "Framework/Core/src/TimesliceIndex.cxx",
+   "method": "function",
+   "anchor": "TimesliceIndex::validateSlot",
+   "lines": [
+    191,
+    203
+   ],
+   "fingerprint": "8f86a5e8b5758506",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (open PR, ktf's MT PR 2, on remote/dev 57bee18751eb), not on dev; not checked; lines 191-203 there; keepPicked not set: only dirty slots are kept",
+   "users": [
+    {
+     "module": "DplLean.OutboundPR2",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OutboundPR2.lean: TimesliceIndex::validateSlot"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2276-2304@O2#16365",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "2276-2304",
+   "lines": [
+    2276,
+    2304
+   ],
+   "fingerprint": "4ea168e77741c7db",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (open PR, ktf's MT PR 2, on remote/dev 57bee18751eb), not on dev; not checked; lines 2276-2304 there; markFirst: getInputSpan marks before completeSlot",
+   "users": [
+    {
+     "module": "DplLean.OutboundPR2",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OutboundPR2.lean: DataProcessingDevice.cxx:2276-2304 at 91f193b9116c"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2710-2710@O2#16365",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "2710-2710",
+   "lines": [
+    2710,
+    2710
+   ],
+   "fingerprint": "640dc10a20823fa6",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (open PR, ktf's MT PR 2, on remote/dev 57bee18751eb), not on dev; not checked; lines 2710-2710 there; the end-of-batch markAsDispatching",
+   "users": [
+    {
+     "module": "DplLean.OutboundPR2",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OutboundPR2.lean: DataProcessingDevice.cxx:2710-2710 at 91f193b9116c"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1445-1451@O2#16365",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "1445-1451",
+   "lines": [
+    1445,
+    1451
+   ],
+   "fingerprint": "5ae7065594bf15d0",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (open PR, ktf's MT PR 2, on remote/dev 57bee18751eb), not on dev; not checked; lines 1445-1451 there; noRepick not set: pool streams dispatch with no dispatchMutex",
+   "users": [
+    {
+     "module": "DplLean.OutboundPR2",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OutboundPR2.lean: DataProcessingDevice.cxx:1445-1451 at 91f193b9116c"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::sendOldestPossibleTimeframe#0@O2#16365",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "DataProcessingHelpers::sendOldestPossibleTimeframe",
+   "overload": 0,
+   "lines": [
+    179,
+    193
+   ],
+   "fingerprint": "082cae1c4c6ab4c0",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (open PR, ktf's MT PR 2, on remote/dev 57bee18751eb), not on dev; not checked; lines 179-193 there; cas",
+   "users": [
+    {
+     "module": "DplLean.OutboundPR2",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OutboundPR2.lean: DataProcessingHelpers::sendOldestPossibleTimeframe"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::sendOldestPossibleTimeframe#1@O2#16365",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "DataProcessingHelpers::sendOldestPossibleTimeframe",
+   "overload": 1,
+   "lines": [
+    195,
+    207
+   ],
+   "fingerprint": "199ac291ca97e00b",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (open PR, ktf's MT PR 2, on remote/dev 57bee18751eb), not on dev; not checked; lines 195-207 there; cas",
+   "users": [
+    {
+     "module": "DplLean.OutboundPR2",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OutboundPR2.lean: DataProcessingHelpers::sendOldestPossibleTimeframe"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:doSendOldestPossibleTimeframe#0@O2#16365",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "doSendOldestPossibleTimeframe",
+   "lines": [
+    157,
+    177
+   ],
+   "fingerprint": "a8df9b96475c046c",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (open PR, ktf's MT PR 2, on remote/dev 57bee18751eb), not on dev; not checked; lines 157-177 there; queue and drain inside the check-and-record",
+   "users": [
+    {
+     "module": "DplLean.OutboundPR2",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OutboundPR2.lean: doSendOldestPossibleTimeframe"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::queueOutbound#0@O2#16365",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "DataProcessingHelpers::queueOutbound",
+   "lines": [
+    104,
+    115
+   ],
+   "fingerprint": "e43c61d99d2e3b1f",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (open PR, ktf's MT PR 2, on remote/dev 57bee18751eb), not on dev; not checked; lines 104-115 there; drain and push again when full",
+   "users": [
+    {
+     "module": "DplLean.OutboundPR2",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OutboundPR2.lean: DataProcessingHelpers::queueOutbound"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::drainOutbound#0@O2#16365",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "DataProcessingHelpers::drainOutbound",
+   "lines": [
+    120,
+    155
+   ],
+   "fingerprint": "88ba2b1c0bed315b",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (open PR, ktf's MT PR 2, on remote/dev 57bee18751eb), not on dev; not checked; lines 120-155 there; asQueuer not set: the drainer's services; lock held for the whole loop",
+   "users": [
+    {
+     "module": "DplLean.OutboundPR2",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OutboundPR2.lean: DataProcessingHelpers::drainOutbound"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::sendEndOfStream#0@O2#16365",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "DataProcessingHelpers::sendEndOfStream",
+   "lines": [
+    55,
+    74
+   ],
+   "fingerprint": "9debac42df4c00c0",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (open PR, ktf's MT PR 2, on remote/dev 57bee18751eb), not on dev; not checked; lines 55-74 there; queue and drain",
+   "users": [
+    {
+     "module": "DplLean.OutboundPR2",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OutboundPR2.lean: DataProcessingHelpers::sendEndOfStream"
+   ]
+  },
+  {
+   "id": "OutboundQueue.h:OutboundItem#0@O2#16365",
+   "path": "Framework/Core/include/Framework/OutboundQueue.h",
+   "method": "type",
+   "anchor": "OutboundItem",
+   "lines": [
+    32,
+    56
+   ],
+   "fingerprint": "44f0dee741333ce3",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (open PR, ktf's MT PR 2, on remote/dev 57bee18751eb), not on dev; not checked; lines 32-56 there; no dataProcessorId",
+   "users": [
+    {
+     "module": "DplLean.OutboundPR2",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OutboundPR2.lean: OutboundItem"
    ]
   }
  ]

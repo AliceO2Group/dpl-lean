@@ -21,6 +21,9 @@ Each trace runs `step` from a fresh device. With the flags of the stack tip
 * `tDp` (without 410a01e526cc, `asQueuer := false`): the item queued by data
   processor 1 is sent with the services (proxy, DataSender) of data processor 0,
   which drains it.
+
+Without 8237733a0738 (`keepPicked`) and without the F1 fix (`noRepick`): `tKeep_pr2`,
+`tRepick_pr2` in OutboundPR2.lean, at the flags of PR 2.
 -/
 
 namespace DPL.Outbound
@@ -102,7 +105,7 @@ theorem tDp_wrong_dp :
 
 theorem current_no_overtake {s : Sys} (h : Reach s) (hf : s.f = Flags.current) :
     (s.sent.map Prod.snd).Pairwise OrdR :=
-  no_overtake_sent h (by rw [hf]; rfl) (by rw [hf]; rfl)
+  no_overtake_sent h (by rw [hf]; rfl) (by rw [hf]; rfl) (by rw [hf]; rfl) (by rw [hf]; rfl)
 
 theorem current_ann_monotone {s : Sys} (h : Reach s) (hf : s.f = Flags.current) :
     (s.sent.map Prod.snd).Pairwise MonoR := by

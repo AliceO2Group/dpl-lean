@@ -8,9 +8,10 @@ granularity of the C++ locks, at the tip of ktf's MT stack, O2 b3a495d5ee98:
 31 commits on remote/dev 73f2b83c8f62, the stack of ae4d36d2fb3d rebased (same trees
 apart from dev's own changes; the commit hashes below are those of the rebased stack).
 
-What is where (2026-12-14):
+What is where (2026-12-15):
 
-* **On dev** (remote/dev 73f2b83c8f62): the root #16342 (`DataRelayer::completeSlot`,
+* **On dev** (remote/dev 57bee18751eb): the `OutboundQueue` itself (796807fa3586,
+  submitted as 57bee18751eb, the only change since 73f2b83c8f62), the root #16342 (`DataRelayer::completeSlot`,
   e0117406d359) and PR 1, #16359 (9ea9593f8437 "route completions through a
   per-processor queue" and f70f73558d58 "add a bounded hand-off for completed slots", the
   stack's aab8d7a006ec / 32df56de4b19): the `CompletedSlots` round trip in
@@ -18,9 +19,10 @@ What is where (2026-12-14):
   action, on the stream). `DataProcessingHelpers::broadcastOldestPossibleTimeslice`,
   `DataProcessingDevice::doRun` and `CompletionPolicyHelpers::processWhenAny` are cited
   here but the stack does not change them: they are checked at dev.
-* **PR 2** (796807fa3586..6cda3f547ed0, not on dev): the outbound queue and everything
-  this module routes through it: `OutboundQueue` (796807fa3586; `push`, and the queue as
-  cited, from c04a874af982 "make the hand-off queues safe for many threads"), the outputs
+* **PR 2**, O2 #16365 (open, head 91f193b9116c: the local 796807fa3586..6cda3f547ed0 as
+  submitted, eight commits on remote/dev 57bee18751eb, same diffs; OutboundPR2.lean has
+  the map): everything this module routes through the queue. `push`, and the queue as
+  cited, are from c04a874af982 "make the hand-off queues safe for many threads"; the outputs
   (`DataProcessor::doSend`, d5c35657da94), forwarding (adc221a95ed0), the oldest possible
   timeslice (924f638fb56a), the end of stream (970ff54cdb0d), `Flags.cas` (683e8ebcb2df),
   `Flags.hold` and `Flags.markFirst` with `markAsDispatching` /
@@ -31,10 +33,13 @@ What is where (2026-12-14):
   `getReadyToProcess`, `completeSlot` with the timeslice check: 9e532ddd7915, which also
   brings the reentrant streams), and `drainOutbound`, `sendEndOfStream`,
   `doSendOldestPossibleTimeframe` as cited (later versions from 3dd6000d946b and
-  7ad513a8588d; PR 2 has earlier ones).
+  7ad513a8588d; PR 2 has earlier ones, the same as far as the model goes:
+  OutboundPR2.lean). `Flags.keepPicked` is 8237733a0738, `Flags.noRepick` is
+  9e532ddd7915 with the `dispatchMutex` of 61e9fff9e543.
 
-The theorems are proved for the tip (`Flags.current`, all flags set); PR 2 alone is not
-modelled separately. Every citation of stack code is `unchecked: stack` in citations.json,
+The theorems are proved for any flags which have what they need, so for the tip
+(`Flags.current`, all flags set). OutboundPR2.lean says which hold at PR 2
+(`Flags.pr2`: `hold`, `markFirst`, `cas`; not `asQueuer`, `keepPicked`, `noRepick`). Every citation of stack code is `unchecked: stack` in citations.json,
 with the commit from which the cited code is as cited and whether that is in PR 2.
 Old hashes (ae4d36d2fb3d stack) → rebased: 38cc0180e029 → 796807fa3586, c1893654c5b8 →
 c04a874af982, 89859b31d935 → d5c35657da94, d0496e52e833 → adc221a95ed0, 3ac3a16e1a0c →
@@ -88,8 +93,12 @@ C++ elements and the steps which stand for them:
 * Slots: `TimesliceIndex` valid / picked (8237733a0738), relayed by
   `DataRelayer::relay` (`Ev.relay`, upstream contract: not older than the
   oldest possible input), dropped by `TimesliceIndex::validateSlot` (`Ev.drop`:
-  never a picked one), picked by `DataRelayer::getReadyToProcess` (`Ev.pick`, F1
-  fix: never a picked one), freed by `DataRelayer::completeSlot` (`Ev.free`).
+  never a picked one with `Flags.keepPicked`), picked by
+  `DataRelayer::getReadyToProcess` (`Ev.pick`: never a picked one with
+  `Flags.noRepick`), freed by `DataRelayer::completeSlot` (`Ev.free`). Without
+  `keepPicked` the drop leaves the ghost `picked` set, so the slot is not relayed
+  into again before its stream frees it (fewer behaviours than PR 2's C++; only
+  counterexamples use that flag value).
   The completion policy is abstracted away: any valid, unpicked slot may be
   picked (more behaviours, sound for safety).
 
@@ -120,6 +129,15 @@ structure Flags where
   cas : Bool := true
   /-- 410a01e526cc: drain an item as the data processor which queued it. -/
   asQueuer : Bool := true
+  /-- 8237733a0738: `TimesliceIndex::validateSlot` keeps a slot which
+  `getReadyToProcess` handed out and `completeSlot` has not consumed yet. Without it a
+  new oldest possible input drops (invalidates) the picked slot. -/
+  keepPicked : Bool := true
+  /-- 9e532ddd7915 (the F1 fix): `getReadyToProcess` skips a picked slot, and
+  61e9fff9e543's `dispatchMutex` serialises the streams of a processor which is not
+  reentrant. Without either, a second stream can be handed a slot the first has picked
+  and not completed. -/
+  noRepick : Bool := true
   deriving DecidableEq, Repr
 
 /-- The flags at the stack tip b3a495d5ee98 (old tip ae4d36d2fb3d). -/
@@ -240,11 +258,13 @@ def step (s : Sys) : Ev → Option Sys
     else none
   | .upIn v => if s.oldestIn ≤ v then some { s with oldestIn := v } else none
   | .drop k =>
-    if k < s.nSlots ∧ (s.slots k).valid = true ∧ (s.slots k).picked = false ∧ (s.slots k).ts < s.oldestIn then
+    if k < s.nSlots ∧ (s.slots k).valid = true ∧ ((s.slots k).picked = false ∨ s.f.keepPicked = false) ∧
+        (s.slots k).ts < s.oldestIn then
       some { s with slots := upd s.slots k { s.slots k with valid := false } }
     else none
   | .pick i k =>
-    if i < s.nStreams ∧ k < s.nSlots ∧ (s.streams i).ph = .idle ∧ (s.slots k).valid = true ∧ (s.slots k).picked = false then
+    if i < s.nStreams ∧ k < s.nSlots ∧ (s.streams i).ph = .idle ∧ (s.slots k).valid = true ∧
+        ((s.slots k).picked = false ∨ s.f.noRepick = false) then
       some { s with
         slots := upd s.slots k { s.slots k with picked := true }
         streams := upd s.streams i { s.streams i with ph := .picked, slot := k, ts := (s.slots k).ts, mark := none } }
