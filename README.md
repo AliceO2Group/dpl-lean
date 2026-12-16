@@ -86,6 +86,7 @@ SlotArena and cost:
 | `CostFindings` | cost of the picked-slot skip, `consumeExisting`, `offerResources` |
 | `CostFix1`, `CostFix2` | the two fixes: geometric growth and the capacity hint; per-cell slack. The quadratic terms go away |
 | `CostResource` | 4f5a3758460a (MT PR 3): a `ChannelResource` per header and per `ContainerRefObject`: +1 malloc and +1 free of 16 B per header whatever the payload and the messages in flight (`header_overhead`), 0 before once the shared map is warm (`shared_steady`, at most `2k` in a whole run, `shared_total_from_empty`), `min v 2` per `ContainerRefObject` whose vector allocates `v` buffers (`cro_after`); per second at `R` messages of `P` parts: `R·P` (`perSecond`, `at50k`), time as a parameter (`overheadNs_eq`) |
+| `CostRate` | what bounds the message rate of a producer → consumer workflow at the PR 3 tip a97fe427eff4, with the stage costs as parameters (not yet measured): CPU bound `n·max sP sC` for any schedule (`throughput_cpu`), window bound (`finish_window`), both reached (`sw_closed`, `pE_le`), shared-lock bound (`lock_bound`); the candidate fixes (`fix_drain`, `fix_announce`, `fix_both`, `fix_preproc`, `decouple_gain`); rescost sanity: 15.8 kHz is not CPU-bound (`free_pipe_faster`), stop-and-wait fits (`sw_cores`, `parts_fit`) |
 | `ArenaCurrent` | the merged SlotArena (#16330 with both fixes): invariant, lookups, dangling check, expiry assert, cost |
 | `ViewWalk` | walking the parts of a message span once |
 | `IndexFind` | the cursor search of the AOD index builders |
