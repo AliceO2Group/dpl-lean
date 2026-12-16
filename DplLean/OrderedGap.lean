@@ -9,7 +9,7 @@ drop-and-announce); `GVer.pr3` is the tip a97fe427eff4, with 106b544f710f "drop 
 what upstream made old before the dispatch got to it" and a97fe427eff4's policy. Line numbers are
 of a97fe427eff4 unless said otherwise.
 
-**The warning.** `DataRelayer::clear` (DataRelayer.cxx:995-1031) logs, for every valid slot with
+**The warning.** `DataRelayer::clear` (DataRelayer.cxx:995-1039) logs, for every valid slot with
 a payload never handed out, "Dropping timeslice {} in slot {}: it was never processed"
 (:1021). It runs at the end of stream, after the drain (DataProcessingDevice.cxx:1863;
 f06928c23dfe :1813). The folded test (106b544f710f, test_ConsumeWhenAllOrderedGapAtTail{,Pool},
@@ -21,7 +21,7 @@ never processed. Missing: TST/B/0").
 
 **The code the model follows.**
 
-* a slot is dirty from its relay (DataRelayer.cxx:259) until `getReadyToProcess` (:769-909)
+* a slot is dirty from its relay (`DataRelayer::relay`, DataRelayer.cxx:667, :752) until `getReadyToProcess` (:769-913)
   looks at it; `rescan` (TimesliceIndex.inc:55-59) makes every slot dirty again; it is run by a
   consumption with `ConsumeAndRescan` (DataRelayer.cxx:870-876) and by a moving
   `advanceNextTimeslice` (CommonServices.cxx:605-608);
@@ -30,8 +30,8 @@ never processed. Missing: TST/B/0").
   complete slot of `nextTimeslice` is consumed (:204); a complete slot ahead is `Retry` and stays
   dirty (:892-896); behind, a97fe427eff4 discards it (:195-198; before: `Retry`, f06928c23dfe
   :192);
-* `setOldestPossibleInput` (DataRelayer.cxx:348-...) drops every slot behind the oldest
-  possible input unless it is dirty or picked (`validateSlot`, TimesliceIndex.cxx:191-205);
+* `setOldestPossibleInput` (DataRelayer.cxx:348-420) drops every slot behind the oldest
+  possible input unless it is dirty or picked (`validateSlot`, TimesliceIndex.cxx:192-207);
 * 106b544f710f: with a pool, after each loop iteration, and before the end of stream and while
   draining it (`dropAndAnnounceBeforeEndOfStream`, DataProcessingDevice.cxx:659-666, the drain
   at :1818), drop again what the oldest possible input made old

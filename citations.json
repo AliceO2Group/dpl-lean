@@ -15083,6 +15083,525 @@
    "cited_as": [
     "OrderedRace.lean: nextTimeslice, DecongestionService.h:36"
    ]
+  },
+  {
+   "id": "CompletionPolicyHelpers.cxx:179-206@a97fe427eff4",
+   "path": "Framework/Core/src/CompletionPolicyHelpers.cxx",
+   "method": "lines",
+   "anchor": "CompletionPolicyHelpers::consumeWhenAllOrdered",
+   "lines": [
+    179,
+    206
+   ],
+   "anchor_method": "function",
+   "fingerprint": "b29d56f54e538ab8",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 179-206 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedPR3",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedPR3.lean: consumeWhenAllOrdered (CompletionPolicyHelpers.cxx:179-206), the lock at :182"
+   ]
+  },
+  {
+   "id": "CommonServices.cxx:DecongestionService::advanceNextTimeslice@a97fe427eff4",
+   "path": "Framework/Core/src/CommonServices.cxx",
+   "method": "function",
+   "anchor": "DecongestionService::advanceNextTimeslice",
+   "lines": [
+    595,
+    610
+   ],
+   "fingerprint": "d1accab927a32553",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 595-610 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedPR3",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedPR3.lean: DecongestionService::advanceNextTimeslice (CommonServices.cxx:595-610)"
+   ]
+  },
+  {
+   "id": "CommonServices.cxx:612-614@a97fe427eff4",
+   "path": "Framework/Core/src/CommonServices.cxx",
+   "method": "lines",
+   "anchor": "decongestionCallbackOrdered",
+   "lines": [
+    612,
+    614
+   ],
+   "anchor_method": "function",
+   "fingerprint": "3710d295af84ab6e",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 612-614 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedPR3",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedPR3.lean: decongestionCallbackOrdered (CommonServices.cxx:612-614)"
+   ]
+  },
+  {
+   "id": "CommonServices.cxx:666-672@a97fe427eff4",
+   "path": "Framework/Core/src/CommonServices.cxx",
+   "method": "lines",
+   "anchor": "CommonServices::decongestionSpec",
+   "lines": [
+    666,
+    672
+   ],
+   "anchor_method": "function",
+   "fingerprint": "ab789f72a4c256ab",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 666-672 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedPR3",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedPR3.lean: isFirstInTopology cleared in init (CommonServices.cxx:666-672)"
+   ]
+  },
+  {
+   "id": "CommonServices.cxx:685-749@a97fe427eff4",
+   "path": "Framework/Core/src/CommonServices.cxx",
+   "method": "lines",
+   "anchor": "CommonServices::decongestionSpec",
+   "lines": [
+    685,
+    749
+   ],
+   "anchor_method": "function",
+   "fingerprint": "37bfd8cec54f040d",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 685-749 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedPR3",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedPR3.lean: postForwarding (CommonServices.cxx:685-749)"
+   ]
+  },
+  {
+   "id": "DecongestionService.h:38-40@a97fe427eff4",
+   "path": "Framework/Core/src/DecongestionService.h",
+   "method": "lines",
+   "anchor": "DecongestionService",
+   "lines": [
+    38,
+    40
+   ],
+   "anchor_method": "function",
+   "fingerprint": "a96b088c71a167d4",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 38-40 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedPR3",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedPR3.lean: nextTimesliceMutex (DecongestionService.h:38-40)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:announceOldestPossibleOutput@a97fe427eff4",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "announceOldestPossibleOutput",
+   "lines": [
+    248,
+    268
+   ],
+   "fingerprint": "246dfcb4bb744ff4",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 248-268 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedPR3",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedPR3.lean: announceOldestPossibleOutput (DataProcessingDevice.cxx:248-268)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1821-1834@a97fe427eff4",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::doHousekeeping",
+   "lines": [
+    1821,
+    1834
+   ],
+   "anchor_method": "function",
+   "fingerprint": "37744a770cfa9c48",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 1821-1834 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedPR3",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedPR3.lean: the end-of-stream skip (DataProcessingDevice.cxx:1821-1834)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:run_completion@a97fe427eff4",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "run_completion",
+   "lines": [
+    271,
+    315
+   ],
+   "fingerprint": "733c4c7ce3925700",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 271-315 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedPR3",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedPR3.lean: run_completion calls doHousekeeping (:271, :313)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1832-1836@106b544f710f",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::doHousekeeping",
+   "lines": [
+    1832,
+    1836
+   ],
+   "anchor_method": "function",
+   "fingerprint": "0bc287d5ba312ef7",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at 106b544f710f \"drop and announce what upstream made old before the dispatch got to it\", lines 1832-1836 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedRace",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedRace.lean: eosSkip, the unlocked exchange (106b544f710f DataProcessingDevice.cxx:1832-1836)"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:DataRelayer::clear@a97fe427eff4",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "function",
+   "anchor": "DataRelayer::clear",
+   "lines": [
+    995,
+    1039
+   ],
+   "fingerprint": "f0a6015ae827d490",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 995-1039 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedGap",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedGap.lean: DataRelayer::clear, the never-processed warning (DataRelayer.cxx:995-1039, :1021)"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:DataRelayer::getReadyToProcess@a97fe427eff4",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "function",
+   "anchor": "DataRelayer::getReadyToProcess",
+   "lines": [
+    769,
+    913
+   ],
+   "fingerprint": "f5951599398829e4",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 769-913 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedGap",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedGap.lean: getReadyToProcess, dirty flags (DataRelayer.cxx:769-913)"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:DataRelayer::setOldestPossibleInput@a97fe427eff4",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "function",
+   "anchor": "DataRelayer::setOldestPossibleInput",
+   "lines": [
+    348,
+    420
+   ],
+   "fingerprint": "3ef73499f227c02b",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 348-420 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedGap",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedGap.lean: DataRelayer::setOldestPossibleInput (DataRelayer.cxx:348-420)"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:667-667@a97fe427eff4",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "anchor": "DataRelayer::relay",
+   "lines": [
+    667,
+    667
+   ],
+   "anchor_method": "function",
+   "fingerprint": "bbaa4a7f7cf36b23",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 667-667 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedGap",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedGap.lean: dirty on relay (DataRelayer.cxx:667)"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:752-752@a97fe427eff4",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "anchor": "DataRelayer::relay",
+   "lines": [
+    752,
+    752
+   ],
+   "anchor_method": "function",
+   "fingerprint": "bbaa4a7f7cf36b23",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 752-752 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedGap",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedGap.lean: dirty on relay (DataRelayer.cxx:752)"
+   ]
+  },
+  {
+   "id": "TimesliceIndex.cxx:TimesliceIndex::validateSlot@a97fe427eff4",
+   "path": "Framework/Core/src/TimesliceIndex.cxx",
+   "method": "function",
+   "anchor": "TimesliceIndex::validateSlot",
+   "lines": [
+    192,
+    207
+   ],
+   "fingerprint": "e69b83fd13769e80",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 192-207 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedGap",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedGap.lean: validateSlot (TimesliceIndex.cxx:192-207)"
+   ]
+  },
+  {
+   "id": "TimesliceIndex.inc:55-59@a97fe427eff4",
+   "path": "Framework/Core/include/Framework/TimesliceIndex.inc",
+   "method": "lines",
+   "anchor": "TimesliceIndex::rescan",
+   "lines": [
+    55,
+    59
+   ],
+   "anchor_method": "function",
+   "fingerprint": "391baae0b9eb667b",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 55-59 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedGap",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedGap.lean: rescan (TimesliceIndex.inc:55-59)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:dropWhatTheOldestPossibleInputMadeOld@a97fe427eff4",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "dropWhatTheOldestPossibleInputMadeOld",
+   "lines": [
+    240,
+    246
+   ],
+   "fingerprint": "36d36c5f3d69337d",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 240-246 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedGap",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedGap.lean: dropWhatTheOldestPossibleInputMadeOld (:240-246)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:dropAndAnnounceBeforeEndOfStream@a97fe427eff4",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "dropAndAnnounceBeforeEndOfStream",
+   "lines": [
+    659,
+    666
+   ],
+   "fingerprint": "285789a79c6791c7",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 659-666 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedGap",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedGap.lean: dropAndAnnounceBeforeEndOfStream (:659-666)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1863-1863@a97fe427eff4",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::doHousekeeping",
+   "lines": [
+    1863,
+    1863
+   ],
+   "anchor_method": "function",
+   "fingerprint": "59f2cbafd1798977",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 1863-1863 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedGap",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedGap.lean: relayer.clear() after the drain (:1863)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1813-1813@f06928c23dfe",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::doHousekeeping",
+   "lines": [
+    1813,
+    1813
+   ],
+   "anchor_method": "function",
+   "fingerprint": "59f2cbafd1798977",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at f06928c23dfe \"warn about data dropped unprocessed at the end of stream\", lines 1813-1813 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedGap",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedGap.lean: relayer.clear() at f06928c23dfe (:1813)"
+   ]
+  },
+  {
+   "id": "CompletionPolicyHelpers.cxx:192-192@f06928c23dfe",
+   "path": "Framework/Core/src/CompletionPolicyHelpers.cxx",
+   "method": "lines",
+   "anchor": "CompletionPolicyHelpers::consumeWhenAllOrdered",
+   "lines": [
+    192,
+    192
+   ],
+   "anchor_method": "function",
+   "fingerprint": "83071e4cace53a4b",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at f06928c23dfe \"warn about data dropped unprocessed at the end of stream\", lines 192-192 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedGap",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedGap.lean: Retry behind at f06928c23dfe (CompletionPolicyHelpers.cxx:192)"
+   ]
   }
  ]
 }
