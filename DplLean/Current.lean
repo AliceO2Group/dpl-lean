@@ -4,7 +4,7 @@ import DplLean.ArenaNull
 import DplLean.ArenaCurrent
 
 /-!
-# The current code: O2 remote/dev 57bee18751eb (2026-12-15)
+# The current code: O2 remote/dev ed96b9425bee (2026-12-16)
 
 The modules analysed the rate limiting of the AOD reader and the SlotArena as a sequence
 of PRs, each with a "before" and an "after" version. All of them are now merged on
@@ -37,6 +37,15 @@ routing modules are merged too, each the commit the model analysed (same diff):
 remote/dev moved from 73f2b83c8f62 to 57bee18751eb with one commit, the `OutboundQueue`
 of ktf's MT stack (796807fa3586), which nothing on dev uses yet: no cited code changed.
 
+remote/dev then moved to ed96b9425bee. Three DPL changes came in, each the commits the model
+analysed (same diffs):
+
+| PR | merged as | analysed as | model of the merged code |
+|---|---|---|---|
+| #16365 the users of the outbound queue (MT PR 2) | 22374fc96173..a1e17dc7cb07 (eight commits) | head 91f193b9116c | `Outbound` with `Flags.pr2` (`OutboundPR2`); `Model`'s `oldestOut` (`mDispatching`) and `emitOutput`; `Completed.CS` with the `SlotPool` of 92b25e499c29 (`CompletedSlots`: `getInputSpanDev_eq`, `runDev_eq` still hold) |
+| #16360 honour negation in `includes` (M3), no type match for a subspec matcher (M1) | 8da2545d0085, 3504e7a8dbca | head f8c9b1d10166 (71b64fe6b25b, f8c9b1d10166) | `Data.Inc.includesV true` (`IncludesPR`), `Data.matchITFix` (MatchFix); `Data.includes` and `Data.matchIT` are the code before |
+| reject inputs shadowed by an earlier input of the same device | ed96b9425bee | ktf's 07a85e1d0b02 (same code; one more test case) | `RO.Tie.acceptedData`, `RO.Tie.shadowedPairs` (RouteOrder) |
+
 The modules that model the code before these fixes (`Lifetime`, `MultipartDevice`,
 `MultipartFindings`, the scan of `RoutingCost`, `extractInfo`, `eval`) keep their
 citations of e0117406d359, marked historical in citations.json.
@@ -66,7 +75,7 @@ existing ones:
 * slot completion (#16342, in `CurrentComplete`): `completeSlot_eq`, `scompleteSlot_eq`,
   `getInputSpan_eq` (no behaviour change), and the arena theorems for the operations of
   `dev`, where the dispatch hands a slot out through `completeSlot` (`OpD`);
-* the `CompletedSlots` round trip of #16359 (in `CompletedSlots`): `getInputSpanDev_eq`,
+* the `CompletedSlots` round trip of #16359, with the `SlotPool` of #16365 (in `CompletedSlots`): `getInputSpanDev_eq`,
   `runDev_eq` (every call gets the arena it completed, the slot keeps the same; the queue
   is idle between calls, so it never refuses: `runRT_fresh`).
 -/

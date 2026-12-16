@@ -55,10 +55,11 @@ Relaying and scheduling (multithreading, mux):
 ktf's multithreading stack (O2 b3a495d5ee98, 31 commits on remote/dev 73f2b83c8f62: ae4d36d2fb3d rebased; rebased again
 since as f52f9a0cc06f on 57bee18751eb, same tree; the modules cite the b3a495d5ee98 hashes). Its root
 #16342 (e0117406d359) and PR 1, #16359 (the `CompletedSlots` hand-off, 9ea9593f8437 and f70f73558d58), are merged, and
-so is the `OutboundQueue` (796807fa3586, as 57bee18751eb). PR 2 is O2 #16365 (open, head 91f193b9116c: the rest of
-796807fa3586..6cda3f547ed0, i.e. the queue's users, `hold`, `markFirst`, `cas`); the rest of the stack (`asQueuer`,
+so is the `OutboundQueue` (796807fa3586, as 57bee18751eb). PR 2, O2 #16365 (head 91f193b9116c: the rest of
+796807fa3586..6cda3f547ed0, i.e. the queue's users, `hold`, `markFirst`, `cas`), is merged unchanged too (remote/dev
+ed96b9425bee); the rest of the stack (`asQueuer`,
 picked slots, the `dispatchMutex`, reentrant streams with the F-EoS fix) is not on `dev`. `Outbound` says which part is
-where, `OutboundPR2` which theorems hold at PR 2:
+where, `OutboundPR2` which theorems hold at PR 2, i.e. on `dev`:
 
 | module | content |
 |---|---|
@@ -107,7 +108,7 @@ Rate limiting and quota:
 | `RateStartFindings` | traces for #16335 |
 | `Current` | **the code on O2 `dev` today**, see below |
 | `CurrentComplete` | #16342: every slot completion goes through `DataRelayer::completeSlot`; no behaviour change |
-| `CompletedSlots` | #16359: `getInputSpan`'s round trip through the processor's `CompletedSlots` (free stack, x9 ring); the queue is idle between calls, every call gets its own arena (`getInputSpanDev_eq`, `runDev_eq`); a full queue (unreachable) drops or swaps arenas (`tFull`, `tBehind`, `tZero`) |
+| `CompletedSlots` | #16359, #16365: `getInputSpan`'s round trip through the processor's `CompletedSlots` (`SlotPool` free ring, spinning x9 calls); the queue is idle between calls, every call gets its own arena (`getInputSpanDev_eq`, `runDev_eq`); a full queue (unreachable) drops or swaps arenas (`tFull`, `tBehind`, `tZero`) |
 
 Multipart layout:
 
@@ -129,7 +130,7 @@ Data model and routing:
 | `Matching` | matching laws: a concrete matcher is field equality, a type matcher ignores the subspec; `extractMatcherInfo` as revised by O2 #16343 (order independent, error iff unsatisfiable) |
 | `QueryParse` | `DataDescriptorQueryBuilder::parse` and the `!` finding (Q1) |
 | `MatchFix` | the matcher fixes M1, M3, M4: no null dereference, type match and `includes` only lose wrong answers |
-| `IncludesPR` | O2 #16360 (M3 on the walker of #16343): `includes` on dev is unsound with a negated left query, the PR's is sound for left trees without Not and right trees without wildcards (`pr_sound`); still unsound with a left `Not` or a right `ContextRef` field (U1, U2), needlessly incomplete for wildcards and negated queries (I1, I2) |
+| `IncludesPR` | O2 #16360 (M3 on the walker of #16343; on dev since ed96b9425bee): `includes` before it is unsound with a negated left query, the PR's is sound for left trees without Not and right trees without wildcards (`pr_sound`); still unsound with a left `Not` or a right `ContextRef` field (U1, U2), needlessly incomplete for wildcards and negated queries (I1, I2) |
 | `Routing` | from a header stack to a relayer slot; real headers only take model steps |
 | `Topology` | `WorkflowHelpers::constructGraph`: every input is fed |
 | `Lifetime` | expiration handlers; the oldest-possible contract of timers and enumerations |
@@ -142,7 +143,7 @@ Data model and routing:
 
 Most modules analysed a pull request with a *before* and an *after* version. Those
 versions are kept (marked historical). `Current.lean` selects the versions that are on
-O2 `dev` at **`57bee18751eb`** (2026-12-15), the revision pinned in `citations.json`:
+O2 `dev` at **`ed96b9425bee`** (2026-12-16), the revision pinned in `citations.json`:
 `RL.Version.current` (#16324), `Quota.Version.current` (#16334 and #16338),
 `RS.Var.current` (#16335), `RS.Flags.current` (#16334, #16338), `Arena.kCurrent` (#16333),
 `Data.Query.parseFixed` (#16339) and the SlotArena of #16330 (`ArenaCurrent`:
@@ -154,8 +155,10 @@ Since e0117406d359 the fixes of seven findings are merged too, each as analysed:
 (#16353: `RC.fastRoute`, = the scan by `fast_eq`), the multipart ingress (#16354:
 `Multipart.getInputTypesFix`), the deterministic edge sort (#16351, O1: `RO.sortKD`), and
 PR 1 of ktf's MT stack (#16359: the `CompletedSlots` round trip in `getInputSpan`,
-`CompletedSlots`). Since 73f2b83c8f62 dev gained only the `OutboundQueue` (57bee18751eb,
-the first commit of MT PR 2, #16365), which nothing on dev uses yet. `Current.lean` has
+`CompletedSlots`). Since 73f2b83c8f62 dev gained MT PR 2 (#16365: the `OutboundQueue` and its users;
+`Outbound` with `Flags.pr2`, and the `SlotPool` behind `CompletedSlots`), #16360 (M1 and M3:
+`Data.matchITFix`, `Data.Inc.includesV true`) and the shadowed-input check (ed96b9425bee:
+`RO.Tie.shadowedPairs`). `Current.lean` has
 the table. It restates the main guarantees for
 that code:
 
@@ -243,10 +246,10 @@ Pull request states as of 2026-12-14 (`gh pr view`).
 | L2: before any data, a timer firing twice in one microsecond announces a lower oldest possible timeslice; L3: an enumeration with `repetitions > 1` puts one timeslice into two slots | `Lifetime` | L3 fixed, #16346 (merged as 168289c32bf3, `LifetimeFix.enumCallF`); L2 not fixed on `dev`, a fix is modelled in `LifetimeFix` |
 | V1: inputs sharing a `ContextRef` variable never meet in a slot (o2DummyPopulatorWorkflow's `TS1`/`TS2`: every description and subspec opens its own slot) | `Variables` | not fixed on `dev`; one test workflow |
 | V2-V6: a match without a timeslice commits its bindings into an invalid slot for ever; a variable used at two types or at positions 12-15 constrains wrongly; 20 pending updates overflow `mUpdates[16]`; an exception leaves pending updates in the slot | `Variables` | not fixed on `dev`; latent (no builder makes such trees) |
-| O1: two overlapping inputs fed by two outputs of one producer have the same sort key: `std::sort` decides which one wins (with the pending shadowed-input check: whether the topology is rejected) | `RouteOrder` | fixed, #16351 (fb85e77a02c9, merged as 73f2b83c8f62) |
-| O2: an input fed only by a forward from its own consumer passes the pending shadowed-input check and starves | `RouteOrder` | not fixed on `dev` |
+| O1: two overlapping inputs fed by two outputs of one producer have the same sort key: `std::sort` decides which one wins (with the shadowed-input check (ed96b9425bee): whether the topology is rejected) | `RouteOrder` | fixed, #16351 (fb85e77a02c9, merged as 73f2b83c8f62) |
+| O2: an input fed only by a forward from its own consumer passes the shadowed-input check (ed96b9425bee) and starves | `RouteOrder` | not fixed on `dev` |
 | R1, R2, L1, L4, matcher M1-M5, T2: smaller data-model issues (see the module docs) | `Routing`, `Lifetime`, `Matching` | mostly latent; matcher M4 fixed, #16352 (merged as f28ca846483c), and `extractMatcherInfo` (c), #16343 (merged as 0c22ed2a901e); the rest not fixed on `dev`; fixes of M1, M3 modelled in `MatchFix` (both are #16360, open: `IncludesPR`) |
-| #16360 (open): a left `Op::Not` is no error since #16343, so `includes(TST/A/Not(1), TST/A/1)` stays true (U1); a right `ContextRef` field compares as the default (NIL, INVALID_DESC, 0), so `includes(TST/A/0, TST/A/<ref>)` is true (U2, also on `dev`); `InputSpec{DataOrigin}` includes nothing with a description (I1, also on `dev`); a negated query includes nothing, itself included (I2, new) | `IncludesPR` | U1, U2 latent (no builder makes a Not; U2 with builders needs a NIL / INVALID_DESC literal); I2 duplicates a repeated negated `DataSampling` path |
+| #16360 (on dev): a left `Op::Not` is no error since #16343, so `includes(TST/A/Not(1), TST/A/1)` stays true (U1); a right `ContextRef` field compares as the default (NIL, INVALID_DESC, 0), so `includes(TST/A/0, TST/A/<ref>)` is true (U2, also on `dev`); `InputSpec{DataOrigin}` includes nothing with a description (I1, also on `dev`); a negated query includes nothing, itself included (I2, new) | `IncludesPR` | U1, U2 latent (no builder makes a Not; U2 with builders needs a NIL / INVALID_DESC literal); I2 duplicates a repeated negated `DataSampling` path |
 | The index builders' cursor search misses a key 6 or more rows ahead | `IndexFind` | not fixed at the pinned revision; fixed by ktf's local aeaf24271700 (`IndexBuild.materialize_spec`) |
 | `ChunkedArrayIterator::prevChunk` subtracts the length of the chunk it leaves: wrong rows with chunks of unequal length | `Chunked` | not fixed on `dev`; fixed by aeaf24271700 |
 | A1: `ArrayBuilder::reset` clears `mValues`/`mIndices` right after `preFind` fills them: from the second DF, `*Multi` index tables (`MatchedBCCollisionsSparseMulti`/`ExclusiveMulti`) are empty | `IndexBuild` | not fixed on `dev` |
@@ -262,7 +265,7 @@ Checked and found safe on ktf's MT stack: through the outbound queue, with any n
 streams and announcing threads, an oldest possible announcement never goes out before
 data of an older timeslice on its channel (`no_overtake`), and the values announced on a
 channel strictly increase (`ann_monotone`); each needs its commit (`OutboundFindings`).
-At PR 2 (#16365) alone, `ann_monotone` and the FIFO hold, and `no_overtake` holds without a
+At PR 2 (#16365, on dev since ed96b9425bee) alone, `ann_monotone` and the FIFO hold, and `no_overtake` holds without a
 thread pool. With `DPL_THREADPOOL_SIZE>0` it does not: PR 2 has neither 8237733a0738 (a
 picked slot is not dropped) nor the F1 fix and `dispatchMutex` (no second stream gets a
 picked slot), and either window lets an announcement pass a dispatch in flight
@@ -320,9 +323,9 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (610 entries in 85 O2
-files, pinned at 57bee18751eb; 458 checked, 152 not: 33 of ktf's stack, 46 of pending or local commits and open
-pull requests (07a85e1d0b02, #16281, #15867, #16360, #16365, aeaf24271700, b0c31e2d24a0), 73 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
+`citations.json` lists every C++ citation of the doc comments (637 entries in 86 O2
+files, pinned at ed96b9425bee; 474 checked, 163 not: 57 of ktf's stack, 30 of local commits and open
+pull requests (#16281, #15867, aeaf24271700, b0c31e2d24a0), 76 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
 whitespace and comment changes do not count). Line numbers that an older module cited at
