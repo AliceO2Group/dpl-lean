@@ -177,6 +177,8 @@ structure RS where
   last : Nat
   next : Nat
   fly : Option Nat
+  /-- The end of stream was read (the drain at the end of stream runs). -/
+  eos : Bool
   /-- `decongestionCallback` + `decongestionCallbackOrdered` posted, with the oldest possible output. -/
   pend : List Nat
   /-- The loop is inside `advanceNextTimeslice`: `nextTimeslice` as it loaded it, the target. -/
@@ -205,7 +207,8 @@ inductive RStep (race : Bool) (K : Nat) : RS → RS → Prop
       RStep race K s { s with chan := r, slots := s.slots ++ [t] }
   | domainInfo (s : RS) (T : Nat) (r : List Item) : s.reg = none → s.chan = .ann T :: r →
       RStep race K s (onDomainInfo { s with chan := r, opi := T })
-  | endOfStream (s : RS) (r : List Item) : s.reg = none → s.chan = .eos :: r → RStep race K s { s with chan := r }
+  | endOfStream (s : RS) (r : List Item) : s.reg = none → s.chan = .eos :: r →
+      RStep race K s { s with chan := r, eos := true }
   /-- `AsyncQueueHelpers::run`: `decongestionCallback` (sets `lastTimeslice`), then
   `decongestionCallbackOrdered` (advances). -/
   | asyncRun (s : RS) (O : Nat) (r : List Nat) : s.reg = none → s.pend = O :: r →
@@ -222,14 +225,22 @@ inductive RStep (race : Bool) (K : Nat) : RS → RS → Prop
   | discard (s : RS) (x : Nat) : s.fly = none → x ∈ s.slots → x < s.next →
       RStep race K s { s with slots := s.slots.erase x, discards := s.discards ++ [x] }
   | complete (s : RS) (f : Nat) : s.fly = some f → RStep race K s { s with fly := none }
+  /-- The end-of-stream skip: an ordered device moves `nextTimeslice` to its oldest valid slot.
+  At 08df34fb24f5 (and up to 106b544f710f, DataProcessingDevice.cxx:1832-1836 there) it is
+  `skipTimeslices(std::exchange(nextTimeslice, oldest), oldest)`, without a lock: a load and a
+  later store (`startAdv race`), like `advanceNextTimeslice`; from 5a583edbc3e8 it calls
+  `advanceNextTimeslice` (`DplLean.OrderedPR3`). Added with `OrderedPR3`; the results above do
+  not need it, and hold with it. -/
+  | eosSkip (s : RS) : s.reg = none → s.eos = true → s.fly = none → s.slots ≠ [] →
+      s.next < lmin s.slots → RStep race K s (startAdv race s (lmin s.slots))
 
 inductive RReach (race : Bool) (K : Nat) : RS → RS → Prop
   | refl (s : RS) : RReach race K s s
   | tail (s t u : RS) : RReach race K s t → RStep race K t u → RReach race K s u
 
 def rinit (sc : List Item) : RS :=
-  { chan := sc, slots := [], opi := 0, last := 0, next := 0, fly := none, pend := [], reg := none,
-    gp := { g0 := none, g1 := none, reports := [] }, log := [], discards := [] }
+  { chan := sc, slots := [], opi := 0, last := 0, next := 0, fly := none, eos := false, pend := [],
+    reg := none, gp := { g0 := none, g1 := none, reports := [] }, log := [], discards := [] }
 
 /-- The oldest-possible contract alone (no announcement density). -/
 def GoodC (lo : Nat) : List Item → Prop
@@ -453,6 +464,23 @@ theorem rinv_step {race : Bool} {K : Nat} {s s' : RS} (h : RInv race s) (hs : RS
     exact { nextSlots := h.nextSlots, sorted := h.sorted, pendSlots := h.pendSlots,
             regSlots := h.regSlots, noDiscard := h.noDiscard,
             bound := ⟨lo, hg, ho, hn, hsl, hp, hreg, hgap⟩, sc := h.sc }
+  | eosSkip hr he hf hne hlt =>
+    have hOs : ∀ x ∈ s.slots, lmin s.slots ≤ x := lmin_le s.slots
+    have hOlo : lmin s.slots ≤ lo := Nat.le_of_lt (hsl _ (lmin_mem s.slots hne))
+    unfold startAdv
+    split
+    · rename_i hrace
+      exact { nextSlots := h.nextSlots, sorted := h.sorted, pendSlots := h.pendSlots,
+              regSlots := by
+                intro n0 O' he x hx; simp at he; obtain ⟨rfl, rfl⟩ := he
+                exact ⟨h.nextSlots x hx, hOs x hx⟩
+              noDiscard := h.noDiscard
+              bound := ⟨lo, hg, ho, hn, hsl, hp,
+                by intro n0 O' he; simp at he; obtain ⟨rfl, rfl⟩ := he; exact ⟨hn, hOlo⟩,
+                fun hrc => by simp [hrace] at hrc⟩
+              sc := fun hrc => by simp [hrace] at hrc }
+    · exact rinv_finish h _ _ (fun x hx => h.nextSlots x hx) hOs
+        ⟨lo, hg, ho, hn, hOlo, hn, hsl, hp, hgap⟩ (fun hrc => ⟨rfl, (h.sc hrc).2⟩)
 
 theorem rinv_reach {race : Bool} {K : Nat} {s t : RS} (h : RInv race s) (r : RReach race K s t) :
     RInv race t := by
@@ -495,7 +523,7 @@ def rexec (race : Bool) (K : Nat) : RMove → RS → Option RS
     | none, .ann T :: r => some (onDomainInfo { s with chan := r, opi := T })
     | _, _ => none
   | .endOfStream, s => match s.reg, s.chan with
-    | none, .eos :: r => some { s with chan := r }
+    | none, .eos :: r => some { s with chan := r, eos := true }
     | _, _ => none
   | .asyncRun, s => match s.reg, s.pend with
     | none, O :: r => some (startAdv race { s with pend := r, last := max s.last O } O)
@@ -575,7 +603,7 @@ def raceMoves : List RMove :=
 
 /-- Where it ends: everything read and consumed (0, 2, 4), nothing released, 2 reported. -/
 def raceFinal : RS :=
-  { chan := [], slots := [], opi := 5, last := 4, next := 5, fly := none, pend := [], reg := none,
+  { chan := [], slots := [], opi := 5, last := 4, next := 5, fly := none, eos := true, pend := [], reg := none,
     gp := { g0 := none, g1 := some 1, reports := [2] }, log := [0, 2, 4], discards := [] }
 
 theorem race_trace : rrun true 2 raceMoves (rinit raceScript) = some raceFinal := by decide
