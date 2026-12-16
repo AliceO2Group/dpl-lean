@@ -62,3 +62,4 @@ import DplLean.EventLoop
 import DplLean.Ordered
 import DplLean.OrderedRace
 import DplLean.OrderedPR3
+import DplLean.OrderedGap
