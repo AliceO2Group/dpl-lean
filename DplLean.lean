@@ -61,3 +61,4 @@ import DplLean.SlicingCost
 import DplLean.EventLoop
 import DplLean.Ordered
 import DplLean.OrderedRace
+import DplLean.OrderedPR3
