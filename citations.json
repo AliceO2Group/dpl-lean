@@ -15602,6 +15602,174 @@
    "cited_as": [
     "OrderedGap.lean: Retry behind at f06928c23dfe (CompletionPolicyHelpers.cxx:192)"
    ]
+  },
+  {
+   "id": "DataAllocator.cxx:133-136@4f5a3758460a",
+   "path": "Framework/Core/src/DataAllocator.cxx",
+   "method": "lines",
+   "anchor": "DataAllocator::headerMessageFromOutput",
+   "lines": [
+    133,
+    136
+   ],
+   "anchor_method": "function",
+   "fingerprint": "7457b726b9d550ce",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at 4f5a3758460a \"give each header and chunk a memory resource of its own\", lines 133-136 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.CostResource",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CostResource.lean: headerMessageFromOutput, a ChannelResource per header (DataAllocator.cxx:135)"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:62-63@4f5a3758460a",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingHelpers::sendEndOfStream",
+   "lines": [
+    62,
+    63
+   ],
+   "anchor_method": "function",
+   "fingerprint": "e07066f3933e4c21",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at 4f5a3758460a \"give each header and chunk a memory resource of its own\", lines 62-63 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.CostResource",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CostResource.lean: end of stream header (DataProcessingHelpers.cxx:62)"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:163-164@4f5a3758460a",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "lines",
+   "anchor": "doSendOldestPossibleTimeframe",
+   "lines": [
+    163,
+    164
+   ],
+   "anchor_method": "function",
+   "fingerprint": "f7935a2c64accf27",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at 4f5a3758460a \"give each header and chunk a memory resource of its own\", lines 163-164 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.CostResource",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CostResource.lean: oldest-possible header (DataProcessingHelpers.cxx:163)"
+   ]
+  },
+  {
+   "id": "LifetimeHelpers.cxx:447-448@4f5a3758460a",
+   "path": "Framework/Core/src/LifetimeHelpers.cxx",
+   "method": "lines",
+   "anchor": "LifetimeHelpers::enumerate",
+   "lines": [
+    447,
+    448
+   ],
+   "anchor_method": "function",
+   "fingerprint": "128c3bd537166a04",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at 4f5a3758460a \"give each header and chunk a memory resource of its own\", lines 447-448 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.CostResource",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CostResource.lean: enumeration header (LifetimeHelpers.cxx:447)"
+   ]
+  },
+  {
+   "id": "LifetimeHelpers.cxx:501-502@4f5a3758460a",
+   "path": "Framework/Core/src/LifetimeHelpers.cxx",
+   "method": "lines",
+   "anchor": "LifetimeHelpers::dummy",
+   "lines": [
+    501,
+    502
+   ],
+   "anchor_method": "function",
+   "fingerprint": "128c3bd537166a04",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at 4f5a3758460a \"give each header and chunk a memory resource of its own\", lines 501-502 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.CostResource",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CostResource.lean: LifetimeHelpers::dummy header (LifetimeHelpers.cxx:501)"
+   ]
+  },
+  {
+   "id": "MessageContext.h:270-271@4f5a3758460a",
+   "path": "Framework/Core/include/Framework/MessageContext.h",
+   "method": "lines",
+   "anchor": "ContainerRefObject::ContainerRefObject",
+   "lines": [
+    270,
+    271
+   ],
+   "anchor_method": "function",
+   "fingerprint": "0d897d33b6ba8c00",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at 4f5a3758460a \"give each header and chunk a memory resource of its own\", lines 270-271 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.CostResource",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CostResource.lean: ContainerRefObject mChannelResource (MessageContext.h:270-271)"
+   ]
+  },
+  {
+   "id": "MessageContext.h:316-316@4f5a3758460a",
+   "path": "Framework/Core/include/Framework/MessageContext.h",
+   "method": "lines",
+   "anchor": "MessageContext::ContainerRefObject",
+   "lines": [
+    316,
+    316
+   ],
+   "anchor_method": "function",
+   "fingerprint": "cbe5a27d62d21c2c",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at 4f5a3758460a \"give each header and chunk a memory resource of its own\", lines 316-316 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.CostResource",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CostResource.lean: ContainerRefObject mChannelResource member (MessageContext.h:316)"
+   ]
   }
  ]
 }

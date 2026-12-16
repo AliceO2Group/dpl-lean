@@ -84,6 +84,7 @@ SlotArena and cost:
 | `Cost` | cost semantics (allocations, moves, copies) of the arena vs the vector cache (both historical) |
 | `CostFindings` | cost of the picked-slot skip, `consumeExisting`, `offerResources` |
 | `CostFix1`, `CostFix2` | the two fixes: geometric growth and the capacity hint; per-cell slack. The quadratic terms go away |
+| `CostResource` | 4f5a3758460a (MT PR 3): a `ChannelResource` per header and per `ContainerRefObject`: +1 malloc and +1 free of 16 B per header whatever the payload and the messages in flight (`header_overhead`), 0 before once the shared map is warm (`shared_steady`, at most `2k` in a whole run, `shared_total_from_empty`), `min v 2` per `ContainerRefObject` whose vector allocates `v` buffers (`cro_after`); per second at `R` messages of `P` parts: `R·P` (`perSecond`, `at50k`), time as a parameter (`overheadNs_eq`) |
 | `ArenaCurrent` | the merged SlotArena (#16330 with both fixes): invariant, lookups, dangling check, expiry assert, cost |
 | `ViewWalk` | walking the parts of a message span once |
 | `IndexFind` | the cursor search of the AOD index builders |

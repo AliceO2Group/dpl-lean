@@ -22,8 +22,8 @@ import DplLean.Cost
   the transport's own resource, one per transport, alive for the whole device: its map keeps
   its capacity. After, a `ChannelResource` on the stack for each header:
   `DataAllocator::headerMessageFromOutput` (DataAllocator.cxx:135), the end of stream and the
-  oldest-possible announcement (DataProcessingHelpers.cxx:62, :163), the two enumeration /
-  timer headers (LifetimeHelpers.cxx:447, :501); and one member `mChannelResource` per
+  oldest-possible announcement (DataProcessingHelpers.cxx:62, :163), the headers of
+  `LifetimeHelpers::enumerate` and `LifetimeHelpers::dummy` (LifetimeHelpers.cxx:447, :501); and one member `mChannelResource` per
   `ContainerRefObject` (MessageContext.h:270-271, :316), alive as long as the object, through
   which its vector allocates every buffer.
 
