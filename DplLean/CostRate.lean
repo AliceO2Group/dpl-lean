@@ -10,9 +10,24 @@ route) making `P` parts of 16 B per timeslice, and `rate-consumer` taking them; 
 (`ipc://...,transport=shmem`, ChannelSpecHelpers.cxx:156-166, chosen when both devices are on
 the same host, DeviceSpecHelpers.cxx:1265-1283).
 
-**Status.** The stage costs are **parameters**: no stage has been measured yet (the
-instrumentation, O2@msgrate dccee1e45820 "TEMP msgrate", is not built). The only numbers used
-are rescost's end-to-end ones, as a sanity check (`Sanity`).
+**Status.** The model takes the stage costs as **parameters**. `Measured` fills them with the
+stage timers of O2@msgrate dccee1e45820 "TEMP msgrate" (wall time per timeslice in each stage,
+`~/src/data/msgrate-20261216/stages.txt`, run `shm-p1-b`), the `sample` profiles
+(`samples/prof-shm-p1-*.txt`) and a micro-benchmark of the non-blocking system calls
+(`micro/sysnb.c`). What the measurements changed:
+* **not stop-and-wait**: about 60 timeslices are in flight (send-to-callback latency 4 ms at
+  15 kHz). The producer spends 63 % of its wall time blocked in `zmq_msg_send` (the oldest-possible
+  send, its pipe full: `--fairmq-send-buffer-size` is 4), so it waits for the consumer. The
+  free pipeline (`pE`) holds, and the **consumer's wall time per timeslice** binds (`consumer_binds`);
+* **the shared-memory lock is not it**: `--no-IPC` (zeromq over tcp, no managed segment) runs at the
+  same 15.1 kHz as shared memory (14.7–15.4);
+* the consumer is busy all the time but on the CPU only 0.44 of it: on this Mac (Darwin 27.2,
+  M1 Max) a non-blocking `kevent` (timeout 0) takes 12–13 µs of wall time for 1.3 µs of CPU and
+  `poll` (timeout 0) 7.6–9.4 µs for 1.7 µs, while a spin loop gets a full core and `getppid`
+  takes 0.11 µs. The consumer makes two passes per timeslice, each with one `uv_run(UV_RUN_NOWAIT)`
+  (`kevent`) and one `ZMQ_EVENTS` (`poll`), so about 54 µs of its 67 µs are those calls.
+  (The `Sanity` section below was written before the measurements. It is kept as written, and
+  the measurements refute its stop-and-wait reading.)
 
 ## The path, stage by stage (what each parameter stands for)
 
@@ -114,7 +129,8 @@ Between them:
      pipeline 8 450 (32 % under) (`parts_fit`). Both use process CPU (all threads, not only the
      loop), so this ranks the models, it does not fix the parameters.
 
-**Left out.** Which coupling makes `k = 1` (open: no window in DPL, see `b`), the
+**Left out.** Why a non-blocking `kevent` / `poll` leaves the CPU for about 10 µs on this Mac
+(it is not CPU contention: a spin loop gets a full core); Linux was not measured. Also left out: the
 distribution of costs (everything is a constant per timeslice), the pool (`DPL_THREADPOOL_SIZE`
 > 0 moves the consumer's dispatch to a pool thread; rescost sees the same rate at pool 4),
 the end of stream, the driver.
@@ -420,5 +436,72 @@ theorem parts_fit :
       14476 - 12467 < 12467 - 8453 := by decide
 
 end Sanity
+
+/-! ## Measured (ns of wall time per timeslice, run `shm-p1-b`, 1 part, pool 0) -/
+
+namespace Measured
+
+/-- The consumer's wall time per timeslice, by pass: `passes` loop iterations, each with one
+`uv_run(UV_RUN_NOWAIT)` (`tK`: the instrumented `uv` timer, 27 311 / 2), one `ZMQ_EVENTS`
+(`tE`: `prepare` − `recv` − `handle`, (31 819 − 2 603 − 2 368) / 2; the profile puts 1 551 of
+doPrepare's 1 571 own samples in `getsockopt(ZMQ_EVENTS)` → `signaler_t::wait` → `poll`), the
+completion (`tC`, 1 562 / 2) and the rest of the loop (`tL`: flush + pre + preLoop, 777 / 2);
+per message `tM` (recv + handle, 4 971 / 2); once the dispatch `tD` (`runcb`, 5 449). -/
+structure Cons where
+  passes : Nat
+  msgs : Nat
+  tK : Nat
+  tE : Nat
+  tC : Nat
+  tL : Nat
+  tM : Nat
+  tD : Nat
+
+def Cons.wall (c : Cons) : Nat := c.passes * (c.tK + c.tE + c.tC + c.tL) + c.msgs * c.tM + c.tD
+
+def tip : Cons := { passes := 2, msgs := 2, tK := 13656, tE := 13424, tC := 781, tL := 389, tM := 2486, tD := 5449 }
+
+/-- The model's consumer total, 1.2 % under the measured `iter` timer of 67 756 ns per timeslice
+(the rest is not attributed to a stage). -/
+theorem tip_wall : tip.wall = 66921 := by decide
+
+/-- The producer's wall time per timeslice when not blocked in a send: its `uv_run` (13 757) and
+the rest of its loop, which the profile puts at 37 % of its 74 µs period minus the `kevent`
+(an estimate: the send blocking cannot be timed apart from the send). -/
+def prodUnblocked : Nat := 27600
+def prodKevent : Nat := 13757
+
+/-- **The consumer binds**: its wall time per timeslice is above the producer's, so in the free
+pipeline the period is the consumer's, 66.9 µs, i.e. 14.9 kHz (measured 14.7–15.4 kHz). -/
+theorem consumer_binds : prodUnblocked < tip.wall ∧ max prodUnblocked tip.wall = tip.wall ∧
+    tip.wall * 14900 ≤ 1000000000 ∧ 1000000000 < tip.wall * 15000 := by decide
+
+/-- The candidate fixes, as changes of the consumer's parameters. -/
+def drain (c : Cons) : Cons := { c with passes := 1 }
+def noAnnounce (c : Cons) : Cons := { c with passes := 1, msgs := 1 }
+def noKevent (c : Cons) : Cons := { c with tK := 0 }
+def noEvents (c : Cons) : Cons := { c with tE := 0 }
+
+/-- Expected consumer wall per timeslice and rate after each fix, in order:
+* one pass per timeslice (drain / no separate announcement message): 38.7 / 36.2 µs → 25.9 / 27.6 kHz;
+* plus no `kevent` on a pass which follows work: 25.0 / 22.5 µs → 40.0 / 44.4 kHz;
+* plus no `ZMQ_EVENTS` after each receive: 11.6 / 9.1 µs (then the producer binds). -/
+theorem fixes_wall :
+    (drain tip).wall = 38671 ∧ (noAnnounce tip).wall = 36185 ∧
+    (noKevent (drain tip)).wall = 25015 ∧ (noKevent (noAnnounce tip)).wall = 22529 ∧
+    (noEvents (noKevent (drain tip))).wall = 11591 ∧ (noEvents (noKevent (noAnnounce tip))).wall = 9105 := by
+  decide
+
+/-- With all three on the consumer, the producer binds: its unblocked wall per timeslice
+(27.6 µs, of which 13.8 µs is its own `kevent`) is then above the consumer's. Without its own
+`kevent` it is 13.8 µs, i.e. about 72 kHz, the first configuration above 50 kHz. -/
+theorem producer_then_binds :
+    (noEvents (noKevent (drain tip))).wall < prodUnblocked ∧
+      (noEvents (noKevent (drain tip))).wall < prodUnblocked - prodKevent ∧
+      (prodUnblocked - prodKevent) * 50000 < 1000000000 ∧
+      max (prodUnblocked - prodKevent) (noEvents (noKevent (drain tip))).wall * 72000 ≤ 1000000000 := by
+  decide
+
+end Measured
 
 end DPL.CostRate
