@@ -25,8 +25,8 @@ processor's `CompletedSlots` ring (a fixed array of arenas, an index travels thr
 ring), pops a description at once and moves `queue.arena(taken.arena)` into
 `currentSetOfInputs`, all under the per-processor `completedSlotsMutex`, with
 `assert(queued)` and `assert(got)`. The theorems below are about the code of e0117406d359;
-CompletedSlots.lean models the round trip (at remote/dev 57bee18751eb, the same code) and
-proves that they carry over: the pop hands back the arena just pushed, because the queue
+CompletedSlots.lean models the round trip (at remote/dev ed96b9425bee, where #16365 changed
+the queue's free list and x9 calls but not the round trip) and proves that they carry over: the pop hands back the arena just pushed, because the queue
 is idle at every push (`getInputSpanDev_eq`, `runDev_eq`). Nothing else of `completeSlot`
 or of the arena changed.
 -/
