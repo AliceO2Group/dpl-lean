@@ -17,7 +17,16 @@ Pipelining (`maxInputTimeslices`) is 1 here; `forwardedInputsInfo` is not kept.
 * Finding T1 (`overlap_accepted`): two inputs of one processor that overlap are
   accepted; the second gets a *forward from the processor to itself*.  At run time the
   relayer gives every such message to the first (Routing.`overlap_goes_to_a`), so the
-  second input never fills (Routing.`shadow_no_consume`).
+  second input never fills (Routing.`shadow_no_consume`). On dev since ed96b9425bee
+  `constructGraph` still accepts it, but building the devices rejects an input which only
+  accepts what an earlier input of the device accepts, for concrete and data-type
+  matchers (`DeviceSpecHelpers::shadowedInputRoutes`, RouteOrder's `shadowedPairs`), as in
+  `overlap_accepted`.
+
+`matchIO` is DataModel's, whose type branch is the `matchIT` before #16360; on dev it is
+`MatchFix.matchITFix`, which differs only for a tree input with a literal subspec leaf.
+`topo_fed` is about the matches `constructGraph` makes, whatever `matchIO` answers, and the
+traces match concrete outputs, or a concrete input against a type output, where the two agree.
 -/
 
 namespace DPL.Data.Topo

@@ -19,8 +19,9 @@ What is where (2026-12-15):
   action, on the stream). `DataProcessingHelpers::broadcastOldestPossibleTimeslice`,
   `DataProcessingDevice::doRun` and `CompletionPolicyHelpers::processWhenAny` are cited
   here but the stack does not change them: they are checked at dev.
-* **PR 2**, O2 #16365 (open, head 91f193b9116c: the local 796807fa3586..6cda3f547ed0 as
-  submitted, eight commits on remote/dev 57bee18751eb, same diffs; OutboundPR2.lean has
+* **PR 2**, O2 #16365 (head 91f193b9116c: the local 796807fa3586..6cda3f547ed0 as
+  submitted, eight commits on remote/dev 57bee18751eb, same diffs; on dev since, merged
+  unchanged as 22374fc96173..a1e17dc7cb07 in remote/dev ed96b9425bee; OutboundPR2.lean has
   the map): everything this module routes through the queue. `push`, and the queue as
   cited, are from c04a874af982 "make the hand-off queues safe for many threads"; the outputs
   (`DataProcessor::doSend`, d5c35657da94), forwarding (adc221a95ed0), the oldest possible

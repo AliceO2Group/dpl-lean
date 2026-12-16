@@ -30,8 +30,8 @@ Theorems:
   produce an order giving `x` to either.  So the result depends on the tie order exactly
   for messages accepted by two routes fed first by the same producer (the least such).
 * `checked_indep`: for concrete and data-type routes, overlapping means containment, and
-  every two orders that pass the shadowed-input check of ktf's pending O2 commit
-  07a85e1d0b02 (`shadowedInputRoutes`) route every message identically.  The verdict of
+  every two orders that pass the shadowed-input check of O2 07a85e1d0b02
+  (`shadowedInputRoutes`; on dev as ed96b9425bee, the same code) route every message identically.  The verdict of
   the check itself depends on the tie order (`tie_verdict`).
 * `selfForward_dead` (O2): the check passes, yet an input fed only by a forward from its
   own consumer starves.
@@ -54,7 +54,8 @@ starves; with 07a85e1d0b02 the topology is rejected.  Which one happened was up 
 standard library's `std::sort` (both libstdc++ and libc++ use introsort, which does not
 keep equal keys in order once the range is above the small-sort cutoff).  On dev since
 73f2b83c8f62 (#16351) the order is `[a, b]` whatever the sort (`Tie.tie_fixed`); O2 (the
-self-forward) and the shadowed-input check 07a85e1d0b02 are not on dev.
+self-forward) is not on dev; the shadowed-input check 07a85e1d0b02 is, merged as ed96b9425bee
+(the same `acceptedData` and `shadowedInputRoutes`, one more test case).
 -/
 
 namespace DPL.Data.RO

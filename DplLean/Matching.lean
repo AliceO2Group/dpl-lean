@@ -17,7 +17,8 @@ import DplLean.DataModel
 * `ddmType_sub_irrel`, `noSub_sub_irrel`, `matchIT_exact`: the type matcher ignores the
   subspec; `DataSpecUtils::match(InputSpec, ConcreteDataTypeMatcher)` (probe subspec
   0xffffffff) is exact for trees without a subspec leaf, and wrong otherwise
-  (`matchIT_wrong_eq`, `matchIT_wrong_neg`).
+  (`matchIT_wrong_eq`, `matchIT_wrong_neg`). That is the code before #16360; on dev since
+  8da2545d0085 a tree with a literal subspec leaf matches no type (`MatchFix.matchITFix`).
 * `extractFix_perm`, `extractFix_hasError`, `extractFix_uniqueOrigin`: `extractMatcherInfo`
   as revised by O2 #16343 (finding (c); on dev since 0c22ed2a901e) does not depend on the order of the leaves, has an
   error iff the leaves cannot hold together, and a unique origin iff the literal origins

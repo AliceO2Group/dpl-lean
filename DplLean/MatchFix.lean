@@ -4,7 +4,8 @@ import DplLean.QueryParse
 # The fixes of the matcher findings M1, M3, M4
 
 Source: O2 remote/dev e0117406d359 plus the session `matchfix` commits. M4 is on dev
-(#16352, merged unchanged as f28ca846483c, in remote/dev 73f2b83c8f62); M1 and M3 are not.
+(#16352, merged unchanged as f28ca846483c, in remote/dev 73f2b83c8f62); so are M1 and M3 (#16360,
+merged unchanged as 8da2545d0085 and 3504e7a8dbca, in remote/dev ed96b9425bee).
 
 * M4, f9949d68ea27 "DPL: throw on a missing header in the right child of a matcher" (on
   dev, DataDescriptorMatcher.cxx:245-373 at 73f2b83c8f62): in
@@ -19,7 +20,7 @@ Source: O2 remote/dev e0117406d359 plus the session `matchfix` commits. M4 is on
 * M3, 30fa8c86808a "DPL: honour negation in DataSpecUtils::includes": a left tree whose
   `extractMatcherInfo` has an error (an Or, or a Xor: the `!` of the query builder)
   includes nothing (`includesFix`, over the `extractMatcherInfo` before #16343). The same
-  diff is O2 #16360 (head f8c9b1d10166, open, with M1 as 71b64fe6b25b), on the walker of
+  diff is O2 #16360 (head f8c9b1d10166, with M1 as 71b64fe6b25b; on dev), on the walker of
   #16343: `IncludesPR` models and proves it there (`pr_sound`), with what it still misses.
 
 Results:

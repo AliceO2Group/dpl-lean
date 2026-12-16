@@ -325,7 +325,7 @@ theorem strpbrk_attr :
 
 /-- `includes("TST/A/!1", "TST/A/1")` is true (DataSpecUtils.cxx:790-794: the left tree's
 info has no subspec because the walk stops at the Xor), though no header matched by the
-right one is matched by the left one. -/
+right one is matched by the left one. Fixed on dev by #16360 (3504e7a8dbca): `IncludesPR.pr_fixed`. -/
 theorem includes_ignores_not :
     includes (spec0 "x:TST/A/!1") (spec0 "y:TST/A/1") = true ∧
     matchIC (spec0 "y:TST/A/1") (cdm "TST" "A" 1) = true ∧

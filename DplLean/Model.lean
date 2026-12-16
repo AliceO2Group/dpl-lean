@@ -256,7 +256,7 @@ def clear (r : Relayer) (p : Nat) : Relayer × List Log :=
 
 /-- `TimesliceIndex::updateOldestPossibleOutput`: the minimum of the oldest possible
 input, the timeslices of valid slots, and of the dispatches in flight
-(`mDispatching`, 9d799681ab46). -/
+(`mDispatching`, 9d799681ab46; on dev since #16365, 92b695f8031e). -/
 def oldestOut (r : Relayer) (dispatching : List TS) : TS :=
   let slotMin := (List.range r.nSlots).foldl
     (fun m k => if (r.slots k).valid then min m (r.slots k).ts else m) r.oldestIn
@@ -346,7 +346,8 @@ def busy (d : Device) (s : Nat) : Bool :=
   (List.range d.nProcs).any fun p => (d.procs p).streams.any (·.id == s)
 
 /-- Outputs of a finished action go to the in-process edges out of `p`
-(DataProcessor::doSend through the outbound queue). Discard makes no output. -/
+(DataProcessor::doSend through the outbound queue, on dev since #16365, 3a41bb11ff47). Discard
+makes no output. -/
 def emitOutput (d : Device) (p : Nat) (a : Option Action) : Device :=
   match a with
   | some a => if a.op = .discard then d else

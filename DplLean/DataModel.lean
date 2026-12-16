@@ -24,6 +24,16 @@ Two of the functions modelled here changed on dev since; both models are kept:
   not return `nullDeref` (`evalFix_agree`).
 * `extractMatcherInfo`: #16343 (0c22ed2a901e) is the revised walker `extractFix` below;
   `extractInfo` is the code before.
+
+## On remote/dev ed96b9425bee
+#16360 (8da2545d0085, 3504e7a8dbca) changed two more; both models are kept:
+* `DataSpecUtils::match(InputSpec, ConcreteDataTypeMatcher)` answers false for a tree with
+  a literal subspec leaf (finding M1). `matchIT` (and `matchIO` on a type output) is the
+  code before, `MatchFix.matchITFix` the code on dev; it only turns answers to false
+  (`matchITFix_le`) and agrees on trees without a subspec leaf (`matchITFix_exact`).
+* `DataSpecUtils::includes`: a left tree whose info has an error includes nothing (M3).
+  `includes` is the code before (over `extractInfo`), `IncludesPR.includesV true` the code
+  on dev (`pr_sound`, `pr_le_dev`).
 -/
 
 namespace DPL.Data
@@ -393,7 +403,8 @@ def matchIC (i : InputSpec) (t : CDM) : Bool :=
   | .tree m => mres m (probeStack t) Ctx.reset
 
 /-- `DataSpecUtils::match(InputSpec const&, ConcreteDataTypeMatcher const&)` (:207-227):
-a concrete input never matches a type; a tree is probed with subspec `0xffffffff`. -/
+a concrete input never matches a type; a tree is probed with subspec `0xffffffff`. The code
+before #16360; on dev it is `matchITFix` (MatchFix). -/
 def matchIT (i : InputSpec) (t : CDTM) : Bool :=
   match i.matcher with
   | .concrete _ => false
@@ -578,7 +589,8 @@ def walkFix : Nat → List M → InfoFix → InfoFix
 
 def extractFix (m : M) : InfoFix := walkFix (2 * msize m + 2) [m] {}
 
-/-- `DataSpecUtils::includes(left, right)` (:776-801). -/
+/-- `DataSpecUtils::includes(left, right)` (:776-801). The code before #16343 and #16360; on dev
+it is `IncludesPR.includesV true`. -/
 def includes (left right : InputSpec) : Bool :=
   match right.matcher with
   | .concrete rc => matchIC left rc

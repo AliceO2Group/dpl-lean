@@ -3,8 +3,9 @@ import DplLean.MatchFix
 /-!
 # O2 #16360: `DataSpecUtils::includes` honours negation
 
-O2 #16360 "DPL: honour negation in DataSpecUtils::includes" (open; head f8c9b1d10166, on
-remote/dev 282426b6b389, so on the `extractMatcherInfo` of #16343; its first commit
+O2 #16360 "DPL: honour negation in DataSpecUtils::includes" (head f8c9b1d10166, on
+remote/dev 282426b6b389, so on the `extractMatcherInfo` of #16343; merged unchanged as
+8da2545d0085 and 3504e7a8dbca, in remote/dev ed96b9425bee; its first commit
 71b64fe6b25b is MatchFix's M1, the second f8c9b1d10166 the same diff as MatchFix's M3
 commit 30fa8c86808a). The change, in the tree / tree case of
 `DataSpecUtils::includes(left, right)` (DataSpecUtils.cxx:784-810 at f8c9b1d10166):
@@ -18,8 +19,10 @@ return !leftInfo.hasError && (!leftInfo.hasOrigin || (rightInfo.hasOrigin && lef
 73f2b83c8f62) drops a declared input that a new one includes, and does not add a new input
 that a declared one includes.
 
-**Model.** `includesV pr mL mR` is `includes` on dev 73f2b83c8f62 (`pr = false`) and with
-the PR (`pr = true`), over `extractFix` (the walker of #16343, which both have). A
+**Model.** `includesV pr mL mR` is `includes` before the PR (dev 73f2b83c8f62 to
+57bee18751eb, `pr = false`) and with the PR, on dev since ed96b9425bee (`pr = true`), over
+`extractFix` (the walker of #16343, which both have); "dev" in the names (`includesDev`,
+`dev_unsound`, `pr_le_dev`) is the code before the PR. A
 `MatcherInfo` field is a value even when it is not unique, and `includes` compares those
 values: the C++ defaults `gDataOriginInvalid` ("NIL"), `gDataDescriptionInvalid`
 ("INVALID_DESC") and subspec 0 when no literal pinned it (`dO`, `dD`, 0), the literal
@@ -30,7 +33,7 @@ last one as a parameter (`Many`: `mL`, `mR`), and the theorems hold for every va
 context, start time 0), on canonical descriptors (`canon`, as `DataHeader` writes them).
 
 **Before / after** (`dev_unsound`, `pr_fixed`): `includes("x:TST/A/!1", "y:TST/A/1")` is
-true on dev, though `TST/A/1` is not matched by `TST/A/!1`; false with the PR.
+true before the PR, though `TST/A/1` is not matched by `TST/A/!1`; false with the PR.
 `pr_tests`: the PR's unit test "Includes" (its new negated case included) holds.
 
 **Soundness** (`pr_sound`): with the PR, `includes(A, B)` implies that every canonical
@@ -45,23 +48,23 @@ header `B` matches, `A` matches, whenever
 * the literals are NUL-free (as every builder writes them).
 Negation in `B` is unrestricted: Or / Xor / Not under it only make `B` match less, and
 what the walker reads of `B` is still necessary for a match (`lits_of_eval`).
-`pr_le_dev`: the PR only turns answers of dev to false.
+`pr_le_dev`: the PR only turns answers of the code before to false.
 
 **Where the PR is still unsound or needlessly incomplete** (traces):
 * `notL_unsound` (U1, latent): a left tree with an `Op::Not` (`WorkflowSerializationHelpers`
   reads `"not"`; no builder makes one) is not an error since #16343 (the walker does not
   enter a Not), so `includes(TST/A/Not(1), TST/A/1)` is still true. `PosL` excludes it.
-* `wild_unsound` (U2, latent, also on dev): a `ContextRef` subspec on the right (a JSON
+* `wild_unsound` (U2, latent, also before the PR): a `ContextRef` subspec on the right (a JSON
   `subspecRef`, or `dataDescriptorMatcherFrom(DataOrigin / DataDescription)`) leaves
   `rightInfo.subSpec` at 0, so `includes(TST/A/0, TST/A/<ref>)` is true though the right
   one matches `TST/A/5`. With builders only: `includes("x:NIL/A/0",
   dataDescriptorMatcherFrom(DataDescription{"A"}))`, whose origin wildcard compares as
   "NIL". `NoWild` excludes it.
-* `origin_incomplete` (I1, also on dev): `InputSpec{"x", DataOrigin{"TST"}}` (description
+* `origin_incomplete` (I1, also before the PR): `InputSpec{"x", DataOrigin{"TST"}}` (description
   and subspec `ContextRef`s) does not include `TST/A/1`.
 * `neg_incomplete` (I2, new): a left query with `!` includes nothing, itself included:
   `includes(TST/A/!1, TST/A/!1)` and `includes(TST/A/!1, TST/A/2)` turn false (both true,
-  and right, on dev). In `Dispatcher::getInputSpecs` two policies with the same negated
+  and right, before the PR). In `Dispatcher::getInputSpecs` two policies with the same negated
   path then declare the same input twice.
 -/
 
@@ -119,7 +122,7 @@ def includesV (pr : Bool) (mL mR : Many) (left right : InputSpec) : Bool :=
 
 /-- On remote/dev 73f2b83c8f62. -/
 def includesDev (l r : InputSpec) : Bool := includesV false {} {} l r
-/-- With #16360 (f8c9b1d10166). -/
+/-- With #16360 (f8c9b1d10166; on dev since 3504e7a8dbca). -/
 def includesPR (l r : InputSpec) : Bool := includesV true {} {} l r
 
 /-! ## Before and after: the case the PR fixes -/
@@ -188,7 +191,7 @@ theorem notL_unsound :
 open Query in
 /-- **U2**: a right `ContextRef` subspec compares as 0: `TST/A/0` "includes" `TST/A/<any>`.
 With builders only, through the origin wildcard of `dataDescriptorMatcherFrom(DataDescription)`,
-which compares as "NIL". Both on dev too. -/
+which compares as "NIL". Both before the PR too. -/
 theorem wild_unsound :
     includesPR (spec0 "x:TST/A/0") wildR = true ∧ includesDev (spec0 "x:TST/A/0") wildR = true ∧
     matchIC wildR (cdm "TST" "A" 5) = true ∧ matchIC (spec0 "x:TST/A/0") (cdm "TST" "A" 5) = false ∧
@@ -200,7 +203,7 @@ theorem wild_unsound :
 open Query in
 /-- **I1**: `InputSpec{"x", DataOrigin{"TST"}}` matches `TST/A/1` (its description and subspec are variables)
 but does not include `TST/A/1`: its description wildcard compares as "INVALID_DESC". Also
-on dev. -/
+before the PR. -/
 theorem origin_incomplete :
     matchIC ⟨"x".toList, .tree (ddmOrigin "TST".toList), .timeframe, []⟩ (cdm "TST" "A" 1) = true ∧
     includesPR ⟨"x".toList, .tree (ddmOrigin "TST".toList), .timeframe, []⟩ (spec0 "y:TST/A/1") = false := by
@@ -208,7 +211,7 @@ theorem origin_incomplete :
 
 open Query in
 /-- **I2**: with the PR a negated query includes nothing, not even itself, nor `TST/A/2`;
-both were (rightly) included on dev. -/
+both were (rightly) included before the PR. -/
 theorem neg_incomplete :
     includesPR (spec0 "x:TST/A/!1") (spec0 "x:TST/A/!1") = false ∧
     includesDev (spec0 "x:TST/A/!1") (spec0 "x:TST/A/!1") = true ∧

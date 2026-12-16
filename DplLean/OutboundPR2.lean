@@ -3,7 +3,12 @@ import DplLean.OutboundFindings
 /-!
 # The outbound theorems at the boundary of ktf's MT PR 2 (O2 #16365)
 
-PR 2 is O2 #16365 (open), head 91f193b9116c: eight commits on remote/dev 57bee18751eb.
+PR 2 is O2 #16365, head 91f193b9116c: eight commits on remote/dev 57bee18751eb. It is on dev:
+merged unchanged (the same diffs, in the same order) as 22374fc96173, 3a41bb11ff47,
+ed0fb97183ce, 92b25e499c29, 879d5923bd2a, fba72549e24a, 92b695f8031e and a1e17dc7cb07, in
+remote/dev ed96b9425bee. Its `Framework/` differs from 91f193b9116c's only in the files of
+#16360 and of ed96b9425bee, so the code cited below at 91f193b9116c is at the same lines on
+dev, `Flags.pr2` are the flags of dev, and what holds at PR 2 holds on dev.
 Its first commit, the `OutboundQueue` (local 796807fa3586), is already on dev as
 57bee18751eb ("add an ordered hand-off for outbound work"). The PR has the rest:
 2433feb48511 (forwarding, local adc221a95ed0), 402894a461a4 (outputs, d5c35657da94),
