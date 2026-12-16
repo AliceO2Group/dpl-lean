@@ -14467,6 +14467,571 @@
    "cited_as": [
     "CompletedSlots.lean: DataProcessingContext.h:49-57"
    ]
+  },
+  {
+   "id": "CompletionPolicyHelpers.cxx:177-200@4a999118bc03",
+   "path": "Framework/Core/src/CompletionPolicyHelpers.cxx",
+   "method": "lines",
+   "anchor": "177-200",
+   "lines": [
+    177,
+    200
+   ],
+   "fingerprint": "59f0b6f6a42c1733",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 4a999118bc03 (before 107d99854bf1), lines 177-200 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Ordered",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Ordered.lean: consumeWhenAllOrdered (CompletionPolicyHelpers.cxx:177-200)"
+   ]
+  },
+  {
+   "id": "CommonServices.cxx:595-607@4a999118bc03",
+   "path": "Framework/Core/src/CommonServices.cxx",
+   "method": "lines",
+   "anchor": "decongestionCallbackOrdered",
+   "lines": [
+    595,
+    607
+   ],
+   "anchor_method": "function",
+   "fingerprint": "386e02ca719148ee",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 4a999118bc03 (before 107d99854bf1), lines 595-607 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Ordered",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Ordered.lean: decongestionCallbackOrdered (CommonServices.cxx:595-607)"
+   ]
+  },
+  {
+   "id": "CommonServices.cxx:756-814@4a999118bc03",
+   "path": "Framework/Core/src/CommonServices.cxx",
+   "method": "lines",
+   "anchor": "756-814",
+   "lines": [
+    756,
+    814
+   ],
+   "fingerprint": "7153203c86f5292a",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 4a999118bc03 (before 107d99854bf1), lines 756-814 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Ordered",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Ordered.lean: domainInfoUpdated (CommonServices.cxx:756-814)"
+   ]
+  },
+  {
+   "id": "TimesliceIndex.cxx:TimesliceIndex::updateOldestPossibleOutput@4a999118bc03",
+   "path": "Framework/Core/src/TimesliceIndex.cxx",
+   "method": "function",
+   "anchor": "TimesliceIndex::updateOldestPossibleOutput",
+   "lines": [
+    221,
+    265
+   ],
+   "fingerprint": "aa9341311a0517d8",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 4a999118bc03 (before 107d99854bf1), lines 221-265 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Ordered",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Ordered.lean: TimesliceIndex::updateOldestPossibleOutput (TimesliceIndex.cxx:221-265)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2515-2515@4a999118bc03",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::tryDispatchComputation",
+   "lines": [
+    2515,
+    2515
+   ],
+   "anchor_method": "function",
+   "fingerprint": "12e030ebb8c45fe1",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 4a999118bc03 (before 107d99854bf1), lines 2515-2515 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Ordered",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Ordered.lean: markAsDispatching in getInputSpan, :2515"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2963-2963@4a999118bc03",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::tryDispatchComputation",
+   "lines": [
+    2963,
+    2963
+   ],
+   "anchor_method": "function",
+   "fingerprint": "640dc10a20823fa6",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 4a999118bc03 (before 107d99854bf1), lines 2963-2963 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Ordered",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Ordered.lean: markAsDispatching(INVALID), :2963"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2677-2677@4a999118bc03",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::tryDispatchComputation",
+   "lines": [
+    2677,
+    2677
+   ],
+   "anchor_method": "function",
+   "fingerprint": "7231331dfa34fc0b",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 4a999118bc03 (before 107d99854bf1), lines 2677-2677 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Ordered",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Ordered.lean: dispatchMutex, :2677"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2306-2345@4a999118bc03",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::handleData",
+   "lines": [
+    2306,
+    2345
+   ],
+   "anchor_method": "function",
+   "fingerprint": "548d647e4e9801e9",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 4a999118bc03 (before 107d99854bf1), lines 2306-2345 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Ordered",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Ordered.lean: Backpressured in handleData, :2306-2345"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2389-2389@4a999118bc03",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::handleData",
+   "lines": [
+    2389,
+    2389
+   ],
+   "anchor_method": "function",
+   "fingerprint": "c44aba10a765c1c6",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 4a999118bc03 (before 107d99854bf1), lines 2389-2389 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Ordered",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Ordered.lean: DomainInfo held behind backpressure, :2389"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1970-1985@4a999118bc03",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::doHousekeeping",
+   "lines": [
+    1970,
+    1985
+   ],
+   "anchor_method": "function",
+   "fingerprint": "30f831bdacc95b24",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 4a999118bc03 (before 107d99854bf1), lines 1970-1985 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Ordered",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Ordered.lean: end-of-stream skip, :1970-1985"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:announceOldestPossibleOutput@107d99854bf1",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "announceOldestPossibleOutput",
+   "lines": [
+    294,
+    314
+   ],
+   "fingerprint": "246dfcb4bb744ff4",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 107d99854bf1 \"drop and announce what upstream made old before the dispatch got to it\", lines 294-314 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Ordered",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Ordered.lean: announceOldestPossibleOutput (DataProcessingDevice.cxx:294-314 at 107d99854bf1)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:dropAndAnnounceBeforeEndOfStream@107d99854bf1",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "dropAndAnnounceBeforeEndOfStream",
+   "lines": [
+    761,
+    768
+   ],
+   "fingerprint": "285789a79c6791c7",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 107d99854bf1 \"drop and announce what upstream made old before the dispatch got to it\", lines 761-768 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Ordered",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Ordered.lean: dropAndAnnounceBeforeEndOfStream (:761-768 at 107d99854bf1)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1478-1478@107d99854bf1",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1478,
+    1478
+   ],
+   "anchor_method": "function",
+   "fingerprint": "77680ebc15490041",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 107d99854bf1 \"drop and announce what upstream made old before the dispatch got to it\", lines 1478-1478 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Ordered",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Ordered.lean: announce after the loop iteration, :1478 at 107d99854bf1"
+   ]
+  },
+  {
+   "id": "CommonServices.cxx:DecongestionService::advanceNextTimeslice@107d99854bf1",
+   "path": "Framework/Core/src/CommonServices.cxx",
+   "method": "function",
+   "anchor": "DecongestionService::advanceNextTimeslice",
+   "lines": [
+    595,
+    608
+   ],
+   "fingerprint": "59d8ff858ca1370f",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 107d99854bf1 \"drop and announce what upstream made old before the dispatch got to it\", lines 595-608 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.Ordered",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Ordered.lean: DecongestionService::advanceNextTimeslice (CommonServices.cxx:595-608 at 107d99854bf1)"
+   ]
+  },
+  {
+   "id": "CompletionPolicyHelpers.cxx:177-207@08df34fb24f5",
+   "path": "Framework/Core/src/CompletionPolicyHelpers.cxx",
+   "method": "lines",
+   "anchor": "CompletionPolicyHelpers::consumeWhenAllOrdered",
+   "lines": [
+    177,
+    207
+   ],
+   "anchor_method": "function",
+   "fingerprint": "ea6279901226958a",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 08df34fb24f5 \"release ordered slots which can never be consumed in order\", lines 177-207 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedRace",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedRace.lean: consumeWhenAllOrdered (CompletionPolicyHelpers.cxx:177-207)"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::skipTimeslices@08df34fb24f5",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "DataProcessingHelpers::skipTimeslices",
+   "lines": [
+    408,
+    423
+   ],
+   "fingerprint": "c89f56b9fd0cf932",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 08df34fb24f5 \"release ordered slots which can never be consumed in order\", lines 408-423 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedRace",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedRace.lean: DataProcessingHelpers::skipTimeslices (:408-423)"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::consumeTimeslice@08df34fb24f5",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "DataProcessingHelpers::consumeTimeslice",
+   "lines": [
+    425,
+    431
+   ],
+   "fingerprint": "841cd5d644a2d8ae",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 08df34fb24f5 \"release ordered slots which can never be consumed in order\", lines 425-431 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedRace",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedRace.lean: DataProcessingHelpers::consumeTimeslice (:425-431)"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:reportDroppedTimeslices@08df34fb24f5",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "reportDroppedTimeslices",
+   "lines": [
+    397,
+    405
+   ],
+   "fingerprint": "e4f66550e7480776",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 08df34fb24f5 \"release ordered slots which can never be consumed in order\", lines 397-405 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedRace",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedRace.lean: reportDroppedTimeslices (:397-405)"
+   ]
+  },
+  {
+   "id": "CommonServices.cxx:DecongestionService::advanceNextTimeslice@08df34fb24f5",
+   "path": "Framework/Core/src/CommonServices.cxx",
+   "method": "function",
+   "anchor": "DecongestionService::advanceNextTimeslice",
+   "lines": [
+    595,
+    608
+   ],
+   "fingerprint": "59d8ff858ca1370f",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 08df34fb24f5 \"release ordered slots which can never be consumed in order\", lines 595-608 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedRace",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedRace.lean: DecongestionService::advanceNextTimeslice (CommonServices.cxx:595-608)"
+   ]
+  },
+  {
+   "id": "CommonServices.cxx:610-612@08df34fb24f5",
+   "path": "Framework/Core/src/CommonServices.cxx",
+   "method": "lines",
+   "anchor": "decongestionCallbackOrdered",
+   "lines": [
+    610,
+    612
+   ],
+   "anchor_method": "function",
+   "fingerprint": "3710d295af84ab6e",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 08df34fb24f5 \"release ordered slots which can never be consumed in order\", lines 610-612 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedRace",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedRace.lean: decongestionCallbackOrdered (CommonServices.cxx:610-612)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:announceOldestPossibleOutput@08df34fb24f5",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "announceOldestPossibleOutput",
+   "lines": [
+    294,
+    314
+   ],
+   "fingerprint": "246dfcb4bb744ff4",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 08df34fb24f5 \"release ordered slots which can never be consumed in order\", lines 294-314 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedRace",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedRace.lean: announceOldestPossibleOutput (DataProcessingDevice.cxx:294-314)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1478-1478@08df34fb24f5",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1478,
+    1478
+   ],
+   "anchor_method": "function",
+   "fingerprint": "77680ebc15490041",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 08df34fb24f5 \"release ordered slots which can never be consumed in order\", lines 1478-1478 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedRace",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedRace.lean: announce after the loop iteration, :1478"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1488-1488@08df34fb24f5",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1488,
+    1488
+   ],
+   "anchor_method": "function",
+   "fingerprint": "7353d5fec853db13",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 08df34fb24f5 \"release ordered slots which can never be consumed in order\", lines 1488-1488 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedRace",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedRace.lean: AsyncQueueHelpers::run, :1488"
+   ]
+  },
+  {
+   "id": "DecongestionService.h:36-36@08df34fb24f5",
+   "path": "Framework/Core/src/DecongestionService.h",
+   "method": "lines",
+   "anchor": "DecongestionService",
+   "lines": [
+    36,
+    36
+   ],
+   "anchor_method": "function",
+   "fingerprint": "a7e40a1572c6301d",
+   "pinned": false,
+   "unchecked": "stack",
+   "note": "ktf's MT stack (f52f9a0cc06f on remote/dev 57bee18751eb), at 08df34fb24f5 \"release ordered slots which can never be consumed in order\", lines 36-36 there; not on dev; not checked",
+   "users": [
+    {
+     "module": "DplLean.OrderedRace",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "OrderedRace.lean: nextTimeslice, DecongestionService.h:36"
+   ]
   }
  ]
 }
