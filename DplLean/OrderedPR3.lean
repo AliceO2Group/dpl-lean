@@ -72,14 +72,34 @@ is first in its topology would race again there).
 
 **Left out.** As in `Ordered` and `OrderedRace`. Also: the drain's exit when the advance did
 not move (here the drain steps only when it moves; leaving early only matters for slots left at
-`DataRelayer::clear`, `OrderedGap`), and `orderedCompletionPolicyActive`
-(`advanceNextTimeslice` does nothing before the policy first ran, CommonServices.cxx:598;
-assumed set, as in `Ordered`).
+`DataRelayer::clear`, `OrderedGap`), and the post of `decongestionCallbackOrdered` only
+while `orderedCompletionPolicyActive` (CommonServices.cxx:811: here the gate is on the advance
+itself, :598, which allows more advances than the code).
+
+**The flag (`Gate`, `PS.active`).** `orderedCompletionPolicyActive` is set by the policy
+(CompletionPolicyHelpers.cxx:181: `activate`, `pick`) and gates the locked advance (`advanceOff`,
+CommonServices.cxx:598) and the drain skip (DataProcessingDevice.cxx:1822). At the tip
+(`Gate.tip`) a leading gap hangs the device (`OrderedLeadGap.leadgap_hang`); every result above is
+stated for a gate `g ≠ .tip`: fix (a) `Gate.always` (advance even before the policy ran) or fix (b)
+`Gate.atInit` (the flag set when the service is created). The proofs need only `Armed` (the
+advance is not gated off), which both give from the start and every step keeps.
 -/
 
 namespace DPL.Ordered.PR3
 
 open DPL.Ordered DPL.Ordered.Race
+
+/-- Where `advanceNextTimeslice` is gated by `orderedCompletionPolicyActive`
+(CommonServices.cxx:598, and the post of `decongestionCallbackOrdered` at :811): `tip` as at
+a97fe427eff4 (the flag is set by the policy, CompletionPolicyHelpers.cxx:181, `nextTimeslice`
+starts at 0); `always`: fix (a), the advance runs even before the policy is active; `atInit`:
+fix (b), the flag is set when the service is created. -/
+inductive Gate | tip | always | atInit
+  deriving DecidableEq, Repr
+
+def Gate.initActive : Gate → Bool
+  | .atInit => true
+  | _ => false
 
 structure PS where
   chan : List Item
@@ -89,6 +109,8 @@ structure PS where
   next : Nat
   fly : Option Nat
   eos : Bool
+  /-- `orderedCompletionPolicyActive`. -/
+  active : Bool
   /-- `decongestionCallback` + `decongestionCallbackOrdered` posted, with the oldest possible output. -/
   pend : List Nat
   /-- The loop has computed `O` and is about to take the lock in `advanceNextTimeslice(O)`. -/
@@ -108,42 +130,51 @@ def adv (s : PS) (O : Nat) : PS :=
   { s with next := max s.next O, reg := none,
            gp := if s.next < max s.next O then s.gp.skip s.next (max s.next O) else s.gp }
 
-inductive PStep (first : Bool) (K : Nat) : PS → PS → Prop
+inductive PStep (g : Gate) (first : Bool) (K : Nat) : PS → PS → Prop
   | relay (s : PS) (t : Nat) (r : List Item) : s.reg = none → s.chan = .data t :: r → s.slots.length < K →
-      PStep first K s { s with chan := r, slots := s.slots ++ [t] }
+      PStep g first K s { s with chan := r, slots := s.slots ++ [t] }
   | domainInfo (s : PS) (T : Nat) (r : List Item) : s.reg = none → s.chan = .ann T :: r →
-      PStep first K s (onDI { s with chan := r, opi := T })
+      PStep g first K s (onDI { s with chan := r, opi := T })
   | endOfStream (s : PS) (r : List Item) : s.reg = none → s.chan = .eos :: r →
-      PStep first K s { s with chan := r, eos := true }
+      PStep g first K s { s with chan := r, eos := true }
   /-- `AsyncQueueHelpers::run`: `decongestionCallback`, then `decongestionCallbackOrdered`
   computes nothing more and calls `advanceNextTimeslice(O)`. -/
   | asyncRun (s : PS) (O : Nat) (r : List Nat) : s.reg = none → s.pend = O :: r →
-      PStep first K s { s with pend := r, last := max s.last O, reg := some O }
+      PStep g first K s { s with pend := r, last := max s.last O, reg := some O }
   /-- 106b544f710f's `announceOldestPossibleOutput`: `O` computed (:254), then the call (:266). -/
   | loopAnnounce (s : PS) : s.reg = none → s.last < s.oldest →
-      PStep first K s { s with last := s.oldest, reg := some s.oldest }
+      PStep g first K s { s with last := s.oldest, reg := some s.oldest }
   /-- The end-of-stream skip: the oldest valid slot (:1826-1831), then the call (:1832). -/
   | drainSkip (s : PS) : s.reg = none → s.eos = true → s.fly = none → s.slots ≠ [] →
-      s.next < lmin s.slots → PStep first K s { s with reg := some (lmin s.slots) }
+      s.next < lmin s.slots → s.active = true → PStep g first K s { s with reg := some (lmin s.slots) }
   /-- Under `nextTimesliceMutex`: load, max, store, `skipTimeslices`. -/
-  | advance (s : PS) (O : Nat) : s.reg = some O → PStep first K s (adv s O)
+  | advance (s : PS) (O : Nat) : s.reg = some O → (g = .always ∨ s.active = true) → PStep g first K s (adv s O)
+  /-- `advanceNextTimeslice` before the policy ever ran: returns at once (CommonServices.cxx:598;
+  for `domainInfoUpdated` the ordered callback is not even posted, :811). -/
+  | advanceOff (s : PS) (O : Nat) : s.reg = some O → g ≠ .always → s.active = false →
+      PStep g first K s { s with reg := none }
+  /-- Pool thread, the policy looks at a slot (`Retry`) and sets `orderedCompletionPolicyActive`
+  (CompletionPolicyHelpers.cxx:181). -/
+  | activate (s : PS) : s.active = false → s.slots ≠ [] → PStep g first K s { s with active := true }
   /-- Pool thread, the policy under `nextTimesliceMutex`: consume the slot of `nextTimeslice`. -/
   | pick (s : PS) : s.fly = none → s.next ∈ s.slots →
-      PStep first K s { s with slots := s.slots.erase s.next, fly := some s.next, next := s.next + 1,
-                               log := s.log ++ [s.next], gp := s.gp.consume s.next }
+      PStep g first K s { s with
+        slots := s.slots.erase s.next, fly := some s.next, next := s.next + 1,
+        log := s.log ++ [s.next], gp := s.gp.consume s.next, active := true }
   /-- Pool thread, the policy under `nextTimesliceMutex`: a97fe427eff4's release (:195-198). -/
   | discard (s : PS) (x : Nat) : s.fly = none → x ∈ s.slots → x < s.next →
-      PStep first K s { s with slots := s.slots.erase x, discards := s.discards ++ [x] }
-  | complete (s : PS) (f : Nat) : s.fly = some f → PStep first K s { s with fly := none }
+      PStep g first K s { s with slots := s.slots.erase x, discards := s.discards ++ [x] }
+  | complete (s : PS) (f : Nat) : s.fly = some f → PStep g first K s { s with fly := none }
   /-- `postForwarding` of an `isFirstInTopology` device: no lock (CommonServices.cxx:720-721). -/
-  | postForwarding (s : PS) : first = true → PStep first K s { s with next := max s.next s.oldest }
+  | postForwarding (s : PS) : first = true → PStep g first K s { s with next := max s.next s.oldest }
 
-inductive PReach (first : Bool) (K : Nat) : PS → PS → Prop
-  | refl (s : PS) : PReach first K s s
-  | tail (s t u : PS) : PReach first K s t → PStep first K t u → PReach first K s u
+inductive PReach (g : Gate) (first : Bool) (K : Nat) : PS → PS → Prop
+  | refl (s : PS) : PReach g first K s s
+  | tail (s t u : PS) : PReach g first K s t → PStep g first K t u → PReach g first K s u
 
-def pinit (sc : List Item) : PS :=
-  { chan := sc, slots := [], opi := 0, last := 0, next := 0, fly := none, eos := false, pend := [],
+def pinit (g : Gate) (sc : List Item) : PS :=
+  { chan := sc, slots := [], opi := 0, last := 0, next := 0, fly := none, eos := false,
+    active := g.initActive, pend := [],
     reg := none, gp := { g0 := none, g1 := none, reports := [] }, log := [], discards := [] }
 
 /-! ## The map onto `OrderedRace`, `race = false` -/
@@ -207,27 +238,53 @@ theorem toR_onDI (x : PS) : toR (onDI x) = onDomainInfo (toR x) := by
   · have h' : ¬ (toR x).last < (toR x).oldest := h
     simp only [h, h', ↓reduceIte]; try rfl
 
-/-- What the locked model keeps: `OrderedRace`'s invariant of the mapped state, and a computed
-`O` is at most every slot. -/
-structure SInv (s : PS) : Prop where
+/-- The advance is not gated off: fix (a), or the policy is active. -/
+def Armed (g : Gate) (s : PS) : Prop := g = .always ∨ s.active = true
+
+theorem armed_init (g : Gate) (hg : g ≠ .tip) (sc : List Item) : Armed g (pinit g sc) := by
+  cases g with
+  | tip => exact absurd rfl hg
+  | always => exact Or.inl rfl
+  | atInit => exact Or.inr rfl
+
+theorem active_step {g : Gate} {f : Bool} {K : Nat} {s s' : PS} (hs : PStep g f K s s')
+    (ha : s.active = true) : s'.active = true := by
+  cases hs with
+  | domainInfo => unfold onDI; split <;> exact ha
+  | advance => exact ha
+  | pick => rfl
+  | activate => rfl
+  | _ => exact ha
+
+theorem armed_step {g : Gate} {f : Bool} {K : Nat} {s s' : PS} (ha : Armed g s) (hs : PStep g f K s s') :
+    Armed g s' := by
+  rcases ha with h | h
+  · exact Or.inl h
+  · exact Or.inr (active_step hs h)
+
+/-- What the locked model keeps: `OrderedRace`'s invariant of the mapped state, a computed `O` is
+at most every slot, and the advance is not gated off. -/
+structure SInv (g : Gate) (s : PS) : Prop where
   rinv : RInv false (toRace s)
   regOk : ∀ O, s.reg = some O → ∀ x ∈ s.slots, O ≤ x
+  armed : Armed g s
 
-theorem sinv_init (sc : List Item) (h : GoodC 0 sc) : SInv (pinit sc) where
+theorem sinv_init (g : Gate) (hg : g ≠ .tip) (sc : List Item) (h : GoodC 0 sc) : SInv g (pinit g sc) where
   rinv := rinv_init false sc h
   regOk := by simp [pinit]
+  armed := armed_init g hg sc
 
-theorem sinv_nextSlots {s : PS} (h : SInv s) : ∀ x ∈ s.slots, s.next ≤ x := fun x hx => by
+theorem sinv_nextSlots {g : Gate} {s : PS} (h : SInv g s) : ∀ x ∈ s.slots, s.next ≤ x := fun x hx => by
   have h1 := h.rinv.nextSlots x (by rw [(toRace_fields s).2.1]; exact hx)
   exact Nat.le_trans (toRace_next s) h1
 
-theorem sinv_pendSlots {s : PS} (h : SInv s) : ∀ O ∈ s.pend, ∀ x ∈ s.slots, O ≤ x := fun O hO x hx => by
+theorem sinv_pendSlots {g : Gate} {s : PS} (h : SInv g s) : ∀ O ∈ s.pend, ∀ x ∈ s.slots, O ≤ x := fun O hO x hx => by
   have := h.rinv.pendSlots O (by rw [(toRace_fields s).2.2.2.2.1]; exact hO) x (by rw [(toRace_fields s).2.1]; exact hx)
   exact this
 
 /-- **The refinement step.** A step of the locked model is a step of `race = false` on the
 mapped states, or leaves the mapped state as it is. -/
-theorem sim_race_free {K : Nat} {s s' : PS} (h : SInv s) (hs : PStep false K s s') :
+theorem sim_race_free {g : Gate} {K : Nat} {s s' : PS} (h : SInv g s) (hs : PStep g false K s s') :
     RStep false K (toRace s) (toRace s') ∨ toRace s' = toRace s := by
   cases hs with
   | relay t r hr hc hl =>
@@ -253,6 +310,8 @@ theorem sim_race_free {K : Nat} {s s' : PS} (h : SInv s) (hs : PStep false K s s
     exact RStep.eosSkip (toR s) rfl he hf hne hlt
   | advance O hr =>
     right; rw [toRace_some hr, toRace_none (s := adv s O) rfl]; rfl
+  | advanceOff O hr hg ha => exfalso; rcases h.armed with h1 | h1 <;> simp_all
+  | activate ha hne => right; rfl
   | pick hf hm =>
     left
     have hle : ∀ O, s.reg = some O → O ≤ s.next := fun O hO => h.regOk O hO _ hm
@@ -271,12 +330,12 @@ theorem sim_race_free {K : Nat} {s s' : PS} (h : SInv s) (hs : PStep false K s s
       exact RStep.complete _ f hf
   | postForwarding hfirst => cases hfirst
 
-theorem sinv_step {K : Nat} {s s' : PS} (h : SInv s) (hs : PStep false K s s') : SInv s' := by
+theorem sinv_step {g : Gate} {K : Nat} {s s' : PS} (h : SInv g s) (hs : PStep g false K s s') : SInv g s' := by
   have hrinv : RInv false (toRace s') := by
     rcases sim_race_free h hs with h1 | h1
     · exact rinv_step h.rinv h1
     · rw [h1]; exact h.rinv
-  refine ⟨hrinv, ?_⟩
+  refine ⟨hrinv, ?_, armed_step h.armed hs⟩
   cases hs with
   | relay t r hr hc hl => intro O hO; rw [hr] at hO; cases hO
   | domainInfo T r hr hc =>
@@ -293,12 +352,14 @@ theorem sinv_step {K : Nat} {s s' : PS} (h : SInv s) (hs : PStep false K s s') :
   | drainSkip hr he hf hne hlt =>
     intro O hO x hx; simp at hO; subst hO; exact lmin_le _ x hx
   | advance O hr => intro O' hO; simp [adv] at hO
+  | advanceOff O hr => intro O' hO; simp at hO
+  | activate => exact h.regOk
   | pick hf hm => intro O hO x hx; exact h.regOk O hO x (List.mem_of_mem_erase hx)
   | discard x hf hm hlt => exact absurd (sinv_nextSlots h x hm) (by omega)
   | complete f hf => exact h.regOk
   | postForwarding hfirst => cases hfirst
 
-theorem sinv_reach {K : Nat} {s t : PS} (h : SInv s) (r : PReach false K s t) : SInv t := by
+theorem sinv_reach {g : Gate} {K : Nat} {s t : PS} (h : SInv g s) (r : PReach g false K s t) : SInv g t := by
   induction r with
   | refl => exact h
   | tail _ _ _ hs ih => exact sinv_step ih hs
@@ -311,12 +372,12 @@ theorem RReach.trans' {race K} {s t u : RS} (h1 : RReach race K s t) (h2 : RReac
 
 /-- **Result 1 (refinement).** Every run of the locked model from the start, mapped by
 `toRace`, is a run of `OrderedRace`'s `race = false` model (with stuttering). -/
-theorem refine_race_free (K : Nat) (sc : List Item) (hG : GoodC 0 sc) (s : PS)
-    (hr : PReach false K (pinit sc) s) : RReach false K (rinit sc) (toRace s) := by
-  have key : ∀ t, PReach false K (pinit sc) t → SInv t ∧ RReach false K (rinit sc) (toRace t) := by
+theorem refine_race_free (g : Gate) (hg : g ≠ .tip) (K : Nat) (sc : List Item) (hG : GoodC 0 sc) (s : PS)
+    (hr : PReach g false K (pinit g sc) s) : RReach false K (rinit sc) (toRace s) := by
+  have key : ∀ t, PReach g false K (pinit g sc) t → SInv g t ∧ RReach false K (rinit sc) (toRace t) := by
     intro t ht
     induction ht with
-    | refl => exact ⟨sinv_init sc hG, .refl _⟩
+    | refl => exact ⟨sinv_init g hg sc hG, .refl _⟩
     | tail a b _ hs ih =>
       refine ⟨sinv_step ih.1 hs, ?_⟩
       rcases sim_race_free ih.1 hs with h1 | h1
@@ -326,20 +387,20 @@ theorem refine_race_free (K : Nat) (sc : List Item) (hG : GoodC 0 sc) (s : PS)
 
 /-- **Result 1 (safety).** a97fe427eff4's release never fires on the locked model, and no slot
 is ever behind `nextTimeslice`. -/
-theorem pr3_no_discard (K : Nat) (sc : List Item) (hG : GoodC 0 sc) (s : PS)
-    (hr : PReach false K (pinit sc) s) : s.discards = [] ∧ ∀ x ∈ s.slots, ¬ x < s.next := by
-  obtain ⟨h1, h2⟩ := no_discard false K sc hG _ (refine_race_free K sc hG s hr)
+theorem pr3_no_discard (g : Gate) (hg : g ≠ .tip) (K : Nat) (sc : List Item) (hG : GoodC 0 sc) (s : PS)
+    (hr : PReach g false K (pinit g sc) s) : s.discards = [] ∧ ∀ x ∈ s.slots, ¬ x < s.next := by
+  obtain ⟨h1, h2⟩ := no_discard false K sc hG _ (refine_race_free g hg K sc hG s hr)
   have hf := toRace_fields s
   refine ⟨hf.2.2.2.1 ▸ h1, fun x hx hlt => h2 x (hf.2.1 ▸ hx) ?_⟩
   exact Nat.lt_of_lt_of_le hlt (toRace_next s)
 
 /-- **Result 1 (safety).** With the lock, every "data got dropped" report is a real gap: never
 consumed, in no slot, not on the channel (and it cannot come later, `GoodC`). -/
-theorem pr3_reports_sound (K : Nat) (sc : List Item) (hG : GoodC 0 sc) (s : PS)
-    (hr : PReach false K (pinit sc) s) :
+theorem pr3_reports_sound (g : Gate) (hg : g ≠ .tip) (K : Nat) (sc : List Item) (hG : GoodC 0 sc) (s : PS)
+    (hr : PReach g false K (pinit g sc) s) :
     ∀ x ∈ s.gp.reports, x ∉ s.log ∧ x ∉ s.slots ∧ x ∉ dataOf s.chan := by
   intro x hx
-  have h := sc_reports_sound K sc hG _ (refine_race_free K sc hG s hr) x (by rw [toRace_reports]; exact hx)
+  have h := sc_reports_sound K sc hG _ (refine_race_free g hg K sc hG s hr) x (by rw [toRace_reports]; exact hx)
   have hf := toRace_fields s
   rw [hf.1, hf.2.1, hf.2.2.1] at h
   exact h
@@ -365,13 +426,13 @@ def toOrdered (s : PS) : St :=
   { chan := s.chan, slots := s.slots, opi := s.opi, last := max s.last (pmax s.pend),
     next := max (max s.next (s.reg.getD 0)) (pmax s.pend), fly := s.fly, eos := s.eos, log := s.log }
 
-theorem toOrdered_init (sc : List Item) : toOrdered (pinit sc) = init sc := by
+theorem toOrdered_init (g : Gate) (sc : List Item) : toOrdered (pinit g sc) = init sc := by
   simp [toOrdered, pinit, init, pmax]
 
 /-- The pending advances are at most every slot. -/
 def Below (s : PS) : Prop := (∀ O ∈ s.pend, ∀ x ∈ s.slots, O ≤ x) ∧ (∀ O, s.reg = some O → ∀ x ∈ s.slots, O ≤ x)
 
-theorem below_of_sinv {s : PS} (h : SInv s) : Below s := ⟨sinv_pendSlots h, h.regOk⟩
+theorem below_of_sinv {g : Gate} {s : PS} (h : SInv g s) : Below s := ⟨sinv_pendSlots h, h.regOk⟩
 
 theorem toOrdered_next_of_mem {s : PS} (hb : Below s) (hm : s.next ∈ s.slots) :
     (toOrdered s).next = s.next := by
@@ -400,8 +461,8 @@ theorem toOrdered_onDI (x : PS) (hr : x.reg = none) (hln : (toOrdered x).last �
 
 /-- **The `Ordered` step.** A step of the locked model is a `Ver.fix` step of `Ordered` on the
 mapped states, or leaves the mapped state as it is. -/
-theorem sim_ordered {D : List Nat} {K : Nat} {s s' : PS} (hb : Below s) (hi : Inv D (toOrdered s))
-    (hs : PStep false K s s') : Step .fix K (toOrdered s) (toOrdered s') ∨ toOrdered s' = toOrdered s := by
+theorem sim_ordered {g : Gate} {D : List Nat} {K : Nat} {s s' : PS} (hb : Below s) (ha : Armed g s)
+    (hi : Inv D (toOrdered s)) (hs : PStep g false K s s') : Step .fix K (toOrdered s) (toOrdered s') ∨ toOrdered s' = toOrdered s := by
   have hln := hi.lastNext
   cases hs with
   | relay t r hr hc hl => left; exact Step.relay (toOrdered s) t r hc hl
@@ -443,6 +504,8 @@ theorem sim_ordered {D : List Nat} {K : Nat} {s s' : PS} (hb : Below s) (hi : In
   | advance O hr =>
     right; simp only [toOrdered, adv]
     apply St.eq_of <;> simp only [hr, Option.getD_none, Option.getD_some] <;> omega
+  | advanceOff O hr hg hna => exfalso; rcases ha with h1 | h1 <;> simp_all
+  | activate => right; rfl
   | pick hf hm =>
     left
     have hn := toOrdered_next_of_mem hb hm
@@ -452,7 +515,7 @@ theorem sim_ordered {D : List Nat} {K : Nat} {s s' : PS} (hb : Below s) (hi : In
           next := (toOrdered s).next + 1, log := s.log ++ [(toOrdered s).next] } =
         toOrdered { s with
           slots := s.slots.erase s.next, fly := some s.next, next := s.next + 1,
-          log := s.log ++ [s.next], gp := s.gp.consume s.next } := by
+          log := s.log ++ [s.next], gp := s.gp.consume s.next, active := true } := by
       rw [hn]
       have h1 : pmax s.pend ≤ s.next := pmax_le _ _ (fun O hO => hb.1 O hO _ hm)
       have h2 : s.reg.getD 0 ≤ s.next := by
@@ -467,14 +530,14 @@ theorem sim_ordered {D : List Nat} {K : Nat} {s s' : PS} (hb : Below s) (hi : In
   | postForwarding hfirst => cases hfirst
 
 /-- Both invariants. -/
-structure PInv (D : List Nat) (s : PS) : Prop where
-  sinv : SInv s
+structure PInv (g : Gate) (D : List Nat) (s : PS) : Prop where
+  sinv : SInv g s
   oinv : Inv D (toOrdered s)
 
-theorem pinv_step {D : List Nat} {K : Nat} {s s' : PS} (h : PInv D s) (hs : PStep false K s s') :
-    PInv D s' := by
+theorem pinv_step {g : Gate} {D : List Nat} {K : Nat} {s s' : PS} (h : PInv g D s) (hs : PStep g false K s s') :
+    PInv g D s' := by
   refine ⟨sinv_step h.sinv hs, ?_⟩
-  rcases sim_ordered (below_of_sinv h.sinv) h.oinv hs with h1 | h1
+  rcases sim_ordered (below_of_sinv h.sinv) h.sinv.armed h.oinv hs with h1 | h1
   · exact inv_step h.oinv h1
   · rw [h1]; exact h.oinv
 
@@ -484,23 +547,23 @@ theorem good_goodC : ∀ (lo : Nat) (l : List Item), Good lo l → GoodC lo l
   | _, .ann _ :: r, h => ⟨h.1, good_goodC _ r h.2⟩
   | _, .data _ :: r, h => ⟨h.1, good_goodC _ r h.2.2⟩
 
-theorem pinv_init (sc : List Item) (h : Good 0 sc) : PInv (dataOf sc) (pinit sc) :=
-  ⟨sinv_init sc (good_goodC 0 sc h), toOrdered_init sc ▸ inv_init sc h⟩
+theorem pinv_init (g : Gate) (hg : g ≠ .tip) (sc : List Item) (h : Good 0 sc) : PInv g (dataOf sc) (pinit g sc) :=
+  ⟨sinv_init g hg sc (good_goodC 0 sc h), toOrdered_init g sc ▸ inv_init sc h⟩
 
 /-! ## Liveness of the locked model -/
 
-def PDead (K : Nat) (s : PS) : Prop := ∀ s', ¬ PStep false K s s'
+def PDead (g : Gate) (K : Nat) (s : PS) : Prop := ∀ s', ¬ PStep g false K s s'
 
 def PFinal (s : PS) : Prop := s.chan = [] ∧ s.slots = [] ∧ s.fly = none
 
 /-- **Result 2 (no deadlock).** A reachable state of the locked model in which nothing can
 happen is final: nothing pending, and `Ordered`'s `fix_no_deadlock` on the mapped state. -/
-theorem pr3_no_deadlock {D : List Nat} {K : Nat} {s : PS} (hK : 1 ≤ K) (h : PInv D s) (hd : PDead K s) :
+theorem pr3_no_deadlock {g : Gate} {D : List Nat} {K : Nat} {s : PS} (hK : 1 ≤ K) (h : PInv g D s) (hd : PDead g K s) :
     PFinal s ∧ s.reg = none ∧ s.pend = [] := by
   have hr : s.reg = none := by
     cases hr : s.reg with
     | none => rfl
-    | some O => exact absurd (PStep.advance s O hr) (hd _)
+    | some O => exact absurd (PStep.advance s O hr h.sinv.armed) (hd _)
   have hp : s.pend = [] := by
     cases hp : s.pend with
     | nil => rfl
@@ -516,14 +579,19 @@ theorem pr3_no_deadlock {D : List Nat} {K : Nat} {s : PS} (hK : 1 ≤ K) (h : PI
     | pick hf hm => rw [hn] at hm; exact hd _ (PStep.pick s hf hm)
     | complete f hf => exact hd _ (PStep.complete s f hf)
     | loopAnnounce _ hlt => rw [hl] at hlt; exact hd _ (PStep.loopAnnounce s hr hlt)
-    | drainSkip he hf hne hlt => rw [hn] at hlt; exact hd _ (PStep.drainSkip s hr he hf hne hlt)
+    | drainSkip he hf hne hlt =>
+      rw [hn] at hlt
+      cases hact : s.active with
+      | false => exact hd _ (PStep.activate s hact hne)
+      | true => exact hd _ (PStep.drainSkip s hr he hf hne hlt hact)
   obtain ⟨h1, h2, h3⟩ := fix_no_deadlock hK h.oinv hod
   exact ⟨⟨h1, h2, h3⟩, hr, hp⟩
 
 /-- The measure of the locked model: (channel, slots, flight, queued callbacks; oldest-possible
 headroom; skip headroom; the pending locked advance). -/
 def pmu (s : PS) : Nat × Nat × Nat × Nat :=
-  (3 * s.chan.length + 2 * s.slots.length + (if s.fly.isSome then 1 else 0) + 2 * s.pend.length,
+  (3 * s.chan.length + 2 * s.slots.length + (if s.fly.isSome then 1 else 0) + 2 * s.pend.length +
+     (if s.active then 0 else 1),
    s.opi - s.last, lmin s.slots - max s.next (s.reg.getD 0), if s.reg.isSome then 1 else 0)
 
 def PLt : Nat × Nat × Nat × Nat → Nat × Nat × Nat × Nat → Prop :=
@@ -533,7 +601,8 @@ theorem pLt_wf : WellFounded PLt :=
   (Prod.lex ⟨_, Nat.lt_wfRel.wf⟩ (Prod.lex ⟨_, Nat.lt_wfRel.wf⟩
     (Prod.lex ⟨_, Nat.lt_wfRel.wf⟩ ⟨_, Nat.lt_wfRel.wf⟩))).wf
 
-theorem pstep_dec {K : Nat} {s s' : PS} (hs : PStep false K s s') : PLt (pmu s') (pmu s) := by
+theorem pstep_dec {g : Gate} {K : Nat} {s s' : PS} (ha : Armed g s) (hs : PStep g false K s s') :
+    PLt (pmu s') (pmu s) := by
   cases hs with
   | relay t r hr hc hl => apply Prod.Lex.left; simp [hc]; omega
   | domainInfo T r hr hc =>
@@ -552,11 +621,13 @@ theorem pstep_dec {K : Nat} {s s' : PS} (hs : PStep false K s s') : PLt (pmu s')
     exact Prod.Lex.right _ (Prod.Lex.right _ (by
       have e : max (max s.next O) ((none : Option Nat).getD 0) = max s.next (Option.getD (some O) 0) := by simp
       rw [e]; exact Prod.Lex.right _ (by simp)))
+  | advanceOff O hr hg hna => exfalso; rcases ha with h1 | h1 <;> simp_all
+  | activate hna hne => apply Prod.Lex.left; simp [hna]
   | pick hf hm =>
     apply Prod.Lex.left
     have := List.length_erase_of_mem hm
     have : 0 < s.slots.length := List.length_pos_of_mem hm
-    simp [hf]; omega
+    cases hact : s.active <;> simp [hf] <;> omega
   | discard x hf hm hlt =>
     apply Prod.Lex.left
     have := List.length_erase_of_mem hm
@@ -565,15 +636,15 @@ theorem pstep_dec {K : Nat} {s s' : PS} (hs : PStep false K s s') : PLt (pmu s')
   | complete f hf => apply Prod.Lex.left; simp [hf]
   | postForwarding hfirst => cases hfirst
 
-def PRun (K : Nat) (r : Nat → PS) : Prop := ∀ n, PStep false K (r n) (r (n + 1)) ∨ r (n + 1) = r n
+def PRun (g : Gate) (K : Nat) (r : Nat → PS) : Prop := ∀ n, PStep g false K (r n) (r (n + 1)) ∨ r (n + 1) = r n
 
 /-- As `Ordered.Progress`: no stopping while a step is enabled. -/
-def PProgress (K : Nat) (r : Nat → PS) : Prop :=
-  ∀ n, (∃ s', PStep false K (r n) s') → ∃ m, n ≤ m ∧ PStep false K (r m) (r (m + 1))
+def PProgress (g : Gate) (K : Nat) (r : Nat → PS) : Prop :=
+  ∀ n, (∃ s', PStep g false K (r n) s') → ∃ m, n ≤ m ∧ PStep g false K (r m) (r (m + 1))
 
-theorem pfirst_step {K : Nat} {r : Nat → PS} (hr : PRun K r) :
-    ∀ (d k : Nat), PStep false K (r (k + d)) (r (k + d + 1)) →
-      ∃ m, k ≤ m ∧ r m = r k ∧ PStep false K (r m) (r (m + 1))
+theorem pfirst_step {g : Gate} {K : Nat} {r : Nat → PS} (hr : PRun g K r) :
+    ∀ (d k : Nat), PStep g false K (r (k + d)) (r (k + d + 1)) →
+      ∃ m, k ≤ m ∧ r m = r k ∧ PStep g false K (r m) (r (m + 1))
   | 0, k, h => ⟨k, Nat.le_refl _, rfl, h⟩
   | d + 1, k, h => by
     rcases hr k with hs | he
@@ -583,33 +654,33 @@ theorem pfirst_step {K : Nat} {r : Nat → PS} (hr : PRun K r) :
         rw [e1]; exact h)
       exact ⟨m, by omega, hmr.trans he, hms⟩
 
-theorem pinv_run {D : List Nat} {K : Nat} {r : Nat → PS} (hr : PRun K r) (h0 : PInv D (r 0)) :
-    ∀ n, PInv D (r n)
+theorem pinv_run {g : Gate} {D : List Nat} {K : Nat} {r : Nat → PS} (hr : PRun g K r) (h0 : PInv g D (r 0)) :
+    ∀ n, PInv g D (r n)
   | 0 => h0
   | n + 1 => by
     rcases hr n with hs | he
     · exact pinv_step (pinv_run hr h0 n) hs
     · rw [he]; exact pinv_run hr h0 n
 
-theorem pr3_live_aux {D : List Nat} {K : Nat} {r : Nat → PS} (hK : 1 ≤ K) (hr : PRun K r)
-    (hp : PProgress K r) (hi : ∀ n, PInv D (r n)) (n : Nat) : ∃ k, PFinal (r k) := by
+theorem pr3_live_aux {g : Gate} {D : List Nat} {K : Nat} {r : Nat → PS} (hK : 1 ≤ K) (hr : PRun g K r)
+    (hp : PProgress g K r) (hi : ∀ n, PInv g D (r n)) (n : Nat) : ∃ k, PFinal (r k) := by
   induction hmu : pmu (r n) using pLt_wf.induction generalizing n with
   | _ x ih =>
-    by_cases hd : PDead K (r n)
+    by_cases hd : PDead g K (r n)
     · exact ⟨n, (pr3_no_deadlock hK (hi n) hd).1⟩
-    · have : ∃ s', PStep false K (r n) s' := Classical.byContradiction fun hn => hd fun s' hs => hn ⟨s', hs⟩
+    · have : ∃ s', PStep g false K (r n) s' := Classical.byContradiction fun hn => hd fun s' hs => hn ⟨s', hs⟩
       obtain ⟨m₀, hm₀, hs₀⟩ := hp n this
       obtain ⟨m, _, hmr, hms⟩ := pfirst_step hr (m₀ - n) n (by rw [Nat.add_sub_cancel' hm₀]; exact hs₀)
-      have hlt : PLt (pmu (r (m + 1))) x := by rw [← hmu, ← hmr]; exact pstep_dec hms
+      have hlt : PLt (pmu (r (m + 1))) x := by rw [← hmu, ← hmr]; exact pstep_dec (hmr ▸ (hi n).sinv.armed) hms
       exact ih _ hlt (m + 1) rfl
 
 /-- **Result 2 (liveness).** On the locked model, with an upstream as in `Ordered.fix_live`,
 every run under `PProgress` reaches the end: channel read, no slot, nothing in flight, and
 exactly the data sent consumed, in order. -/
-theorem pr3_live (sc : List Item) (hG : Good 0 sc) (K : Nat) (hK : 1 ≤ K) (r : Nat → PS)
-    (h0 : r 0 = pinit sc) (hr : PRun K r) (hp : PProgress K r) :
+theorem pr3_live (g : Gate) (hg : g ≠ .tip) (sc : List Item) (hG : Good 0 sc) (K : Nat) (hK : 1 ≤ K)
+    (r : Nat → PS) (h0 : r 0 = pinit g sc) (hr : PRun g K r) (hp : PProgress g K r) :
     ∃ n, PFinal (r n) ∧ (r n).log = dataOf sc := by
-  have hi : ∀ n, PInv (dataOf sc) (r n) := pinv_run hr (h0 ▸ pinv_init sc hG)
+  have hi : ∀ n, PInv g (dataOf sc) (r n) := pinv_run hr (h0 ▸ pinv_init g hg sc hG)
   obtain ⟨n, hf⟩ := pr3_live_aux hK hr hp hi 0
   refine ⟨n, hf, ?_⟩
   have := (hi n).oinv.logD
@@ -617,8 +688,8 @@ theorem pr3_live (sc : List Item) (hG : Good 0 sc) (K : Nat) (hK : 1 ≤ K) (r :
   rw [hf.1, hf.2.1] at this
   simpa [dataOf] using this
 
-theorem preach_run {K : Nat} {r : Nat → PS} (hr : PRun K r) (s0 : PS) (h0 : r 0 = s0) :
-    ∀ n, PReach false K s0 (r n)
+theorem preach_run {g : Gate} {K : Nat} {r : Nat → PS} (hr : PRun g K r) (s0 : PS) (h0 : r 0 = s0) :
+    ∀ n, PReach g false K s0 (r n)
   | 0 => h0 ▸ .refl _
   | n + 1 => by
     rcases hr n with hs | he
@@ -629,14 +700,14 @@ theorem preach_run {K : Nat} {r : Nat → PS} (hr : PRun K r) (s0 : PS) (h0 : r 
 run under `PProgress` ends having consumed exactly what upstream sent, in order; along the way
 the release never fires, no slot is behind `nextTimeslice`, and every "data got dropped" report
 is a real gap. -/
-theorem pr3_all (sc : List Item) (hG : Good 0 sc) (K : Nat) (hK : 1 ≤ K) (r : Nat → PS)
-    (h0 : r 0 = pinit sc) (hr : PRun K r) (hp : PProgress K r) :
+theorem pr3_all (g : Gate) (hg : g ≠ .tip) (sc : List Item) (hG : Good 0 sc) (K : Nat) (hK : 1 ≤ K)
+    (r : Nat → PS) (h0 : r 0 = pinit g sc) (hr : PRun g K r) (hp : PProgress g K r) :
     (∃ n, PFinal (r n) ∧ (r n).log = dataOf sc) ∧
     (∀ n, (r n).discards = [] ∧ ∀ x ∈ (r n).slots, ¬ x < (r n).next) ∧
     (∀ n, ∀ x ∈ (r n).gp.reports, x ∉ (r n).log ∧ x ∉ (r n).slots ∧ x ∉ dataOf (r n).chan) :=
-  ⟨pr3_live sc hG K hK r h0 hr hp,
-   fun n => pr3_no_discard K sc (good_goodC 0 sc hG) _ (preach_run hr _ h0 n),
-   fun n => pr3_reports_sound K sc (good_goodC 0 sc hG) _ (preach_run hr _ h0 n)⟩
+  ⟨pr3_live g hg sc hG K hK r h0 hr hp,
+   fun n => pr3_no_discard g hg K sc (good_goodC 0 sc hG) _ (preach_run hr _ h0 n),
+   fun n => pr3_reports_sound g hg K sc (good_goodC 0 sc hG) _ (preach_run hr _ h0 n)⟩
 
 /-! ## Result 3: the atomicity `Ordered` relies on -/
 
@@ -658,7 +729,7 @@ theorem ordered_next_mono {v : Ver} {K : Nat} {s s' : St} (hs : Step v K s s') :
   | drainSkip _ _ _ hl => show s.next ≤ lmin s.slots; omega
 
 /-- Nor does the locked model (with `first = false`). -/
-theorem pr3_next_mono {K : Nat} {s s' : PS} (hs : PStep false K s s') : s.next ≤ s'.next := by
+theorem pr3_next_mono {g : Gate} {K : Nat} {s s' : PS} (hs : PStep g false K s s') : s.next ≤ s'.next := by
   cases hs with
   | domainInfo T r _ _ => show s.next ≤ (onDI _).next; unfold onDI; split <;> exact Nat.le_refl _
   | advance O _ => exact Nat.le_max_left _ _
