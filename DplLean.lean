@@ -63,3 +63,4 @@ import DplLean.Ordered
 import DplLean.OrderedRace
 import DplLean.OrderedPR3
 import DplLean.OrderedGap
+import DplLean.CostResource
