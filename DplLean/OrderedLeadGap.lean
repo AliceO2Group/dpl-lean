@@ -1,11 +1,17 @@
 import DplLean.OrderedPR3
 
 /-!
-# Ordered consumption on MT PR 3: a leading gap hangs the tip
+# Ordered consumption on MT PR 3 (#16376): a leading gap hangs the tip
 
-**Where this is.** MT PR 3, local drafts in `~/src/O2@prrebase` (not pushed), tip a97fe427eff4.
-Found by reading the code (leadgap agent, `~/src/sw/AGENTS/leadgap.HANDOFF.md`); **not yet
-confirmed by a run**.
+**Where this is.** MT PR 3, O2 #16376 (open, on dev ed96b9425bee) at 6885e60a93ae, its 10th
+commit ("the tip" below, `Gate.tip`; line numbers are of it). Found by reading the code on the
+local drafts (tip a97fe427eff4, the same files; leadgap agent,
+`~/src/sw/AGENTS/leadgap.HANDOFF.md`). The fix is #16376's 11th commit, 05f35779161f "move
+past a leading gap at an ordered consumer behind a relay": fix (b) below, `Gate.atInit` (the
+flag set in the decongestion service's `init` from `CompletionPolicy::ordered`, which
+`consumeWhenAllOrdered` sets). Its commit message reports the hang confirmed by a run:
+test_ConsumeWhenAllOrderedGapAtHeadPool (a leading gap of 2 behind a relay, 8 slots) "hung every
+time without the fix" (not re-run here).
 
 **The code.** `orderedCompletionPolicyActive` is set only inside the ordered policy
 (CompletionPolicyHelpers.cxx:181) and `nextTimeslice` starts at 0 (DecongestionService.h).
@@ -34,7 +40,8 @@ of the code, and the trace below uses only steps the code has.
    upstream), the tip reaches a state with all `K` slots full, nothing consumed, the end of stream
    still on the channel, and no step enabled; no state on the way has consumed anything.
 2. `leadgap_fixed_always` (fix (a): advance even before the policy ran) and
-   `leadgap_fixed_atInit` (fix (b): set the flag when the service is created): `pr3_all` holds, so
+   `leadgap_fixed_atInit` (fix (b): set the flag when the service is created, as 05f35779161f does
+   for an ordered device): `pr3_all` holds, so
    on the same script every run under `PProgress` consumes everything, in order, with no release
    and only sound reports.
 3. Both fixes restore all of `OrderedPR3`'s results with the same proofs: there each theorem takes
@@ -212,7 +219,7 @@ theorem leadgap_fixed_always (g n K : Nat) (hK : 1 ≤ K) (r : Nat → PS)
     (∀ m, ∀ x ∈ (r m).gp.reports, x ∉ (r m).log ∧ x ∉ (r m).slots ∧ x ∉ dataOf (r m).chan) :=
   pr3_all .always (by decide) (lgScript g n) (lgScript_good g n) K hK r h0 hr hp
 
-/-- **Result 2 (fix (b)).** The flag set at init: the same. -/
+/-- **Result 2 (fix (b)).** The flag set at init (#16376's 05f35779161f): the same. -/
 theorem leadgap_fixed_atInit (g n K : Nat) (hK : 1 ≤ K) (r : Nat → PS)
     (h0 : r 0 = pinit .atInit (lgScript g n)) (hr : PRun .atInit K r) (hp : PProgress .atInit K r) :
     (∃ n', PFinal (r n') ∧ (r n').log = dataOf (lgScript g n)) ∧

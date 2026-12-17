@@ -1,21 +1,23 @@
 import DplLean.OrderedRace
 
 /-!
-# Ordered consumption on MT PR 3: the race fix, and one model for liveness and safety
+# Ordered consumption on MT PR 3 (#16376): the race fix, and one model for liveness and safety
 
-**Where this is.** MT PR 3, local drafts in `~/src/O2@prrebase` (Sapling, not pushed), on
-remote/dev 3504e7a8dbca, tip a97fe427eff4. Line numbers are of a97fe427eff4 unless a revision
-is named. The commits this file is about:
+**Where this is.** MT PR 3, O2 #16376 (open), 11 commits on dev ed96b9425bee. "The tip" here
+is 6885e60a93ae, its 10th commit; the 11th, 05f35779161f, is the leading-gap fix (`Gate.atInit`,
+`OrderedLeadGap`). Line numbers are of 6885e60a93ae unless a revision is named. (First analysed
+on the local drafts on 3504e7a8dbca, tip a97fe427eff4: the same patches, and the cited files
+are the same.) The commits this file is about:
 
-* 106b544f710f "drop and announce what upstream made old before the dispatch got to it" (the
+* 1f1703f28211 "drop and announce what upstream made old before the dispatch got to it" (the
   port of 107d99854bf1: `Ordered`'s `Ver.fix`);
-* 5a583edbc3e8 "move the next ordered timeslice on from one thread at a time" (the race fix);
-* a97fe427eff4 "release ordered slots which can never be consumed in order" (08df34fb24f5's
+* 298c83adecae "move the next ordered timeslice on from one thread at a time" (the race fix);
+* 6885e60a93ae "release ordered slots which can never be consumed in order" (08df34fb24f5's
   rule: `OrderedRace`'s `discard`).
 
 **The code at the tip.**
 
-* `DecongestionService::nextTimesliceMutex` (DecongestionService.h:38-40, 5a583edbc3e8);
+* `DecongestionService::nextTimesliceMutex` (DecongestionService.h:38-40, 298c83adecae);
 * the ordered policy `consumeWhenAllOrdered` (CompletionPolicyHelpers.cxx:179-206) takes it at
   :182 and holds it for the whole check-and-consume: the `Discard` of a slot behind
   `nextTimeslice` (:195-198) and `consumeTimeslice(ref, nextTimeslice++)` (:204). It runs in
@@ -29,10 +31,10 @@ is named. The commits this file is about:
   `domainInfoUpdated`), both on the loop thread;
 * the end-of-stream skip (DataProcessingDevice.cxx:1821-1834) computes the oldest valid slot
   without the lock and calls `advanceNextTimeslice(ref, oldest)`, leaving the drain when it did
-  not move (:1832). Before 5a583edbc3e8 it was `skipTimeslices(std::exchange(nextTimeslice,
-  oldest), oldest)` with no lock (106b544f710f DataProcessingDevice.cxx:1832-1836). The drain is
+  not move (:1832). Before 298c83adecae it was `skipTimeslices(std::exchange(nextTimeslice,
+  oldest), oldest)` with no lock (1f1703f28211 DataProcessingDevice.cxx:1832-1836). The drain is
   in `doHousekeeping` (:1766), which is called from `run_completion` (:271, :313), so on the
-  loop thread (as read; the commit message of 5a583edbc3e8 says "also on a pool thread");
+  loop thread (as read; the commit message of 298c83adecae says "also on a pool thread");
 * `postForwarding` of the decongestion service (CommonServices.cxx:685-749) writes
   `nextTimeslice` (:720-721) without the lock, but returns at once (:687) unless
   `isFirstInTopology`, which `init` clears for every device with a Timeframe, QA, Sporadic or
@@ -50,7 +52,7 @@ is first in its topology would race again there).
 
 1. `refine_race_free`: every run of the locked model is mapped by `toRace` (do the pending
    locked advance now) onto a run of `OrderedRace`'s `race = false` model, step by step or by
-   stuttering. So `pr3_no_discard` and `pr3_reports_sound` (a97fe427eff4's release never fires;
+   stuttering. So `pr3_no_discard` and `pr3_reports_sound` (6885e60a93ae's release never fires;
    every "data got dropped" report is a real gap) follow from `no_discard` and
    `sc_reports_sound`, now including the end-of-stream skip through `advanceNextTimeslice`.
    The one fact the mapping needs beyond the invariants of `OrderedRace` is that a pool step
@@ -67,7 +69,7 @@ is first in its topology would race again there).
 3. The atomicity `Ordered` relied on: its steps never move `nextTimeslice` back
    (`ordered_next_mono`), nor do the locked model's (`pr3_next_mono`); `OrderedRace`'s
    `race = true` model does (`race_next_back`: the store of a stale load writes 2 over 3 after
-   2 was consumed), so no such mapping exists for the code before 5a583edbc3e8, and
+   2 was consumed), so no such mapping exists for the code before 298c83adecae, and
    `race_false_report` is what it costs.
 
 **Left out.** As in `Ordered` and `OrderedRace`. Also: the drain's exit when the advance did
@@ -82,7 +84,11 @@ CommonServices.cxx:598) and the drain skip (DataProcessingDevice.cxx:1822). At t
 (`Gate.tip`) a leading gap hangs the device (`OrderedLeadGap.leadgap_hang`); every result above is
 stated for a gate `g ≠ .tip`: fix (a) `Gate.always` (advance even before the policy ran) or fix (b)
 `Gate.atInit` (the flag set when the service is created). The proofs need only `Armed` (the
-advance is not gated off), which both give from the start and every step keeps.
+advance is not gated off), which both give from the start and every step keeps. #16376 takes fix
+(b): 05f35779161f sets the flag in the decongestion service's `init` to the device's
+`CompletionPolicy::ordered` (CommonServices.cxx:680-681 there), which `consumeWhenAllOrdered`
+sets (CompletionPolicyHelpers.cxx:207-209 there), so at the head of #16376 the device modelled
+here is `Gate.atInit`.
 -/
 
 namespace DPL.Ordered.PR3
@@ -91,9 +97,9 @@ open DPL.Ordered DPL.Ordered.Race
 
 /-- Where `advanceNextTimeslice` is gated by `orderedCompletionPolicyActive`
 (CommonServices.cxx:598, and the post of `decongestionCallbackOrdered` at :811): `tip` as at
-a97fe427eff4 (the flag is set by the policy, CompletionPolicyHelpers.cxx:181, `nextTimeslice`
+6885e60a93ae (the flag is set by the policy, CompletionPolicyHelpers.cxx:181, `nextTimeslice`
 starts at 0); `always`: fix (a), the advance runs even before the policy is active; `atInit`:
-fix (b), the flag is set when the service is created. -/
+fix (b), the flag is set when the service is created (#16376's 05f35779161f). -/
 inductive Gate | tip | always | atInit
   deriving DecidableEq, Repr
 
@@ -141,7 +147,7 @@ inductive PStep (g : Gate) (first : Bool) (K : Nat) : PS → PS → Prop
   computes nothing more and calls `advanceNextTimeslice(O)`. -/
   | asyncRun (s : PS) (O : Nat) (r : List Nat) : s.reg = none → s.pend = O :: r →
       PStep g first K s { s with pend := r, last := max s.last O, reg := some O }
-  /-- 106b544f710f's `announceOldestPossibleOutput`: `O` computed (:254), then the call (:266). -/
+  /-- 1f1703f28211's `announceOldestPossibleOutput`: `O` computed (:254), then the call (:266). -/
   | loopAnnounce (s : PS) : s.reg = none → s.last < s.oldest →
       PStep g first K s { s with last := s.oldest, reg := some s.oldest }
   /-- The end-of-stream skip: the oldest valid slot (:1826-1831), then the call (:1832). -/
@@ -161,7 +167,7 @@ inductive PStep (g : Gate) (first : Bool) (K : Nat) : PS → PS → Prop
       PStep g first K s { s with
         slots := s.slots.erase s.next, fly := some s.next, next := s.next + 1,
         log := s.log ++ [s.next], gp := s.gp.consume s.next, active := true }
-  /-- Pool thread, the policy under `nextTimesliceMutex`: a97fe427eff4's release (:195-198). -/
+  /-- Pool thread, the policy under `nextTimesliceMutex`: 6885e60a93ae's release (:195-198). -/
   | discard (s : PS) (x : Nat) : s.fly = none → x ∈ s.slots → x < s.next →
       PStep g first K s { s with slots := s.slots.erase x, discards := s.discards ++ [x] }
   | complete (s : PS) (f : Nat) : s.fly = some f → PStep g first K s { s with fly := none }
@@ -385,7 +391,7 @@ theorem refine_race_free (g : Gate) (hg : g ≠ .tip) (K : Nat) (sc : List Item)
       · rw [h1]; exact ih.2
   exact (key s hr).2
 
-/-- **Result 1 (safety).** a97fe427eff4's release never fires on the locked model, and no slot
+/-- **Result 1 (safety).** 6885e60a93ae's release never fires on the locked model, and no slot
 is ever behind `nextTimeslice`. -/
 theorem pr3_no_discard (g : Gate) (hg : g ≠ .tip) (K : Nat) (sc : List Item) (hG : GoodC 0 sc) (s : PS)
     (hr : PReach g false K (pinit g sc) s) : s.discards = [] ∧ ∀ x ∈ s.slots, ¬ x < s.next := by
@@ -696,10 +702,10 @@ theorem preach_run {g : Gate} {K : Nat} {r : Nat → PS} (hr : PRun g K r) (s0 :
     · exact .tail _ _ _ (preach_run hr s0 h0 n) hs
     · rw [he]; exact preach_run hr s0 h0 n
 
-/-- **Result 2, together.** One system, the locked model of the PR 3 tip (`first = false`): every
-run under `PProgress` ends having consumed exactly what upstream sent, in order; along the way
-the release never fires, no slot is behind `nextTimeslice`, and every "data got dropped" report
-is a real gap. -/
+/-- **Result 2, together.** One system, the locked model of the #16376 tip 6885e60a93ae
+(`first = false`): every run under `PProgress` ends having consumed exactly what upstream sent,
+in order; along the way the release never fires, no slot is behind `nextTimeslice`, and every
+"data got dropped" report is a real gap. -/
 theorem pr3_all (g : Gate) (hg : g ≠ .tip) (sc : List Item) (hG : Good 0 sc) (K : Nat) (hK : 1 ≤ K)
     (r : Nat → PS) (h0 : r 0 = pinit g sc) (hr : PRun g K r) (hp : PProgress g K r) :
     (∃ n, PFinal (r n) ∧ (r n).log = dataOf sc) ∧

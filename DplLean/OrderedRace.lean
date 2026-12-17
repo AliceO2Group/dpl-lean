@@ -7,6 +7,18 @@ import DplLean.Ordered
 08df34fb24f5 "release ordered slots which can never be consumed in order", on 107d99854bf1
 (`Ordered`, `Ver.fix`). Line numbers are of 08df34fb24f5.
 
+**In O2 #16376** (MT PR 3, open, on dev ed96b9425bee) the same patches are 1f1703f28211
+(107d99854bf1's drop and announce; for one data processor the same code, without the
+per-processor loops and `waitForOtherStreams` of the MT stack) and 6885e60a93ae (08df34fb24f5's
+release, the same lines but for the lock), with the race fix 298c83adecae between them: so no
+revision of #16376 has the release with the race. The racy advance below is that of
+1f1703f28211 (CommonServices.cxx:595-608, `decongestionCallbackOrdered` :610-612,
+`nextTimeslice` DecongestionService.h:36, all as at 08df34fb24f5); the code cited below is there
+at DataProcessingHelpers.cxx:221-229 (`reportDroppedTimeslices`), :232-247 (`skipTimeslices`),
+:249-255 (`consumeTimeslice`), DataProcessingDevice.cxx:248-268 (`announceOldestPossibleOutput`),
+:1352 (its call), :1355 (`AsyncQueueHelpers::run`); the release at 6885e60a93ae is
+CompletionPolicyHelpers.cxx:195-198, the consumption :204. The locked version is `OrderedPR3`.
+
 **What was measured** (observations, `mthard` report §8 and the run logs in
 `~/src/data/mt-hardening-20261215/bisect/*/hang/`, `clt273/tip-*`):
 `ordered-consumer` logs `[CRITICAL] Some Lifetime::Timeframe data got dropped starting at x`
@@ -226,9 +238,9 @@ inductive RStep (race : Bool) (K : Nat) : RS → RS → Prop
       RStep race K s { s with slots := s.slots.erase x, discards := s.discards ++ [x] }
   | complete (s : RS) (f : Nat) : s.fly = some f → RStep race K s { s with fly := none }
   /-- The end-of-stream skip: an ordered device moves `nextTimeslice` to its oldest valid slot.
-  At 08df34fb24f5 (and up to 106b544f710f, DataProcessingDevice.cxx:1832-1836 there) it is
-  `skipTimeslices(std::exchange(nextTimeslice, oldest), oldest)`, without a lock: a load and a
-  later store (`startAdv race`), like `advanceNextTimeslice`; from 5a583edbc3e8 it calls
+  At 08df34fb24f5 (and in #16376 up to 1f1703f28211, DataProcessingDevice.cxx:1832-1836 there)
+  it is `skipTimeslices(std::exchange(nextTimeslice, oldest), oldest)`, without a lock: a load and
+  a later store (`startAdv race`), like `advanceNextTimeslice`; from 298c83adecae it calls
   `advanceNextTimeslice` (`DplLean.OrderedPR3`). Added with `OrderedPR3`; the results above do
   not need it, and hold with it. -/
   | eosSkip (s : RS) : s.reg = none → s.eos = true → s.fly = none → s.slots ≠ [] →
