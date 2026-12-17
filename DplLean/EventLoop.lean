@@ -8,9 +8,14 @@ DataRelayer.cxx:757-766 there, and the condition at DataProcessingDevice.cxx:144
 is O2 b0c31e2d24a0 "keep a timer fire until its expiration handler sees it" (on 2c04b85249f8,
 on dev; local, not a pull request): `timer_fired` erases the fire it finds
 (DeviceSpecHelpers.cxx:80-86 there), and `firedTimers` is cleared once when `Run()` starts
-(DataProcessingDevice.cxx:1213 there) instead of at the top of every iteration. Neither the
-guard nor the fix is on dev. Diagnosis and measurements: the `pooldev` / `poolfix` agent
-reports of 2026-12-14.
+(DataProcessingDevice.cxx:1213 there) instead of at the top of every iteration. Both are now
+in O2 #16376 (MT PR 3, open, on dev ed96b9425bee), the same code: the fix is its 2nd commit
+26df4b1315cc (with a test, test_TimerWithDataLoad_pool; the clear at DataProcessingDevice.cxx:1210
+there, :1258 at the head 05f35779161f; `timer_fired` at DeviceSpecHelpers.cxx:80-86), the guard
+its 3rd, 757a6b2f9331 (`hasDirtySlots` at DataRelayer.cxx:757-766 and the condition at
+DataProcessingDevice.cxx:1449 there; :758 and :1499 at the head). Neither the guard nor the fix
+is on dev. Diagnosis and measurements (on the local commits above): the `pooldev` / `poolfix`
+agent reports of 2026-12-14.
 
 **The mechanism.** On dev:
 
