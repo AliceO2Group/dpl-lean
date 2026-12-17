@@ -329,9 +329,9 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (637 entries in 86 O2
-files, pinned at ed96b9425bee; 474 checked, 163 not: 57 of ktf's stack, 30 of local commits and open
-pull requests (#16281, #15867, aeaf24271700, b0c31e2d24a0), 76 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
+`citations.json` lists every C++ citation of the doc comments (666 entries in 87 O2
+files, pinned at ed96b9425bee; 474 checked, 192 not: 55 of ktf's stack, 61 of open pull requests
+and local commits (#16376, #16281, #15867, aeaf24271700), 76 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
 whitespace and comment changes do not count). Line numbers that an older module cited at

@@ -13816,7 +13816,7 @@
    ]
   },
   {
-   "id": "DeviceSpecHelpers.cxx:timer_fired@b0c31e2d24a0",
+   "id": "DeviceSpecHelpers.cxx:timer_fired@26df4b1315cc",
    "path": "Framework/Core/src/DeviceSpecHelpers.cxx",
    "method": "function",
    "anchor": "timer_fired",
@@ -13826,8 +13826,8 @@
    ],
    "fingerprint": "99f518b9b02932d4",
    "pinned": false,
-   "unchecked": "local",
-   "note": "O2 b0c31e2d24a0 (local, on 2c04b85249f8, on remote/dev 73f2b83c8f62; not a pull request), lines 80-86 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 26df4b1315cc \"keep a timer fire until its expiration handler sees it\", lines 80-86 there; first cited at b0c31e2d24a0 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EventLoop",
@@ -13835,23 +13835,23 @@
     }
    ],
    "cited_as": [
-    "EventLoop.lean: b0c31e2d24a0 timer_fired (std::erase)"
+    "EventLoop.lean: 26df4b1315cc timer_fired (std::erase)"
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:1213-1213@b0c31e2d24a0",
+   "id": "DataProcessingDevice.cxx:1210-1210@26df4b1315cc",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "lines",
    "anchor": "DataProcessingDevice::Run",
    "lines": [
-    1213,
-    1213
+    1210,
+    1210
    ],
    "anchor_method": "function",
    "fingerprint": "5aea35e528391ccd",
    "pinned": false,
-   "unchecked": "local",
-   "note": "O2 b0c31e2d24a0 (local, on 2c04b85249f8, on remote/dev 73f2b83c8f62; not a pull request), lines 1213-1213 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 26df4b1315cc \"keep a timer fire until its expiration handler sees it\", lines 1210-1210 there; first cited at b0c31e2d24a0 (local, not a pull request), the same code, lines 1213-1213 there; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EventLoop",
@@ -13859,11 +13859,11 @@
     }
    ],
    "cited_as": [
-    "EventLoop.lean: b0c31e2d24a0 firedTimers.clear() at Run() start, :1213"
+    "EventLoop.lean: 26df4b1315cc firedTimers.clear() at Run() start, :1213"
    ]
   },
   {
-   "id": "DataRelayer.cxx:DataRelayer::hasDirtySlots@0bee99571bbb",
+   "id": "DataRelayer.cxx:DataRelayer::hasDirtySlots@757a6b2f9331",
    "path": "Framework/Core/src/DataRelayer.cxx",
    "method": "function",
    "anchor": "DataRelayer::hasDirtySlots",
@@ -13873,8 +13873,8 @@
    ],
    "fingerprint": "db063793787ed8b8",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "ktf's MT stack: dbc84df08a89, rebased as 0bee99571bbb (after PR 2), lines 757-766 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 757a6b2f9331 \"hand the dispatch to the pool only when there is something to dispatch\", lines 757-766 there; first cited at 0bee99571bbb (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EventLoop",
@@ -13882,11 +13882,11 @@
     }
    ],
    "cited_as": [
-    "EventLoop.lean: 0bee99571bbb DataRelayer::hasDirtySlots (:757-766)"
+    "EventLoop.lean: 757a6b2f9331 DataRelayer::hasDirtySlots (:757-766)"
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:1449-1449@0bee99571bbb",
+   "id": "DataProcessingDevice.cxx:1449-1449@757a6b2f9331",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "lines",
    "anchor": "DataProcessingDevice::Run",
@@ -13897,8 +13897,8 @@
    "anchor_method": "function",
    "fingerprint": "2d18aa8b9f683e6b",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "ktf's MT stack: dbc84df08a89, rebased as 0bee99571bbb (after PR 2), lines 1449-1449 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 757a6b2f9331 \"hand the dispatch to the pool only when there is something to dispatch\", lines 1449-1449 there; first cited at 0bee99571bbb (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.EventLoop",
@@ -13906,7 +13906,7 @@
     }
    ],
    "cited_as": [
-    "EventLoop.lean: 0bee99571bbb the hasDirtySlots() condition, :1449"
+    "EventLoop.lean: 757a6b2f9331 the hasDirtySlots() condition, :1449"
    ]
   },
   {
@@ -15085,7 +15085,7 @@
    ]
   },
   {
-   "id": "CompletionPolicyHelpers.cxx:179-206@a97fe427eff4",
+   "id": "CompletionPolicyHelpers.cxx:179-206@6885e60a93ae",
    "path": "Framework/Core/src/CompletionPolicyHelpers.cxx",
    "method": "lines",
    "anchor": "CompletionPolicyHelpers::consumeWhenAllOrdered",
@@ -15096,8 +15096,8 @@
    "anchor_method": "function",
    "fingerprint": "b29d56f54e538ab8",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 179-206 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 179-206 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedPR3",
@@ -15109,7 +15109,7 @@
    ]
   },
   {
-   "id": "CommonServices.cxx:DecongestionService::advanceNextTimeslice@a97fe427eff4",
+   "id": "CommonServices.cxx:DecongestionService::advanceNextTimeslice@6885e60a93ae",
    "path": "Framework/Core/src/CommonServices.cxx",
    "method": "function",
    "anchor": "DecongestionService::advanceNextTimeslice",
@@ -15119,8 +15119,8 @@
    ],
    "fingerprint": "d1accab927a32553",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 595-610 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 595-610 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedPR3",
@@ -15132,7 +15132,7 @@
    ]
   },
   {
-   "id": "CommonServices.cxx:612-614@a97fe427eff4",
+   "id": "CommonServices.cxx:612-614@6885e60a93ae",
    "path": "Framework/Core/src/CommonServices.cxx",
    "method": "lines",
    "anchor": "decongestionCallbackOrdered",
@@ -15143,8 +15143,8 @@
    "anchor_method": "function",
    "fingerprint": "3710d295af84ab6e",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 612-614 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 612-614 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedPR3",
@@ -15156,7 +15156,7 @@
    ]
   },
   {
-   "id": "CommonServices.cxx:666-672@a97fe427eff4",
+   "id": "CommonServices.cxx:666-672@6885e60a93ae",
    "path": "Framework/Core/src/CommonServices.cxx",
    "method": "lines",
    "anchor": "CommonServices::decongestionSpec",
@@ -15167,8 +15167,8 @@
    "anchor_method": "function",
    "fingerprint": "ab789f72a4c256ab",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 666-672 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 666-672 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedPR3",
@@ -15180,7 +15180,7 @@
    ]
   },
   {
-   "id": "CommonServices.cxx:685-749@a97fe427eff4",
+   "id": "CommonServices.cxx:685-749@6885e60a93ae",
    "path": "Framework/Core/src/CommonServices.cxx",
    "method": "lines",
    "anchor": "CommonServices::decongestionSpec",
@@ -15191,8 +15191,8 @@
    "anchor_method": "function",
    "fingerprint": "37bfd8cec54f040d",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 685-749 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 685-749 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedPR3",
@@ -15204,7 +15204,7 @@
    ]
   },
   {
-   "id": "DecongestionService.h:38-40@a97fe427eff4",
+   "id": "DecongestionService.h:38-40@6885e60a93ae",
    "path": "Framework/Core/src/DecongestionService.h",
    "method": "lines",
    "anchor": "DecongestionService",
@@ -15215,8 +15215,8 @@
    "anchor_method": "function",
    "fingerprint": "a96b088c71a167d4",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 38-40 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 38-40 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedPR3",
@@ -15228,7 +15228,7 @@
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:announceOldestPossibleOutput@a97fe427eff4",
+   "id": "DataProcessingDevice.cxx:announceOldestPossibleOutput@6885e60a93ae",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "function",
    "anchor": "announceOldestPossibleOutput",
@@ -15238,8 +15238,8 @@
    ],
    "fingerprint": "246dfcb4bb744ff4",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 248-268 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 248-268 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedPR3",
@@ -15251,7 +15251,7 @@
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:1821-1834@a97fe427eff4",
+   "id": "DataProcessingDevice.cxx:1821-1834@6885e60a93ae",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "lines",
    "anchor": "DataProcessingDevice::doHousekeeping",
@@ -15262,8 +15262,8 @@
    "anchor_method": "function",
    "fingerprint": "37744a770cfa9c48",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 1821-1834 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 1821-1834 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedPR3",
@@ -15275,7 +15275,7 @@
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:run_completion@a97fe427eff4",
+   "id": "DataProcessingDevice.cxx:run_completion@6885e60a93ae",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "function",
    "anchor": "run_completion",
@@ -15285,8 +15285,8 @@
    ],
    "fingerprint": "733c4c7ce3925700",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 271-315 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 271-315 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedPR3",
@@ -15298,7 +15298,7 @@
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:1832-1836@106b544f710f",
+   "id": "DataProcessingDevice.cxx:1832-1836@1f1703f28211",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "lines",
    "anchor": "DataProcessingDevice::doHousekeeping",
@@ -15309,8 +15309,8 @@
    "anchor_method": "function",
    "fingerprint": "0bc287d5ba312ef7",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at 106b544f710f \"drop and announce what upstream made old before the dispatch got to it\", lines 1832-1836 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 1f1703f28211 \"drop and announce what upstream made old before the dispatch got to it\", lines 1832-1836 there; first cited at 106b544f710f (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedRace",
@@ -15318,11 +15318,11 @@
     }
    ],
    "cited_as": [
-    "OrderedRace.lean: eosSkip, the unlocked exchange (106b544f710f DataProcessingDevice.cxx:1832-1836)"
+    "OrderedRace.lean: eosSkip, the unlocked exchange (1f1703f28211 DataProcessingDevice.cxx:1832-1836)"
    ]
   },
   {
-   "id": "DataRelayer.cxx:DataRelayer::clear@a97fe427eff4",
+   "id": "DataRelayer.cxx:DataRelayer::clear@6885e60a93ae",
    "path": "Framework/Core/src/DataRelayer.cxx",
    "method": "function",
    "anchor": "DataRelayer::clear",
@@ -15332,8 +15332,8 @@
    ],
    "fingerprint": "f0a6015ae827d490",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 995-1039 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 995-1039 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedGap",
@@ -15345,7 +15345,7 @@
    ]
   },
   {
-   "id": "DataRelayer.cxx:DataRelayer::getReadyToProcess@a97fe427eff4",
+   "id": "DataRelayer.cxx:DataRelayer::getReadyToProcess@6885e60a93ae",
    "path": "Framework/Core/src/DataRelayer.cxx",
    "method": "function",
    "anchor": "DataRelayer::getReadyToProcess",
@@ -15355,8 +15355,8 @@
    ],
    "fingerprint": "f5951599398829e4",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 769-913 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 769-913 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedGap",
@@ -15368,7 +15368,7 @@
    ]
   },
   {
-   "id": "DataRelayer.cxx:DataRelayer::setOldestPossibleInput@a97fe427eff4",
+   "id": "DataRelayer.cxx:DataRelayer::setOldestPossibleInput@6885e60a93ae",
    "path": "Framework/Core/src/DataRelayer.cxx",
    "method": "function",
    "anchor": "DataRelayer::setOldestPossibleInput",
@@ -15378,8 +15378,8 @@
    ],
    "fingerprint": "3ef73499f227c02b",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 348-420 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 348-420 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedGap",
@@ -15391,7 +15391,7 @@
    ]
   },
   {
-   "id": "DataRelayer.cxx:667-667@a97fe427eff4",
+   "id": "DataRelayer.cxx:667-667@6885e60a93ae",
    "path": "Framework/Core/src/DataRelayer.cxx",
    "method": "lines",
    "anchor": "DataRelayer::relay",
@@ -15402,8 +15402,8 @@
    "anchor_method": "function",
    "fingerprint": "bbaa4a7f7cf36b23",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 667-667 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 667-667 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedGap",
@@ -15415,7 +15415,7 @@
    ]
   },
   {
-   "id": "DataRelayer.cxx:752-752@a97fe427eff4",
+   "id": "DataRelayer.cxx:752-752@6885e60a93ae",
    "path": "Framework/Core/src/DataRelayer.cxx",
    "method": "lines",
    "anchor": "DataRelayer::relay",
@@ -15426,8 +15426,8 @@
    "anchor_method": "function",
    "fingerprint": "bbaa4a7f7cf36b23",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 752-752 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 752-752 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedGap",
@@ -15439,7 +15439,7 @@
    ]
   },
   {
-   "id": "TimesliceIndex.cxx:TimesliceIndex::validateSlot@a97fe427eff4",
+   "id": "TimesliceIndex.cxx:TimesliceIndex::validateSlot@6885e60a93ae",
    "path": "Framework/Core/src/TimesliceIndex.cxx",
    "method": "function",
    "anchor": "TimesliceIndex::validateSlot",
@@ -15449,8 +15449,8 @@
    ],
    "fingerprint": "e69b83fd13769e80",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 192-207 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 192-207 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedGap",
@@ -15462,7 +15462,7 @@
    ]
   },
   {
-   "id": "TimesliceIndex.inc:55-59@a97fe427eff4",
+   "id": "TimesliceIndex.inc:55-59@6885e60a93ae",
    "path": "Framework/Core/include/Framework/TimesliceIndex.inc",
    "method": "lines",
    "anchor": "TimesliceIndex::rescan",
@@ -15473,8 +15473,8 @@
    "anchor_method": "function",
    "fingerprint": "391baae0b9eb667b",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 55-59 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 55-59 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedGap",
@@ -15486,7 +15486,7 @@
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:dropWhatTheOldestPossibleInputMadeOld@a97fe427eff4",
+   "id": "DataProcessingDevice.cxx:dropWhatTheOldestPossibleInputMadeOld@6885e60a93ae",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "function",
    "anchor": "dropWhatTheOldestPossibleInputMadeOld",
@@ -15496,8 +15496,8 @@
    ],
    "fingerprint": "36d36c5f3d69337d",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 240-246 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 240-246 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedGap",
@@ -15509,7 +15509,7 @@
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:dropAndAnnounceBeforeEndOfStream@a97fe427eff4",
+   "id": "DataProcessingDevice.cxx:dropAndAnnounceBeforeEndOfStream@6885e60a93ae",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "function",
    "anchor": "dropAndAnnounceBeforeEndOfStream",
@@ -15519,8 +15519,8 @@
    ],
    "fingerprint": "285789a79c6791c7",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 659-666 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 659-666 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedGap",
@@ -15532,7 +15532,7 @@
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:1863-1863@a97fe427eff4",
+   "id": "DataProcessingDevice.cxx:1863-1863@6885e60a93ae",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "lines",
    "anchor": "DataProcessingDevice::doHousekeeping",
@@ -15543,8 +15543,8 @@
    "anchor_method": "function",
    "fingerprint": "59f2cbafd1798977",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at the tip a97fe427eff4 \"release ordered slots which can never be consumed in order\", lines 1863-1863 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 6885e60a93ae \"release ordered slots which can never be consumed in order\", lines 1863-1863 there; first cited at a97fe427eff4 (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedGap",
@@ -15556,7 +15556,7 @@
    ]
   },
   {
-   "id": "DataProcessingDevice.cxx:1813-1813@f06928c23dfe",
+   "id": "DataProcessingDevice.cxx:1813-1813@0cb2bdb83ee8",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "lines",
    "anchor": "DataProcessingDevice::doHousekeeping",
@@ -15567,8 +15567,8 @@
    "anchor_method": "function",
    "fingerprint": "59f2cbafd1798977",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at f06928c23dfe \"warn about data dropped unprocessed at the end of stream\", lines 1813-1813 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 0cb2bdb83ee8 \"warn about data dropped unprocessed at the end of stream\", lines 1813-1813 there; first cited at f06928c23dfe (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedGap",
@@ -15576,11 +15576,11 @@
     }
    ],
    "cited_as": [
-    "OrderedGap.lean: relayer.clear() at f06928c23dfe (:1813)"
+    "OrderedGap.lean: relayer.clear() at 0cb2bdb83ee8 (:1813)"
    ]
   },
   {
-   "id": "CompletionPolicyHelpers.cxx:192-192@f06928c23dfe",
+   "id": "CompletionPolicyHelpers.cxx:192-192@0cb2bdb83ee8",
    "path": "Framework/Core/src/CompletionPolicyHelpers.cxx",
    "method": "lines",
    "anchor": "CompletionPolicyHelpers::consumeWhenAllOrdered",
@@ -15591,8 +15591,8 @@
    "anchor_method": "function",
    "fingerprint": "83071e4cace53a4b",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at f06928c23dfe \"warn about data dropped unprocessed at the end of stream\", lines 192-192 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 0cb2bdb83ee8 \"warn about data dropped unprocessed at the end of stream\", lines 192-192 there; first cited at f06928c23dfe (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.OrderedGap",
@@ -15600,11 +15600,11 @@
     }
    ],
    "cited_as": [
-    "OrderedGap.lean: Retry behind at f06928c23dfe (CompletionPolicyHelpers.cxx:192)"
+    "OrderedGap.lean: Retry behind at 0cb2bdb83ee8 (CompletionPolicyHelpers.cxx:192)"
    ]
   },
   {
-   "id": "DataAllocator.cxx:133-136@4f5a3758460a",
+   "id": "DataAllocator.cxx:133-136@60f563fe39f3",
    "path": "Framework/Core/src/DataAllocator.cxx",
    "method": "lines",
    "anchor": "DataAllocator::headerMessageFromOutput",
@@ -15615,8 +15615,8 @@
    "anchor_method": "function",
    "fingerprint": "7457b726b9d550ce",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at 4f5a3758460a \"give each header and chunk a memory resource of its own\", lines 133-136 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 60f563fe39f3 \"give each header and chunk a memory resource of its own\", lines 133-136 there; first cited at 4f5a3758460a (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.CostResource",
@@ -15628,7 +15628,7 @@
    ]
   },
   {
-   "id": "DataProcessingHelpers.cxx:62-63@4f5a3758460a",
+   "id": "DataProcessingHelpers.cxx:62-63@60f563fe39f3",
    "path": "Framework/Core/src/DataProcessingHelpers.cxx",
    "method": "lines",
    "anchor": "DataProcessingHelpers::sendEndOfStream",
@@ -15639,8 +15639,8 @@
    "anchor_method": "function",
    "fingerprint": "e07066f3933e4c21",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at 4f5a3758460a \"give each header and chunk a memory resource of its own\", lines 62-63 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 60f563fe39f3 \"give each header and chunk a memory resource of its own\", lines 62-63 there; first cited at 4f5a3758460a (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.CostResource",
@@ -15652,7 +15652,7 @@
    ]
   },
   {
-   "id": "DataProcessingHelpers.cxx:163-164@4f5a3758460a",
+   "id": "DataProcessingHelpers.cxx:163-164@60f563fe39f3",
    "path": "Framework/Core/src/DataProcessingHelpers.cxx",
    "method": "lines",
    "anchor": "doSendOldestPossibleTimeframe",
@@ -15663,8 +15663,8 @@
    "anchor_method": "function",
    "fingerprint": "f7935a2c64accf27",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at 4f5a3758460a \"give each header and chunk a memory resource of its own\", lines 163-164 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 60f563fe39f3 \"give each header and chunk a memory resource of its own\", lines 163-164 there; first cited at 4f5a3758460a (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.CostResource",
@@ -15676,7 +15676,7 @@
    ]
   },
   {
-   "id": "LifetimeHelpers.cxx:447-448@4f5a3758460a",
+   "id": "LifetimeHelpers.cxx:447-448@60f563fe39f3",
    "path": "Framework/Core/src/LifetimeHelpers.cxx",
    "method": "lines",
    "anchor": "LifetimeHelpers::enumerate",
@@ -15687,8 +15687,8 @@
    "anchor_method": "function",
    "fingerprint": "128c3bd537166a04",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at 4f5a3758460a \"give each header and chunk a memory resource of its own\", lines 447-448 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 60f563fe39f3 \"give each header and chunk a memory resource of its own\", lines 447-448 there; first cited at 4f5a3758460a (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.CostResource",
@@ -15700,7 +15700,7 @@
    ]
   },
   {
-   "id": "LifetimeHelpers.cxx:501-502@4f5a3758460a",
+   "id": "LifetimeHelpers.cxx:501-502@60f563fe39f3",
    "path": "Framework/Core/src/LifetimeHelpers.cxx",
    "method": "lines",
    "anchor": "LifetimeHelpers::dummy",
@@ -15711,8 +15711,8 @@
    "anchor_method": "function",
    "fingerprint": "128c3bd537166a04",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at 4f5a3758460a \"give each header and chunk a memory resource of its own\", lines 501-502 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 60f563fe39f3 \"give each header and chunk a memory resource of its own\", lines 501-502 there; first cited at 4f5a3758460a (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.CostResource",
@@ -15724,7 +15724,7 @@
    ]
   },
   {
-   "id": "MessageContext.h:270-271@4f5a3758460a",
+   "id": "MessageContext.h:270-271@60f563fe39f3",
    "path": "Framework/Core/include/Framework/MessageContext.h",
    "method": "lines",
    "anchor": "ContainerRefObject::ContainerRefObject",
@@ -15735,8 +15735,8 @@
    "anchor_method": "function",
    "fingerprint": "0d897d33b6ba8c00",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at 4f5a3758460a \"give each header and chunk a memory resource of its own\", lines 270-271 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 60f563fe39f3 \"give each header and chunk a memory resource of its own\", lines 270-271 there; first cited at 4f5a3758460a (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.CostResource",
@@ -15748,7 +15748,7 @@
    ]
   },
   {
-   "id": "MessageContext.h:316-316@4f5a3758460a",
+   "id": "MessageContext.h:316-316@60f563fe39f3",
    "path": "Framework/Core/include/Framework/MessageContext.h",
    "method": "lines",
    "anchor": "MessageContext::ContainerRefObject",
@@ -15759,8 +15759,8 @@
    "anchor_method": "function",
    "fingerprint": "cbe5a27d62d21c2c",
    "pinned": false,
-   "unchecked": "stack",
-   "note": "MT PR 3, local drafts in ~/src/O2@prrebase (on remote/dev 3504e7a8dbca, not pushed), at 4f5a3758460a \"give each header and chunk a memory resource of its own\", lines 316-316 there; not on dev; not checked",
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16376 (ktf's MT PR 3, open, on dev ed96b9425bee), at 60f563fe39f3 \"give each header and chunk a memory resource of its own\", lines 316-316 there; first cited at 4f5a3758460a (local, not a pull request), the same code at the same lines; not on dev; not checked",
    "users": [
     {
      "module": "DplLean.CostResource",
