@@ -502,6 +502,34 @@ theorem producer_then_binds :
       max (prodUnblocked - prodKevent) (noEvents (noKevent (drain tip))).wall * 72000 ≤ 1000000000 := by
   decide
 
+/-! ### After the fix: O2 7bce4ab4fa34 "DPL: send a source's oldest possible timeslice with its data"
+
+The source's oldest-possible announcement now travels in the multipart of its data, so the
+consumer does one pass per timeslice (stage timers: `iter`=1.000, `recv`=1.000 per timeslice,
+run `after-p1-pool0-r3`, `stages2.txt`). `noAnnounce tip` was the prediction. The measured
+parameters are `after`: `tK` the `uv` timer 12 986; `tE` = `prepare` − `recv` − `handle` =
+15 822 − 1 121 − 1 928; `tC` 806; `tL` 466; `tM` 3 049; `tD` 4 567. The measured `iter` is
+35 042 ns per timeslice. -/
+
+def after : Cons := { passes := 1, msgs := 1, tK := 12986, tE := 12773, tC := 806, tL := 466, tM := 3049, tD := 4567 }
+
+/-- The measured consumer: 34.6 µs in the model against 35.0 µs measured. -/
+theorem after_wall : after.wall = 34647 := by decide
+
+/-- **The prediction held.** The fix was predicted at 36 185 ns per timeslice (27.6 kHz). The
+model on the measured parameters gives 34 647 ns, within 5 % of the prediction (it came in
+faster). The measured rate at 1 part is 28.2 kHz at pool unset (27.7–28.5 over 3 runs) and
+31.4 kHz at pool 4, against 15.7 / 16.8 kHz before. -/
+theorem prediction_held : (noAnnounce tip).wall = 36185 ∧ after.wall ≤ (noAnnounce tip).wall ∧
+    ((noAnnounce tip).wall - after.wall) * 20 ≤ (noAnnounce tip).wall ∧
+    after.wall * 28000 ≤ 1000000000 ∧ 1000000000 < after.wall * 29000 := by decide
+
+/-- **The consumer still binds.** About 62 timeslices are still in flight after the fix
+(latency 2.2 ms), so the producer still waits for the consumer. The consumer's two non-blocking
+system calls per timeslice (`kevent` and `ZMQ_EVENTS`, 25.8 µs) are now 74 % of its wall time,
+and they are what fixes 2 and 3 would remove. -/
+theorem after_syscalls : after.tK + after.tE = 25759 ∧ 100 * (after.tK + after.tE) ≥ 74 * after.wall := by decide
+
 end Measured
 
 end DPL.CostRate
