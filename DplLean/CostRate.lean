@@ -1,14 +1,17 @@
 /-!
 # What bounds the message rate of a producer → consumer DPL workflow
 
-**Where this is.** MT PR 3 tip a97fe427eff4 (local, `~/src/O2@prrebase` / `~/src/O2@msgrate`,
-on remote/dev 3504e7a8dbca), `DataProcessingDevice.cxx` lines as at a97fe427eff4 (unchanged in
+**Where this is.** The code: MT PR 3, O2 #16376 (open, on dev ed96b9425bee), line numbers of
+6885e60a93ae (its 10th commit; at its head 05f35779161f the CommonServices.cxx lines from :680
+on are 2 further down, the other files cited are the same). The
+measurements: on the local drafts (tip a97fe427eff4 on 3504e7a8dbca, `~/src/O2@prrebase` /
+`~/src/O2@msgrate`, the same patches and the same `DataProcessingDevice.cxx`; unchanged in
 `O2@prrebase` 98b82514ee4c); FairMQ `~/src/sw/SOURCES/FairMQ/none/0`, boost 1.90.0
 (`~/src/sw/SOURCES/boost/v1.90.0-alice1/0`). The workflow is rescost's
 `o2-testworkflows-rescost-rate`: a source `rate-producer` with no inputs (one `Enumeration`
 route) making `P` parts of 16 B per timeslice, and `rate-consumer` taking them; shared memory
 (`ipc://...,transport=shmem`, ChannelSpecHelpers.cxx:156-166, chosen when both devices are on
-the same host, DeviceSpecHelpers.cxx:1265-1283).
+the same host, DeviceSpecHelpers.cxx:1317-1335).
 
 **Status.** The model takes the stage costs as **parameters**. `Measured` fills them with the
 stage timers of O2@msgrate dccee1e45820 "TEMP msgrate" (wall time per timeslice in each stage,
@@ -38,7 +41,7 @@ Producer, one `Run()` iteration per timeslice:
   pool-only drop / announce (:1349-1352, no-ops at pool 0, :238-268), the `AsyncQueue` run
   (:1355), `uv_run` (:1361) — `UV_RUN_NOWAIT` because the last iteration was active
   (`shouldNotWait`, :1301-1303: a source has no `activeSignals`, its `Enumeration` route is
-  `enumDrivenConfigurator`, DeviceSpecHelpers.cxx:1065-1070), still one `kevent` — `doPrepare`
+  `enumDrivenConfigurator`, DeviceSpecHelpers.cxx:1109-1114), still one `kevent` — `doPrepare`
   (:1570-1743, no input channel to read), stream choice and `selectOffer` (:1400-1437; the
   producer is a `trivialTask`, ResourcePolicy.cxx:19-25, so never rate limited);
 * `pHouse` — `run_completion` (:271-315): quota `consume`/`handleExpired`/`dispose`, then
@@ -338,8 +341,8 @@ def Stages.sP (s : Stages) (parts : Nat) : Nat :=
 def Stages.sC (s : Stages) (parts : Nat) : Nat :=
   s.iters * (s.cLoop + s.cHouse) + s.msgs * s.cRecv + s.cDispatch + parts * s.cPart
 
-/-- The code at a97fe427eff4: two messages, one received per iteration, a separate
-announcement. -/
+/-- The code at #16376 (6885e60a93ae; measured as a97fe427eff4): two messages, one received per
+iteration, a separate announcement. -/
 def Stages.atTip (s : Stages) : Prop := s.msgs = 2 ∧ s.drain = false ∧ s.announce = true
 
 theorem tip_iters (s : Stages) (h : s.atTip) : s.iters = 2 := by
@@ -503,6 +506,9 @@ theorem producer_then_binds :
   decide
 
 /-! ### After the fix: O2 7bce4ab4fa34 "DPL: send a source's oldest possible timeslice with its data"
+
+Measured as 7bce4ab4fa34 on the local drafts. The same patch is now 6e65a4e0e074, proposed, on
+top of #16376 (not yet a pull request).
 
 The source's oldest-possible announcement now travels in the multipart of its data, so the
 consumer does one pass per timeslice (stage timers: `iter`=1.000, `recv`=1.000 per timeslice,
