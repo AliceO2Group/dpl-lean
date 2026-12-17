@@ -23,6 +23,15 @@ the end), `stackSize_walk` (`headerStackSize` = the sum of the sizes). Findings:
 than the first header never returns, e.g. `get<SourceInfoHeader*>` on a DataHeader-first
 stack, which `getInputTypes` calls first on every message, DataProcessingDevice.cxx:1948),
 `big_size_oob` (a `headerSize` past the buffer reads past it).
+
+**Since O2 #16350** (merged 2026-12-17) the code is different; the section at the end models it
+(`getTB`, with or without the length passed): on a `Stack` the result is the same
+(`getTB_stack`, `getTB_eq_getT`); M5 is gone, `headerSize = 0` throws the inconsistent-stack
+error instead of looping (`zero_size_throws`), whether the caller passes the length or not; with
+the length (`handleData` passes it since #16350) a `headerSize` past the buffer throws instead of
+reading past it (`big_size_bounded`), and on any buffer the walk ends inside it
+(`getTB_total`); callers which do not pass the length can still read past it.
+`zero_size_loops` and `big_size_oob` are the code before #16350.
 -/
 
 namespace DPL.Multipart.Stack
@@ -194,5 +203,161 @@ theorem zero_size_loops (f : Nat) : getT 96 zeroHs 2 f = .err .diverge := by
 `this + headerSize`, outside the 96-byte buffer. -/
 theorem big_size_oob : getT 96 (fun x => if x = 0 then some ⟨1000, true, 1⟩ else none) 2 5 =
     .err (.oob 1000) := by decide
+
+/-! ## Since #16350: the walk bounded by the buffer
+
+O2 #16350 "Headers: bound the header stack walk by the buffer", merged 2026-12-17 (merge
+765ea0dccf8c; DataHeader.h:408-500 of its post-image, which is ed96b9425bee with its diff
+applied). `BaseHeader::get(b, len)` returns nullptr when `len` is known (`≠ 0`) and below
+`sizeof(BaseHeader)`; `next(end)` returns nullptr unless the flag is set, `headerSize ≥
+sizeof(BaseHeader)`, and, with `end` given, `end - this ≥ headerSize + sizeof(BaseHeader)`;
+`get<T>(buffer, len)` passes `buffer + len` as `end` when `len ≠ 0`. A nullptr from `next()`
+with the flag still set throws the inconsistent-stack error, as before. `known` says whether the
+caller passes the length: `handleData` (DataProcessingDevice.cxx) and
+ExternalFairMQDeviceProxy.cxx do since #16350; the `DataModelViews` walks (`count_parts`,
+`walk_parts`, ...) and other callers do not. -/
+
+/-- `get<T*>` from the header at `off` since #16350. -/
+def walkFromB (len : Nat) (known : Bool) (hs : Nat → Option BH) (want : Nat) : Nat → Nat → R (Option Nat)
+  | 0, _ => .err .diverge
+  | f + 1, off =>
+    match hs off with
+    | none => .err (.thrown .inconsistentStack)
+    | some h =>
+      if h.desc = want then .ok (some off)
+      else if !h.next then .ok none
+      else if h.size < BHS then .err (.thrown .inconsistentStack)
+      else
+        let off' := off + h.size
+        if len < off' + BHS then
+          (if known then .err (.thrown .inconsistentStack) else .err (.oob off'))
+        else match hs off' with
+          | none => .err (.thrown .inconsistentStack)
+          | some _ => walkFromB len known hs want f off'
+
+/-- `o2::header::get<T*>(buffer, len)` since #16350 (`known`: `len ≠ 0` is passed). -/
+def getTB (len : Nat) (known : Bool) (hs : Nat → Option BH) (want : Nat) (fuel : Nat) :
+    R (Option Nat) :=
+  if len < BHS then (if known then .ok none else .err (.oob 0))
+  else match hs 0 with
+    | none => .ok none
+    | some _ => walkFromB len known hs want fuel 0
+
+theorem walkFromB_stack (known : Bool) (want : Nat) :
+    ∀ (l : List (Nat × Nat)) (o tot f : Nat) (hs : Nat → Option BH),
+    l ≠ [] → (∀ p ∈ l, BHS ≤ p.1) → o + stackSize l ≤ tot → l.length ≤ f →
+    (∀ x, o ≤ x → hs x = layout l o x) →
+    walkFromB tot known hs want f o = .ok (findOff l o want)
+  | [], _, _, _, _, h, _, _, _, _ => absurd rfl h
+  | (sz, ds) :: rest, o, tot, f, hs, _, hsz, hle, hf, hag => by
+    match f with
+    | 0 => simp at hf
+    | f + 1 =>
+      have h0 : hs o = some ⟨sz, !rest.isEmpty, ds⟩ := by rw [hag o (Nat.le_refl _)]; simp [layout]
+      simp only [walkFromB, h0, findOff]
+      by_cases hd : ds = want
+      · simp [hd]
+      · simp only [hd, ite_false]
+        cases rest with
+        | nil => simp [findOff]
+        | cons q rest' =>
+          have h1 := hsz (sz, ds) (by simp)
+          have h2 := hsz q (by simp)
+          simp only [BHS] at h1 h2
+          simp only [stackSize, List.map_cons, List.sum_cons] at hle
+          simp only [List.isEmpty_cons, Bool.not_false, Bool.not_true, Bool.false_eq_true, ite_false]
+          have hsmall : ¬ sz < BHS := by simp only [BHS]; omega
+          simp only [hsmall, ↓reduceIte]
+          have hno : ¬ tot < o + sz + BHS := by simp only [BHS]; omega
+          simp only [hno, ↓reduceIte]
+          have hag' : ∀ x, o + sz ≤ x → hs x = layout (q :: rest') (o + sz) x := by
+            intro x hx; rw [hag x (by omega)]; simp only [layout]
+            have : ¬ x = o := by omega
+            simp only [this, ↓reduceIte]
+          have h3 : hs (o + sz) = some ⟨q.1, !rest'.isEmpty, q.2⟩ := by
+            rw [hag' _ (Nat.le_refl _)]; simp [layout]
+          simp only [h3]
+          exact walkFromB_stack known want (q :: rest') (o + sz) tot f hs (by simp)
+            (fun p hp => hsz p (by simp [hp])) (by simp [stackSize]; omega) (by simp at hf; omega) hag'
+
+/-- **On a `Stack` nothing changes**: with every `headerSize ≥ sizeof(BaseHeader)`, the bounded
+walk returns what `getT_stack` says, whether the caller passes the length or not. -/
+theorem getTB_stack (known : Bool) (l : List (Nat × Nat)) (want : Nat) (hne : l ≠ [])
+    (hsz : ∀ p ∈ l, BHS ≤ p.1) :
+    getTB (stackSize l) known (layout l 0) want l.length = .ok (findOff l 0 want) := by
+  have hlen : BHS ≤ stackSize l := by
+    cases l with
+    | nil => exact absurd rfl hne
+    | cons p l' => have := hsz p (by simp); simp [stackSize]; omega
+  unfold getTB
+  have hl : ¬ stackSize l < BHS := by omega
+  simp only [hl, ↓reduceIte]
+  cases l with
+  | nil => exact absurd rfl hne
+  | cons p l' =>
+    have : layout (p :: l') 0 0 = some ⟨p.1, !l'.isEmpty, p.2⟩ := by simp [layout]
+    simp only [this]
+    exact walkFromB_stack known want (p :: l') 0 _ _ _ hne hsz (by simp) (Nat.le_refl _)
+      (fun _ _ => rfl)
+
+theorem getTB_eq_getT (l : List (Nat × Nat)) (want : Nat) (known : Bool) (hne : l ≠ [])
+    (hsz : ∀ p ∈ l, BHS ≤ p.1) :
+    getTB (stackSize l) known (layout l 0) want l.length =
+      getT (stackSize l) (layout l 0) want l.length := by
+  rw [getTB_stack known l want hne hsz, getT_stack l want hne hsz]
+
+/-- **M5 is gone**: the `headerSize = 0` header of `zero_size_loops` now makes `get<T>` throw
+the inconsistent-stack error after one step, with or without the length. -/
+theorem zero_size_throws (known : Bool) (f : Nat) :
+    getTB 96 known zeroHs 2 (f + 1) = .err (.thrown .inconsistentStack) := by
+  cases known <;> simp [getTB, walkFromB, zeroHs, BHS]
+
+/-- A `headerSize` past the end: with the length (`handleData` since #16350) `get<T>` throws
+instead of reading past the buffer; a caller which does not pass it still reads past it. -/
+theorem big_size_bounded :
+    getTB 96 true (fun x => if x = 0 then some ⟨1000, true, 1⟩ else none) 2 5 =
+      .err (.thrown .inconsistentStack) ∧
+    getTB 96 false (fun x => if x = 0 then some ⟨1000, true, 1⟩ else none) 2 5 =
+      .err (.oob 1000) := by decide
+
+theorem walkFromB_total (len : Nat) (hs : Nat → Option BH) (want : Nat) :
+    ∀ (f off : Nat), off + BHS ≤ len → len < off + BHS * f →
+      walkFromB len true hs want f off ≠ .err .diverge ∧
+      ∀ i, walkFromB len true hs want f off ≠ .err (.oob i)
+  | 0, off, h1, h2 => by simp [BHS] at h1 h2; omega
+  | f + 1, off, h1, h2 => by
+    simp only [walkFromB]
+    split
+    · simp
+    · rename_i h _
+      by_cases hd : h.desc = want
+      · simp [hd]
+      · simp only [hd, ite_false]
+        by_cases hn : h.next = false
+        · simp [hn]
+        · simp only [hn, Bool.not_true, Bool.false_eq_true, ite_false]
+          by_cases hs0 : h.size < BHS
+          · simp [hs0]
+          · simp only [hs0, ite_false]
+            by_cases hl : len < off + h.size + BHS
+            · simp [hl]
+            · simp only [hl, ite_false]
+              split
+              · simp
+              · exact walkFromB_total len hs want f (off + h.size) (by omega)
+                  (by simp only [BHS] at h2 hs0 ⊢; rw [Nat.mul_succ] at h2; omega)
+
+/-- **With the length, the walk always ends inside the buffer**: for any buffer contents,
+`get<T>(buffer, len)` neither loops nor reads past `len` (within `len / 32 + 1` steps). -/
+theorem getTB_total (len : Nat) (hs : Nat → Option BH) (want : Nat) :
+    getTB len true hs want (len / BHS + 1) ≠ .err .diverge ∧
+      ∀ i, getTB len true hs want (len / BHS + 1) ≠ .err (.oob i) := by
+  unfold getTB
+  by_cases hl : len < BHS
+  · simp [hl]
+  · simp only [hl, ite_false]
+    split
+    · simp
+    · exact walkFromB_total len hs want _ 0 (by omega) (by simp only [BHS] at hl ⊢; omega)
 
 end DPL.Multipart.Stack

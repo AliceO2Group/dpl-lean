@@ -124,7 +124,7 @@ Multipart layout:
 | `MultipartDevice` | the device, forwarding and proxy copies |
 | `MultipartAgree`, `MultipartAgreeDevice` | all copies agree on well-formed input |
 | `MultipartFindings` | M1-M4: inputs on which a copy hangs, reads out of range or disagrees |
-| `MultipartStack` | the header-stack walk `get<T>` (M5) |
+| `MultipartStack` | the header-stack walk `get<T>` (M5); since #16350 bounded by the buffer (`getTB`: `getTB_stack`, `zero_size_throws`, `big_size_bounded`, `getTB_total`) |
 | `MultipartFix` | a validated ingress that rules out M1-M3 |
 
 Data model and routing:
@@ -246,7 +246,7 @@ Pull request states as of 2026-12-14 (`gh pr view`); #16340, #16350 and #16376 a
 | F-EoS: a reentrant processor's end-of-stream drain ends while another stream still has a Process in flight: the Consume which that slot then needs is dropped silently at `clear()` (a), and a pool dispatch queued earlier can send its output after the end of stream (b) | `EosReentrant` | never on `dev`: it was on ktf's old MT stack tip ae4d36d2fb3d; the fix, modelled and proved in `EosReentrantProofs` (O2 85d371b220bc), is folded into 9e532ddd7915 of the rebased stack (b3a495d5ee98, after PR 2), which brings the reentrant streams |
 | M1: `splitPayloadParts = 2^31` hangs the receiver; M2: a truncated block passes the final check and `relay` reads past the parts; M3: out-of-range reads and null dereferences on malformed input | `MultipartFindings` | fixed, #16354 (merged as 22b846f5a206); `getInputTypes` as fixed is `MultipartFix`, the checks it adds to forwarding and the proxy are not modelled |
 | M4: `getNofParts` counts payloads in one span and parts in another; `cleanupRecord` skips inputs | `MultipartFindings` | not fixed on `dev` |
-| M5: a header with `headerSize = 0` and the next flag makes `get<T>` loop | `MultipartStack` | not fixed on `dev` |
+| M5: a header with `headerSize = 0` and the next flag makes `get<T>` loop | `MultipartStack` | fixed, #16350 (merged): it throws instead (`zero_size_throws`); with the length passed (`handleData`) a `headerSize` past the buffer throws too (`big_size_bounded`) |
 | R0/T1: overlapping inputs are accepted; the first route wins and the other input starves | `Routing`, `Topology` | not fixed on `dev` |
 | L2: before any data, a timer firing twice in one microsecond announces a lower oldest possible timeslice; L3: an enumeration with `repetitions > 1` puts one timeslice into two slots | `Lifetime` | L3 fixed, #16346 (merged as 168289c32bf3, `LifetimeFix.enumCallF`); L2 not fixed on `dev`, a fix is modelled in `LifetimeFix` |
 | V1: inputs sharing a `ContextRef` variable never meet in a slot (o2DummyPopulatorWorkflow's `TS1`/`TS2`: every description and subspec opens its own slot) | `Variables` | not fixed on `dev`; one test workflow |
