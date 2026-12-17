@@ -97,13 +97,13 @@ namespace DPL.Loop
 /-! ## The model -/
 
 /-- Which `timer_fired` / `firedTimers` code: `dev` (73f2b83c8f62: the vector is cleared at
-the top of every iteration, `timer_fired` only looks) or `fix` (b0c31e2d24a0: cleared once
-when `Run()` starts, `timer_fired` erases what it finds). -/
+the top of every iteration, `timer_fired` only looks) or `fix` (b0c31e2d24a0, in #16376
+26df4b1315cc: cleared once when `Run()` starts, `timer_fired` erases what it finds). -/
 inductive Code | dev | fix
   deriving DecidableEq, Repr
 
 /-- A device configuration. `guard`: dbc84df08a89's `hasDirtySlots()` condition on the
-`uv_queue_work` (0bee99571bbb rebased). `pool`: `DPL_THREADPOOL_SIZE > 0`
+`uv_queue_work` (0bee99571bbb rebased; in #16376 757a6b2f9331). `pool`: `DPL_THREADPOOL_SIZE > 0`
 (`dplEnableMultithreding`). `streams`: `mStreams.size()`. -/
 structure Cfg where
   code : Code
@@ -490,7 +490,7 @@ def firesUpTo (c : Cfg) (s₀ : St) (e : Nat → Env) : Nat → Nat
 the handler sees the timer at most as often as `timer_callback` ran (fires while the flag is
 already set coalesce, as `timer_callback`'s deduplication makes them, on dev too), and the
 pending flag counts as one of them. From `Run()`'s start (`firedTimers.clear()`,
-b0c31e2d24a0 DataProcessingDevice.cxx:1213): `s₀.fired = false`. -/
+b0c31e2d24a0 DataProcessingDevice.cxx:1213, 26df4b1315cc :1210): `s₀.fired = false`. -/
 theorem fix_at_most_once (c : Cfg) (hc : c.code = .fix) (s₀ : St) (e : Nat → Env) (n : Nat) :
     seenUpTo c s₀ e n + (st c s₀ e n).fired.toNat ≤ firesUpTo c s₀ e n + s₀.fired.toNat := by
   induction n with
