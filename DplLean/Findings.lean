@@ -4,6 +4,10 @@ import DplLean.Scenarios
 # Findings: bad traces the model allows, and the C++ path which allows them
 
 Each trace is checked by `decide` (kernel evaluation of the step function).
+
+**In O2 #16376** (MT PR 3, open, on dev ed96b9425bee) the commits of ktf's stack cited here are:
+61e9fff9e543 → d2e24c8a7cea. The patches are the same; the analysis above stays at the revisions
+it names.
 -/
 
 namespace DPL

@@ -11,6 +11,10 @@ For a data processor with `consumeWhenAll`, which is not reentrant:
 * `eos_drops_only_incomplete`: so when the end of stream comes (the drain found
   nothing to dispatch and no stream is in flight), every slot `DataRelayer::clear`
   reports as "never processed" (0d2b78d74cd4) is incomplete.
+
+**In O2 #16376** (MT PR 3, open, on dev ed96b9425bee) the commits of ktf's stack cited here are:
+0d2b78d74cd4 → 0cb2bdb83ee8. The patches are the same; the analysis above stays at the revisions
+it names.
 -/
 
 namespace DPL

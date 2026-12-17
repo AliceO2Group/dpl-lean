@@ -100,6 +100,10 @@ C++, as it has for the tip, so the drain granularity needs no adjustment.
 After PR 2 these functions gain `forDataProcessor` (410a01e526cc), the timeline signposts
 (3dd6000d946b) and the end of stream sent in process (7ad513a8588d). None of these
 changes the order.
+
+**In O2 #16376** (MT PR 3, open, on dev ed96b9425bee) the commits of ktf's stack cited here are:
+8237733a0738 → 5685248c6bac, 61e9fff9e543 → d2e24c8a7cea, 7ad513a8588d → 60f563fe39f3. The
+patches are the same; the analysis above stays at the revisions it names.
 -/
 
 namespace DPL.Outbound

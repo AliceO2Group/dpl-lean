@@ -242,7 +242,7 @@ Pull request states as of 2026-12-14 (`gh pr view`).
 | SlotArena in the relayer: an assert reads a span taken before the append ("Payload not found" with asserts on) | `ArenaFindings`, `ArenaCurrent` | fixed in #16330 before the merge (merged) |
 | SlotArena: exact first-arrival reserve, K² moves per timeslice for K inputs; interleaved arrivals relocate | `Cost`, `CostFix1`, `CostFix2`, `ArenaCurrent` | fixed in #16330 before the merge (merged; both fixes folded in) |
 | Q1: in a query, a `!` anywhere later in the string negates the current subspec | `QueryParse` | fixed, #16339 (merged) |
-| F1: a reentrant / per-stream processor can pick a slot another stream has picked and not completed | `Findings` | the labels are not on `dev`, but neither is the `dispatchMutex` (61e9fff9e543, MT stack): with `DPL_THREADPOOL_SIZE>0` the pool streams dispatch one processor concurrently on `dev` and at PR 2 (#16365), the reentrant case (read in the C++, not traced on `dev`; 61e9fff9e543's probe saw no overlap in the Framework tests); the ordering consequence at PR 2 is `OutboundPR2.tRepick_pr2`; fixed on the stack (9e532ddd7915, 61e9fff9e543) |
+| F1: a reentrant / per-stream processor can pick a slot another stream has picked and not completed | `Findings` | the labels are not on `dev`, but neither is the `dispatchMutex` (61e9fff9e543, MT stack; now #16376's d2e24c8a7cea, open): with `DPL_THREADPOOL_SIZE>0` the pool streams dispatch one processor concurrently on `dev` and at PR 2 (#16365), the reentrant case (read in the C++, not traced on `dev`; 61e9fff9e543's probe saw no overlap in the Framework tests); the ordering consequence at PR 2 is `OutboundPR2.tRepick_pr2`; fixed on the stack (9e532ddd7915, 61e9fff9e543; the `dispatchMutex` is in #16376 as d2e24c8a7cea) |
 | F-EoS: a reentrant processor's end-of-stream drain ends while another stream still has a Process in flight: the Consume which that slot then needs is dropped silently at `clear()` (a), and a pool dispatch queued earlier can send its output after the end of stream (b) | `EosReentrant` | never on `dev`: it was on ktf's old MT stack tip ae4d36d2fb3d; the fix, modelled and proved in `EosReentrantProofs` (O2 85d371b220bc), is folded into 9e532ddd7915 of the rebased stack (b3a495d5ee98, after PR 2), which brings the reentrant streams |
 | M1: `splitPayloadParts = 2^31` hangs the receiver; M2: a truncated block passes the final check and `relay` reads past the parts; M3: out-of-range reads and null dereferences on malformed input | `MultipartFindings` | fixed, #16354 (merged as 22b846f5a206); `getInputTypes` as fixed is `MultipartFix`, the checks it adds to forwarding and the proxy are not modelled |
 | M4: `getNofParts` counts payloads in one span and parts in another; `cleanupRecord` skips inputs | `MultipartFindings` | not fixed on `dev` |
@@ -272,8 +272,9 @@ data of an older timeslice on its channel (`no_overtake`), and the values announ
 channel strictly increase (`ann_monotone`); each needs its commit (`OutboundFindings`).
 At PR 2 (#16365, on dev since ed96b9425bee) alone, `ann_monotone` and the FIFO hold, and `no_overtake` holds without a
 thread pool. With `DPL_THREADPOOL_SIZE>0` it does not: PR 2 has neither 8237733a0738 (a
-picked slot is not dropped) nor the F1 fix and `dispatchMutex` (no second stream gets a
-picked slot), and either window lets an announcement pass a dispatch in flight
+picked slot is not dropped; #16376's 5685248c6bac) nor the F1 fix and `dispatchMutex` (no
+second stream gets a picked slot; the `dispatchMutex` is #16376's d2e24c8a7cea), and
+either window lets an announcement pass a dispatch in flight
 (`tKeep_pr2`, `tRepick_pr2`). Without 410a01e526cc (`asQueuer`) an item is drained with
 the drainer's services; that changes nothing while a device runs one data processor, which
 is all PR 2 has (several per device come with 35f512436e7d, after it).

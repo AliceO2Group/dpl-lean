@@ -24,6 +24,10 @@ Each trace runs `step` from a fresh device. With the flags of the stack tip
 
 Without 8237733a0738 (`keepPicked`) and without the F1 fix (`noRepick`): `tKeep_pr2`,
 `tRepick_pr2` in OutboundPR2.lean, at the flags of PR 2.
+
+**In O2 #16376** (MT PR 3, open, on dev ed96b9425bee) the commits of ktf's stack cited here are:
+8237733a0738 → 5685248c6bac. The patches are the same; the analysis above stays at the revisions
+it names.
 -/
 
 namespace DPL.Outbound

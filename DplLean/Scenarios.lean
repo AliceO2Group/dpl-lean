@@ -6,6 +6,12 @@ import DplLean.Model
 `#guard` evaluates with the Lean interpreter (not a kernel proof); the small
 counterexample traces of the findings are additionally checked by `decide` in
 `DplLean/Findings.lean`.
+
+**In O2 #16376** (MT PR 3, open, on dev ed96b9425bee) the commits of ktf's stack cited here are:
+29ae032f62a8 → 5685248c6bac, 95d2784a578d → 1f1703f28211, 0f9f2dd5842d → 6885e60a93ae. The
+patches are the same, but for 95d2784a578d, which also loops over the data processors of a
+device; 1f1703f28211 does not, the same for a device with one data processor. The analysis above
+stays at the revisions it names.
 -/
 
 namespace DPL

@@ -79,6 +79,10 @@ part of 9e532ddd7915 in the rebased stack:
   shared `inFlightMutex` once `endOfStreamDone` (DataProcessingDevice.cxx:2707-2712),
   the model's `Sys.over` in `begin`. `endOfStreamDone` is set at the end rather than
   at `lockW`, which is the same: no `begin` can happen while the lock is held.
+
+**In O2 #16376** (MT PR 3, open, on dev ed96b9425bee) the commits of ktf's stack cited here are:
+8baaf10db471 → 0cb2bdb83ee8. The patches are the same; the analysis above stays at the revisions
+it names.
 -/
 
 namespace DPL.EosR

@@ -105,6 +105,11 @@ C++ elements and the steps which stand for them:
 
 Left out: the forwarding of what `prunePending` drops (it runs on the loop,
 between the drop and the loop's own announcement), payloads, FairMQ.
+
+**In O2 #16376** (MT PR 3, open, on dev ed96b9425bee) the commits of ktf's stack cited here are:
+8237733a0738 → 5685248c6bac, 7ad513a8588d → 60f563fe39f3, 61e9fff9e543 → d2e24c8a7cea,
+0bf60bcc50f5 → 5685248c6bac, 083fad271611 → 0cb2bdb83ee8, 8baaf10db471 → 0cb2bdb83ee8. The
+patches are the same; the analysis above stays at the revisions it names.
 -/
 
 namespace DPL.Outbound
