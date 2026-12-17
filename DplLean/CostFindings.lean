@@ -25,7 +25,7 @@ arenacost brief and the tables the micro-benchmark is compared with.
   d3a409de2754, same lines at remote/dev 6d11296827de; #16330, merged as 0d267ec5d787,
   keeps the same loop over the arena's cell, 0d267ec5d787 DataRelayer.cxx:911-925, pushing
   into the caller's arena with `prepareAppend`/`push_back`/`finish` instead of a vector:
-  so `cePartFix` is the current code and `cePartOld` historical): per part the header is
+  so `cePartFix` was the code up to #16340 and `cePartOld` before it): per part the header is
   copied (`CreateMessage` + `Copy`, :993-994) and the payloads moved; every
   `DataModelViews` accessor walks the cell from its start (`count_parts` in the loop
   condition, `get_header{pi}`, `get_payload{pi, ppi}`, `get_num_payloads{pi}` in the inner
@@ -34,6 +34,12 @@ arenacost brief and the tables the micro-benchmark is compared with.
   allocations equal the old ones, and its header visits are `n(n+1)` more;
   `ce_visited_quadratic`: header visits are ≥ n(n+1) in both: **not** O(payloads) but
   O(parts²) per cell, already before the fix.
+* **consumeExisting since #16340** ("DPL: walk the parts of a message span once", merged
+  2026-12-17; `ViewWalk`): the loop is `for (auto part : cell | walk_parts{})`, one header read
+  per part (`cePartWalk`, `ceCellWalk`). `ceWalk_linear`: the cell's messages moved and `n`
+  header reads for `n` parts; `ceWalk_vs_fix`: the same moves, copies and allocations as
+  `cePartFix`, header reads `n` instead of at least `n(n+1)` (counts only; no time was measured
+  for this path).
 * **offerResources** before/after #16324 (`RateLimit.lean`): `offerC`; the loop scans at
   most `devices` entries and sends at most `devices` offers (`offer_bounds`), before and after; the patch adds exactly one budget recompute
   (`steps` 1 → 2) and, on a consistent state, nothing else (`offer_after_eq`).
@@ -304,6 +310,65 @@ theorem ce_same_width1 (ws : List Nat) (h : ∀ w ∈ ws, w = 1) :
 theorem ce_visited_quadratic (f : Nat → Nat → Cost) (ws : List Nat) :
     (ws.length + 1) * ws.length ≤ (ceCell f ws).visited := by
   simp [ceCell]
+
+/-! ## consumeExistingInputsForTimeslice since #16340: one walk of the cell -/
+
+/-- Per part, since #16340 (`for (auto part : cell | walk_parts{})`, DataRelayer.cxx:960-968 of
+its post-image): `walk_parts` reads the part's header once (`iterator::at`), then
+`CreateMessage` + `Copy` of the header and its `nPayloads` payloads moved, indexed from
+`payloadIdx` without a walk. The end test compares with the cell's size, no header read. -/
+def cePartWalk (_pi w : Nat) : Cost := { alloc := 1, copies := 1, moves := 1 + w, visited := 1 }
+
+/-- One input's cell since #16340: the parts, nothing else. -/
+def ceCellWalk (ws : List Nat) : Cost := sumParts cePartWalk ws 0
+
+theorem sumParts_walk : ∀ (ws : List Nat) (i : Nat),
+    (sumParts cePartWalk ws i).moves = ws.length + ws.sum ∧
+    (sumParts cePartWalk ws i).copies = ws.length ∧
+    (sumParts cePartWalk ws i).alloc = ws.length ∧
+    (sumParts cePartWalk ws i).visited = ws.length
+  | [], _ => by simp [sumParts]
+  | w :: t, i => by
+    obtain ⟨h1, h2, h3, h4⟩ := sumParts_walk t (i + 1)
+    simp only [sumParts, Cost.add_moves, Cost.add_copies, Cost.add_alloc, Cost.add_visited,
+      cePartWalk, List.length_cons, List.sum_cons]
+    omega
+
+theorem sumParts_fix_ca : ∀ (ws : List Nat) (i : Nat),
+    (sumParts cePartFix ws i).copies = ws.length ∧ (sumParts cePartFix ws i).alloc = ws.length
+  | [], _ => by simp [sumParts]
+  | w :: t, i => by
+    obtain ⟨h1, h2⟩ := sumParts_fix_ca t (i + 1)
+    simp only [sumParts, Cost.add_copies, Cost.add_alloc, cePartFix, List.length_cons]
+    omega
+
+/-- **Since #16340, linear**: on a well-formed cell the walk moves exactly its messages, as
+before, and reads one header per part (`ViewWalk.walk_reads`: at most half the messages). -/
+theorem ceWalk_linear (r : List DPL.Arena.Msg) (h : DPL.Arena.WF r = true) :
+    (ceCellWalk (widths r)).moves = r.length ∧
+    (ceCellWalk (widths r)).visited = DPL.Arena.nparts r := by
+  obtain ⟨h1, -, -, h4⟩ := sumParts_walk (widths r) 0
+  refine ⟨?_, ?_⟩
+  · rw [ceCellWalk, h1, ← widths_length r h]
+  · rw [ceCellWalk, h4, widths_nparts]
+
+/-- **Only the header reads change**: moves, copies and allocations are those of the indexed
+loop it replaces (`cePartFix`), for any widths; the header reads go from at least
+`n (n + 1)` (`ce_visited_quadratic`) to `n`. -/
+theorem ceWalk_vs_fix (ws : List Nat) :
+    (ceCellWalk ws).moves = (ceCell cePartFix ws).moves ∧
+    (ceCellWalk ws).copies = (ceCell cePartFix ws).copies ∧
+    (ceCellWalk ws).alloc = (ceCell cePartFix ws).alloc ∧
+    (ceCellWalk ws).visited = ws.length ∧
+    (ws.length + 1) * ws.length ≤ (ceCell cePartFix ws).visited := by
+  obtain ⟨h1, h2, h3, h4⟩ := sumParts_walk ws 0
+  obtain ⟨g2, g3⟩ := sumParts_fix_ca ws 0
+  have gm := sumParts_moves_fix ws 0
+  refine ⟨?_, ?_, ?_, ?_, ce_visited_quadratic cePartFix ws⟩
+  · simp only [ceCellWalk, ceCell, Cost.add_moves, h1, gm]; omega
+  · simp only [ceCellWalk, ceCell, Cost.add_copies, h2, g2]; omega
+  · simp only [ceCellWalk, ceCell, Cost.add_alloc, h3, g3]; omega
+  · rw [ceCellWalk, h4]
 
 /-! ## offerResources, before and after #16324 -/
 

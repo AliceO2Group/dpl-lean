@@ -83,12 +83,12 @@ SlotArena and cost:
 | `ArenaFindings` | the `processDanglingInputs` assert reading a stale span (historical, fixed before the merge) |
 | `ArenaNull` | a null first message in `processDanglingInputs` is unreachable |
 | `Cost` | cost semantics (allocations, moves, copies) of the arena vs the vector cache (both historical) |
-| `CostFindings` | cost of the picked-slot skip, `consumeExisting`, `offerResources` |
+| `CostFindings` | cost of the picked-slot skip, `consumeExisting` (indexed, and since #16340 one walk: `ceWalk_linear`, `ceWalk_vs_fix`), `offerResources` |
 | `CostFix1`, `CostFix2` | the two fixes: geometric growth and the capacity hint; per-cell slack. The quadratic terms go away |
 | `CostResource` | 60f563fe39f3, the bottom of MT PR 3 (#16376; first analysed as 4f5a3758460a): a `ChannelResource` per header and per `ContainerRefObject`: +1 malloc and +1 free of 16 B per header whatever the payload and the messages in flight (`header_overhead`), 0 before once the shared map is warm (`shared_steady`, at most `2k` in a whole run, `shared_total_from_empty`), `min v 2` per `ContainerRefObject` whose vector allocates `v` buffers (`cro_after`); per second at `R` messages of `P` parts: `R·P` (`perSecond`, `at50k`), time as a parameter (`overheadNs_eq`) |
 | `CostRate` | what bounds the message rate of a producer → consumer workflow at #16376's 6885e60a93ae (measured on the drafts' a97fe427eff4), with the stage costs as parameters, filled from measurements in `Measured`: CPU bound `n·max sP sC` for any schedule (`throughput_cpu`), window bound (`finish_window`), both reached (`sw_closed`, `pE_le`), shared-lock bound (`lock_bound`); the candidate fixes (`fix_drain`, `fix_announce`, `fix_both`, `fix_preproc`, `decouple_gain`); rescost sanity: 15.8 kHz is not CPU-bound (`free_pipe_faster`), stop-and-wait fits (`sw_cores`, `parts_fit`) |
 | `ArenaCurrent` | the merged SlotArena (#16330 with both fixes): invariant, lookups, dangling check, expiry assert, cost |
-| `ViewWalk` | walking the parts of a message span once |
+| `ViewWalk` | walking the parts of a message span once (`walk_parts`, #16340, merged) |
 | `IndexFind` | the cursor search of the AOD index builders |
 
 Analysis index building and slicing:
@@ -229,7 +229,7 @@ stacks:
 ## Findings
 
 Bugs the model found, each with a trace checked by the Lean kernel (`decide` / `#guard`).
-Pull request states as of 2026-12-14 (`gh pr view`).
+Pull request states as of 2026-12-14 (`gh pr view`); #16340, #16350 and #16376 as of 2026-12-17.
 
 | finding | module | O2 status |
 |---|---|---|
@@ -263,7 +263,7 @@ Pull request states as of 2026-12-14 (`gh pr view`).
 | B2: a `SmallGroups` argument whose filter selects no row in a DF hands every group all its rows, unfiltered | `Slicing` | not fixed on `dev` nor in #16281 |
 | P1 (#15867, open): a table sliced sorted by one device and unsorted by another gets one slice-info table; one device reads it with the wrong layout | `SlicingPR` | open PR |
 | Galloping would be `O(log d)` per jump but is wrong with `-1` rows between non-negative ones | `SlicingCost` | design note |
-| `consumeExisting` walks headers O(parts²) (pre-existing, not a regression) | `CostFindings` | open |
+| `consumeExisting` walks headers O(parts²) (pre-existing, not a regression) | `CostFindings`, `ViewWalk` | fixed, #16340 (merged): one header read per part (`ceWalk_linear`, `walk_reads`) |
 | TP: with `DPL_THREADPOOL_SIZE>0`, `firedTimers` is cleared at the top of every iteration and pool completions run in `uv__io_poll`, before the timers of the same `uv_run`: no expiration handler ever sees a timer fire (timer-driven producers never run), and each empty dispatch wakes the loop again (it never sleeps) | `EventLoop` | not fixed on `dev`; the guard (ktf's dbc84df08a89, MT stack; in #16376 757a6b2f9331) hides it only when nothing is dirty (`guard_loses`); fixed by 26df4b1315cc in #16376 (open; first as b0c31e2d24a0: `timer_fired` consumes the fire, cleared once at `Run()` start), which does not stop the spin without the guard |
 
 Checked and found safe on ktf's MT stack: through the outbound queue, with any number of

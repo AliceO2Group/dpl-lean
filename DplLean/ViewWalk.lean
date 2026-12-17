@@ -1,7 +1,21 @@
 import DplLean.Arena
 
 /-!
-# Walking the parts of a message span once (O2 remote/dev 4d9629c314bc + `walk_parts`)
+# Walking the parts of a message span once (`walk_parts`, O2 #16340, merged)
+
+**Where this is.** `walk_parts` is O2 #16340 "DPL: walk the parts of a message span once",
+merged into dev on 2026-12-17 (merge 19515049bf52, not in the local checkout; lines below are of
+the pull request's post-image, which is ed96b9425bee with its diff applied, the same blobs):
+`PartIndices` (DataModelViews.h:282-286), `walk_parts` (:292-327; `iterator::at` reads one
+`DataHeader` and returns `{mi, mi + 1, splitPayloadParts}` for a new-style block, else
+`{mi, mi + 1, 1}`, so the next part is at `payloadIdx + nPayloads`), and its one user, the loop of
+`DataRelayer::consumeExistingInputsForTimeslice` (DataRelayer.cxx:960-968: header copied, all
+`nPayloads` payloads moved). The model below was written for the change before it was a pull
+request (on 4d9629c314bc); the merged code does what `walk` says, step for step (`width` is the
+`block ? splitPayloadParts : 1` of `at`). Off well-formed spans: a null message at a header
+position is a pair in `walk` but a null dereference in `at`; no result here is stated off `WF`.
+
+The indexed loop it replaces:
 
 Source: Framework/Core/include/Framework/DataModelViews.h and the loop of
 `DataRelayer::consumeExistingInputsForTimeslice` (src/DataRelayer.cxx:991-997 on
