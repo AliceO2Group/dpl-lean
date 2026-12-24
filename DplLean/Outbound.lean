@@ -40,7 +40,7 @@ What is where (2026-12-15):
 
 The theorems are proved for any flags which have what they need, so for the tip
 (`Flags.current`, all flags set). OutboundPR2.lean says which hold at PR 2
-(`Flags.pr2`: `hold`, `markFirst`, `cas`; not `asQueuer`, `keepPicked`, `noRepick`). Every citation of stack code is `unchecked: stack` in citations.json,
+(`Flags.pr2`: `hold`, `markFirst`, `cas`; not `asQueuer`, `keepPicked`, `noRepick`). Every citation of stack code not on dev is `unchecked: stack` in citations.json (what came with #16376 is checked),
 with the commit from which the cited code is as cited and whether that is in PR 2.
 Old hashes (ae4d36d2fb3d stack) → rebased: 38cc0180e029 → 796807fa3586, c1893654c5b8 →
 c04a874af982, 89859b31d935 → d5c35657da94, d0496e52e833 → adc221a95ed0, 3ac3a16e1a0c →
