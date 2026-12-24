@@ -2,8 +2,8 @@
  "description": "C++ code cited by the Lean model (DplLean/*.lean), with fingerprints at the pinned O2 revision. Checked by scripts/check_drift.py.",
  "o2": "https://github.com/AliceO2Group/AliceO2",
  "pinned": {
-  "rev": "19515049bf52",
-  "full": "19515049bf5238cc890b46a0555ffdec70efceb4"
+  "rev": "97ae25d428d9",
+  "full": "97ae25d428d917ed98fb9afd2667356851d01ecb"
  },
  "fingerprint": "sha256 (16 hex digits) of the C++ tokens, comments and whitespace removed",
  "citations": [
@@ -1528,8 +1528,8 @@
    "method": "function",
    "anchor": "DataRelayer::rescan",
    "lines": [
-    217,
-    217
+    220,
+    220
    ],
    "fingerprint": "8a9460c7e594688d",
    "users": [
@@ -1960,8 +1960,8 @@
    "method": "decl",
    "anchor": "TimesliceIndex::mBackpressurePolicy",
    "lines": [
-    172,
-    172
+    178,
+    178
    ],
    "fingerprint": "e7c1fc1dcdd1ebb5",
    "users": [
@@ -1980,8 +1980,8 @@
    "method": "decl",
    "anchor": "TimesliceIndex::mVariables",
    "lines": [
-    151,
-    151
+    155,
+    155
    ],
    "fingerprint": "ad89caabf6a32d65",
    "users": [
@@ -2025,8 +2025,8 @@
    "method": "function",
    "anchor": "TimesliceIndex::markAsInvalid",
    "lines": [
-    50,
-    54
+    62,
+    66
    ],
    "fingerprint": "914aead97d523c28",
    "users": [
@@ -2050,8 +2050,8 @@
    "method": "function",
    "anchor": "TimesliceIndex::rescan",
    "lines": [
-    43,
-    48
+    55,
+    60
    ],
    "fingerprint": "fe3965bca7a13234",
    "users": [
@@ -2356,7 +2356,7 @@
    "id": "CommonServices.cxx",
    "path": "Framework/Core/src/CommonServices.cxx",
    "method": "file",
-   "fingerprint": "763b9a1e4a6be7f8",
+   "fingerprint": "7bdcdd5b97e84391",
    "users": [
     {
      "module": "DplLean.Findings",
@@ -2391,7 +2391,7 @@
    "id": "CompletionPolicyHelpers.cxx",
    "path": "Framework/Core/src/CompletionPolicyHelpers.cxx",
    "method": "file",
-   "fingerprint": "a502f99225872019",
+   "fingerprint": "297c8c5af31ec342",
    "users": [
     {
      "module": "DplLean.Model",
@@ -2749,9 +2749,9 @@
    "anchor": "DataAllocator::headerMessageFromOutput",
    "lines": [
     108,
-    135
+    137
    ],
-   "fingerprint": "d3441b1f10a85db9",
+   "fingerprint": "b9bb758d497d9b0a",
    "users": [
     {
      "module": "DplLean.Multipart",
@@ -3760,10 +3760,10 @@
    "method": "function",
    "anchor": "DataProcessingDevice::Run",
    "lines": [
-    1205,
-    1512
+    1253,
+    1566
    ],
-   "fingerprint": "6dfa25b1c2d8c1b5",
+   "fingerprint": "10f7473825e7e610",
    "users": [
     {
      "module": "DplLean.Findings",
@@ -3785,8 +3785,8 @@
    "method": "function",
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
-    1904,
-    2214
+    1958,
+    2268
    ],
    "fingerprint": "7d6ca576a8b49bcc",
    "users": [
@@ -3811,8 +3811,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::Run",
    "lines": [
-    1329,
-    1329
+    1379,
+    1379
    ],
    "anchor_method": "function",
    "fingerprint": "4b7f7abf80a98725",
@@ -3832,8 +3832,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::Run",
    "lines": [
-    1387,
-    1387
+    1437,
+    1437
    ],
    "anchor_method": "function",
    "fingerprint": "429ea0338633a67c",
@@ -3858,8 +3858,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::Run",
    "lines": [
-    1434,
-    1434
+    1484,
+    1484
    ],
    "anchor_method": "function",
    "fingerprint": "c28aae663ac7a078",
@@ -3879,8 +3879,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::Run",
    "lines": [
-    1499,
-    1499
+    1553,
+    1553
    ],
    "anchor_method": "function",
    "fingerprint": "c77d15e6ed427f38",
@@ -3900,8 +3900,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::doHousekeeping",
    "lines": [
-    1712,
-    1712
+    1766,
+    1766
    ],
    "anchor_method": "function",
    "fingerprint": "fefb0236cab65cf3",
@@ -3972,8 +3972,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
-    1947,
-    1947
+    2001,
+    2001
    ],
    "anchor_method": "function",
    "fingerprint": "4a17e0ebd57375e8",
@@ -4022,8 +4022,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
-    1992,
-    1992
+    2046,
+    2046
    ],
    "anchor_method": "function",
    "fingerprint": "e0acfd09c09c99ce",
@@ -4136,8 +4136,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
-    2061,
-    2082
+    2115,
+    2136
    ],
    "anchor_method": "function",
    "fingerprint": "45c17b47a0f275d5",
@@ -4158,8 +4158,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
-    2079,
-    2079
+    2133,
+    2133
    ],
    "anchor_method": "function",
    "fingerprint": "210c45851c351c5a",
@@ -4180,8 +4180,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
-    2081,
-    2081
+    2135,
+    2135
    ],
    "anchor_method": "function",
    "fingerprint": "f6bfd8c20efbd859",
@@ -4202,8 +4202,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
-    2102,
-    2103
+    2156,
+    2157
    ],
    "anchor_method": "function",
    "fingerprint": "4e6465a9b09d32f5",
@@ -4224,8 +4224,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2308,
-    2316
+    2362,
+    2370
    ],
    "anchor_method": "function",
    "fingerprint": "83813811a86550cb",
@@ -4246,8 +4246,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2308,
-    2308
+    2362,
+    2362
    ],
    "anchor_method": "function",
    "fingerprint": "b573b905cd4f6f69",
@@ -4268,8 +4268,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2308,
-    2323
+    2362,
+    2377
    ],
    "anchor_method": "function",
    "fingerprint": "a3c6995f348159c5",
@@ -4290,8 +4290,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2326,
-    2326
+    2380,
+    2380
    ],
    "anchor_method": "function",
    "fingerprint": "f0a41d2122464801",
@@ -4317,8 +4317,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2332,
-    2332
+    2386,
+    2386
    ],
    "anchor_method": "function",
    "fingerprint": "8290198ad94d069d",
@@ -4339,8 +4339,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2408,
-    2438
+    2462,
+    2492
    ],
    "anchor_method": "function",
    "fingerprint": "c6c7721de6038187",
@@ -4366,8 +4366,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2436,
-    2436
+    2490,
+    2490
    ],
    "anchor_method": "function",
    "fingerprint": "2b612b1514c18e29",
@@ -4388,8 +4388,8 @@
    "method": "lines",
    "anchor": "run_completion",
    "lines": [
-    234,
-    278
+    271,
+    315
    ],
    "anchor_method": "function",
    "fingerprint": "733c4c7ce3925700",
@@ -4414,8 +4414,8 @@
    "method": "lines",
    "anchor": "run_completion",
    "lines": [
-    270,
-    273
+    307,
+    310
    ],
    "anchor_method": "function",
    "fingerprint": "69e7ce5cc52a786c",
@@ -4435,8 +4435,8 @@
    "method": "lines",
    "anchor": "run_completion",
    "lines": [
-    274,
-    274
+    311,
+    311
    ],
    "anchor_method": "function",
    "fingerprint": "f3b9f32817a9a71a",
@@ -4456,8 +4456,8 @@
    "method": "lines",
    "anchor": "run_completion",
    "lines": [
-    275,
-    275
+    312,
+    312
    ],
    "anchor_method": "function",
    "fingerprint": "4c91213319cdffcd",
@@ -4478,8 +4478,8 @@
    "method": "lines",
    "anchor": "run_completion",
    "lines": [
-    276,
-    276
+    313,
+    313
    ],
    "anchor_method": "function",
    "fingerprint": "9292776bc9038bd7",
@@ -4507,7 +4507,7 @@
    "id": "DataProcessingDevice.cxx",
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "file",
-   "fingerprint": "21f35f7e8abb1049",
+   "fingerprint": "726baf19732e2a1b",
    "users": [
     {
      "module": "DplLean.Drain",
@@ -4852,10 +4852,10 @@
    "method": "function",
    "anchor": "DataRelayer::clear",
    "lines": [
-    974,
-    984
+    995,
+    1039
    ],
-   "fingerprint": "e9318884191fa07a",
+   "fingerprint": "f0a6015ae827d490",
    "users": [
     {
      "module": "DplLean.Complete",
@@ -4902,10 +4902,10 @@
    "method": "function",
    "anchor": "DataRelayer::consumeAllInputsForTimeslice",
    "lines": [
-    929,
-    945
+    948,
+    965
    ],
-   "fingerprint": "a8b5b369efbf02f8",
+   "fingerprint": "0ac02416785a809a",
    "users": [
     {
      "module": "DplLean.Arena",
@@ -4937,10 +4937,10 @@
    "method": "function",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    947,
-    972
+    967,
+    993
    ],
-   "fingerprint": "64a8d0580b4dfa2b",
+   "fingerprint": "a861fe00b772c397",
    "users": [
     {
      "module": "DplLean.CostFindings",
@@ -4980,10 +4980,10 @@
    "method": "function",
    "anchor": "DataRelayer::getReadyToProcess",
    "lines": [
-    757,
-    894
+    769,
+    913
    ],
-   "fingerprint": "3289d67810354fc5",
+   "fingerprint": "f5951599398829e4",
    "users": [
     {
      "module": "DplLean.CostFindings",
@@ -5020,8 +5020,8 @@
    "method": "function",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    131,
-    268
+    132,
+    269
    ],
    "fingerprint": "5ebdf8fd98c486e6",
    "users": [
@@ -5047,8 +5047,8 @@
    "method": "function",
    "anchor": "DataRelayer::pruneCache",
    "lines": [
-    435,
-    476
+    436,
+    477
    ],
    "fingerprint": "a40bd659bf37a8fe",
    "users": [
@@ -5067,8 +5067,8 @@
    "method": "function",
    "anchor": "DataRelayer::prunePending",
    "lines": [
-    426,
-    433
+    427,
+    434
    ],
    "fingerprint": "8b963330b011146a",
    "users": [
@@ -5092,8 +5092,8 @@
    "method": "function",
    "anchor": "DataRelayer::relay",
    "lines": [
-    484,
-    755
+    485,
+    756
    ],
    "fingerprint": "3a57287086a3d535",
    "users": [
@@ -5179,8 +5179,8 @@
    "method": "function",
    "anchor": "DataRelayer::setOldestPossibleInput",
    "lines": [
-    347,
-    419
+    348,
+    420
    ],
    "fingerprint": "3ef73499f227c02b",
    "users": [
@@ -5273,8 +5273,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    962,
-    962
+    983,
+    983
    ],
    "anchor_method": "function",
    "fingerprint": "75e99e5d303c79ef",
@@ -5295,8 +5295,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    962,
-    963
+    983,
+    984
    ],
    "anchor_method": "function",
    "fingerprint": "65bb5e6384742ae8",
@@ -5317,8 +5317,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    963,
-    963
+    984,
+    984
    ],
    "anchor_method": "function",
    "fingerprint": "1586c1b22fc86f56",
@@ -5413,8 +5413,8 @@
    "method": "lines",
    "anchor": "DataRelayer::getReadyToProcess",
    "lines": [
-    816,
-    816
+    211,
+    211
    ],
    "anchor_method": "function",
    "fingerprint": "8d4847589cccb8b5",
@@ -5435,8 +5435,8 @@
    "method": "lines",
    "anchor": "DataRelayer::getReadyToProcess",
    "lines": [
-    820,
-    832
+    215,
+    227
    ],
    "anchor_method": "function",
    "fingerprint": "6229a2910ff21737",
@@ -5462,8 +5462,8 @@
    "method": "lines",
    "anchor": "DataRelayer::getReadyToProcess",
    "lines": [
-    824,
-    825
+    219,
+    220
    ],
    "anchor_method": "function",
    "fingerprint": "c7b670e998129b6b",
@@ -5484,8 +5484,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    210,
-    210
+    211,
+    211
    ],
    "anchor_method": "function",
    "fingerprint": "8d4847589cccb8b5",
@@ -5506,8 +5506,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    214,
-    226
+    215,
+    227
    ],
    "anchor_method": "function",
    "fingerprint": "6229a2910ff21737",
@@ -5533,8 +5533,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    218,
-    219
+    219,
+    220
    ],
    "anchor_method": "function",
    "fingerprint": "c7b670e998129b6b",
@@ -5555,8 +5555,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    230,
-    230
+    231,
+    231
    ],
    "anchor_method": "function",
    "fingerprint": "3bc0a6bd38312320",
@@ -5577,8 +5577,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    484,
-    755
+    485,
+    756
    ],
    "anchor_method": "function",
    "fingerprint": "3a57287086a3d535",
@@ -5599,8 +5599,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    493,
-    493
+    87,
+    87
    ],
    "anchor_method": "function",
    "fingerprint": "447573aa1b3bee0c",
@@ -5631,8 +5631,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    504,
-    531
+    505,
+    532
    ],
    "anchor_method": "function",
    "fingerprint": "4ca727abcb45cb88",
@@ -5653,8 +5653,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    522,
-    524
+    523,
+    525
    ],
    "anchor_method": "function",
    "fingerprint": "61dd79f81d67b1cc",
@@ -5675,8 +5675,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    556,
-    583
+    557,
+    584
    ],
    "anchor_method": "function",
    "fingerprint": "3e5a20a2528b2a56",
@@ -5697,8 +5697,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    556,
-    559
+    557,
+    560
    ],
    "anchor_method": "function",
    "fingerprint": "09a01c88bf348f42",
@@ -5719,8 +5719,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    564,
-    564
+    565,
+    565
    ],
    "anchor_method": "function",
    "fingerprint": "75580366a026d556",
@@ -5750,8 +5750,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    575,
-    579
+    576,
+    580
    ],
    "anchor_method": "function",
    "fingerprint": "c963e1f5388f1fca",
@@ -5801,8 +5801,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    621,
-    633
+    622,
+    634
    ],
    "anchor_method": "function",
    "fingerprint": "5939e2b1382563fd",
@@ -5823,8 +5823,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    637,
-    650
+    638,
+    651
    ],
    "anchor_method": "function",
    "fingerprint": "01862d591d026d4e",
@@ -5845,8 +5845,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    688,
-    695
+    689,
+    696
    ],
    "anchor_method": "function",
    "fingerprint": "fe5d4179a8f6457a",
@@ -5867,8 +5867,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    698,
-    705
+    699,
+    706
    ],
    "anchor_method": "function",
    "fingerprint": "825cc7267c9e0fcf",
@@ -5889,8 +5889,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    542,
-    542
+    459,
+    459
    ],
    "anchor_method": "function",
    "fingerprint": "a80822f2a4da9fce",
@@ -5911,8 +5911,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    661,
-    661
+    662,
+    662
    ],
    "anchor_method": "function",
    "fingerprint": "27b49f87bce18999",
@@ -5937,8 +5937,8 @@
    "method": "lines",
    "anchor": "matchToContext",
    "lines": [
-    273,
-    316
+    279,
+    317
    ],
    "anchor_method": "function",
    "fingerprint": "8b334bd190afacd6",
@@ -5982,8 +5982,8 @@
    "method": "lines",
    "anchor": "matchToContext",
    "lines": [
-    289,
-    289
+    290,
+    290
    ],
    "anchor_method": "function",
    "fingerprint": "32d2621978841b98",
@@ -6054,8 +6054,8 @@
    ],
    "fingerprint": "7ba4c3a624153d89",
    "lines": [
-    914,
-    927
+    933,
+    946
    ]
   },
   {
@@ -6064,8 +6064,8 @@
    "method": "decl",
    "anchor": "DataRelayer::mArenas",
    "lines": [
-    234,
-    234
+    237,
+    237
    ],
    "fingerprint": "d7c3063a547bb669",
    "users": [
@@ -7309,8 +7309,8 @@
    "method": "decl",
    "anchor": "DecongestionService::lastTimeslice",
    "lines": [
-    31,
-    31
+    34,
+    34
    ],
    "fingerprint": "b2292649a9cb2d2d",
    "users": [
@@ -7329,8 +7329,8 @@
    "method": "decl",
    "anchor": "DecongestionService::nextEnumerationTimeslice",
    "lines": [
-    26,
-    26
+    29,
+    29
    ],
    "fingerprint": "c16aa9a17d3f7797",
    "users": [
@@ -7354,8 +7354,8 @@
    "method": "decl",
    "anchor": "DecongestionService::nextTimeslice",
    "lines": [
-    34,
-    34
+    37,
+    37
    ],
    "fingerprint": "a7e40a1572c6301d",
    "users": [
@@ -7374,8 +7374,8 @@
    "method": "function",
    "anchor": "DeviceSpecHelpers::processInEdgeActions",
    "lines": [
-    823,
-    1144
+    825,
+    1146
    ],
    "fingerprint": "76de21aac2e933a7",
    "users": [
@@ -7394,8 +7394,8 @@
    "method": "lines",
    "anchor": "DeviceSpecHelpers::processInEdgeActions",
    "lines": [
-    1077,
-    1136
+    1079,
+    1138
    ],
    "anchor_method": "function",
    "fingerprint": "9935fda9dcc388e0",
@@ -7416,8 +7416,8 @@
    "method": "lines",
    "anchor": "DeviceSpecHelpers::processInEdgeActions",
    "lines": [
-    1079,
-    1135
+    1081,
+    1137
    ],
    "anchor_method": "function",
    "fingerprint": "ea924c18aeead6b2",
@@ -8780,8 +8780,8 @@
    "method": "function",
    "anchor": "TimesliceIndex::associate",
    "lines": [
-    33,
-    41
+    34,
+    42
    ],
    "fingerprint": "d02976964da12909",
    "users": [
@@ -8810,8 +8810,8 @@
    "method": "function",
    "anchor": "TimesliceIndex::didReceiveData",
    "lines": [
-    121,
-    139
+    122,
+    140
    ],
    "fingerprint": "83793042984b9cc8",
    "users": [
@@ -8830,8 +8830,8 @@
    "method": "function",
    "anchor": "TimesliceIndex::setOldestPossibleInput",
    "lines": [
-    141,
-    189
+    142,
+    190
    ],
    "fingerprint": "84233bd4fe691747",
    "users": [
@@ -8870,8 +8870,8 @@
    "method": "function",
    "anchor": "TimesliceIndex::updateOldestPossibleOutput",
    "lines": [
-    216,
-    260
+    220,
+    264
    ],
    "fingerprint": "aa9341311a0517d8",
    "users": [
@@ -8890,10 +8890,10 @@
    "method": "function",
    "anchor": "TimesliceIndex::validateSlot",
    "lines": [
-    191,
-    203
+    192,
+    207
    ],
-   "fingerprint": "8f86a5e8b5758506",
+   "fingerprint": "e69b83fd13769e80",
    "users": [
     {
      "module": "DplLean.Model",
@@ -8905,15 +8905,15 @@
    ]
   },
   {
-   "id": "TimesliceIndex.cxx:177-197",
-   "path": "Framework/Core/src/TimesliceIndex.cxx",
+   "id": "LifetimeHelpers.cxx:177-197",
+   "path": "Framework/Core/src/LifetimeHelpers.cxx",
    "method": "lines",
    "lines": [
-    177,
-    197
+    183,
+    203
    ],
-   "fingerprint": "dfad37feab673be5",
-   "note": "cited as TimesliceIndex.cxx:177-197 at 10d9842c85ca; verbatim at the pin as :177-197",
+   "fingerprint": "0d211a3b018a6a9e",
+   "note": "cited as :177-197 at 10d9842c85ca after LifetimeHelpers.cxx:112-199 (the module cites LifetimeHelpers.cxx; first attributed to TimesliceIndex.cxx); verbatim at 97ae25d428d9 as :183-203",
    "users": [
     {
      "module": "DplLean.Lifetime",
@@ -8922,7 +8922,9 @@
    ],
    "cited_as": [
     "Lifetime.lean:127: :177-197"
-   ]
+   ],
+   "anchor": "LifetimeHelpers::timeDrivenCreation",
+   "anchor_method": "function"
   },
   {
    "id": "TimesliceIndex.cxx:121-139",
@@ -8930,8 +8932,8 @@
    "method": "lines",
    "anchor": "TimesliceIndex::didReceiveData",
    "lines": [
-    121,
-    139
+    122,
+    140
    ],
    "anchor_method": "function",
    "fingerprint": "83793042984b9cc8",
@@ -8952,8 +8954,8 @@
    "method": "lines",
    "anchor": "TimesliceIndex::didReceiveData",
    "lines": [
-    129,
-    138
+    130,
+    139
    ],
    "anchor_method": "function",
    "fingerprint": "74f120a0b2740223",
@@ -9369,9 +9371,9 @@
    "anchor": "TEST_CASE",
    "lines": [
     87,
-    1525
+    1571
    ],
-   "fingerprint": "210f741cdcc0cc27",
+   "fingerprint": "1594f2c28b239804",
    "users": [
     {
      "module": "DplLean.MultipartViews",
@@ -9388,8 +9390,8 @@
    "method": "lines",
    "anchor": "TEST_CASE",
    "lines": [
-    749,
-    787
+    795,
+    832
    ],
    "anchor_method": "function",
    "fingerprint": "c26fd52324ae4402",
@@ -9408,7 +9410,7 @@
    "id": "test_DataRelayer.cxx",
    "path": "Framework/Core/test/test_DataRelayer.cxx",
    "method": "file",
-   "fingerprint": "ab1bbd5cf776f715",
+   "fingerprint": "6ca1bb78dd8aa340",
    "users": [
     {
      "module": "DplLean.Scenarios",
@@ -9558,8 +9560,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    188,
-    190
+    189,
+    191
    ],
    "anchor_method": "function",
    "fingerprint": "f0f88c8b4e302e15",
@@ -9580,8 +9582,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    251,
-    262
+    252,
+    263
    ],
    "anchor_method": "function",
    "fingerprint": "7aebffdbc0520309",
@@ -9601,8 +9603,8 @@
    "method": "lines",
    "anchor": "DataRelayer::processDanglingInputs",
    "lines": [
-    259,
-    262
+    261,
+    263
    ],
    "anchor_method": "function",
    "fingerprint": "1410fac5b033b6c0",
@@ -9622,8 +9624,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    556,
-    582
+    557,
+    583
    ],
    "anchor_method": "function",
    "fingerprint": "a166af07c08f5bea",
@@ -9643,8 +9645,8 @@
    "method": "lines",
    "anchor": "DataRelayer::relay",
    "lines": [
-    574,
-    578
+    575,
+    579
    ],
    "anchor_method": "function",
    "fingerprint": "cb010b0ab4ca05b0",
@@ -9664,11 +9666,11 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeAllInputsForTimeslice",
    "lines": [
-    929,
-    945
+    948,
+    964
    ],
    "anchor_method": "function",
-   "fingerprint": "a8b5b369efbf02f8",
+   "fingerprint": "11ba9b23751bcc64",
    "note": "check by hand: no identifier of the surrounding comment occurs in these lines (checked: added 2026-12-12 at 0d267ec5d787); 0d267ec5d787 :884-900, moved by #16342 (e0117406d359) to :899-915",
    "users": [
     {
@@ -9696,8 +9698,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeAllInputsForTimeslice",
    "lines": [
-    940,
-    942
+    959,
+    961
    ],
    "anchor_method": "function",
    "fingerprint": "2200f1b54d0373a3",
@@ -9723,8 +9725,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    956,
-    970
+    977,
+    991
    ],
    "anchor_method": "function",
    "fingerprint": "86bde527d3da9edb",
@@ -9760,8 +9762,8 @@
    "method": "lines",
    "anchor": "DataRelayer::consumeExistingInputsForTimeslice",
    "lines": [
-    965,
-    967
+    986,
+    988
    ],
    "anchor_method": "function",
    "fingerprint": "0a4b014809f6a2c0",
@@ -9782,8 +9784,8 @@
    "method": "lines",
    "anchor": "DataRelayer",
    "lines": [
-    234,
-    234
+    237,
+    237
    ],
    "anchor_method": "type",
    "fingerprint": "d7c3063a547bb669",
@@ -9809,8 +9811,8 @@
    "method": "lines",
    "anchor": "DataRelayer",
    "lines": [
-    250,
-    250
+    253,
+    253
    ],
    "anchor_method": "type",
    "fingerprint": "77c4e546eaa202bf",
@@ -10666,8 +10668,8 @@
    "method": "function",
    "anchor": "DataProcessingDevice::doRun",
    "lines": [
-    1691,
-    1707
+    1745,
+    1761
    ],
    "fingerprint": "e5f2afb857408eaa",
    "note": "cited at ktf's MT stack (ae4d36d2fb3d); the same code is on remote/dev 73f2b83c8f62 (the stack does not change it), so checked",
@@ -10880,8 +10882,8 @@
    "method": "function",
    "anchor": "CompletionPolicyHelpers::processWhenAny",
    "lines": [
-    386,
-    403
+    397,
+    414
    ],
    "fingerprint": "c08a158fbc9ba649",
    "note": "cited at ktf's MT stack (ae4d36d2fb3d); the same code is on remote/dev 73f2b83c8f62 (the stack does not change it), so checked",
@@ -10901,8 +10903,8 @@
    "method": "lines",
    "anchor": "DataRelayer::completeSlot",
    "lines": [
-    914,
-    927
+    933,
+    946
    ],
    "anchor_method": "function",
    "fingerprint": "7ba4c3a624153d89",
@@ -10927,8 +10929,8 @@
    "method": "lines",
    "anchor": "DataRelayer",
    "lines": [
-    176,
-    176
+    179,
+    179
    ],
    "anchor_method": "type",
    "fingerprint": "3ac3050f6003b8b9",
@@ -11404,8 +11406,8 @@
    "anchor": "TimesliceIndex::markAsInvalid",
    "overload": 0,
    "lines": [
-    50,
-    54
+    62,
+    66
    ],
    "fingerprint": "914aead97d523c28",
    "users": [
@@ -11425,8 +11427,8 @@
    "anchor": "TimesliceIndex::getVariablesForSlot",
    "overload": 0,
    "lines": [
-    62,
-    66
+    74,
+    78
    ],
    "fingerprint": "e125d67d3bed3d29",
    "users": [
@@ -11446,8 +11448,8 @@
    "anchor": "matchToContext",
    "overload": 0,
    "lines": [
-    278,
-    316
+    279,
+    317
    ],
    "fingerprint": "8b334bd190afacd6",
    "users": [
@@ -11476,8 +11478,8 @@
    "path": "Framework/Core/src/DataRelayer.cxx",
    "method": "lines",
    "lines": [
-    621,
-    652
+    622,
+    653
    ],
    "anchor": "DataRelayer::relay",
    "anchor_method": "function",
@@ -11497,8 +11499,8 @@
    "path": "Framework/Core/src/DataRelayer.cxx",
    "method": "lines",
    "lines": [
-    504,
-    531
+    505,
+    532
    ],
    "anchor": "DataRelayer::relay",
    "anchor_method": "function",
@@ -11519,8 +11521,8 @@
    "path": "Framework/Core/src/DataRelayer.cxx",
    "method": "lines",
    "lines": [
-    621,
-    674
+    622,
+    675
    ],
    "anchor": "DataRelayer::relay",
    "anchor_method": "function",
@@ -11540,8 +11542,8 @@
    "path": "Framework/Core/src/DataProcessingDevice.cxx",
    "method": "lines",
    "lines": [
-    1969,
-    1989
+    2023,
+    2043
    ],
    "anchor": "DataProcessingDevice::handleData",
    "anchor_method": "function",
@@ -11710,8 +11712,8 @@
    "path": "Framework/Core/src/DeviceSpecHelpers.cxx",
    "method": "lines",
    "lines": [
-    999,
-    1043
+    1001,
+    1045
    ],
    "anchor": "DeviceSpecHelpers::processInEdgeActions",
    "anchor_method": "function",
@@ -11731,8 +11733,8 @@
    "path": "Framework/Core/src/DeviceSpecHelpers.cxx",
    "method": "lines",
    "lines": [
-    1050,
-    1074
+    1052,
+    1076
    ],
    "anchor": "DeviceSpecHelpers::processInEdgeActions",
    "anchor_method": "function",
@@ -11754,8 +11756,8 @@
    "anchor": "DeviceSpecHelpers::shadowedInputRoutes",
    "overload": 0,
    "lines": [
-    515,
-    531
+    517,
+    533
    ],
    "fingerprint": "854c819a596a9a6e",
    "note": "ktf's pending commit 07a85e1d0b02 (on 6d11296827de); lines 515-531 there; merged as ed96b9425bee, the same code at the same lines; checked since ed96b9425bee",
@@ -11776,8 +11778,8 @@
    "anchor": "acceptedData",
    "overload": 0,
    "lines": [
-    495,
-    512
+    497,
+    514
    ],
    "fingerprint": "423ade7d0a4db59f",
    "note": "ktf's pending commit 07a85e1d0b02 (on 6d11296827de); lines 495-512 there; merged as ed96b9425bee, the same code at the same lines; checked since ed96b9425bee",
@@ -13287,8 +13289,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2277,
-    2305
+    2331,
+    2359
    ],
    "anchor_method": "function",
    "note": "added 2026-12-14 at 73f2b83c8f62 (#16359): getInputSpan with the CompletedSlots round trip; modelled since 2026-12-15 by CompletedSlots (Completed.roundTrip, getInputSpanDev_eq); at ed96b9425bee :2276-2304 (#16365 adds markAsDispatching before completeSlot; the round trip is unchanged)",
@@ -13314,8 +13316,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::tryDispatchComputation",
    "lines": [
-    2537,
-    2537
+    2595,
+    2595
    ],
    "anchor_method": "function",
    "note": "added 2026-12-14 at 73f2b83c8f62 (#16359): the call getInputSpan(action.slot, action.op, action.timeslice.value)",
@@ -13341,8 +13343,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
-    1919,
-    2032
+    1973,
+    2086
    ],
    "anchor_method": "function",
    "note": "added 2026-12-14 at 73f2b83c8f62: getInputTypes as validated by #16354 (22b846f5a206)",
@@ -13367,8 +13369,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::handleData",
    "lines": [
-    1509,
-    1509
+    1563,
+    1563
    ],
    "anchor_method": "function",
    "note": "added 2026-12-14 at 73f2b83c8f62: a rejected multipart is dropped (#16354)",
@@ -13604,7 +13606,9 @@
    ],
    "cited_as": [
     "EventLoop.lean: detail::timer_fired (:78-84)"
-   ]
+   ],
+   "pinned": false,
+   "note": "historical: the code at 19515049bf52 (lines 78-84 there), which the module models (`Code.dev`); changed by #16376 (merged as c03d6903d7fb, \"keep a timer fire until its expiration handler sees it\") at 97ae25d428d9; not checked"
   },
   {
    "id": "DataProcessingDevice.cxx:1284-1284",
@@ -13612,8 +13616,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::Run",
    "lines": [
-    1281,
-    1281
+    1258,
+    1258
    ],
    "anchor_method": "function",
    "fingerprint": "5aea35e528391ccd",
@@ -13633,8 +13637,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::Run",
    "lines": [
-    1311,
-    1311
+    1361,
+    1361
    ],
    "anchor_method": "function",
    "fingerprint": "c041d6aa55afd074",
@@ -13654,8 +13658,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::Run",
    "lines": [
-    1346,
-    1346
+    1396,
+    1396
    ],
    "anchor_method": "function",
    "fingerprint": "077ee07e1d98557d",
@@ -13675,8 +13679,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::Run",
    "lines": [
-    1350,
-    1358
+    1400,
+    1408
    ],
    "anchor_method": "function",
    "fingerprint": "56052c7179de5ce7",
@@ -13709,7 +13713,9 @@
    ],
    "cited_as": [
     "EventLoop.lean: uv_queue_work / inline, :1448-1454"
-   ]
+   ],
+   "pinned": false,
+   "note": "historical: the code at 19515049bf52 (lines 1445-1451 there), which the module models (`Code.dev`, no guard); changed by #16376 (merged; the guard is 9f222b4cd67e, \"hand the dispatch to the pool only when there is something to dispatch\") at 97ae25d428d9; not checked"
   },
   {
    "id": "DataProcessingDevice.cxx:DataProcessingDevice::doHousekeeping",
@@ -13717,10 +13723,10 @@
    "method": "function",
    "anchor": "DataProcessingDevice::doHousekeeping",
    "lines": [
-    1712,
-    1832
+    1766,
+    1886
    ],
-   "fingerprint": "ed1a36b93dc66853",
+   "fingerprint": "e84537059dd42965",
    "users": [
     {
      "module": "DplLean.EventLoop",
@@ -13737,8 +13743,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::doHousekeeping",
    "lines": [
-    1730,
-    1730
+    1784,
+    1784
    ],
    "anchor_method": "function",
    "fingerprint": "056b5569b4a1916a",
@@ -13758,8 +13764,8 @@
    "method": "lines",
    "anchor": "DataProcessingDevice::doHousekeeping",
    "lines": [
-    1704,
-    1704
+    1758,
+    1758
    ],
    "anchor_method": "function",
    "fingerprint": "76a397982607bcc9",
@@ -13915,8 +13921,8 @@
    "method": "function",
    "anchor": "TimesliceIndex::updateOldestPossibleOutput",
    "lines": [
-    216,
-    260
+    220,
+    264
    ],
    "fingerprint": "aa9341311a0517d8",
    "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (ktf's MT PR 2, on remote/dev 57bee18751eb); lines 216-260 there; hold: lowered to the oldest of mDispatching; merged unchanged as 22374fc96173..a1e17dc7cb07 (remote/dev ed96b9425bee), the same code at the same lines; checked since ed96b9425bee",
@@ -13940,7 +13946,7 @@
     203
    ],
    "fingerprint": "8f86a5e8b5758506",
-   "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (ktf's MT PR 2, on remote/dev 57bee18751eb); lines 191-203 there; keepPicked not set: only dirty slots are kept; merged unchanged as 22374fc96173..a1e17dc7cb07 (remote/dev ed96b9425bee), the same code at the same lines; checked since ed96b9425bee",
+   "note": "historical: the code of PR 2 (#16365) at 19515049bf52 (lines 191-203 there), which the module models (no `mPicked`: `Flags.keepPicked` not set); changed by #16376 (merged as 9e2b6ce72857, \"do not drop a slot which is picked for dispatch but not yet completed\") at 97ae25d428d9; not checked",
    "users": [
     {
      "module": "DplLean.OutboundPR2",
@@ -13949,7 +13955,8 @@
    ],
    "cited_as": [
     "OutboundPR2.lean: TimesliceIndex::validateSlot"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingDevice.cxx:2276-2304@O2#16365",
@@ -13957,8 +13964,8 @@
    "method": "lines",
    "anchor": "2276-2304",
    "lines": [
-    2277,
-    2305
+    2331,
+    2359
    ],
    "fingerprint": "4ea168e77741c7db",
    "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (ktf's MT PR 2, on remote/dev 57bee18751eb); lines 2276-2304 there; markFirst: getInputSpan marks before completeSlot; merged unchanged as 22374fc96173..a1e17dc7cb07 (remote/dev ed96b9425bee), the same code at the same lines; checked since ed96b9425bee",
@@ -13978,8 +13985,8 @@
    "method": "lines",
    "anchor": "2710-2710",
    "lines": [
-    2711,
-    2711
+    2769,
+    2769
    ],
    "fingerprint": "640dc10a20823fa6",
    "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (ktf's MT PR 2, on remote/dev 57bee18751eb); lines 2710-2710 there; the end-of-batch markAsDispatching; merged unchanged as 22374fc96173..a1e17dc7cb07 (remote/dev ed96b9425bee), the same code at the same lines; checked since ed96b9425bee",
@@ -14003,7 +14010,7 @@
     1451
    ],
    "fingerprint": "5ae7065594bf15d0",
-   "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (ktf's MT PR 2, on remote/dev 57bee18751eb); lines 1445-1451 there; noRepick not set: pool streams dispatch with no dispatchMutex; merged unchanged as 22374fc96173..a1e17dc7cb07 (remote/dev ed96b9425bee), the same code at the same lines; checked since ed96b9425bee",
+   "note": "historical: the code of PR 2 (#16365) at 19515049bf52 (lines 1445-1451 there), which the module models (no guard, no `dispatchMutex`); changed by #16376 (merged; the guard is 9f222b4cd67e) at 97ae25d428d9; not checked",
    "users": [
     {
      "module": "DplLean.OutboundPR2",
@@ -14012,7 +14019,8 @@
    ],
    "cited_as": [
     "OutboundPR2.lean: DataProcessingDevice.cxx:1445-1451 at 91f193b9116c"
-   ]
+   ],
+   "pinned": false
   },
   {
    "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::sendOldestPossibleTimeframe#0@O2#16365",
@@ -14067,7 +14075,7 @@
     157,
     177
    ],
-   "fingerprint": "a8df9b96475c046c",
+   "fingerprint": "4a6cc26e6d209980",
    "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (ktf's MT PR 2, on remote/dev 57bee18751eb); lines 157-177 there; queue and drain inside the check-and-record; merged unchanged as 22374fc96173..a1e17dc7cb07 (remote/dev ed96b9425bee), the same code at the same lines; checked since ed96b9425bee",
    "users": [
     {
@@ -14130,7 +14138,7 @@
     55,
     74
    ],
-   "fingerprint": "9debac42df4c00c0",
+   "fingerprint": "bee11eb63af0fa64",
    "note": "AliceO2Group/AliceO2 #16365 head 91f193b9116c (ktf's MT PR 2, on remote/dev 57bee18751eb); lines 55-74 there; queue and drain; merged unchanged as 22374fc96173..a1e17dc7cb07 (remote/dev ed96b9425bee), the same code at the same lines; checked since ed96b9425bee",
    "users": [
     {
