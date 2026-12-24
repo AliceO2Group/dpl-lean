@@ -50,7 +50,7 @@ Relaying and scheduling (multithreading, mux):
 | `Drain` | the end-of-stream drain terminates |
 | `Scenarios` | replays of the C++ unit tests (`#guard`) |
 | `Findings` | F1: traces of the reentrant / per-stream double pick |
-| `EventLoop` | liveness of `Run()`'s loop with a libuv pool, in libuv's phase order (clear, `uv__io_poll` completions, timers, inline dispatch): dev loses every timer fire and never sleeps (`dev_starves`, `never_idle`); the guard (dbc84df08a89; in #16376 757a6b2f9331) alone still loses them under steady data (`guard_loses`); the fix (b0c31e2d24a0; in #16376 26df4b1315cc) sees every fire exactly once for any pool size, guard or not (`fix_live`, `fix_every_fire`, `fix_at_most_once`) and changes nothing at pool 0 (`pool0_same`) |
+| `EventLoop` | liveness of `Run()`'s loop with a libuv pool, in libuv's phase order (clear, `uv__io_poll` completions, timers, inline dispatch): dev before #16376 loses every timer fire and never sleeps (`dev_starves`, `never_idle`); the guard (dbc84df08a89; in #16376 757a6b2f9331) alone still loses them under steady data (`guard_loses`); the fix (b0c31e2d24a0; in #16376 26df4b1315cc) sees every fire exactly once for any pool size, guard or not (`fix_live`, `fix_every_fire`, `fix_at_most_once`) and changes nothing at pool 0 (`pool0_same`) |
 
 ktf's multithreading stack (O2 b3a495d5ee98, 31 commits on remote/dev 73f2b83c8f62: ae4d36d2fb3d rebased; rebased again
 since as f52f9a0cc06f on 57bee18751eb, same tree; the modules cite the b3a495d5ee98 hashes). Its root
@@ -148,7 +148,7 @@ Data model and routing:
 
 Most modules analysed a pull request with a *before* and an *after* version. Those
 versions are kept (marked historical). `Current.lean` selects the versions that are on
-O2 `dev` at **`ed96b9425bee`** (2026-12-16), the revision pinned in `citations.json`:
+O2 `dev` at **`97ae25d428d9`** (MT PR 3 merged), the revision pinned in `citations.json`:
 `RL.Version.current` (#16324), `Quota.Version.current` (#16334 and #16338),
 `RS.Var.current` (#16335), `RS.Flags.current` (#16334, #16338), `Arena.kCurrent` (#16333),
 `Data.Query.parseFixed` (#16339) and the SlotArena of #16330 (`ArenaCurrent`:
@@ -163,7 +163,10 @@ PR 1 of ktf's MT stack (#16359: the `CompletedSlots` round trip in `getInputSpan
 `CompletedSlots`). Since 73f2b83c8f62 dev gained MT PR 2 (#16365: the `OutboundQueue` and its users;
 `Outbound` with `Flags.pr2`, and the `SlotPool` behind `CompletedSlots`), #16360 (M1 and M3:
 `Data.matchITFix`, `Data.Inc.includesV true`) and the shadowed-input check (ed96b9425bee:
-`RO.Tie.shadowedPairs`). `Current.lean` has
+`RO.Tie.shadowedPairs`). Since 19515049bf52: #16340 (`ViewWalk`), #16350 (`MultipartStack`)
+and MT PR 3 (#16376, merged as 828b3dec855a..97ae25d428d9: `EventLoop`'s `fixCfg true`,
+`OrderedPR3` with `Gate.atInit`, `CostResource`, `Model`'s picked slots; `EventLoop`'s
+`Code.dev` and `Flags.pr2` are now historical). `Current.lean` has
 the table. It restates the main guarantees for
 that code:
 
@@ -242,7 +245,7 @@ Pull request states as of 2026-12-14 (`gh pr view`); #16340, #16350 and #16376 a
 | SlotArena in the relayer: an assert reads a span taken before the append ("Payload not found" with asserts on) | `ArenaFindings`, `ArenaCurrent` | fixed in #16330 before the merge (merged) |
 | SlotArena: exact first-arrival reserve, K² moves per timeslice for K inputs; interleaved arrivals relocate | `Cost`, `CostFix1`, `CostFix2`, `ArenaCurrent` | fixed in #16330 before the merge (merged; both fixes folded in) |
 | Q1: in a query, a `!` anywhere later in the string negates the current subspec | `QueryParse` | fixed, #16339 (merged) |
-| F1: a reentrant / per-stream processor can pick a slot another stream has picked and not completed | `Findings` | the labels are not on `dev`, but neither is the `dispatchMutex` (61e9fff9e543, MT stack; now #16376's d2e24c8a7cea, open): with `DPL_THREADPOOL_SIZE>0` the pool streams dispatch one processor concurrently on `dev` and at PR 2 (#16365), the reentrant case (read in the C++, not traced on `dev`; 61e9fff9e543's probe saw no overlap in the Framework tests); the ordering consequence at PR 2 is `OutboundPR2.tRepick_pr2`; fixed on the stack (9e532ddd7915, 61e9fff9e543; the `dispatchMutex` is in #16376 as d2e24c8a7cea) |
+| F1: a reentrant / per-stream processor can pick a slot another stream has picked and not completed | `Findings` | the labels are not on `dev`; the `dispatchMutex` (61e9fff9e543, MT stack) is since #16376 (merged as c00fec70e13d), so on `dev` every processor is the harmless non-reentrant case; before it, with `DPL_THREADPOOL_SIZE>0` the pool streams dispatched one processor concurrently on `dev` and at PR 2 (#16365), the reentrant case (read in the C++, not traced on `dev`; 61e9fff9e543's probe saw no overlap in the Framework tests); the ordering consequence at PR 2 is `OutboundPR2.tRepick_pr2`; fixed on the stack (9e532ddd7915, 61e9fff9e543; the `dispatchMutex` is on `dev` as c00fec70e13d, the picked-slot skip of 9e532ddd7915 is not) |
 | F-EoS: a reentrant processor's end-of-stream drain ends while another stream still has a Process in flight: the Consume which that slot then needs is dropped silently at `clear()` (a), and a pool dispatch queued earlier can send its output after the end of stream (b) | `EosReentrant` | never on `dev`: it was on ktf's old MT stack tip ae4d36d2fb3d; the fix, modelled and proved in `EosReentrantProofs` (O2 85d371b220bc), is folded into 9e532ddd7915 of the rebased stack (b3a495d5ee98, after PR 2), which brings the reentrant streams |
 | M1: `splitPayloadParts = 2^31` hangs the receiver; M2: a truncated block passes the final check and `relay` reads past the parts; M3: out-of-range reads and null dereferences on malformed input | `MultipartFindings` | fixed, #16354 (merged as 22b846f5a206); `getInputTypes` as fixed is `MultipartFix`, the checks it adds to forwarding and the proxy are not modelled |
 | M4: `getNofParts` counts payloads in one span and parts in another; `cleanupRecord` skips inputs | `MultipartFindings` | not fixed on `dev` |
@@ -264,20 +267,22 @@ Pull request states as of 2026-12-14 (`gh pr view`); #16340, #16350 and #16376 a
 | P1 (#15867, open): a table sliced sorted by one device and unsorted by another gets one slice-info table; one device reads it with the wrong layout | `SlicingPR` | open PR |
 | Galloping would be `O(log d)` per jump but is wrong with `-1` rows between non-negative ones | `SlicingCost` | design note |
 | `consumeExisting` walks headers O(parts²) (pre-existing, not a regression) | `CostFindings`, `ViewWalk` | fixed, #16340 (merged): one header read per part (`ceWalk_linear`, `walk_reads`) |
-| TP: with `DPL_THREADPOOL_SIZE>0`, `firedTimers` is cleared at the top of every iteration and pool completions run in `uv__io_poll`, before the timers of the same `uv_run`: no expiration handler ever sees a timer fire (timer-driven producers never run), and each empty dispatch wakes the loop again (it never sleeps) | `EventLoop` | not fixed on `dev`; the guard (ktf's dbc84df08a89, MT stack; in #16376 757a6b2f9331) hides it only when nothing is dirty (`guard_loses`); fixed by 26df4b1315cc in #16376 (open; first as b0c31e2d24a0: `timer_fired` consumes the fire, cleared once at `Run()` start), which does not stop the spin without the guard |
+| TP: with `DPL_THREADPOOL_SIZE>0`, `firedTimers` is cleared at the top of every iteration and pool completions run in `uv__io_poll`, before the timers of the same `uv_run`: no expiration handler ever sees a timer fire (timer-driven producers never run), and each empty dispatch wakes the loop again (it never sleeps) | `EventLoop` | fixed, #16376 (merged; dev 97ae25d428d9 is `fixCfg true`): the guard (ktf's dbc84df08a89, MT stack; merged as 9f222b4cd67e) alone hides it only when nothing is dirty (`guard_loses`); the fix, merged as c03d6903d7fb (first as b0c31e2d24a0: `timer_fired` consumes the fire, cleared once at `Run()` start), does not stop the spin without the guard |
 
 Checked and found safe on ktf's MT stack: through the outbound queue, with any number of
 streams and announcing threads, an oldest possible announcement never goes out before
 data of an older timeslice on its channel (`no_overtake`), and the values announced on a
 channel strictly increase (`ann_monotone`); each needs its commit (`OutboundFindings`).
-At PR 2 (#16365, on dev since ed96b9425bee) alone, `ann_monotone` and the FIFO hold, and `no_overtake` holds without a
+At PR 2 (#16365, on dev from ed96b9425bee to 19515049bf52) alone, `ann_monotone` and the FIFO hold, and `no_overtake` holds without a
 thread pool. With `DPL_THREADPOOL_SIZE>0` it does not: PR 2 has neither 8237733a0738 (a
 picked slot is not dropped; #16376's 5685248c6bac) nor the F1 fix and `dispatchMutex` (no
 second stream gets a picked slot; the `dispatchMutex` is #16376's d2e24c8a7cea), and
 either window lets an announcement pass a dispatch in flight
 (`tKeep_pr2`, `tRepick_pr2`). Without 410a01e526cc (`asQueuer`) an item is drained with
 the drainer's services; that changes nothing while a device runs one data processor, which
-is all PR 2 has (several per device come with 35f512436e7d, after it).
+is all PR 2 has (several per device come with 35f512436e7d, after it). Since #16376 (97ae25d428d9) `dev`
+has 8237733a0738 (as 9e2b6ce72857) and the `dispatchMutex` (as c00fec70e13d), not the F1
+skip nor 410a01e526cc; no theorem here states the flags of that `dev`.
 
 Checked and found safe: a null first message in `processDanglingInputs` is unreachable
 (`dangling_never_null`), with the arena and with the vector cache, and on the merged

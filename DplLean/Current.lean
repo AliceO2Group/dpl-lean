@@ -4,7 +4,7 @@ import DplLean.ArenaNull
 import DplLean.ArenaCurrent
 
 /-!
-# The current code: O2 remote/dev ed96b9425bee (2026-12-16)
+# The current code: O2 remote/dev 97ae25d428d9 (MT PR 3 merged)
 
 The modules analysed the rate limiting of the AOD reader and the SlotArena as a sequence
 of PRs, each with a "before" and an "after" version. All of them are now merged on
@@ -49,6 +49,17 @@ analysed (same diffs):
 The modules that model the code before these fixes (`Lifetime`, `MultipartDevice`,
 `MultipartFindings`, the scan of `RoutingCost`, `extractInfo`, `eval`) keep their
 citations of e0117406d359, marked historical in citations.json.
+
+remote/dev then moved to 19515049bf52 (#16340, `consumeExisting` walks the parts once:
+`ViewWalk`, `CostFindings.ceCellWalk`; #16350, the header-stack walk bounded by the buffer:
+`MultipartStack.getTB`) and to 97ae25d428d9 with MT PR 3:
+
+| PR | merged as | analysed as | model of the merged code |
+|---|---|---|---|
+| #16376 make `DPL_THREADPOOL_SIZE>0` correct (MT PR 3) | 828b3dec855a..97ae25d428d9 (eleven commits) | head 05f35779161f (the same patches) | `EventLoop`'s `fixCfg true` (c03d6903d7fb, 9f222b4cd67e); `OrderedPR3`'s locked model with `Gate.atInit` (f6936991a5b5, 38ca3b1fb042, 97ae25d428d9; `OrderedLeadGap`); `CostResource` (828b3dec855a); `Model`'s `picked`, `getReady`'s sort and `clear`'s log (9e2b6ce72857, c2799350a645, a6e1048abcd7) |
+
+`EventLoop`'s `Code.dev` and `OutboundPR2`'s `Flags.pr2` are the code before it
+(historical); the flags of `Outbound` that dev now has are not stated (`OutboundPR2`).
 
 #16327 (23012edecbb4, run only the dispatch on a worker thread) and #16328 (c9b1f7c42db4,
 the SlotArena data structure as in d02b8fc3be05) are merged too; #16330 rewrote

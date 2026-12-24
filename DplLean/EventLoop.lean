@@ -1,7 +1,9 @@
 /-!
 # The device event loop with a libuv thread pool: lost timer fires (liveness)
 
-**Where this is.** `Code.dev` is O2 remote/dev 73f2b83c8f62. `Cfg.guard` is ktf's
+**Where this is.** `Code.dev` is O2 remote/dev 73f2b83c8f62 (the same up to 19515049bf52;
+historical since #16376 was merged: dev at 97ae25d428d9 is `Code.fix` with `Cfg.guard`, see
+below). `Cfg.guard` is ktf's
 dbc84df08a89 "hand the dispatch to the pool only when there is something to dispatch", on
 the MT stack after PR 2 (rebased: 0bee99571bbb; `DataRelayer::hasDirtySlots`,
 DataRelayer.cxx:757-766 there, and the condition at DataProcessingDevice.cxx:1449). `Code.fix`
@@ -13,11 +15,12 @@ in O2 #16376 (MT PR 3, open, on dev ed96b9425bee), the same code: the fix is its
 26df4b1315cc (with a test, test_TimerWithDataLoad_pool; the clear at DataProcessingDevice.cxx:1210
 there, :1258 at the head 05f35779161f; `timer_fired` at DeviceSpecHelpers.cxx:80-86), the guard
 its 3rd, 757a6b2f9331 (`hasDirtySlots` at DataRelayer.cxx:757-766 and the condition at
-DataProcessingDevice.cxx:1449 there; :758 and :1499 at the head). Neither the guard nor the fix
-is on dev. Diagnosis and measurements (on the local commits above): the `pooldev` / `poolfix`
+DataProcessingDevice.cxx:1449 there; :758 and :1499 at the head). Both are on dev since
+#16376 was merged (97ae25d428d9, the same patches): dev is now `fixCfg true` and
+`Code.dev` the code before. Diagnosis and measurements (on the local commits above): the `pooldev` / `poolfix`
 agent reports of 2026-12-14.
 
-**The mechanism.** On dev:
+**The mechanism.** On dev before #16376 (line numbers of 73f2b83c8f62):
 
 * `detail::timer_callback` (DeviceSpecHelpers.cxx:67-76) only records the fire, pushing the
   timer into `state.firedTimers`; `detail::timer_fired` (:78-84) is membership in it; the
@@ -96,7 +99,8 @@ namespace DPL.Loop
 
 /-! ## The model -/
 
-/-- Which `timer_fired` / `firedTimers` code: `dev` (73f2b83c8f62: the vector is cleared at
+/-- Which `timer_fired` / `firedTimers` code: `dev` (73f2b83c8f62 up to 19515049bf52, before
+#16376: the vector is cleared at
 the top of every iteration, `timer_fired` only looks) or `fix` (b0c31e2d24a0, in #16376
 26df4b1315cc: cleared once when `Run()` starts, `timer_fired` erases what it finds). -/
 inductive Code | dev | fix

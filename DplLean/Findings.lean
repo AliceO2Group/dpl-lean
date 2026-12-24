@@ -24,7 +24,8 @@ has been completed before it picks again. Since 63658c696214 (and ffb54c0e8a9b f
 "per-stream"), a reentrant processor releases `dispatchMutex` right after
 `getReadyToProcess`, so a second stream can pick while the first one's batch is still
 waiting for `completeSlot`. (`dispatchMutex` itself is 61e9fff9e543 of ktf's stack, after
-PR 2. On `dev` and at PR 2, #16365 head 91f193b9116c, there is none: with
+PR 2, and on `dev` since #16376 (merged as c00fec70e13d, at 97ae25d428d9). On `dev` before
+it and at PR 2, #16365 head 91f193b9116c, there is none: with
 `DPL_THREADPOOL_SIZE>0` the pool streams dispatch one processor concurrently, so every
 processor is in the reentrant case there. OutboundPR2.tRepick_pr2 is what that does to the
 oldest possible announcements.) A picked slot becomes dirty again when

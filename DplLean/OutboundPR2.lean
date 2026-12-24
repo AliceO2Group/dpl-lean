@@ -8,7 +8,12 @@ merged unchanged (the same diffs, in the same order) as 22374fc96173, 3a41bb11ff
 ed0fb97183ce, 92b25e499c29, 879d5923bd2a, fba72549e24a, 92b695f8031e and a1e17dc7cb07, in
 remote/dev ed96b9425bee. Its `Framework/` differs from 91f193b9116c's only in the files of
 #16360 and of ed96b9425bee, so the code cited below at 91f193b9116c is at the same lines on
-dev, `Flags.pr2` are the flags of dev, and what holds at PR 2 holds on dev.
+dev, `Flags.pr2` are the flags of dev, and what holds at PR 2 holds on dev, up to
+19515049bf52. **Historical since #16376** (MT PR 3, merged at 97ae25d428d9): dev then has
+`keepPicked` (9e2b6ce72857, `validateSlot` keeps picked slots) and the `dispatchMutex`
+(c00fec70e13d), but not the picked-slot skip of 9e532ddd7915 nor `asQueuer`; the flags of
+that dev are not stated here. The `validateSlot` and dispatch citations below are of PR 2
+(historical in citations.json).
 Its first commit, the `OutboundQueue` (local 796807fa3586), is already on dev as
 57bee18751eb ("add an ordered hand-off for outbound work"). The PR has the rest:
 2433feb48511 (forwarding, local adc221a95ed0), 402894a461a4 (outputs, d5c35657da94),
@@ -36,7 +41,7 @@ in parentheses, and 91f193b9116c has the tree of 6cda3f547ed0.
   with the drainer's `FairMQDeviceProxy`, `DataSender` and `DeviceSpec`. **Not set.**
 * `keepPicked`: `TimesliceIndex::validateSlot` (TimesliceIndex.cxx:191-203 at
   91f193b9116c) keeps only dirty slots. There is no `mPicked` (it comes with
-  8237733a0738, after PR 2). **Not set.**
+  8237733a0738, after PR 2; on dev since #16376). **Not set.**
 * `noRepick`: `getReadyToProcess` does not skip handed-out slots, and nothing serialises
   the streams of a processor. With `DPL_THREADPOOL_SIZE=N > 0` the device runs `doRun` on
   N pool streams (`uv_queue_work(..., run_callback, run_completion)`,

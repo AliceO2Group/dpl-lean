@@ -49,7 +49,8 @@ nothing: per op, the same relayer call, on the slot bookkeeping and on the arena
 
 /-- `consumeAllInputsForTimeslice` on the slot bookkeeping: `markAsInvalid`, a fresh arena
 (nothing present). `picked := false` is the stack's `markAsPicked(slot, false)`
-(296e1c06bedb); `dev` has no `mPicked`, so there it is a ghost. -/
+(296e1c06bedb); `dev` had no `mPicked` before #16376, so there it was a ghost (since
+9e2b6ce72857, merged with #16376, `dev` has it). -/
 def rConsumeAll (r : Relayer) (k : Nat) : Relayer :=
   { r with slots := upd r.slots k { r.slots k with valid := false, present := fun _ => false, picked := false } }
 
