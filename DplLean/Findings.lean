@@ -5,8 +5,8 @@ import DplLean.Scenarios
 
 Each trace is checked by `decide` (kernel evaluation of the step function).
 
-**In O2 #16376** (MT PR 3, open, on dev ed96b9425bee) the commits of ktf's stack cited here are:
-61e9fff9e543 → d2e24c8a7cea. The patches are the same; the analysis above stays at the revisions
+**In O2 #16376** (MT PR 3, merged as 828b3dec855a..97ae25d428d9) the commits of ktf's stack cited here are:
+61e9fff9e543 → c00fec70e13d. The patches are the same; the analysis above stays at the revisions
 it names.
 -/
 

@@ -1,8 +1,8 @@
 /-!
 # What bounds the message rate of a producer → consumer DPL workflow
 
-**Where this is.** The code: MT PR 3, O2 #16376 (open, on dev ed96b9425bee), line numbers of
-6885e60a93ae (its 10th commit; at its head 05f35779161f the CommonServices.cxx lines from :680
+**Where this is.** The code: MT PR 3, O2 #16376 (merged as 828b3dec855a..97ae25d428d9), line numbers of
+6885e60a93ae (its 10th commit on the PR branch, merged as 38ca3b1fb042, where DataProcessingDevice.cxx from :2001 on is one line further down; at its head 97ae25d428d9 the CommonServices.cxx lines from :680
 on are 2 further down, the other files cited are the same). The
 measurements: on the local drafts (tip a97fe427eff4 on 3504e7a8dbca, `~/src/O2@prrebase` /
 `~/src/O2@msgrate`, the same patches and the same `DataProcessingDevice.cxx`; unchanged in
@@ -341,7 +341,7 @@ def Stages.sP (s : Stages) (parts : Nat) : Nat :=
 def Stages.sC (s : Stages) (parts : Nat) : Nat :=
   s.iters * (s.cLoop + s.cHouse) + s.msgs * s.cRecv + s.cDispatch + parts * s.cPart
 
-/-- The code at #16376 (6885e60a93ae; measured as a97fe427eff4): two messages, one received per
+/-- The code at #16376 (38ca3b1fb042; measured as a97fe427eff4): two messages, one received per
 iteration, a separate announcement. -/
 def Stages.atTip (s : Stages) : Prop := s.msgs = 2 ∧ s.drain = false ∧ s.announce = true
 

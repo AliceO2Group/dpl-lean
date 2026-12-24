@@ -22,8 +22,8 @@ values they hold.
 
 The refutations without each flag are in OutboundFindings.lean.
 
-**In O2 #16376** (MT PR 3, open, on dev ed96b9425bee) the commits of ktf's stack cited here are:
-8237733a0738 → 5685248c6bac, 61e9fff9e543 → d2e24c8a7cea. The patches are the same; the analysis
+**In O2 #16376** (MT PR 3, merged as 828b3dec855a..97ae25d428d9) the commits of ktf's stack cited here are:
+8237733a0738 → 9e2b6ce72857, 61e9fff9e543 → c00fec70e13d. The patches are the same; the analysis
 above stays at the revisions it names.
 -/
 

@@ -80,8 +80,8 @@ part of 9e532ddd7915 in the rebased stack:
   the model's `Sys.over` in `begin`. `endOfStreamDone` is set at the end rather than
   at `lockW`, which is the same: no `begin` can happen while the lock is held.
 
-**In O2 #16376** (MT PR 3, open, on dev ed96b9425bee) the commits of ktf's stack cited here are:
-8baaf10db471 → 0cb2bdb83ee8. The patches are the same; the analysis above stays at the revisions
+**In O2 #16376** (MT PR 3, merged as 828b3dec855a..97ae25d428d9) the commits of ktf's stack cited here are:
+8baaf10db471 → a6e1048abcd7. The patches are the same; the analysis above stays at the revisions
 it names.
 -/
 

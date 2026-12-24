@@ -1,11 +1,11 @@
 import DplLean.Cost
 
 /-!
-# Cost of 60f563fe39f3: a `ChannelResource` per header and per `ContainerRefObject`
+# Cost of 828b3dec855a: a `ChannelResource` per header and per `ContainerRefObject`
 
-**Where this is.** MT PR 3, O2 #16376 (open): 60f563fe39f3 "DPL: give each header and chunk a
-memory resource of its own", the bottom of #16376 on dev ed96b9425bee; the lines cited are the
-same at #16376's head 05f35779161f. (First analysed as 4f5a3758460a, the same patch on the local
+**Where this is.** MT PR 3, O2 #16376 (merged): 828b3dec855a "DPL: give each header and chunk a
+memory resource of its own", the bottom of #16376 (60f563fe39f3 on the PR branch); the lines
+cited are the same at dev 97ae25d428d9. (First analysed as 4f5a3758460a, the same patch on the local
 drafts on 3504e7a8dbca; the cited files are the same.) FairMQ is
 `~/src/sw/SOURCES/FairMQ/none/0` (a34fa64d), boost 1.90.0
 (`~/src/sw/SOURCES/boost/v1.90.0-alice1/0`).
@@ -20,7 +20,7 @@ drafts on 3504e7a8dbca; the cited files are the same.) FairMQ is
   `growth_factor_60` (boost/container/detail/next_capacity.hpp:72-74, `grow_factor_ratio`
   :33-63: `max(cap + 1, cap·8/5)`), moves the entries and frees the old storage; erase never
   shrinks; the destructor frees it. One entry is a pointer and a `unique_ptr`, 16 bytes.
-* Before 60f563fe39f3 every header went through `o2::pmr::getTransportAllocator(transport)`,
+* Before 828b3dec855a every header went through `o2::pmr::getTransportAllocator(transport)`,
   the transport's own resource, one per transport, alive for the whole device: its map keeps
   its capacity. After, a `ChannelResource` on the stack for each header:
   `DataAllocator::headerMessageFromOutput` (DataAllocator.cxx:135), the end of stream and the
@@ -32,7 +32,7 @@ drafts on 3504e7a8dbca; the cited files are the same.) FairMQ is
 **The model.** `FMap` (size, capacity) with `insert`, `erase`, `destroy`, each returning an
 `RCost`: heap allocations and frees of the map storage and their bytes, and `msgs`, transport
 messages created (`CreateMessage`, shared memory or not: the payload / header allocations,
-which 60f563fe39f3 does not change). A header: `CreateMessage`, insert, erase (`getMessage`),
+which 828b3dec855a does not change). A header: `CreateMessage`, insert, erase (`getMessage`),
 and (after) destroy. A `ContainerRefObject` whose vector allocates `v` buffers: insert for the
 first, then insert-new / erase-old per reallocation, erase at `finalize`, destroy.
 `RCost.toCost` maps the map storage allocations onto `Cost.alloc` (they are vector buffer
@@ -127,7 +127,7 @@ def header (m : FMap) (_b : Nat) : FMap × RCost :=
   let (m2, c2) := m1.erase
   (m2, { msgs := 1 } + c1 + c2)
 
-/-- After 60f563fe39f3: a fresh resource on the stack, destroyed at the end of the scope. -/
+/-- After 828b3dec855a: a fresh resource on the stack, destroyed at the end of the scope. -/
 def headerAfter (b : Nat) : RCost :=
   let (m, c) := header FMap.empty b
   c + m.destroy

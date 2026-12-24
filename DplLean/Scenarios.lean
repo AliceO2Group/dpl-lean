@@ -7,10 +7,10 @@ import DplLean.Model
 counterexample traces of the findings are additionally checked by `decide` in
 `DplLean/Findings.lean`.
 
-**In O2 #16376** (MT PR 3, open, on dev ed96b9425bee) the commits of ktf's stack cited here are:
-29ae032f62a8 → 5685248c6bac, 95d2784a578d → 1f1703f28211, 0f9f2dd5842d → 6885e60a93ae. The
+**In O2 #16376** (MT PR 3, merged as 828b3dec855a..97ae25d428d9) the commits of ktf's stack cited here are:
+29ae032f62a8 → 9e2b6ce72857, 95d2784a578d → ff9dca5c9788, 0f9f2dd5842d → 38ca3b1fb042. The
 patches are the same, but for 95d2784a578d, which also loops over the data processors of a
-device; 1f1703f28211 does not, the same for a device with one data processor. The analysis above
+device; ff9dca5c9788 does not, the same for a device with one data processor. The analysis above
 stays at the revisions it names.
 -/
 

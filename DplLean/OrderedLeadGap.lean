@@ -3,10 +3,10 @@ import DplLean.OrderedPR3
 /-!
 # Ordered consumption on MT PR 3 (#16376): a leading gap hangs the tip
 
-**Where this is.** MT PR 3, O2 #16376 (open, on dev ed96b9425bee) at 6885e60a93ae, its 10th
+**Where this is.** MT PR 3, O2 #16376 (merged as 828b3dec855a..97ae25d428d9) at 38ca3b1fb042, its 10th
 commit ("the tip" below, `Gate.tip`; line numbers are of it). Found by reading the code on the
 local drafts (tip a97fe427eff4, the same files; leadgap agent,
-`~/src/sw/AGENTS/leadgap.HANDOFF.md`). The fix is #16376's 11th commit, 05f35779161f "move
+`~/src/sw/AGENTS/leadgap.HANDOFF.md`). The fix is #16376's 11th commit, 97ae25d428d9 "move
 past a leading gap at an ordered consumer behind a relay": fix (b) below, `Gate.atInit` (the
 flag set in the decongestion service's `init` from `CompletionPolicy::ordered`, which
 `consumeWhenAllOrdered` sets). Its commit message reports the hang confirmed by a run:
@@ -25,7 +25,7 @@ slot `g` holds the oldest possible output at `g` = `lastTimeslice`, so `domainIn
 returns early (:790-793) and `announceOldestPossibleOutput` returns at DataProcessingDevice.cxx:255.
 Nothing moves `nextTimeslice` before the end-of-stream skip (:1821-1834). With more data than
 slots the relayer backpressures, `handleData` stops at the first backpressured part
-(:2136-2139), and the end of stream behind it is never read.
+(:2137-2140; :2136-2139 on the PR branch's 6885e60a93ae), and the end of stream behind it is never read.
 
 **The model.** `OrderedPR3`'s locked model with `Gate.tip`: the flag (`PS.active`), set by the
 policy (`activate`, `pick`), gates the locked advance (`advanceOff`) and the drain skip. The model
@@ -40,7 +40,7 @@ of the code, and the trace below uses only steps the code has.
    upstream), the tip reaches a state with all `K` slots full, nothing consumed, the end of stream
    still on the channel, and no step enabled; no state on the way has consumed anything.
 2. `leadgap_fixed_always` (fix (a): advance even before the policy ran) and
-   `leadgap_fixed_atInit` (fix (b): set the flag when the service is created, as 05f35779161f does
+   `leadgap_fixed_atInit` (fix (b): set the flag when the service is created, as 97ae25d428d9 does
    for an ordered device): `pr3_all` holds, so
    on the same script every run under `PProgress` consumes everything, in order, with no release
    and only sound reports.
@@ -219,7 +219,7 @@ theorem leadgap_fixed_always (g n K : Nat) (hK : 1 ≤ K) (r : Nat → PS)
     (∀ m, ∀ x ∈ (r m).gp.reports, x ∉ (r m).log ∧ x ∉ (r m).slots ∧ x ∉ dataOf (r m).chan) :=
   pr3_all .always (by decide) (lgScript g n) (lgScript_good g n) K hK r h0 hr hp
 
-/-- **Result 2 (fix (b)).** The flag set at init (#16376's 05f35779161f): the same. -/
+/-- **Result 2 (fix (b)).** The flag set at init (#16376's 97ae25d428d9): the same. -/
 theorem leadgap_fixed_atInit (g n K : Nat) (hK : 1 ≤ K) (r : Nat → PS)
     (h0 : r 0 = pinit .atInit (lgScript g n)) (hr : PRun .atInit K r) (hp : PProgress .atInit K r) :
     (∃ n', PFinal (r n') ∧ (r n').log = dataOf (lgScript g n)) ∧

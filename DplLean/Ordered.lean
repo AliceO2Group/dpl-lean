@@ -84,10 +84,10 @@ makes a later run harmless), the `startTime == 0` reset of `nextTimeslice` (only
 timeslice), resources and free streams (in `Progress`), what is sent downstream, and the
 data race on `nextTimeslice` (`OrderedRace`). The step granularity is sequentially consistent.
 
-**In O2 #16376** (MT PR 3, open, on dev ed96b9425bee) the commits of ktf's stack cited here are:
-107d99854bf1 → 1f1703f28211, 08df34fb24f5 → 6885e60a93ae. The patches are the same, but for
+**In O2 #16376** (MT PR 3, merged as 828b3dec855a..97ae25d428d9) the commits of ktf's stack cited here are:
+107d99854bf1 → ff9dca5c9788, 08df34fb24f5 → 38ca3b1fb042. The patches are the same, but for
 107d99854bf1, which also loops over the data processors of a device and waits for other streams
-(`waitForOtherStreams`); 1f1703f28211 does neither, the same for a device with one data
+(`waitForOtherStreams`); ff9dca5c9788 does neither, the same for a device with one data
 processor. The analysis above stays at the revisions it names.
 -/
 

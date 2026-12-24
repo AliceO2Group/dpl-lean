@@ -3,22 +3,22 @@ import DplLean.Ordered
 /-!
 # Ordered consumption with a gap: the "never processed" warning at the end of stream
 
-**Where this is.** MT PR 3, O2 #16376 (open, on dev ed96b9425bee). `GVer.pre` is
-0cb2bdb83ee8 "warn about data dropped unprocessed at the end of stream" (the warning, without
-drop-and-announce); `GVer.pr3` is the tip 6885e60a93ae (#16376's 10th commit), with 1f1703f28211
-"drop and announce what upstream made old before the dispatch got to it" and 6885e60a93ae's
-policy. Line numbers are of 6885e60a93ae unless said otherwise. (First analysed on the local
+**Where this is.** MT PR 3, O2 #16376 (merged as 828b3dec855a..97ae25d428d9). `GVer.pre` is
+a6e1048abcd7 "warn about data dropped unprocessed at the end of stream" (the warning, without
+drop-and-announce); `GVer.pr3` is the tip 38ca3b1fb042 (#16376's 10th commit), with ff9dca5c9788
+"drop and announce what upstream made old before the dispatch got to it" and 38ca3b1fb042's
+policy. Line numbers are of 6885e60a93ae (#16376's 10th commit on the PR branch, merged as 38ca3b1fb042: the same lines but DataProcessingDevice.cxx from :2001 on, one further down) unless said otherwise. (First analysed on the local
 drafts on 3504e7a8dbca: f06928c23dfe, 106b544f710f, a97fe427eff4, the same patches and the same
 cited files.)
 
 **The warning.** `DataRelayer::clear` (DataRelayer.cxx:995-1039) logs, for every valid slot with
 a payload never handed out, "Dropping timeslice {} in slot {}: it was never processed"
 (:1021). It runs at the end of stream, after the drain (DataProcessingDevice.cxx:1863;
-0cb2bdb83ee8 :1813). The folded test (1f1703f28211, test_ConsumeWhenAllOrderedGapAtTail{,Pool},
+a6e1048abcd7 :1813). The folded test (ff9dca5c9788, test_ConsumeWhenAllOrderedGapAtTail{,Pool},
 `FAIL_REGULAR_EXPRESSION "never processed"`) has a consumer with two inputs `{b, a}` and
 `consumeWhenAllOrdered`; the last data timeslice 19 never gets its `b`, and upstream announces
 past it with a timeslice 20 without data, together with the end of stream. With the pool and
-without 106b544f710f's source change (now 1f1703f28211; runs on the local drafts) it fails 3/3
+without 106b544f710f's source change (now ff9dca5c9788; runs on the local drafts) it fails 3/3
 ("Dropping timeslice 19 in slot 18: it was never processed. Missing: TST/B/0").
 
 **The code the model follows.**
@@ -30,16 +30,16 @@ without 106b544f710f's source change (now 1f1703f28211; runs on the local drafts
 * the policy (CompletionPolicyHelpers.cxx:179-206): an input missing first returns `Wait`
   (:186-187, as `b` in the test), which makes the slot not dirty (DataRelayer.cxx:897-900); a
   complete slot of `nextTimeslice` is consumed (:204); a complete slot ahead is `Retry` and stays
-  dirty (:892-896); behind, 6885e60a93ae discards it (:195-198; before: `Retry`, 0cb2bdb83ee8
+  dirty (:892-896); behind, 38ca3b1fb042 discards it (:195-198; before: `Retry`, a6e1048abcd7
   :192);
 * `setOldestPossibleInput` (DataRelayer.cxx:348-420) drops every slot behind the oldest
   possible input unless it is dirty or picked (`validateSlot`, TimesliceIndex.cxx:192-207);
-* 1f1703f28211: with a pool, after each loop iteration, and before the end of stream and while
+* ff9dca5c9788: with a pool, after each loop iteration, and before the end of stream and while
   draining it (`dropAndAnnounceBeforeEndOfStream`, DataProcessingDevice.cxx:659-666, the drain
   at :1818), drop again what the oldest possible input made old
   (`dropWhatTheOldestPossibleInputMadeOld`, :240-246) and announce the oldest possible output if
   it moved (`announceOldestPossibleOutput`, :248-268);
-* the drain (:1815-1834): dispatch while something is ready (with 1f1703f28211: or something
+* the drain (:1815-1834): dispatch while something is ready (with ff9dca5c9788: or something
   was dropped or announced), then move `nextTimeslice` to the oldest valid slot; leave when it
   did not move. Then `clear` (:1863).
 
@@ -54,7 +54,7 @@ runs once none of them can (`DrainOver`): the drain is over.
 
 1. `NeverProcessed s`: `clear` logged a slot (`s.warned ≠ []`; every slot of the model has a
    payload).
-2. `pre_never_processed`: at 0cb2bdb83ee8, the test's shape (data 0, announce 1, data 1 without
+2. `pre_never_processed`: at a6e1048abcd7, the test's shape (data 0, announce 1, data 1 without
    its first input, announce 2, end of stream) reaches it: the announcement 2 comes while slot 1
    is still dirty, so it is kept; once the policy said `Wait`, nothing looks at it again.
 3. `pr3_never_processed`: at the tip it never fires, for any `K` and any upstream which announces
@@ -85,7 +85,7 @@ structure Slot where
   dirty : Bool
   deriving DecidableEq, Repr
 
-/-- `pre`: 0cb2bdb83ee8. `pr3`: 6885e60a93ae. -/
+/-- `pre`: a6e1048abcd7. `pr3`: 38ca3b1fb042. -/
 inductive GVer | pre | pr3
   deriving DecidableEq, Repr
 
@@ -135,12 +135,12 @@ inductive DStep (v : GVer) : GS → GS → Prop
   /-- The policy: consume the slot of `nextTimeslice`, `ConsumeAndRescan`. -/
   | pick (s : GS) (x : Slot) : x ∈ s.slots → x.dirty = true → x.full = true → x.t = s.next →
       DStep v s { s with slots := rescan (s.slots.erase x), next := s.next + 1, log := s.log ++ [x.t] }
-  /-- 6885e60a93ae: a complete slot behind `nextTimeslice` is discarded. -/
+  /-- 38ca3b1fb042: a complete slot behind `nextTimeslice` is discarded. -/
   | discard (s : GS) (x : Slot) : v = .pr3 → x ∈ s.slots → x.dirty = true → x.full = true → x.t < s.next →
       DStep v s { s with slots := s.slots.erase x, discards := s.discards ++ [x.t] }
-  /-- 1f1703f28211: `dropWhatTheOldestPossibleInputMadeOld`. -/
+  /-- ff9dca5c9788: `dropWhatTheOldestPossibleInputMadeOld`. -/
   | loopDrop (s : GS) : v = .pr3 → (∃ x ∈ s.slots, droppable s.opi x = true) → DStep v s (dropOld s)
-  /-- 1f1703f28211: `announceOldestPossibleOutput`. -/
+  /-- ff9dca5c9788: `announceOldestPossibleOutput`. -/
   | loopAnnounce (s : GS) : v = .pr3 → s.last < s.oldest → DStep v s (announceG s)
   /-- The end-of-stream skip to the oldest valid slot. -/
   | drainSkip (s : GS) : s.eos = true → s.slots ≠ [] → s.next < lmin (ts s.slots) →
@@ -168,7 +168,7 @@ def ginit (sc : List GItem) : GS :=
   { chan := sc, slots := [], opi := 0, last := 0, next := 0, eos := false, cleared := false,
     log := [], dropped := [], discards := [], warned := [] }
 
-/-- The warning of 0cb2bdb83ee8 fired. -/
+/-- The warning of a6e1048abcd7 fired. -/
 def NeverProcessed (s : GS) : Prop := s.warned ≠ []
 
 /-! ## The upstream assumption -/
@@ -334,7 +334,7 @@ theorem ginv_init (sc : List GItem) (h : GoodG 0 sc) : GInv (ginit sc) where
   chanOk := Or.inr ⟨rfl, 0, h, Nat.le_refl _⟩
   quiet := rfl
 
-/-- **Result 3.** At the tip (#16376 6885e60a93ae), for any number of slots and any upstream
+/-- **Result 3.** At the tip (#16376 38ca3b1fb042), for any number of slots and any upstream
 which announces past each data timeslice before the end of stream, `DataRelayer::clear` never
 reports a slot as never processed. -/
 theorem pr3_never_processed (K : Nat) (sc : List GItem) (hG : GoodG 0 sc) (s : GS)
@@ -390,7 +390,7 @@ theorem pre_drain_over : DrainOver .pre preEos := by
   | loopAnnounce hv => cases hv
   | drainSkip _ _ hlt => revert hlt; decide
 
-/-- **Result 2.** Without drop-and-announce (0cb2bdb83ee8), the test's shape reaches the
+/-- **Result 2.** Without drop-and-announce (a6e1048abcd7), the test's shape reaches the
 warning: timeslice 1 is reported as never processed by `DataRelayer::clear`. -/
 theorem pre_never_processed :
     GReach .pre 2 (ginit gapScript) preWarn ∧ NeverProcessed preWarn ∧ preWarn.warned = [1] := by
@@ -399,7 +399,7 @@ theorem pre_never_processed :
     step_eq (GStep.clear preEos rfl rfl rfl pre_drain_over) (by decide)
   exact ⟨.tail _ _ _ (.tail _ _ _ gap_common h7) h8, by simp [NeverProcessed, preWarn], rfl⟩
 
-/-- 1f1703f28211's drop, its announce, the end of stream. -/
+/-- ff9dca5c9788's drop, its announce, the end of stream. -/
 def pr3Dropped : GS := { gs6 with slots := [], dropped := [1] }
 def pr3Ann : GS := { pr3Dropped with last := 2, next := 2 }
 def pr3Eos : GS := { pr3Ann with chan := [], eos := true }
