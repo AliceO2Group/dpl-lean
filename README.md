@@ -112,6 +112,7 @@ Rate limiting and quota:
 | `QuotaClaim` | #16394 (cb38f82c6641, merged as 10e621402a6d; dev's evaluator): the evaluator with several streams (pool), offers claimed only on `enough`: every user is a running stream (`pr16394_owned`), timeslices and bytes conserved on dev and with it (`claim_conserves`), any stream expires everything when none runs (`pr16394_drain`); B1/G/G2 gone with #16394 alone |
 | `RateStart` | #16335 (offerConsumed = timeslices started) in a refined driver model `RS` |
 | `RateStartFindings` | traces for #16335 |
+| `RateShm` | the shared-memory limit as a system on dev (10e621402a6d, no pool): in use + held + in transit `Q < s·(L+1) + (E − aL)`, `E − aL` the bytes created beyond their charge that the driver had not seen at its last offer, any staleness (`shm_bound`, `shm_inUse_bound`; also with a pool's split send/charge); per DF, with #16394's claim of `R` = 100 MB, `R·Q < Dmax·(s·(L+1) + g)` (`shm_bound_D`; `Dmax ≤ R`: `shm_bound_small`): not "L plus one DF" but `L·Dmax/R` (`overshoot`, charged as `QuotaClaim` does: `agree_overshoot`) |
 | `Current` | **the code on O2 `dev` today**, see below |
 | `CurrentComplete` | #16342: every slot completion goes through `DataRelayer::completeSlot`; no behaviour change |
 | `CompletedSlots` | #16359, #16365: `getInputSpan`'s round trip through the processor's `CompletedSlots` (`SlotPool` free ring, spinning x9 calls); the queue is idle between calls, every call gets its own arena (`getInputSpanDev_eq`, `runDev_eq`); a full queue (unreachable) drops or swaps arenas (`tFull`, `tBehind`, `tZero`) |
@@ -244,6 +245,7 @@ Pull request states as of 2026-12-14 (`gh pr view`); #16340 and #16350 as of 202
 | The offer loop starts from the budget of the previous metrics snapshot; the reader can stall | `RateLimit`, `RateFindings` | fixed, #16324 (merged) |
 | F2: the limit is exceeded when the sink's "done" is seen before the reader's "started" | `RateFindings`, `RateStart` | fixed, #16335 (merged) |
 | F3: timeframes in flight are counted twice, so the reader is under-offered | `RateFindings`, `RateStart` | fixed, #16335 (merged) |
+| SHM: the memory limit charges a read what its select claimed (`R` = 100 MB), not the DF: with DFs larger than `R` the bytes in use reach `(Dmax/R)·(L + 1 MB)` plus the excess the driver had not seen, with every metric fresh (L = 200 MB, 350 MB DFs: 700 MB, `overshoot`); the tight bound is `shm_bound_D`. The refinement of the charge by `QuotaClaim` is open (module doc) | `RateShm` | not fixed on `dev` (by design: the claim is 100 MB whatever the DF) |
 | B1/B2: `dispose` drops the timeslices left in an offer; L losses stop the reader for ever | `Quota`, `QuotaFindings` | fixed, #16334 (merged) |
 | G/G2: an expired offer keeps its user; a consumer takes −1 from it, or two timeslices for one timeframe | `QuotaFindings`, `Current` | fixed, #16338 (merged) |
 | S1: with `DPL_THREADPOOL_SIZE>0` a failed select leaves its offers owned by a stream that may never run again: no other stream can use them nor expire them (`dev_ghost_owner`, `dev_stranded`, `livelock_dev`); the AOD reader livelocked at one timeframe per 10 s expiry. No leak: they stay held (`claim_conserves`) | `QuotaClaim` | fixed, #16394 (merged as 10e621402a6d, 2026-12-25): claim on `enough` (`pr16394_owned`, `livelock_pr`, `livelock_pr_drain`) |
@@ -340,8 +342,8 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (681 entries in 88 O2
-files, pinned at 10e621402a6d; 525 checked, 156 not: 46 of ktf's stack, 28 of open pull requests
+`citations.json` lists every C++ citation of the doc comments (688 entries in 88 O2
+files, pinned at 10e621402a6d; 532 checked, 156 not: 46 of ktf's stack, 28 of open pull requests
 and local commits (#16281, #15867, aeaf24271700), 82 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
