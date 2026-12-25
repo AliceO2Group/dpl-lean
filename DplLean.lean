@@ -39,6 +39,7 @@ import DplLean.LifetimeFix
 import DplLean.RoutingCost
 import DplLean.Quota
 import DplLean.QuotaFindings
+import DplLean.QuotaClaim
 import DplLean.RateStart
 import DplLean.RateStartFindings
 import DplLean.ArenaCurrent
