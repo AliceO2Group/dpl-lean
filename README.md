@@ -51,6 +51,7 @@ Relaying and scheduling (multithreading, mux):
 | `Scenarios` | replays of the C++ unit tests (`#guard`) |
 | `Findings` | F1: traces of the reentrant / per-stream double pick |
 | `EventLoop` | liveness of `Run()`'s loop with a libuv pool, in libuv's phase order (clear, `uv__io_poll` completions, timers, inline dispatch): dev before #16376 loses every timer fire and never sleeps (`dev_starves`, `never_idle`); the guard (dbc84df08a89; in #16376 9f222b4cd67e) alone still loses them under steady data (`guard_loses`); the fix (b0c31e2d24a0; in #16376 c03d6903d7fb) sees every fire exactly once for any pool size, guard or not (`fix_live`, `fix_every_fire`, `fix_at_most_once`) and changes nothing at pool 0 (`pool0_same`); b30c2125d579's metrics flush timer is a wake-up, never a fire: all of it holds for any flush pattern (`iter_fired_src`, `iter_flush_same`, `iter_flush_wake`) |
+| `Shutdown` | Stop, SIGTERM/SIGINT, quit and end of stream with pool work in flight, at O2 6d5fac0a9646 (`DPL_THREADPOOL_SIZE>0`, any number of streams): `Run` leaves only with no stream running, so no pool thread nor uv completion outlives the services (`exit_all_free`, `torn_no_pool`); once the transition expired every interleaving reaches the teardown, in at most `measure` steps (`progress`, `step_dec`, `run_bound`); at the teardown everything relayed was dispatched and sent, or dropped and reported by `DataRelayer::clear` (`stop_outputs`); finding F-Stop-EoS: a pool dispatch ending during the housekeeping's end-of-stream drain broadcasts the end of stream before the EndOfStream callbacks' outputs (`tEos_dev`, `dev_eos_not_last`); with the broadcast left to the housekeeping the end of stream goes last, once (`fix_eos_last`) |
 
 ktf's multithreading stack (O2 b3a495d5ee98, 31 commits on remote/dev 73f2b83c8f62: ae4d36d2fb3d rebased; rebased again
 since as f52f9a0cc06f on 57bee18751eb, same tree; the modules cite the b3a495d5ee98 hashes). Its root
@@ -286,6 +287,7 @@ Pull request states as of 2026-12-14 (`gh pr view`); #16340 and #16350 as of 202
 | Galloping would be `O(log d)` per jump but is wrong with `-1` rows between non-negative ones | `SlicingCost` | design note |
 | `consumeExisting` walks headers O(parts²) (pre-existing, not a regression) | `CostFindings`, `ViewWalk` | fixed, #16340 (merged): one header read per part (`ceWalk_linear`, `walk_reads`) |
 | TP: with `DPL_THREADPOOL_SIZE>0`, `firedTimers` is cleared at the top of every iteration and pool completions run in `uv__io_poll`, before the timers of the same `uv_run`: no expiration handler ever sees a timer fire (timer-driven producers never run), and each empty dispatch wakes the loop again (it never sleeps) | `EventLoop` | fixed, #16376 (merged; dev 97ae25d428d9 is `fixCfg true`): the guard (ktf's dbc84df08a89, MT stack; merged as 9f222b4cd67e) alone hides it only when nothing is dirty (`guard_loses`); the fix, merged as c03d6903d7fb (first as b0c31e2d24a0: `timer_fired` consumes the fire, cleared once at `Run()` start), does not stop the spin without the guard |
+| F-Stop-EoS: with two or more pool streams, a dispatch which ends while the loop's `doHousekeeping` is in its end-of-stream drain sees EndOfStreaming and broadcasts the end of stream from the pool thread (`tryDispatchComputation`, DataProcessingDevice.cxx:2777-2785 at 6d5fac0a9646); the EndOfStream callbacks' outputs, and any timeslice the drain still dispatches, go out after it, then a second end of stream. Needs a dispatch made ready by the housekeeping's own first pick: `consumeWhenAllOrdered` (`Retry` until in order) | `Shutdown` | not fixed on `dev`; fix modelled (`Sys.fix`: `doRun` passes `drainingAtEndOfStream = true`, or the broadcast goes; `fix_eos_last`); found by code reading, not reproduced |
 
 Checked and found safe on ktf's MT stack: through the outbound queue, with any number of
 streams and announcing threads, an oldest possible announcement never goes out before
@@ -352,10 +354,10 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (765 entries in 97 O2
-files, pinned at 10e621402a6d; 560 checked, 205 not: 46 of ktf's stack, 38 of the grafted rest of it
+`citations.json` lists every C++ citation of the doc comments (791 entries in 97 O2
+files, pinned at 10e621402a6d; 585 checked, 206 not: 46 of ktf's stack, 38 of the grafted rest of it
 (8c3946c6e9a1), 38 of open pull requests and local commits (#16281, #15867, aeaf24271700, b30c2125d579),
-83 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
+84 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
 whitespace and comment changes do not count). Line numbers that an older module cited at
