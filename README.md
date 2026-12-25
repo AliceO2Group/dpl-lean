@@ -109,6 +109,7 @@ Rate limiting and quota:
 | `RateFindings` | traces: stall, limit exceeded (F2), double counting (F3) |
 | `Quota` | `ComputingQuotaEvaluator` at offer level (before/after #16334, and with the G fix) |
 | `QuotaFindings` | timeslices lost in `dispose`, and what each loss does to the driver |
+| `QuotaClaim` | #16394 (cb38f82c6641, merged as 10e621402a6d after the pin): the evaluator with several streams (pool), offers claimed only on `enough`: every user is a running stream (`pr16394_owned`), timeslices and bytes conserved on dev and with it (`claim_conserves`), any stream expires everything when none runs (`pr16394_drain`); B1/G/G2 gone with #16394 alone |
 | `RateStart` | #16335 (offerConsumed = timeslices started) in a refined driver model `RS` |
 | `RateStartFindings` | traces for #16335 |
 | `Current` | **the code on O2 `dev` today**, see below |
@@ -232,7 +233,7 @@ stacks:
 ## Findings
 
 Bugs the model found, each with a trace checked by the Lean kernel (`decide` / `#guard`).
-Pull request states as of 2026-12-14 (`gh pr view`); #16340 and #16350 as of 2026-12-17, #16376 (merged) as of 2026-12-24.
+Pull request states as of 2026-12-14 (`gh pr view`); #16340 and #16350 as of 2026-12-17, #16376 (merged) as of 2026-12-24, #16394 (merged) as of 2026-12-25.
 
 | finding | module | O2 status |
 |---|---|---|
@@ -241,6 +242,7 @@ Pull request states as of 2026-12-14 (`gh pr view`); #16340 and #16350 as of 202
 | F3: timeframes in flight are counted twice, so the reader is under-offered | `RateFindings`, `RateStart` | fixed, #16335 (merged) |
 | B1/B2: `dispose` drops the timeslices left in an offer; L losses stop the reader for ever | `Quota`, `QuotaFindings` | fixed, #16334 (merged) |
 | G/G2: an expired offer keeps its user; a consumer takes −1 from it, or two timeslices for one timeframe | `QuotaFindings`, `Current` | fixed, #16338 (merged) |
+| S1: with `DPL_THREADPOOL_SIZE>0` a failed select leaves its offers owned by a stream that may never run again: no other stream can use them nor expire them (`dev_ghost_owner`, `dev_stranded`, `livelock_dev`); the AOD reader livelocked at one timeframe per 10 s expiry. No leak: they stay held (`claim_conserves`) | `QuotaClaim` | fixed, #16394 (merged as 10e621402a6d, 2026-12-25, after the pinned 97ae25d428d9): claim on `enough` (`pr16394_owned`, `livelock_pr`, `livelock_pr_drain`) |
 | `consumeExistingInputsForTimeslice` keeps only payload 0 of a multi-payload part | `ArenaNull`, `Arena` | fixed, #16333 (merged) |
 | SlotArena in the relayer: an assert reads a span taken before the append ("Payload not found" with asserts on) | `ArenaFindings`, `ArenaCurrent` | fixed in #16330 before the merge (merged) |
 | SlotArena: exact first-arrival reserve, K² moves per timeslice for K inputs; interleaved arrivals relocate | `Cost`, `CostFix1`, `CostFix2`, `ArenaCurrent` | fixed in #16330 before the merge (merged; both fixes folded in) |
@@ -334,9 +336,9 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (666 entries in 87 O2
-files, pinned at 97ae25d428d9; 510 checked, 156 not: 46 of ktf's stack, 28 of open pull requests
-and local commits (#16281, #15867, aeaf24271700), 82 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
+`citations.json` lists every C++ citation of the doc comments (681 entries in 88 O2
+files, pinned at 97ae25d428d9; 512 checked, 169 not: 46 of ktf's stack, 41 of open pull requests
+and local commits (#16281, #15867, aeaf24271700; #16394, merged after the pin), 82 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
 whitespace and comment changes do not count). Line numbers that an older module cited at
