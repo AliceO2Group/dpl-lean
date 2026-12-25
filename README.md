@@ -75,6 +75,13 @@ where, `OutboundPR2` which theorems hold at PR 2, i.e. on `dev`:
 | `OrderedLeadGap` | at #16376's 38ca3b1fb042 `orderedCompletionPolicyActive` gates `advanceNextTimeslice` (`OrderedPR3.Gate`): with a leading gap `g ≥ 1`, `K` slots and more than `K` data timeslices from the best upstream, the device reaches a dead state with every slot full, nothing consumed and the end of stream unread (`leadgap_hang`; found by code reading; 97ae25d428d9's message reports test_ConsumeWhenAllOrderedGapAtHeadPool hanging every time without it). Fix (a) advance before the policy ran, or (b) the flag set at init (#16376's 97ae25d428d9): `pr3_all` holds (`leadgap_fixed_always`, `leadgap_fixed_atInit`); (b) makes the flag constant (`atInit_flag_constant`) |
 | `OrderedGap` | a6e1048abcd7's "never processed" warning of `DataRelayer::clear` (`NeverProcessed`) with incomplete slots and dirty flags: reachable without ff9dca5c9788's drop-and-announce on the folded AtTail test's shape (`pre_never_processed`), never at #16376's 38ca3b1fb042 for an upstream announcing past each data timeslice before the end of stream (`pr3_never_processed`, `pr3_gap_trace`) |
 
+The rest of ktf's stack, grafted on remote/dev 6d5fac0a9646 (tip 8c3946c6e9a1, not on `dev`; cited at 8c3946c6e9a1):
+
+| module | content |
+|---|---|
+| `CondCache` | the CCDB object cache with several streams: 3d4214a1d9a9's guard (every move one critical section of `cache.mutex`) and eeecd3a51338's retire / `use()` / `reuse` epochs. No use-after-free, no double free, no leak (`no_uaf`, `freed_nodup`, `no_leak`); each dispatch gets the object of its own timeslice when an address identifies a payload (`consistent`, `AddrOK`); every object announced once, to the processor which deserialised it (`announced`); retired objects `≤ epoch − oldest start`, none when idle (`retired_bound`, `retired_empty`), not bounded by the streams (`ce_unbounded`, `unbounded n`: 2 streams, any `n`). Traces: an address reused on a path (dev's behaviour, `ce_aba_path`) or, through `reuse`, across paths while a long dispatch keeps the record (`ce_aba_cross`, `aba_cross_needs_overlap`); a throw after `retire` destroys the entry's object twice or hands it out destroyed (`ce_throw_double_free`, `ce_throw_uaf`; also on dev); a member of a shared device gets an object its `finaliseCCDB` never saw (`ce_shared_member`: the cache is the device's, the callback the member's); the unguarded lookup deserialises twice and leaks (`ce_unguarded`) |
+| `MuxNet` | several data processors per device (51eaeadccbbb, adf0fc9c0859, f877ec44e0e7, 9d4cb517c597) on `ReadPressNet`'s workflow: edges inside a device handed over through an inbox and parked, never waiting; a parked sender not run; the serial lock; one outbound queue per device whose blocked head freezes the device. With convex groups (`Conv`: no path between two members leaves the device) every dead state is the end and every progressing run finishes, for any `serial`, thread pool and inbox (`mux_dead_final`, `mux_live`); without, `P → A → B → C` with `A`, `C` in one device deadlocks (`ce_nonconvex`, `ce_nonconvex_dead`; `muxDevices` accepts the group). Memory: `≤ cap` between devices, `≤ icap + S + 1` on an edge inside one (`edge_bound`); `conv_AB`, `ab_final`, `ab_parked` |
+
 SlotArena and cost:
 
 | module | content |
@@ -345,9 +352,10 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (726 entries in 94 O2
-files, pinned at 10e621402a6d; 560 checked, 166 not: 46 of ktf's stack, 38 of open pull requests
-and local commits (#16281, #15867, aeaf24271700, b30c2125d579), 82 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
+`citations.json` lists every C++ citation of the doc comments (765 entries in 97 O2
+files, pinned at 10e621402a6d; 560 checked, 205 not: 46 of ktf's stack, 38 of the grafted rest of it
+(8c3946c6e9a1), 38 of open pull requests and local commits (#16281, #15867, aeaf24271700, b30c2125d579),
+83 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
 whitespace and comment changes do not count). Line numbers that an older module cited at
