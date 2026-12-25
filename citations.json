@@ -2118,10 +2118,15 @@
     {
      "module": "DplLean.RateLimit",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.RateShm",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "RateLimit.lean:22: ArrowSupport::arrowBackendSpec"
+    "RateLimit.lean:22: ArrowSupport::arrowBackendSpec",
+    "RateShm.lean: ArrowSupport::arrowBackendSpec"
    ]
   },
   {
@@ -2197,10 +2202,15 @@
     {
      "module": "DplLean.RateLimit",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.RateShm",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "RateLimit.lean:11: :515-519"
+    "RateLimit.lean:11: :515-519",
+    "RateShm.lean: ArrowSupport.cxx:515-519"
    ]
   },
   {
@@ -2239,10 +2249,15 @@
     {
      "module": "DplLean.RateLimit",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.RateShm",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "RateLimit.lean:10: :130-243"
+    "RateLimit.lean:10: :130-243",
+    "RateShm.lean: :130-243"
    ]
   },
   {
@@ -4857,10 +4872,15 @@
     {
      "module": "DplLean.Quota",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.RateShm",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "Quota.lean:25: DataProcessor.cxx:125-146"
+    "Quota.lean:25: DataProcessor.cxx:125-146",
+    "RateShm.lean: DataProcessor.cxx:129-150"
    ]
   },
   {
@@ -8269,10 +8289,15 @@
     {
      "module": "DplLean.Quota",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.RateShm",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "Quota.lean:21: ResourcePolicyHelpers.cxx:43"
+    "Quota.lean:21: ResourcePolicyHelpers.cxx:43",
+    "RateShm.lean: ResourcePolicyHelpers.cxx:43"
    ]
   },
   {
@@ -16067,10 +16092,162 @@
     {
      "module": "DplLean.QuotaClaim",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.RateShm",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "QuotaClaim.lean: :308"
+    "QuotaClaim.lean: :308",
+    "RateShm.lean: :308"
+   ]
+  },
+  {
+   "id": "ArrowSupport.cxx:520-558",
+   "path": "Framework/Core/src/ArrowSupport.cxx",
+   "method": "lines",
+   "anchor": "ArrowSupport::arrowBackendSpec",
+   "lines": [
+    520,
+    558
+   ],
+   "anchor_method": "function",
+   "fingerprint": "08f123f43cff5d18",
+   "users": [
+    {
+     "module": "DplLean.RateShm",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "RateShm.lean: ArrowSupport.cxx:520-558"
+   ]
+  },
+  {
+   "id": "DataProcessor.cxx:121-121",
+   "path": "Framework/Core/src/DataProcessor.cxx",
+   "method": "lines",
+   "anchor": "DataProcessor::doSend",
+   "lines": [
+    121,
+    121
+   ],
+   "anchor_method": "function",
+   "fingerprint": "279168ff2fe55b67",
+   "users": [
+    {
+     "module": "DplLean.RateShm",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "RateShm.lean: DataProcessor.cxx:121"
+   ]
+  },
+  {
+   "id": "DataProcessor.cxx:152-152",
+   "path": "Framework/Core/src/DataProcessor.cxx",
+   "method": "lines",
+   "anchor": "DataProcessor::doSend",
+   "lines": [
+    152,
+    152
+   ],
+   "anchor_method": "function",
+   "fingerprint": "3103daf22a2d04bc",
+   "users": [
+    {
+     "module": "DplLean.RateShm",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "RateShm.lean: :152"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:285-295",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "run_completion",
+   "lines": [
+    285,
+    295
+   ],
+   "anchor_method": "function",
+   "fingerprint": "419cbfc3041a4abe",
+   "users": [
+    {
+     "module": "DplLean.RateShm",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "RateShm.lean: DataProcessingDevice.cxx:285-295"
+   ]
+  },
+  {
+   "id": "ResourcePolicy.cxx:23-23",
+   "path": "Framework/Core/src/ResourcePolicy.cxx",
+   "method": "lines",
+   "anchor": "ResourcePolicy::createDefaultPolicies",
+   "lines": [
+    23,
+    23
+   ],
+   "anchor_method": "function",
+   "fingerprint": "721484de4e1a9696",
+   "users": [
+    {
+     "module": "DplLean.RateShm",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "RateShm.lean: ResourcePolicy.cxx:23"
+   ]
+  },
+  {
+   "id": "WSDriverClient.cxx:116-116",
+   "path": "Framework/Core/src/WSDriverClient.cxx",
+   "method": "lines",
+   "anchor": "on_connect",
+   "lines": [
+    116,
+    116
+   ],
+   "anchor_method": "function",
+   "fingerprint": "b2863fcda0d6eaf7",
+   "users": [
+    {
+     "module": "DplLean.RateShm",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "RateShm.lean: WSDriverClient.cxx:116"
+   ]
+  },
+  {
+   "id": "CommonServices.cxx:909-909",
+   "path": "Framework/Core/src/CommonServices.cxx",
+   "method": "lines",
+   "anchor": "flushMetrics",
+   "lines": [
+    909,
+    909
+   ],
+   "anchor_method": "function",
+   "fingerprint": "c15a226057580dab",
+   "users": [
+    {
+     "module": "DplLean.RateShm",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "RateShm.lean: CommonServices.cxx:909"
    ]
   }
  ]
