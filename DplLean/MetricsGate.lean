@@ -72,9 +72,15 @@ the driver with its kind.
    `early_fire`: the `+1 ms` of the timeout is computed from `sincePreLoop` while the due time is
    counted from the truncated loop time, so the timer can fire up to 1 ms before `last + I`;
    the loop wakes, re-arms for 1 ms, and flushes then: one wasted wake-up, still within the bound.
-   `silent_stuck`: a value queued by another thread without a wake-up (the `Monitoring` process
-   monitoring thread's `transmit` into the buffer, Monitoring v3.19 `pushLoop`) after a flush
-   waits for the next wake-up, unboundedly; the same before the commit (no timer then either).
+   `silent_stuck`: a value queued by another thread without a wake-up after a flush waits for
+   the next wake-up, unboundedly; the same before the commit (no timer then either). A property
+   of the abstraction only: no DPL path queues off-thread without a wake-up. The process
+   monitoring thread (Monitoring v3.19 `pushLoop`, src/Monitoring.cxx:153-164; off unless
+   `--resources-monitoring` > 0, runDataProcessing.cxx:3000) calls the vector overload of
+   `transmit` (:166-171), which bypasses the 100-entry buffer and calls the backend at once;
+   DPLMonitoringBackend.cxx:80 calls `DriverClient::tell` with `flush` defaulting to true
+   (DriverClient.h:40), and `WSDriverClient::tell` wakes the loop with `uv_async_send`
+   (WSDriverClient.cxx:293-307).
 3. **Final values**: a gate with a changed streaming state flushes everything (`change_flushes`),
    and is reached within `B` of the change in `run` (`LInv.run`); `exit` flushes everything
    (`exit_flushes`); nothing is pending once `done` (`LInv.dn`).

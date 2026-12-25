@@ -9373,6 +9373,26 @@
    ]
   },
   {
+   "id": "runDataProcessing.cxx:3000-3000",
+   "path": "Framework/Core/src/runDataProcessing.cxx",
+   "method": "lines",
+   "anchor": "3000-3000",
+   "lines": [
+    3000,
+    3000
+   ],
+   "fingerprint": "de109c0fe823d009",
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: runDataProcessing.cxx:3000"
+   ]
+  },
+  {
    "id": "benchmark_ExternalFairMQDeviceProxies.cxx:316-316",
    "path": "Framework/Core/test/benchmark_ExternalFairMQDeviceProxies.cxx",
    "method": "lines",
@@ -16724,7 +16744,8 @@
     }
    ],
    "cited_as": [
-    "MetricsGate.lean: DriverClient.h:40"
+    "MetricsGate.lean: DriverClient.h:40",
+    "MetricsGate.lean: silent_stuck has no DPL instance"
    ]
   },
   {
@@ -17070,7 +17091,8 @@
     }
    ],
    "cited_as": [
-    "MetricsGate.lean: WSDriverClient.cxx:293-307 (tell)"
+    "MetricsGate.lean: WSDriverClient.cxx:293-307 (tell)",
+    "MetricsGate.lean: silent_stuck has no DPL instance"
    ]
   },
   {
@@ -17091,7 +17113,29 @@
     }
    ],
    "cited_as": [
-    "MetricsGate.lean: WSDriverClient.cxx:293-307 (awake)"
+    "MetricsGate.lean: WSDriverClient.cxx:293-307 (awake)",
+    "MetricsGate.lean: silent_stuck has no DPL instance"
+   ]
+  },
+  {
+   "id": "DPLMonitoringBackend.cxx:80-80",
+   "path": "Framework/Core/src/DPLMonitoringBackend.cxx",
+   "method": "lines",
+   "anchor": "DPLMonitoringBackend::send",
+   "lines": [
+    80,
+    80
+   ],
+   "anchor_method": "function",
+   "fingerprint": "529725fae3fcfefe",
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: DPLMonitoringBackend.cxx:80"
    ]
   }
  ]
