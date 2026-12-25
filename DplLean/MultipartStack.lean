@@ -214,8 +214,11 @@ sizeof(BaseHeader)`, and, with `end` given, `end - this ≥ headerSize + sizeof(
 `get<T>(buffer, len)` passes `buffer + len` as `end` when `len ≠ 0`. A nullptr from `next()`
 with the flag still set throws the inconsistent-stack error, as before. `known` says whether the
 caller passes the length: `handleData` (DataProcessingDevice.cxx) and
-ExternalFairMQDeviceProxy.cxx do since #16350; the `DataModelViews` walks (`count_parts`,
-`walk_parts`, ...) and other callers do not. -/
+ExternalFairMQDeviceProxy.cxx do since #16350, and since #16395 (0b9706ca1c16, in
+10e621402a6d) also the lookups of the further headers of a split block in `getInputTypes`
+(DataProcessingDevice.cxx:2071-2073 at 10e621402a6d) and of a header in
+`handleValidMessages` (:2133); the `DataModelViews` walks (`count_parts`, `walk_parts`, ...)
+and other callers do not. -/
 
 /-- `get<T*>` from the header at `off` since #16350. -/
 def walkFromB (len : Nat) (known : Bool) (hs : Nat → Option BH) (want : Nat) : Nat → Nat → R (Option Nat)

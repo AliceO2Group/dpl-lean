@@ -8,7 +8,9 @@ Source: O2 remote/dev 4d9629c314bc (copies in ~/src/data/multipart-20261211/src/
 * `getInputTypes` = the `getInputTypes` lambda of `DataProcessingDevice::handleData`
   (DataProcessingDevice.cxx:1946-2018), with `insertInputInfo` (:1936-1944).
 * `hvm` = the Data case of `handleValidMessages` (:2047-2070): which messages each
-  `DataRelayer::relay` call gets; `relayChunks` = `saveInSlot`'s split of those
+  `DataRelayer::relay` call gets (since #16395, 0b9706ca1c16, its header lookup passes the
+  part size, :2133 at 10e621402a6d: the bounded walk `MultipartStack.getTB`; headers are
+  typed messages here, so `hvm` is unchanged); `relayChunks` = `saveInSlot`'s split of those
   messages into cache parts (DataRelayer.cxx:540-567; at 0d267ec5d787, #16330 merged, the
   same split with each part appended by `arena.appendToInput`, :526-552).
 * `routeFwd` / `cleanFwd` = `DataProcessingHelpers::routeForwardedMessages` /

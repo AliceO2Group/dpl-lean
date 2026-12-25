@@ -8,7 +8,10 @@ Source: O2 remote/dev 10d9842c85ca plus the session `mpingress` change
 "DPL: validate multipart layouts where they enter a device". **On dev**: merged as #16354
 (head a9de7441ee88, merge 22b846f5a206, in remote/dev 73f2b83c8f62); the `getInputTypes`
 lambda there (DataProcessingDevice.cxx:1926-2039) is `getInputTypesFix`, and a rejected
-multipart is dropped (`info.parts.fParts.clear()`, :2215).
+multipart is dropped (`info.parts.fParts.clear()`, :2215). Since #16395 (0b9706ca1c16, in
+10e621402a6d) the lambda passes the part size to the header lookups of the further split
+headers (DataProcessingDevice.cxx:2071-2073 there): the walk is `MultipartStack.getTB`
+with the length known; here a header is a typed message, so `getInputTypesFix` is unchanged.
 
 `getInputTypesFix` is the fixed `getInputTypes` lambda of
 `DataProcessingDevice::handleData`:
