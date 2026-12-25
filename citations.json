@@ -18032,6 +18032,579 @@
    "cited_as": [
     "CondCache.lean: InputRecord.h:450"
    ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:DataProcessingDevice::Run@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "DataProcessingDevice::Run",
+   "overload": 0,
+   "lines": [
+    1253,
+    1570
+   ],
+   "fingerprint": "2c5ff27bfa9ceb71",
+   "pinned": false,
+   "note": "the code at 6d5fac0a9646 (lines 1253-1570 there), which DplLean.Shutdown models; differs at the pin 10e621402a6d (23dd0f7deec5/6d5fac0a9646's metrics flush); not checked",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: DataProcessingDevice::Run (:1253-1570)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1270-1272@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1269,
+    1271
+   ],
+   "anchor_method": "function",
+   "fingerprint": "6e9af4840f3656e3",
+   "note": "cited at 6d5fac0a9646 (lines 1270-1272 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: anyStreamRunning, :1270-1272"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1279-1279@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1278,
+    1278
+   ],
+   "anchor_method": "function",
+   "fingerprint": "d86c4f3c03bb059d",
+   "note": "cited at 6d5fac0a9646 (lines 1279-1279 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: the loop condition, :1279"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1316-1321@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1316,
+    1321
+   ],
+   "anchor_method": "function",
+   "fingerprint": "8777b900a048cd6b",
+   "note": "cited at 6d5fac0a9646 (lines 1316-1321 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: updateStateTransition, Expired once Idle, :1316-1321"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1404-1412@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1400,
+    1408
+   ],
+   "anchor_method": "function",
+   "fingerprint": "56052c7179de5ce7",
+   "note": "cited at 6d5fac0a9646 (lines 1404-1412 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: the choice of a stream, :1404-1412"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1419-1419@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1415,
+    1415
+   ],
+   "anchor_method": "function",
+   "fingerprint": "e2d8f1b330bea3ff",
+   "note": "cited at 6d5fac0a9646 (lines 1419-1419 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: no dispatch once Expired, :1419"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1488-1509@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1484,
+    1505
+   ],
+   "anchor_method": "function",
+   "fingerprint": "d2cb90843453f160",
+   "note": "cited at 6d5fac0a9646 (lines 1488-1509 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: running = true, uv_queue_work / inline, :1488-1509"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:run_callback@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "run_callback",
+   "overload": 0,
+   "lines": [
+    221,
+    231
+   ],
+   "fingerprint": "2164c85222ad4c30",
+   "note": "cited at 6d5fac0a9646 (lines 221-231 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: run_callback (:221-231)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:run_completion@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "run_completion",
+   "overload": 0,
+   "lines": [
+    271,
+    315
+   ],
+   "fingerprint": "733c4c7ce3925700",
+   "note": "cited at 6d5fac0a9646 (lines 271-315 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: run_completion (:271-315)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:DataProcessingDevice::doRun@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "DataProcessingDevice::doRun",
+   "overload": 0,
+   "lines": [
+    1745,
+    1761
+   ],
+   "fingerprint": "e5f2afb857408eaa",
+   "note": "cited at 6d5fac0a9646 (lines 1749-1765 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: DataProcessingDevice::doRun (:1749-1765)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:DataProcessingDevice::doHousekeeping@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "DataProcessingDevice::doHousekeeping",
+   "overload": 0,
+   "lines": [
+    1766,
+    1886
+   ],
+   "fingerprint": "e84537059dd42965",
+   "note": "cited at 6d5fac0a9646 (lines 1770-1890 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: DataProcessingDevice::doHousekeeping (:1771-1890)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1803-1806@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::doHousekeeping",
+   "lines": [
+    1799,
+    1802
+   ],
+   "anchor_method": "function",
+   "fingerprint": "cc526d8faeb4ae41",
+   "note": "cited at 6d5fac0a9646 (lines 1803-1806 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: EndOfStreaming on allDone, :1803-1806"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1820-1840@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::doHousekeeping",
+   "lines": [
+    1816,
+    1835
+   ],
+   "anchor_method": "function",
+   "fingerprint": "4a1dcbbc587cf51f",
+   "note": "cited at 6d5fac0a9646 (lines 1820-1840 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: the end-of-stream drain, :1820-1840"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1853-1868@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::doHousekeeping",
+   "lines": [
+    1849,
+    1864
+   ],
+   "anchor_method": "function",
+   "fingerprint": "a5f71ff9a7f62cf1",
+   "note": "cited at 6d5fac0a9646 (lines 1853-1868 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: EndOfStream callbacks, sendEndOfStream, clear, Idle, :1853-1868"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:DataProcessingDevice::tryDispatchComputation@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "DataProcessingDevice::tryDispatchComputation",
+   "overload": 0,
+   "lines": [
+    2320,
+    2784
+   ],
+   "fingerprint": "3a2e064c660bf523",
+   "note": "cited at 6d5fac0a9646 (lines 2324-2788 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: DataProcessingDevice::tryDispatchComputation (:2324-2788)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2503-2511@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::tryDispatchComputation",
+   "lines": [
+    2499,
+    2507
+   ],
+   "anchor_method": "function",
+   "fingerprint": "37167e7749623420",
+   "note": "cited at 6d5fac0a9646 (lines 2503-2511 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: dispatchMutex, return false when nothing is ready, :2503-2511"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2777-2785@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::tryDispatchComputation",
+   "lines": [
+    2774,
+    2781
+   ],
+   "anchor_method": "function",
+   "fingerprint": "4b45acaf21c466f9",
+   "note": "cited at 6d5fac0a9646 (lines 2777-2785 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: the end-of-stream broadcast, :2777-2785 (F-Stop-EoS)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:DataProcessingDevice::PostRun@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "DataProcessingDevice::PostRun",
+   "overload": 0,
+   "lines": [
+    1229,
+    1245
+   ],
+   "fingerprint": "fa3626dae8eb313d",
+   "note": "cited at 6d5fac0a9646 (lines 1229-1245 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: DataProcessingDevice::PostRun (:1229-1245)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:DataProcessingDevice::ResetTask@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "DataProcessingDevice::ResetTask",
+   "overload": 0,
+   "lines": [
+    1888,
+    1905
+   ],
+   "fingerprint": "b9c0d18d7930220f",
+   "note": "cited at 6d5fac0a9646 (lines 1892-1909 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: DataProcessingDevice::ResetTask (:1892-1909)"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:DataRelayer::clear@6d5fac0a9646",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "function",
+   "anchor": "DataRelayer::clear",
+   "overload": 0,
+   "lines": [
+    995,
+    1039
+   ],
+   "fingerprint": "f0a6015ae827d490",
+   "note": "cited at 6d5fac0a9646 (lines 995-1039 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: DataRelayer::clear (:995-1039)"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:816-816@6d5fac0a9646",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "anchor": "DataRelayer::getReadyToProcess",
+   "lines": [
+    816,
+    816
+   ],
+   "anchor_method": "function",
+   "fingerprint": "034ebcad02b78b29",
+   "note": "cited at 6d5fac0a9646 (lines 816-816 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: getReadyToProcess visits the slots from the last one, :816"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:DataProcessingHelpers::updateStateTransition@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "DataProcessingHelpers::updateStateTransition",
+   "overload": 0,
+   "lines": [
+    314,
+    365
+   ],
+   "fingerprint": "4f0c9c2ca3aaf3a0",
+   "note": "cited at 6d5fac0a9646 (lines 314-365 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: DataProcessingHelpers::updateStateTransition (:314-365)"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:on_transition_requested_expired@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "function",
+   "anchor": "on_transition_requested_expired",
+   "overload": 0,
+   "lines": [
+    297,
+    312
+   ],
+   "fingerprint": "8e7e5ff7ccbc7eef",
+   "note": "cited at 6d5fac0a9646 (lines 297-312 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: on_transition_requested_expired (:297-312)"
+   ]
+  },
+  {
+   "id": "CompletionPolicyHelpers.cxx:CompletionPolicyHelpers::consumeWhenAllOrdered@6d5fac0a9646",
+   "path": "Framework/Core/src/CompletionPolicyHelpers.cxx",
+   "method": "function",
+   "anchor": "CompletionPolicyHelpers::consumeWhenAllOrdered",
+   "overload": 0,
+   "lines": [
+    177,
+    210
+   ],
+   "fingerprint": "103ebc70eccb7383",
+   "note": "cited at 6d5fac0a9646 (lines 177-210 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: consumeWhenAllOrdered (:177-210)"
+   ]
+  },
+  {
+   "id": "runDataProcessing.cxx:1139-1143@6d5fac0a9646",
+   "path": "Framework/Core/src/runDataProcessing.cxx",
+   "method": "lines",
+   "anchor": "doChild",
+   "lines": [
+    1139,
+    1143
+   ],
+   "anchor_method": "function",
+   "fingerprint": "f9dbe16f3f3ce816",
+   "note": "cited at 6d5fac0a9646 (lines 1139-1143 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: doChild after runner.Run(), :1139-1143"
+   ]
+  },
+  {
+   "id": "DeviceState.h:120-120@6d5fac0a9646",
+   "path": "Framework/Core/include/Framework/DeviceState.h",
+   "method": "lines",
+   "anchor": "DeviceState",
+   "lines": [
+    120,
+    120
+   ],
+   "anchor_method": "type",
+   "fingerprint": "34efb5eb6e07ebbc",
+   "note": "cited at 6d5fac0a9646 (lines 120-120 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: transitionHandling, :120"
+   ]
   }
  ]
 }
