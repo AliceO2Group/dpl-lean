@@ -113,6 +113,7 @@ Rate limiting and quota:
 | `RateStart` | #16335 (offerConsumed = timeslices started) in a refined driver model `RS` |
 | `RateStartFindings` | traces for #16335 |
 | `RateShm` | the shared-memory limit as a system on dev (10e621402a6d, no pool): in use + held + in transit `Q < s·(L+1) + (E − aL)`, `E − aL` the bytes created beyond their charge that the driver had not seen at its last offer, any staleness (`shm_bound`, `shm_inUse_bound`; also with a pool's split send/charge); per DF, with #16394's claim of `R` = 100 MB, `R·Q < Dmax·(s·(L+1) + g)` (`shm_bound_D`; `Dmax ≤ R`: `shm_bound_small`): not "L plus one DF" but `L·Dmax/R` (`overshoot`, charged as `QuotaClaim` does: `agree_overshoot`) |
+| `ReadPress` | the fix being written for the pool's relay-ahead (readermem: with `DPL_THREADPOOL_SIZE` `doPrepare` relays into up to `pipelineLength` = 64 slots, so FairMQ backpressure never reaches the AOD reader): stop reading while `K` slots wait, with channels as FIFO sockets of capacity `cap`, producers that block, fan-in, `S` streams. Every step decreases a measure, so liveness is the absence of dead states (`live_of_no_deadlock`). Stopping all channels (a) or all but heads that match an open slot (b), counting ready slots, deadlocks exactly when dev does (`stop_dead_dev`); channels in one order never deadlock, any variant (`mono_live`); per-channel stops deadlock with producers in different orders (`ce_perChan`, `ce_perChanMatch`); counting complete slots deadlocks `consumeWhenAllOrdered` (`ce_ordered`). (a) keeps at most `K` complete slots (`stopAll_complete_le`), `cap + K + S` DFs on a reader → consumer edge (`single_bound`); (b) does not (`mem_stopMatch`). Recommended: (a), counting ready slots |
 | `Current` | **the code on O2 `dev` today**, see below |
 | `CurrentComplete` | #16342: every slot completion goes through `DataRelayer::completeSlot`; no behaviour change |
 | `CompletedSlots` | #16359, #16365: `getInputSpan`'s round trip through the processor's `CompletedSlots` (`SlotPool` free ring, spinning x9 calls); the queue is idle between calls, every call gets its own arena (`getInputSpanDev_eq`, `runDev_eq`); a full queue (unreachable) drops or swaps arenas (`tFull`, `tBehind`, `tZero`) |
@@ -342,8 +343,8 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (688 entries in 88 O2
-files, pinned at 10e621402a6d; 532 checked, 156 not: 46 of ktf's stack, 28 of open pull requests
+`citations.json` lists every C++ citation of the doc comments (695 entries in 89 O2
+files, pinned at 10e621402a6d; 539 checked, 156 not: 46 of ktf's stack, 28 of open pull requests
 and local commits (#16281, #15867, aeaf24271700), 82 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
