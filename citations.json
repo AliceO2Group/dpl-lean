@@ -13722,10 +13722,15 @@
     {
      "module": "DplLean.EventLoop",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.ReadPress",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "EventLoop.lean: doPrepare, :1349"
+    "EventLoop.lean: doPrepare, :1349",
+    "ReadPress.lean: DataProcessingDevice.cxx:1396"
    ]
   },
   {
@@ -16248,6 +16253,153 @@
    ],
    "cited_as": [
     "RateShm.lean: CommonServices.cxx:909"
+   ]
+  },
+  {
+   "id": "DefaultsHelpers.cxx:37-37",
+   "path": "Framework/Core/src/DefaultsHelpers.cxx",
+   "method": "lines",
+   "anchor": "DefaultsHelpers::pipelineLength",
+   "lines": [
+    37,
+    37
+   ],
+   "anchor_method": "function",
+   "fingerprint": "22948296f88250d6",
+   "users": [
+    {
+     "module": "DplLean.ReadPress",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ReadPress.lean: DefaultsHelpers.cxx:37"
+   ]
+  },
+  {
+   "id": "DataRelayer.cxx:710-722",
+   "path": "Framework/Core/src/DataRelayer.cxx",
+   "method": "lines",
+   "anchor": "DataRelayer::relay",
+   "lines": [
+    710,
+    722
+   ],
+   "anchor_method": "function",
+   "fingerprint": "85ed4fa924fd5f71",
+   "users": [
+    {
+     "module": "DplLean.ReadPress",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ReadPress.lean: DataRelayer.cxx:710-722"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2165-2165",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::handleData",
+   "lines": [
+    2165,
+    2165
+   ],
+   "anchor_method": "function",
+   "fingerprint": "a694ff2f76966e00",
+   "users": [
+    {
+     "module": "DplLean.ReadPress",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ReadPress.lean: DataProcessingDevice.cxx:2165"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2140-2140",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::handleData",
+   "lines": [
+    2140,
+    2140
+   ],
+   "anchor_method": "function",
+   "fingerprint": "20a7b645d75a6d98",
+   "users": [
+    {
+     "module": "DplLean.ReadPress",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ReadPress.lean: DataProcessingDevice.cxx:2140"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1708-1708",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::doPrepare",
+   "lines": [
+    1708,
+    1708
+   ],
+   "anchor_method": "function",
+   "fingerprint": "50abebf5486bed38",
+   "users": [
+    {
+     "module": "DplLean.ReadPress",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ReadPress.lean: DataProcessingDevice.cxx:1708"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1626-1650",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::doPrepare",
+   "lines": [
+    1626,
+    1650
+   ],
+   "anchor_method": "function",
+   "fingerprint": "a59a8c96e886c09d",
+   "users": [
+    {
+     "module": "DplLean.ReadPress",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ReadPress.lean: DataProcessingDevice.cxx:1626-1650"
+   ]
+  },
+  {
+   "id": "CompletionPolicyHelpers.cxx:177-200",
+   "path": "Framework/Core/src/CompletionPolicyHelpers.cxx",
+   "method": "lines",
+   "anchor": "CompletionPolicyHelpers::consumeWhenAllOrdered",
+   "lines": [
+    177,
+    200
+   ],
+   "anchor_method": "function",
+   "fingerprint": "4db8aa987b6b10bd",
+   "users": [
+    {
+     "module": "DplLean.ReadPress",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ReadPress.lean: CompletionPolicyHelpers.cxx:177-200"
    ]
   }
  ]
