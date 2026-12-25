@@ -36,7 +36,7 @@ Moves:
 * `emit n`: a source emits its next timeslice on all its outputs, blocking likewise.
 * `eos n`: a source that emitted everything, or a device that read the end of stream on
   every input and holds no slot and no computation, sends its end of stream on every
-  output (blocking likewise): the drain of `DataProcessingDevice::doRun` at end of stream,
+  output (blocking likewise): the drain of `DataProcessingDevice::doHousekeeping` at end of stream,
   then `sendEndOfStream` on every output channel (DataProcessingDevice.cxx:1799-1862),
   queued behind the data in the outbound queue.
 
