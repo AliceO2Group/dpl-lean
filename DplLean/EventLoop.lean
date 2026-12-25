@@ -80,6 +80,25 @@ infinitely often a pool work completes.
    resources are always offered, with or without the guard. The only difference
    (`pool0_late_delivery`): a fire in an iteration without resources (no housekeeping) is
    dropped by dev at the next clear and delivered by the fix at the next housekeeping.
+5. b30c2125d579 "DPL: send metrics to the driver at most every 10 ms, also when waiting" (a
+   local commit on dev 6d5fac0a9646; `DataProcessingDevice::Run`, :1253-1592 there) adds a
+   one-shot uv timer (:1265-1271), armed before a waiting `uv_run` when the metrics gate is
+   closed and stopped when it opens (:1369-1381; again on exit, :1582). It is outside
+   `firedTimers`: its callback only sets `METRICS_MUST_FLUSH` (:1380), not `OOB_ACTIVITY`
+   (no rescan, :1394-1397), and the gate's `preLoopCallbacks` (`flushMetrics`) and
+   `flushPending` touch neither `firedTimers` nor the slots. Modelled as `Env.flush`, a
+   wake-up: `iter_fired_src` (only the device's timer sets the flag, so a flush fire never
+   counts for a timer-driven producer), `iter_flush_same` (in an iteration that runs anyway it
+   changes nothing), `iter_flush_wake` (alone, with the guard: one inline housekeeping, which
+   sees a pending fire, nothing queued or left in flight). Every theorem of 1-4 holds for any
+   flush pattern (they quantify over all `Env`s; `Fair` ignores `flush`): fires are still seen,
+   at most once, dev with a pool still spins and never sees one, pool 0 is the same.
+   `fixGuard_flush`: the flush wake-up can only bring a fire stranded by missing resources to
+   its housekeeping earlier. It cannot spin the loop: one fire per arming, armed only by a
+   closed gate at least 1 ms ahead (MetricsGate's `rate_bound`, `early_fire`). Its
+   `uv_update_time` (:1379) before a waiting `uv_run` only makes the device timer's poll
+   timeout exact; with several timers due, `uv__run_timers` runs them all in the same
+   `uv_run`, so the flush timer coming first does not hide a device-timer fire.
 
 **Left out.** FairMQ (channels, `socket.Events`, the input proxy's blocking `Receive`), data
 relaying details (slots, completion policies, timeslices: one dirty flag; a timer-created
@@ -87,7 +106,8 @@ slot is dispatched by the same housekeeping's `tryDispatchComputation`), several
 several data processors (one timer, one handler per housekeeping; with several the fix's
 erase is per timer), the timer's period and its randomisation (when it fires is the
 environment's choice), `UV_RUN_NOWAIT` (`shouldNotWait`: first loop, last active, end of
-stream), state transitions (`transitionHandling == Expired` skips dispatch like missing
+stream; such an iteration does not arm the flush timer), the metrics gate itself (MetricsGate),
+state transitions (`transitionHandling == Expired` skips dispatch like missing
 resources), `Idle` streaming state (`doHousekeeping` returns early), the async queue,
 signals and region callbacks, and when inside a pool work `getReadyToProcess` runs relative
 to later data (the model clears the dirty flag at the completion). Ordering within
@@ -134,17 +154,21 @@ structure St where
 * `data`: a socket is readable, `doPrepare` relays a message (a slot gets dirty);
 * `fin`: how many queued pool works have finished their `run_callback` before
   `uv__io_poll` looks (their `wq_async` is pending);
-* `enough`: `ComputingQuotaEvaluator::selectOffer` succeeds. -/
+* `enough`: `ComputingQuotaEvaluator::selectOffer` succeeds;
+* `flush`: b30c2125d579's metrics flush timer is due by the end of this `uv_run` (a wake-up
+  only: its callback sets `METRICS_MUST_FLUSH`, DataProcessingDevice.cxx:1380 there). -/
 structure Env where
   timer : Bool
   data : Bool
   fin : Nat
   enough : Bool
+  flush : Bool := false
   deriving DecidableEq, Repr
 
 /-- What one iteration shows.
 * `blocked`: nothing was ready, `uv_run(UV_RUN_ONCE)` sleeps in `kevent` through this `Env`;
-* `idle`: blocked with no pool work in flight: only an outside event can wake the loop;
+* `idle`: blocked with no pool work in flight: only an outside event (or, since
+  b30c2125d579, an armed flush timer) can wake the loop;
 * `fired`: `timer_callback` ran;
 * `runs`: expiration-handler calls (`timeDrivenCreation`, one per `doHousekeeping`);
 * `seenPoll` / `seenBody`: of those, the calls where `timer_fired()` returned true, from a
@@ -224,8 +248,8 @@ def body (c : Cfg) (e : Env) (s : St) : St × Nat :=
   | .queue => ({ s with inflight := s.inflight + 1 }, 0)
   | .inline => handlers c.code 1 { s with dirty := false }
 
-/-- Something wakes `uv__io_poll`: a finished pool work, the timer, or data. -/
-def ready (e : Env) (k : Nat) : Bool := k != 0 || e.timer || e.data
+/-- Something wakes `uv__io_poll`: a finished pool work, the timer, data, or the flush timer. -/
+def ready (e : Env) (k : Nat) : Bool := k != 0 || e.timer || e.data || e.flush
 
 /-- An iteration in which `uv_run(UV_RUN_ONCE)` sleeps: nothing runs. -/
 def blockedObs (idle : Bool) : Obs :=
@@ -395,9 +419,9 @@ theorem iter_fix_cases (c : Cfg) (s : St) (e : Env) (hc : c.code = .fix) :
   obtain ⟨code, guard, pool, n⟩ := c
   cases hc
   obtain ⟨f, d, i⟩ := s
-  obtain ⟨t, da, fi, en⟩ := e
+  obtain ⟨t, da, fi, en, fl⟩ := e
   simp only [iter, top, ready, poll_fix, timers, prepare, body, act, Obs.seen, blockedObs]
-  cases f <;> cases d <;> cases t <;> cases da <;> cases en <;> cases guard <;> cases pool <;>
+  cases f <;> cases d <;> cases t <;> cases da <;> cases en <;> cases fl <;> cases guard <;> cases pool <;>
     by_cases hk : min fi i = 0 <;> simp [hk, handlers_fix] <;>
     by_cases h1 : i < n <;> by_cases h2 : i - min fi i < n <;> simp [h1, h2] <;> omega
 
@@ -704,11 +728,11 @@ theorem pool0_step (g : Bool) (n₀ : Nat) (hn : 1 ≤ n₀) (d f : St) (e : Env
   obtain ⟨h1, h2, h3, h4⟩ := h
   simp only at h1 h2 h3 h4
   subst h1 h2 h3 h4
-  obtain ⟨t, da, fi, en⟩ := e
+  obtain ⟨t, da, fi, en, fl⟩ := e
   simp only at he
   subst he
   have hn' : 0 < n₀ := hn
-  cases fd <;> cases dd <;> cases t <;> cases da <;> cases g <;>
+  cases fd <;> cases dd <;> cases t <;> cases da <;> cases fl <;> cases g <;>
     simp [iter, top, ready, poll, timers, prepare, body, act, devCfg, fixCfg, handlers, handler,
       keep, blockedObs, R0, hn']
 
@@ -733,5 +757,92 @@ hands it to the next housekeeping. -/
 theorem pool0_late_delivery :
     sumBy Obs.seen (runL (devCfg false false 1) s₀ [tickPoor, dataE]).2 = 0 ∧
       sumBy Obs.seen (runL (fixCfg false false 1) s₀ [tickPoor, dataE]).2 = 1 := by decide
+
+/-! ## 5. b30c2125d579's metrics flush timer: a wake-up, never a fire
+
+The flush timer's callback only sets `METRICS_MUST_FLUSH` (DataProcessingDevice.cxx:1380 at
+b30c2125d579), which is not `OOB_ACTIVITY` (DeviceState.h:38, :50; the rescan at
+DataProcessingDevice.cxx:1394-1397): it pushes nothing into `firedTimers` and dirties no slot.
+Its one effect here is `Env.flush`, waking a `uv_run` that would otherwise sleep. Every
+theorem above quantifies over `e : Nat → Env`, so it holds for every pattern of flush-timer
+fires; `Fair` does not count them. -/
+
+theorem handlers_fired (c : Code) (k : Nat) (s : St) (h : (handlers c k s).1.fired = true) :
+    s.fired = true := by
+  induction k generalizing s with
+  | zero => exact h
+  | succ k ih =>
+    have := ih _ h
+    cases c <;> simp_all [handler, keep]
+
+theorem poll_fired (c : Code) (k : Nat) (s : St) (h : (poll c k s).1.fired = true) :
+    s.fired = true := by
+  unfold poll at h; split at h
+  · exact h
+  · exact handlers_fired _ _ { s with dirty := false, inflight := s.inflight - k } h
+
+theorem body_fired (c : Cfg) (e : Env) (s : St) (h : (body c e s).1.fired = true) :
+    s.fired = true := by
+  unfold body at h; split at h
+  · exact h
+  · exact h
+  · exact handlers_fired _ _ { s with dirty := false } h
+
+/-- **Only the device's timer records a fire** (any code, any configuration): the flag is up
+after an iteration only if it was up before or `timer_callback` ran in it; the flush timer
+(`e.flush`) never sets it. -/
+theorem iter_fired_src (c : Cfg) (s : St) (e : Env) (h : (iter c s e).1.fired = true) :
+    s.fired = true ∨ e.timer = true := by
+  have htop : (top c.code s).fired = true → s.fired = true := by cases c.code <;> simp [top]
+  cases hr : ready e (min e.fin (top c.code s).inflight)
+  · rw [iter_blocked _ _ _ hr] at h; exact Or.inl (htop h)
+  · rw [iter_ready _ _ _ hr] at h
+    have h1 := body_fired _ _ _ h
+    simp only [prepare, timers] at h1
+    cases ht : e.timer
+    · cases hd : e.data <;> simp only [ht, hd, Bool.false_eq_true, ite_false, ite_true] at h1 <;>
+        exact Or.inl (htop (poll_fired _ _ _ h1))
+    · exact Or.inr rfl
+
+/-- **The flush timer adds nothing to an iteration that runs anyway**: if a completion, the
+timer or data already wakes `uv__io_poll`, the flush timer due in the same `uv_run` changes no
+state and no observation (in particular it is not counted in `Obs.fired`). -/
+theorem iter_flush_same (c : Cfg) (s : St) (e : Env)
+    (h : ready { e with flush := false } (min e.fin (top c.code s).inflight) = true) :
+    iter c s { e with flush := true } = iter c s { e with flush := false } := by
+  have h' : ready { e with flush := true } (min e.fin (top c.code s).inflight) = true := by
+    simp [ready]
+  simp only [iter] at h h' ⊢
+  simp only [h, h', ite_true]
+  rfl
+
+/-- **A flush-timer wake-up** (`#16376`'s code, the fix with the guard, any pool, nothing dirty,
+nothing else ready, a free stream with resources): the housekeeping runs inline and sees a
+pending fire, nothing is queued, nothing is left dirty or in flight: the next `uv_run` sleeps
+unless something else wakes it. The flush timer is one-shot and re-armed only by a gated
+iteration, at least 1 ms ahead (MetricsGate), so it cannot make the loop spin. -/
+theorem iter_flush_wake (c : Cfg) (s : St) (e : Env) (hc : c.code = .fix) (hg : c.guard = true)
+    (hd : s.dirty = false) (ht : e.timer = false) (hda : e.data = false) (hf : e.flush = true)
+    (hk : min e.fin s.inflight = 0) (hs : s.inflight < c.streams) (he : e.enough = true) :
+    iter c s e = ({ s with fired := false },
+      { blocked := false, idle := false, fired := false, runs := 1, seenPoll := 0,
+        seenBody := s.fired.toNat, queued := false }) := by
+  obtain ⟨code, guard, pool, n⟩ := c
+  obtain ⟨f, d, i⟩ := s
+  obtain ⟨t, da, fi, en, fl⟩ := e
+  simp only at hc hg hd ht hda hf hk hs he
+  subst hc hg hd ht hda hf he
+  simp [iter, top, ready, poll, timers, prepare, body, act, hk, hs, handlers_fix]
+
+def flushE : Env := { timer := false, data := false, fin := 0, enough := true, flush := true }
+
+/-- The fix with the guard, one stream: a fire seen inline, a flush-timer wake-up with nothing
+to see, a fire in an iteration without resources, and the next flush-timer wake-up delivering
+it. 2 fires, 2 seen, nothing queued; the loop sleeps between (3 idle iterations). The flush
+timer can only bring a stranded fire's housekeeping forward. -/
+theorem fixGuard_flush :
+    let r := runL (fixCfg true true 1) s₀ [idleE, timerOnly, flushE, idleE, tickPoor, flushE, idleE]
+    sumBy (fun o => o.fired.toNat) r.2 = 2 ∧ sumBy Obs.seen r.2 = 2 ∧
+      sumBy (fun o => o.queued.toNat) r.2 = 0 ∧ sumBy (fun o => o.idle.toNat) r.2 = 3 := by decide
 
 end DPL.Loop
