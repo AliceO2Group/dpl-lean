@@ -13791,10 +13791,15 @@
     {
      "module": "DplLean.EventLoop",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.ReadPressNet",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "EventLoop.lean: DataProcessingDevice::doHousekeeping (:1715-)"
+    "EventLoop.lean: DataProcessingDevice::doHousekeeping (:1715-)",
+    "ReadPressNet.lean: DataProcessingDevice::doHousekeeping"
    ]
   },
   {
@@ -14175,10 +14180,15 @@
     {
      "module": "DplLean.OutboundPR2",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.ReadPressNet",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "OutboundPR2.lean: DataProcessingHelpers::drainOutbound"
+    "OutboundPR2.lean: DataProcessingHelpers::drainOutbound",
+    "ReadPressNet.lean: DataProcessingHelpers::drainOutbound"
    ]
   },
   {
@@ -16270,10 +16280,15 @@
     {
      "module": "DplLean.ReadPress",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.ReadPressNet",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "ReadPress.lean: DefaultsHelpers.cxx:37"
+    "ReadPress.lean: DefaultsHelpers.cxx:37",
+    "ReadPressNet.lean: DefaultsHelpers.cxx:37"
    ]
   },
   {
@@ -16291,10 +16306,15 @@
     {
      "module": "DplLean.ReadPress",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.ReadPressNet",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "ReadPress.lean: DataRelayer.cxx:710-722"
+    "ReadPress.lean: DataRelayer.cxx:710-722",
+    "ReadPressNet.lean: DataRelayer.cxx:710-722"
    ]
   },
   {
@@ -16312,10 +16332,15 @@
     {
      "module": "DplLean.ReadPress",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.ReadPressNet",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "ReadPress.lean: DataProcessingDevice.cxx:2165"
+    "ReadPress.lean: DataProcessingDevice.cxx:2165",
+    "ReadPressNet.lean: DataProcessingDevice.cxx:2165"
    ]
   },
   {
@@ -16354,10 +16379,15 @@
     {
      "module": "DplLean.ReadPress",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.ReadPressNet",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "ReadPress.lean: DataProcessingDevice.cxx:1708"
+    "ReadPress.lean: DataProcessingDevice.cxx:1708",
+    "ReadPressNet.lean: DataProcessingDevice.cxx:1708"
    ]
   },
   {
@@ -16400,6 +16430,92 @@
    ],
    "cited_as": [
     "ReadPress.lean: CompletionPolicyHelpers.cxx:177-200"
+   ]
+  },
+  {
+   "id": "ArrowSupport.cxx:561-572",
+   "path": "Framework/Core/src/ArrowSupport.cxx",
+   "method": "lines",
+   "anchor": "ArrowSupport::arrowBackendSpec",
+   "lines": [
+    561,
+    572
+   ],
+   "anchor_method": "function",
+   "fingerprint": "ac6dd7b7989aef37",
+   "note": "checked by hand: the reader's default rate limits in driverInit, readers * 2000 MB and readers * pipelineLength timeframes",
+   "users": [
+    {
+     "module": "DplLean.ReadPressNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ReadPressNet.lean: ArrowSupport.cxx:561-572"
+   ]
+  },
+  {
+   "id": "CompletionPolicyHelpers.cxx:CompletionPolicyHelpers::consumeWhenAll#0",
+   "path": "Framework/Core/src/CompletionPolicyHelpers.cxx",
+   "method": "function",
+   "anchor": "CompletionPolicyHelpers::consumeWhenAll",
+   "overload": 0,
+   "lines": [
+    113,
+    175
+   ],
+   "fingerprint": "2f307b745224ccad",
+   "users": [
+    {
+     "module": "DplLean.ReadPressNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ReadPressNet.lean: CompletionPolicyHelpers::consumeWhenAll"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1799-1862",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::doHousekeeping",
+   "lines": [
+    1799,
+    1862
+   ],
+   "anchor_method": "function",
+   "fingerprint": "e7812ca043ab4d78",
+   "users": [
+    {
+     "module": "DplLean.ReadPressNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ReadPressNet.lean: DataProcessingDevice.cxx:1799-1862"
+   ]
+  },
+  {
+   "id": "WorkflowCustomizationHelpers.cxx:74-75",
+   "path": "Framework/Core/src/WorkflowCustomizationHelpers.cxx",
+   "method": "lines",
+   "anchor": "WorkflowCustomizationHelpers::requiredWorkflowOptions",
+   "lines": [
+    74,
+    75
+   ],
+   "anchor_method": "function",
+   "fingerprint": "f7cc540bdc710240",
+   "note": "checked by hand: the fairmq-recv-buffer-size and fairmq-send-buffer-size defaults, 4 each",
+   "users": [
+    {
+     "module": "DplLean.ReadPressNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "ReadPressNet.lean: WorkflowCustomizationHelpers.cxx:74-75"
    ]
   }
  ]
