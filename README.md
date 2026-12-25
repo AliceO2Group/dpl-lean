@@ -50,7 +50,7 @@ Relaying and scheduling (multithreading, mux):
 | `Drain` | the end-of-stream drain terminates |
 | `Scenarios` | replays of the C++ unit tests (`#guard`) |
 | `Findings` | F1: traces of the reentrant / per-stream double pick |
-| `EventLoop` | liveness of `Run()`'s loop with a libuv pool, in libuv's phase order (clear, `uv__io_poll` completions, timers, inline dispatch): dev before #16376 loses every timer fire and never sleeps (`dev_starves`, `never_idle`); the guard (dbc84df08a89; in #16376 9f222b4cd67e) alone still loses them under steady data (`guard_loses`); the fix (b0c31e2d24a0; in #16376 c03d6903d7fb) sees every fire exactly once for any pool size, guard or not (`fix_live`, `fix_every_fire`, `fix_at_most_once`) and changes nothing at pool 0 (`pool0_same`) |
+| `EventLoop` | liveness of `Run()`'s loop with a libuv pool, in libuv's phase order (clear, `uv__io_poll` completions, timers, inline dispatch): dev before #16376 loses every timer fire and never sleeps (`dev_starves`, `never_idle`); the guard (dbc84df08a89; in #16376 9f222b4cd67e) alone still loses them under steady data (`guard_loses`); the fix (b0c31e2d24a0; in #16376 c03d6903d7fb) sees every fire exactly once for any pool size, guard or not (`fix_live`, `fix_every_fire`, `fix_at_most_once`) and changes nothing at pool 0 (`pool0_same`); b30c2125d579's metrics flush timer is a wake-up, never a fire: all of it holds for any flush pattern (`iter_fired_src`, `iter_flush_same`, `iter_flush_wake`) |
 
 ktf's multithreading stack (O2 b3a495d5ee98, 31 commits on remote/dev 73f2b83c8f62: ae4d36d2fb3d rebased; rebased again
 since as f52f9a0cc06f on 57bee18751eb, same tree; the modules cite the b3a495d5ee98 hashes). Its root
@@ -345,8 +345,8 @@ uses `sorry`.
 
 ## Keeping the model honest: the drift check
 
-`citations.json` lists every C++ citation of the doc comments (718 entries in 93 O2
-files, pinned at 10e621402a6d; 557 checked, 161 not: 46 of ktf's stack, 33 of open pull requests
+`citations.json` lists every C++ citation of the doc comments (724 entries in 93 O2
+files, pinned at 10e621402a6d; 558 checked, 166 not: 46 of ktf's stack, 38 of open pull requests
 and local commits (#16281, #15867, aeaf24271700, b30c2125d579), 82 historical or from other revisions): the O2 path, an anchor (a function, type or member name; for line ranges the range
 and its enclosing function), the Lean modules and declarations that cite it, and a
 fingerprint of the cited code at the pinned O2 revision (a hash of its C++ tokens, so
