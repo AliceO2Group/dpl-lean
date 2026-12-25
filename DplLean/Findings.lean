@@ -31,7 +31,8 @@ processor is in the reentrant case there. OutboundPR2.tRepick_pr2 is what that d
 oldest possible announcements.) A picked slot becomes dirty again when
 
 * the Run loop rescans on OOB_ACTIVITY (`DataProcessingDevice::Run`,
-  `DataRelayer::rescan()` for every data processor), or the ordered policy's
+  `DataRelayer::rescan()` for every data processor; at b30c2125d579 :1394-1397, its metrics
+  flush timer sets METRICS_MUST_FLUSH, DeviceState.h:38, not OOB_ACTIVITY, :50), or the ordered policy's
   decongestion rescans (src/CommonServices.cxx `advanceNextTimeslice` /
   oldest_possible_timeslice), or the drain's `index.rescan()` in `doHousekeeping`;
 * `consumeWhenAllOrdered` returns ConsumeAndRescan: getReadyToProcess calls

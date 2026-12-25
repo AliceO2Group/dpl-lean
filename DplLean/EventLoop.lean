@@ -83,7 +83,7 @@ infinitely often a pool work completes.
 5. b30c2125d579 "DPL: send metrics to the driver at most every 10 ms, also when waiting" (a
    local commit on dev 6d5fac0a9646; `DataProcessingDevice::Run`, :1253-1592 there) adds a
    one-shot uv timer (:1265-1271), armed before a waiting `uv_run` when the metrics gate is
-   closed and stopped when it opens (:1369-1381; again on exit, :1582). It is outside
+   closed and stopped when it opens (:1369-1381; again on exit, :1581-1584). It is outside
    `firedTimers`: its callback only sets `METRICS_MUST_FLUSH` (:1380), not `OOB_ACTIVITY`
    (no rescan, :1394-1397), and the gate's `preLoopCallbacks` (`flushMetrics`) and
    `flushPending` touch neither `firedTimers` nor the slots. Modelled as `Env.flush`, a

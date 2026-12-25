@@ -16581,10 +16581,15 @@
     {
      "module": "DplLean.MetricsGate",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "MetricsGate.lean: DataProcessingDevice.cxx: 1369-1381"
+    "MetricsGate.lean: DataProcessingDevice.cxx: 1369-1381",
+    "EventLoop.lean: the gate arms/stops the flush timer (:1369-1381)"
    ]
   },
   {
@@ -16627,10 +16632,15 @@
     {
      "module": "DplLean.MetricsGate",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "MetricsGate.lean: DataProcessingDevice.cxx: 1581-1584"
+    "MetricsGate.lean: DataProcessingDevice.cxx: 1581-1584",
+    "EventLoop.lean: stopped again on exit (:1581-1584)"
    ]
   },
   {
@@ -16774,10 +16784,167 @@
     {
      "module": "DplLean.MetricsGate",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Findings",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "MetricsGate.lean: DeviceState.h:38"
+    "MetricsGate.lean: DeviceState.h:38",
+    "EventLoop.lean / Findings.lean: METRICS_MUST_FLUSH, DeviceState.h:38"
+   ]
+  },
+  {
+   "id": "DeviceState.h:50-50",
+   "path": "Framework/Core/include/Framework/DeviceState.h",
+   "method": "lines",
+   "anchor": "DeviceState::LoopReason",
+   "lines": [
+    50,
+    50
+   ],
+   "anchor_method": "type",
+   "fingerprint": "d943698ee60370f2",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Findings",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean / Findings.lean: OOB_ACTIVITY, DeviceState.h:50"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:DataProcessingDevice::Run@b30c2125d579",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "function",
+   "anchor": "DataProcessingDevice::Run",
+   "note": "at b30c2125d579 (lines 1253-1592 there; O2 b30c2125d579, a local commit on dev 6d5fac0a9646, not on dev); not checked; re-checked by EventLoop (section 5, the flush timer) and Findings F1 (the OOB_ACTIVITY rescan unchanged)",
+   "pinned": false,
+   "lines": [
+    1253,
+    1592
+   ],
+   "fingerprint": "bbf0ed4a43fa522c",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Findings",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: DataProcessingDevice::Run, :1253-1592 there",
+    "Findings.lean: b30c2125d579's flush timer (F1)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1265-1271@b30c2125d579",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1265,
+    1271
+   ],
+   "anchor_method": "function",
+   "note": "at b30c2125d579 (lines 1265-1271 there; O2 b30c2125d579, a local commit on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "fingerprint": "833b20a8c5501e17",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: one-shot uv timer (:1265-1271)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1379-1379@b30c2125d579",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1379,
+    1379
+   ],
+   "anchor_method": "function",
+   "note": "at b30c2125d579 (lines 1379-1379 there; O2 b30c2125d579, a local commit on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "fingerprint": "657a9993f2e1eb69",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: uv_update_time (:1379)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1380-1380@b30c2125d579",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1380,
+    1380
+   ],
+   "anchor_method": "function",
+   "note": "at b30c2125d579 (lines 1380-1380 there; O2 b30c2125d579, a local commit on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "fingerprint": "7bd0a42f3bb4dd83",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean: METRICS_MUST_FLUSH callback (:1380)"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1394-1397@b30c2125d579",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1394,
+    1397
+   ],
+   "anchor_method": "function",
+   "note": "at b30c2125d579 (lines 1394-1397 there; O2 b30c2125d579, a local commit on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "fingerprint": "f9817ecf17207dbf",
+   "users": [
+    {
+     "module": "DplLean.EventLoop",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.Findings",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "EventLoop.lean / Findings.lean: OOB_ACTIVITY rescan (:1394-1397)"
    ]
   },
   {
