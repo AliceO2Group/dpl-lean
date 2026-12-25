@@ -6,11 +6,11 @@ import DplLean.QuotaFindings
 
 AliceO2Group/AliceO2 #16394 "DPL: claim resource offers only when a select succeeds",
 analysed as commit cb38f82c6641 (on 19515049bf52, which has the evaluator of dev
-97ae25d428d9 unchanged); merged on 2026-12-25 as 10e621402a6d with the same diff, after the
-revision pinned in `citations.json` (97ae25d428d9). Line numbers below are those of
-cb38f82c6641 (`unchecked: pending` until the pin moves past 10e621402a6d; then
-`Var.pr16394` is dev's evaluator and `Var.dev` historical); DataProcessingDevice.cxx lines
-are those of dev 97ae25d428d9.
+97ae25d428d9 unchanged); merged on 2026-12-25 as 10e621402a6d with the same diff.
+**`Var.pr16394` is dev's evaluator since 10e621402a6d** (`Var.current`); `Var.dev` is dev
+before it (up to 97ae25d428d9), historical. Line numbers below are those of cb38f82c6641,
+the same at 10e621402a6d (checked in `citations.json`); DataProcessingDevice.cxx lines are
+those of 97ae25d428d9, the same at 10e621402a6d.
 
 ## What the C++ does
 
@@ -181,11 +181,14 @@ structure Var where
   claimOnEnough : Bool
 deriving DecidableEq, Repr
 
-/-- O2 dev 97ae25d428d9 (the pin): #16334 and #16338 (`Quota.Version.current`), marks kept
+/-- O2 dev up to 97ae25d428d9: #16334 and #16338 (`Quota.Version.current`), marks kept
 always. Historical since #16394 (10e621402a6d). -/
 def Var.dev : Var := ⟨Quota.Version.current, false⟩
 /-- #16394 (cb38f82c6641, merged as 10e621402a6d) on dev 97ae25d428d9. -/
 def Var.pr16394 : Var := ⟨Quota.Version.current, true⟩
+
+/-- The evaluator on O2 dev since 10e621402a6d. -/
+abbrev Var.current : Var := Var.pr16394
 
 /-- The slots after a select: the walk's marks (ComputingQuotaEvaluator.cxx:186-198 on dev,
 :201-207 with #16394). -/

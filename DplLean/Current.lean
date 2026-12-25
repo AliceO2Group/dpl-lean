@@ -61,6 +61,20 @@ remote/dev then moved to 19515049bf52 (#16340, `consumeExisting` walks the parts
 `EventLoop`'s `Code.dev` and `OutboundPR2`'s `Flags.pr2` are the code before it
 (historical); the flags of `Outbound` that dev now has are not stated (`OutboundPR2`).
 
+remote/dev then moved to 10e621402a6d (2026-12-25), the revision pinned now:
+
+| PR | merged as | analysed as | model of the merged code |
+|---|---|---|---|
+| #16394 claim resource offers only when a select succeeds | 10e621402a6d | cb38f82c6641 (identical diff) | `QuotaClaim.Var.current = Var.pr16394` (the evaluator with streams; `dispose` / `handleExpired` are still `Quota.Version.current`) |
+| #16395 bound the header lookups of split parts by the part size | 0b9706ca1c16 | not analysed separately | no model change: `getInputTypesFix` and `hvm` read headers as typed messages; the bounded walk is `MultipartStack.getTB` |
+| #16396 close writer output files also on Stop | ba8f20061d4b | not analysed | not modelled (AOD writer) |
+
+`Quota.selLoop` keeps the marks of a failed select: as a model of `selectOffer` it is dev up
+to 97ae25d428d9 (`QuotaClaim.Var.dev`), historical since 10e621402a6d. The theorems below
+about `Quota.Q` (one task) are unaffected: with one stream the marks of a failed select are
+used or released by the same stream's next successful select (`QuotaClaim.agree_*` for the
+code before, and with #16394 `QuotaClaim.pr16394_owned`, `claim_conserves`).
+
 #16327 (23012edecbb4, run only the dispatch on a worker thread) and #16328 (c9b1f7c42db4,
 the SlotArena data structure as in d02b8fc3be05) are merged too; #16330 rewrote
 `SlotArena.cxx`/`.h` on top of #16328 and made the relayer use it (`mArenas`,

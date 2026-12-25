@@ -77,6 +77,12 @@ sums, differences, `min` and comparisons, so scaling is exact).
 
 Three versions: `before` (remote/dev), `pr` (#16334), `full` (#16334 plus
 `handleExpired` resetting `user`, a candidate, not in O2).
+
+**Since 10e621402a6d (#16394, 2026-12-25)** `selectOffer` claims the offers only when they
+are enough. `selLoop` here marks them during the walk and keeps the marks of a failed
+select: as `selectOffer` it is the code up to 97ae25d428d9, **historical** since. Dev's
+evaluator is `QuotaClaim.Var.pr16394` (several streams; `dispose` and `handleExpired` are
+`Version.full` there too).
 -/
 
 namespace DPL.Quota
