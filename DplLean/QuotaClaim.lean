@@ -4,10 +4,13 @@ import DplLean.QuotaFindings
 /-!
 # #16394: claim resource offers only when a select succeeds, with several streams
 
-AliceO2Group/AliceO2 #16394 "DPL: claim resource offers only when a select succeeds"
-(open PR, commit cb38f82c6641 on 19515049bf52, which has the evaluator of dev
-97ae25d428d9 unchanged). Line numbers below are those of cb38f82c6641 (`unchecked: pending`
-in `citations.json`); DataProcessingDevice.cxx lines are those of dev 97ae25d428d9.
+AliceO2Group/AliceO2 #16394 "DPL: claim resource offers only when a select succeeds",
+analysed as commit cb38f82c6641 (on 19515049bf52, which has the evaluator of dev
+97ae25d428d9 unchanged); merged on 2026-12-25 as 10e621402a6d with the same diff, after the
+revision pinned in `citations.json` (97ae25d428d9). Line numbers below are those of
+cb38f82c6641 (`unchecked: pending` until the pin moves past 10e621402a6d; then
+`Var.pr16394` is dev's evaluator and `Var.dev` historical); DataProcessingDevice.cxx lines
+are those of dev 97ae25d428d9.
 
 ## What the C++ does
 
@@ -178,9 +181,10 @@ structure Var where
   claimOnEnough : Bool
 deriving DecidableEq, Repr
 
-/-- O2 dev 97ae25d428d9: #16334 and #16338 (`Quota.Version.current`), marks kept always. -/
+/-- O2 dev 97ae25d428d9 (the pin): #16334 and #16338 (`Quota.Version.current`), marks kept
+always. Historical since #16394 (10e621402a6d). -/
 def Var.dev : Var := ⟨Quota.Version.current, false⟩
-/-- #16394 (cb38f82c6641) on dev. -/
+/-- #16394 (cb38f82c6641, merged as 10e621402a6d) on dev 97ae25d428d9. -/
 def Var.pr16394 : Var := ⟨Quota.Version.current, true⟩
 
 /-- The slots after a select: the walk's marks (ComputingQuotaEvaluator.cxx:186-198 on dev,
@@ -1358,7 +1362,7 @@ theorem g2_claim : (runS ⟨.pr, true⟩ 5 g2).map obsS = some (2, 1, 0, 1, 0, 0
 /-- #16394 on dev: the same. -/
 theorem g2_pr16394 : (runS .pr16394 5 g2).map obsS = some (2, 1, 0, 1, 0, 0) := by decide
 
-/-! ### The livelock (the commit's new test, test_ComputingQuotaEvaluator.cxx)
+/-! ### The livelock (the commit's new test, test_ComputingQuotaEvaluator.cxx:301-318 at cb38f82c6641)
 
 3 slots besides slot 0. The driver offers 95 MB (→ slot 1) and a timeslice (→ slot 2);
 stream 2 selects: `More`, `More`, not enough. 100 MB arrive (→ slot 3). -/

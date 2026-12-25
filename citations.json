@@ -3820,10 +3820,15 @@
     {
      "module": "DplLean.Quota",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "SEv"
     }
    ],
    "cited_as": [
-    "Quota.lean:24: :1332"
+    "Quota.lean:24: :1332",
+    "QuotaClaim.lean: DataProcessingDevice.cxx:1379"
    ]
   },
   {
@@ -3845,11 +3850,20 @@
     {
      "module": "DplLean.EventLoop",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "SEv"
     }
    ],
    "cited_as": [
     "Quota.lean:24: :1390",
-    "EventLoop.lean: selectOffer, :1390"
+    "EventLoop.lean: selectOffer, :1390",
+    "QuotaClaim.lean: DataProcessingDevice.cxx:1437"
    ]
   },
   {
@@ -3867,10 +3881,19 @@
     {
      "module": "DplLean.Quota",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "SEv"
     }
    ],
    "cited_as": [
-    "Quota.lean:24: :1437"
+    "Quota.lean:24: :1437",
+    "QuotaClaim.lean: :1484"
    ]
   },
   {
@@ -3888,10 +3911,19 @@
     {
      "module": "DplLean.Quota",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "SEv"
     }
    ],
    "cited_as": [
-    "Quota.lean:25: :1502"
+    "Quota.lean:25: :1502",
+    "QuotaClaim.lean: :1553"
    ]
   },
   {
@@ -4444,10 +4476,15 @@
     {
      "module": "DplLean.Quota",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "Quota.lean:22: :274"
+    "Quota.lean:22: :274",
+    "QuotaClaim.lean: :311"
    ]
   },
   {
@@ -4466,10 +4503,15 @@
     {
      "module": "DplLean.Quota",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "Quota.lean:22: :275"
+    "Quota.lean:22: :275",
+    "QuotaClaim.lean: :312"
    ]
   },
   {
@@ -15695,6 +15737,366 @@
    ],
    "cited_as": [
     "CostResource.lean: ContainerRefObject mChannelResource member (MessageContext.h:316)"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:65-221@O2#16394",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::selectOffer",
+   "lines": [
+    65,
+    221
+   ],
+   "anchor_method": "function",
+   "fingerprint": "e0ab9db3b1fa90ad",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16394 cb38f82c6641 (on 19515049bf52; merged 2026-12-25 as 10e621402a6d, the same diff), not on the pinned revision; not checked; lines 65-221 there",
+   "users": [
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "QuotaClaim.lean: #16394 selectOffer :65-221"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:69-77@O2#16394",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::selectOffer",
+   "lines": [
+    69,
+    77
+   ],
+   "anchor_method": "function",
+   "fingerprint": "632923e4c310bec8",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16394 cb38f82c6641 (on 19515049bf52; merged 2026-12-25 as 10e621402a6d, the same diff), not on the pinned revision; not checked; lines 69-77 there",
+   "users": [
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "QuotaClaim.lean: #16394 the selectOffer lambda :69-77"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:134-200@O2#16394",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::selectOffer",
+   "lines": [
+    134,
+    200
+   ],
+   "anchor_method": "function",
+   "fingerprint": "400d01834002e4c8",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16394 cb38f82c6641 (on 19515049bf52; merged 2026-12-25 as 10e621402a6d, the same diff), not on the pinned revision; not checked; lines 134-200 there",
+   "users": [
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "selLoop"
+    }
+   ],
+   "cited_as": [
+    "QuotaClaim.lean: #16394 the walk :134-200"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:145-149@O2#16394",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::selectOffer",
+   "lines": [
+    145,
+    149
+   ],
+   "anchor_method": "function",
+   "fingerprint": "11f632788fddd66e",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16394 cb38f82c6641 (on 19515049bf52; merged 2026-12-25 as 10e621402a6d, the same diff), not on the pinned revision; not checked; lines 145-149 there",
+   "users": [
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "QuotaClaim.lean: #16394 invalid offer :145-149"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:150-154@O2#16394",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::selectOffer",
+   "lines": [
+    150,
+    154
+   ],
+   "anchor_method": "function",
+   "fingerprint": "39f10b87cc908d26",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16394 cb38f82c6641 (on 19515049bf52; merged 2026-12-25 as 10e621402a6d, the same diff), not on the pinned revision; not checked; lines 150-154 there",
+   "users": [
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "QuotaClaim.lean: #16394 other user :150-154"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:155-162@O2#16394",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::selectOffer",
+   "lines": [
+    155,
+    162
+   ],
+   "anchor_method": "function",
+   "fingerprint": "91c36877ddc60463",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16394 cb38f82c6641 (on 19515049bf52; merged 2026-12-25 as 10e621402a6d, the same diff), not on the pinned revision; not checked; lines 155-162 there",
+   "users": [
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "QuotaClaim.lean: #16394 expiry :155-162"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:186-198@O2#16394",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::selectOffer",
+   "lines": [
+    186,
+    198
+   ],
+   "anchor_method": "function",
+   "fingerprint": "d4c22ce69f9de052",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16394 cb38f82c6641 (on 19515049bf52; merged 2026-12-25 as 10e621402a6d, the same diff), not on the pinned revision; not checked; lines 186-198 there",
+   "users": [
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "claimed"
+    }
+   ],
+   "cited_as": [
+    "QuotaClaim.lean: #16394 More/Enough :186-198"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:201-207@O2#16394",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::selectOffer",
+   "lines": [
+    201,
+    207
+   ],
+   "anchor_method": "function",
+   "fingerprint": "d3130f125af95372",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16394 cb38f82c6641 (on 19515049bf52; merged 2026-12-25 as 10e621402a6d, the same diff), not on the pinned revision; not checked; lines 201-207 there",
+   "users": [
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "claimed"
+    }
+   ],
+   "cited_as": [
+    "QuotaClaim.lean: #16394 claim if enough :201-207"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:231-256@O2#16394",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::dispose",
+   "lines": [
+    231,
+    256
+   ],
+   "anchor_method": "function",
+   "fingerprint": "9e0ddb29d9dc5946",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16394 cb38f82c6641 (on 19515049bf52; merged 2026-12-25 as 10e621402a6d, the same diff), not on the pinned revision; not checked; lines 231-256 there",
+   "users": [
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "QuotaClaim.lean: #16394 dispose :231-256"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:242-244@O2#16394",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::dispose",
+   "lines": [
+    242,
+    244
+   ],
+   "anchor_method": "function",
+   "fingerprint": "d884adbfc3292c52",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16394 cb38f82c6641 (on 19515049bf52; merged 2026-12-25 as 10e621402a6d, the same diff), not on the pinned revision; not checked; lines 242-244 there",
+   "users": [
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "QuotaClaim.lean: #16394 slot 0 return :242-244"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:304-346@O2#16394",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::handleExpired",
+   "lines": [
+    304,
+    346
+   ],
+   "anchor_method": "function",
+   "fingerprint": "d1b5dc411a426a18",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16394 cb38f82c6641 (on 19515049bf52; merged 2026-12-25 as 10e621402a6d, the same diff), not on the pinned revision; not checked; lines 304-346 there",
+   "users": [
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "QuotaClaim.lean: #16394 handleExpired :304-346"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:322-322@O2#16394",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::handleExpired",
+   "lines": [
+    322,
+    322
+   ],
+   "anchor_method": "function",
+   "fingerprint": "ae9662084ffe3d94",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16394 cb38f82c6641 (on 19515049bf52; merged 2026-12-25 as 10e621402a6d, the same diff), not on the pinned revision; not checked; lines 322-322 there",
+   "users": [
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "QuotaClaim.lean: #16394 user reset :322"
+   ]
+  },
+  {
+   "id": "test_ComputingQuotaEvaluator.cxx:301-318@O2#16394",
+   "path": "Framework/Core/test/test_ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "lines": [
+    301,
+    318
+   ],
+   "fingerprint": "a6a19bd182e725d2",
+   "pinned": false,
+   "unchecked": "pending",
+   "note": "AliceO2Group/AliceO2 #16394 cb38f82c6641 (on 19515049bf52; merged 2026-12-25 as 10e621402a6d, the same diff), not on the pinned revision; not checked; lines 301-318 there",
+   "users": [
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "strand"
+    }
+   ],
+   "cited_as": [
+    "QuotaClaim.lean: #16394 test_ComputingQuotaEvaluator.cxx:301-318"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:308-312",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "run_completion",
+   "lines": [
+    308,
+    312
+   ],
+   "anchor_method": "function",
+   "fingerprint": "86d6c9c253aa3194",
+   "users": [
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "SEv"
+    }
+   ],
+   "cited_as": [
+    "QuotaClaim.lean: :308-312"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:308-308",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "run_completion",
+   "lines": [
+    308,
+    308
+   ],
+   "anchor_method": "function",
+   "fingerprint": "0c03743d4af1079f",
+   "users": [
+    {
+     "module": "DplLean.QuotaClaim",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "QuotaClaim.lean: :308"
    ]
   }
  ]
