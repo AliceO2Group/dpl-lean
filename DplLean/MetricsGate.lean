@@ -96,7 +96,7 @@ the driver with its kind.
   the commit. With `DPL_THREADPOOL_SIZE` the computation runs on a pool thread and the loop
   waits, so the timer applies.
 * Stats held by their own `minPublishInterval` (5 s for the GUI metrics,
-  `DataProcessingStats::flushChangedMetrics`, DataProcessingStats.cxx:215-262) are not "queued"
+  `DataProcessingStats::flushChangedMetrics`, DataProcessingStats.cxx:215-274) are not "queued"
   until it elapses, and nothing wakes the loop then (as before the commit).
 * The driver side (when `offerResources` runs, ArrowSupport.cxx:273-518) and its own loop; the
   connection (`flushPending` keeps the backlog until the handshake, which flushes it).

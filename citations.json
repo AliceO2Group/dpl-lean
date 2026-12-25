@@ -16517,6 +16517,415 @@
    "cited_as": [
     "ReadPressNet.lean: WorkflowCustomizationHelpers.cxx:74-75"
    ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1261-1271@b30c2125d579",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1261,
+    1271
+   ],
+   "anchor_method": "function",
+   "fingerprint": "7661de4f34bad9f1",
+   "note": "at b30c2125d579 (lines 1261-1271 there; O2 b30c2125d579, a local commit on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: DataProcessingDevice.cxx: 1261-1271"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1312-1318@b30c2125d579",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1312,
+    1318
+   ],
+   "anchor_method": "function",
+   "fingerprint": "9d1f8f6942c24007",
+   "note": "at b30c2125d579 (lines 1312-1318 there; O2 b30c2125d579, a local commit on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: DataProcessingDevice.cxx: 1312-1318"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1369-1381@b30c2125d579",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1369,
+    1381
+   ],
+   "anchor_method": "function",
+   "fingerprint": "7427c351b046bd76",
+   "note": "at b30c2125d579 (lines 1369-1381 there; O2 b30c2125d579, a local commit on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: DataProcessingDevice.cxx: 1369-1381"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1383-1383@b30c2125d579",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1383,
+    1383
+   ],
+   "anchor_method": "function",
+   "fingerprint": "c041d6aa55afd074",
+   "note": "at b30c2125d579 (lines 1383-1383 there; O2 b30c2125d579, a local commit on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: DataProcessingDevice.cxx: 1383"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1581-1584@b30c2125d579",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1581,
+    1584
+   ],
+   "anchor_method": "function",
+   "fingerprint": "f2ecb088ee0e945c",
+   "note": "at b30c2125d579 (lines 1581-1584 there; O2 b30c2125d579, a local commit on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: DataProcessingDevice.cxx: 1581-1584"
+   ]
+  },
+  {
+   "id": "WSDriverClient.cxx:WSDriverClient::flushPending#0",
+   "path": "Framework/Core/src/WSDriverClient.cxx",
+   "method": "function",
+   "anchor": "WSDriverClient::flushPending",
+   "overload": 0,
+   "lines": [
+    309,
+    358
+   ],
+   "fingerprint": "763e1e4c0bffba5b",
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: WSDriverClient.cxx:309-358"
+   ]
+  },
+  {
+   "id": "WSDriverClient.cxx:on_awake_main_thread#0",
+   "path": "Framework/Core/src/WSDriverClient.cxx",
+   "method": "function",
+   "anchor": "on_awake_main_thread",
+   "overload": 0,
+   "lines": [
+    237,
+    241
+   ],
+   "fingerprint": "f7822a02958aa63f",
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: WSDriverClient.cxx: on_awake_main_thread 237-241"
+   ]
+  },
+  {
+   "id": "WSDriverClient.cxx:89-91",
+   "path": "Framework/Core/src/WSDriverClient.cxx",
+   "method": "lines",
+   "anchor": "on_connect",
+   "lines": [
+    89,
+    91
+   ],
+   "anchor_method": "function",
+   "fingerprint": "38701944be091a59",
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: WSDriverClient.cxx:89-91"
+   ]
+  },
+  {
+   "id": "DriverClient.h:40-40",
+   "path": "Framework/Core/include/Framework/DriverClient.h",
+   "method": "lines",
+   "anchor": "DriverClient",
+   "lines": [
+    40,
+    40
+   ],
+   "anchor_method": "type",
+   "fingerprint": "f93c03e773380924",
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: DriverClient.h:40"
+   ]
+  },
+  {
+   "id": "CommonServices.cxx:flushMetrics#0",
+   "path": "Framework/Core/src/CommonServices.cxx",
+   "method": "function",
+   "anchor": "flushMetrics",
+   "overload": 0,
+   "lines": [
+    909,
+    955
+   ],
+   "fingerprint": "2a445ceadf879c68",
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: CommonServices.cxx:909-955"
+   ]
+  },
+  {
+   "id": "CommonServices.cxx:1321-1323",
+   "path": "Framework/Core/src/CommonServices.cxx",
+   "method": "lines",
+   "anchor": "CommonServices::dataProcessingStats",
+   "lines": [
+    1321,
+    1323
+   ],
+   "anchor_method": "function",
+   "fingerprint": "c9889733686949bb",
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: CommonServices.cxx: 1321-1323"
+   ]
+  },
+  {
+   "id": "DeviceState.h:38-38",
+   "path": "Framework/Core/include/Framework/DeviceState.h",
+   "method": "lines",
+   "anchor": "DeviceState::LoopReason",
+   "lines": [
+    38,
+    38
+   ],
+   "anchor_method": "type",
+   "fingerprint": "0b3a323f437a7e10",
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: DeviceState.h:38"
+   ]
+  },
+  {
+   "id": "ControlService.cxx:ControlService::notifyDeviceState#0",
+   "path": "Framework/Core/src/ControlService.cxx",
+   "method": "function",
+   "anchor": "ControlService::notifyDeviceState",
+   "overload": 0,
+   "lines": [
+    85,
+    90
+   ],
+   "fingerprint": "e40af0bd1475f3bc",
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: ControlService.cxx:85-90"
+   ]
+  },
+  {
+   "id": "DataProcessingStats.cxx:DataProcessingStats::flushChangedMetrics#0",
+   "path": "Framework/Core/src/DataProcessingStats.cxx",
+   "method": "function",
+   "anchor": "DataProcessingStats::flushChangedMetrics",
+   "overload": 0,
+   "lines": [
+    215,
+    274
+   ],
+   "fingerprint": "ed446b42d1b4c300",
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: DataProcessingStats.cxx:215-262"
+   ]
+  },
+  {
+   "id": "ArrowSupport.cxx:557-559",
+   "path": "Framework/Core/src/ArrowSupport.cxx",
+   "method": "lines",
+   "anchor": "ArrowSupport::arrowBackendSpec",
+   "lines": [
+    557,
+    559
+   ],
+   "anchor_method": "function",
+   "fingerprint": "81692336fa547929",
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: ArrowSupport.cxx:557-559"
+   ]
+  },
+  {
+   "id": "ArrowSupport.cxx:273-518",
+   "path": "Framework/Core/src/ArrowSupport.cxx",
+   "method": "lines",
+   "anchor": "ArrowSupport::arrowBackendSpec",
+   "lines": [
+    273,
+    518
+   ],
+   "anchor_method": "function",
+   "fingerprint": "014958908d1ce5ce",
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: ArrowSupport.cxx:273-518"
+   ]
+  },
+  {
+   "id": "CommonDataProcessors.cxx:215-217",
+   "path": "Framework/Core/src/CommonDataProcessors.cxx",
+   "method": "lines",
+   "anchor": "CommonDataProcessors::getDummySink",
+   "lines": [
+    215,
+    217
+   ],
+   "anchor_method": "function",
+   "fingerprint": "2661bbe67733db80",
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: CommonDataProcessors.cxx:215-217"
+   ]
+  },
+  {
+   "id": "WSDriverClient.cxx:WSDriverClient::tell#0",
+   "path": "Framework/Core/src/WSDriverClient.cxx",
+   "method": "function",
+   "anchor": "WSDriverClient::tell",
+   "overload": 0,
+   "lines": [
+    293,
+    302
+   ],
+   "fingerprint": "365490f64abb96be",
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: WSDriverClient.cxx:293-307 (tell)"
+   ]
+  },
+  {
+   "id": "WSDriverClient.cxx:WSDriverClient::awake#0",
+   "path": "Framework/Core/src/WSDriverClient.cxx",
+   "method": "function",
+   "anchor": "WSDriverClient::awake",
+   "overload": 0,
+   "lines": [
+    304,
+    307
+   ],
+   "fingerprint": "467647e8689e649c",
+   "users": [
+    {
+     "module": "DplLean.MetricsGate",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MetricsGate.lean: WSDriverClient.cxx:293-307 (awake)"
+   ]
   }
  ]
 }
