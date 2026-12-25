@@ -17137,6 +17137,901 @@
    "cited_as": [
     "MetricsGate.lean: DPLMonitoringBackend.cxx:80"
    ]
+  },
+  {
+   "id": "InputRecord.h:419-464@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/InputRecord.h",
+   "method": "lines",
+   "anchor": "InputRecord::get",
+   "lines": [
+    419,
+    464
+   ],
+   "anchor_method": "function",
+   "fingerprint": "b7d2be9fdf960c9e",
+   "note": "at 8c3946c6e9a1 (lines 419-464 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: InputRecord.h:419-464"
+   ]
+  },
+  {
+   "id": "InputRecord.h:516-537@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/InputRecord.h",
+   "method": "lines",
+   "anchor": "InputRecord::get",
+   "lines": [
+    516,
+    537
+   ],
+   "anchor_method": "function",
+   "fingerprint": "72ac88790c85d0cb",
+   "note": "at 8c3946c6e9a1 (lines 516-537 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: InputRecord.h:516-537"
+   ]
+  },
+  {
+   "id": "InputRecord.h:451-453@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/InputRecord.h",
+   "method": "lines",
+   "anchor": "InputRecord::get",
+   "lines": [
+    451,
+    453
+   ],
+   "anchor_method": "function",
+   "fingerprint": "9b39c71f2acf93f7",
+   "note": "at 8c3946c6e9a1 (lines 451-453 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: InputRecord.h:451-453"
+   ]
+  },
+  {
+   "id": "InputRecord.h:432-432@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/InputRecord.h",
+   "method": "lines",
+   "anchor": "InputRecord::get",
+   "lines": [
+    432,
+    432
+   ],
+   "anchor_method": "function",
+   "fingerprint": "fc1a8c8c464df016",
+   "note": "at 8c3946c6e9a1 (lines 432-432 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: InputRecord.h:432"
+   ]
+  },
+  {
+   "id": "InputRecord.h:517-517@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/InputRecord.h",
+   "method": "lines",
+   "anchor": "InputRecord::get",
+   "lines": [
+    517,
+    517
+   ],
+   "anchor_method": "function",
+   "fingerprint": "fc1a8c8c464df016",
+   "note": "at 8c3946c6e9a1 (lines 517-517 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: InputRecord.h:517"
+   ]
+  },
+  {
+   "id": "InputRecord.h:431-463@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/InputRecord.h",
+   "method": "lines",
+   "anchor": "InputRecord::get",
+   "lines": [
+    431,
+    463
+   ],
+   "anchor_method": "function",
+   "fingerprint": "2b219bc6edb3f089",
+   "note": "at 8c3946c6e9a1 (lines 431-463 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: InputRecord.h:431-463"
+   ]
+  },
+  {
+   "id": "InputRecord.h:435-442@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/InputRecord.h",
+   "method": "lines",
+   "anchor": "InputRecord::get",
+   "lines": [
+    435,
+    442
+   ],
+   "anchor_method": "function",
+   "fingerprint": "ed565926274ae017",
+   "note": "at 8c3946c6e9a1 (lines 435-442 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: InputRecord.h:435-442"
+   ]
+  },
+  {
+   "id": "InputRecord.h:445-449@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/InputRecord.h",
+   "method": "lines",
+   "anchor": "InputRecord::get",
+   "lines": [
+    445,
+    449
+   ],
+   "anchor_method": "function",
+   "fingerprint": "251088d9f1d689a7",
+   "note": "at 8c3946c6e9a1 (lines 445-449 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: InputRecord.h:445-449"
+   ]
+  },
+  {
+   "id": "InputRecord.h:456-463@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/InputRecord.h",
+   "method": "lines",
+   "anchor": "InputRecord::get",
+   "lines": [
+    456,
+    463
+   ],
+   "anchor_method": "function",
+   "fingerprint": "d046b0053c3f941b",
+   "note": "at 8c3946c6e9a1 (lines 456-463 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: InputRecord.h:456-463"
+   ]
+  },
+  {
+   "id": "InputRecord.h:456-459@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/InputRecord.h",
+   "method": "lines",
+   "anchor": "InputRecord::get",
+   "lines": [
+    456,
+    459
+   ],
+   "anchor_method": "function",
+   "fingerprint": "a222b8acb0a0f26a",
+   "note": "at 8c3946c6e9a1 (lines 456-459 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: InputRecord.h:456-459"
+   ]
+  },
+  {
+   "id": "ObjectCache.h:68-69@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/ObjectCache.h",
+   "method": "lines",
+   "anchor": "ObjectCache",
+   "lines": [
+    68,
+    69
+   ],
+   "anchor_method": "function",
+   "fingerprint": "eadc00c42c390fb2",
+   "note": "at 8c3946c6e9a1 (lines 68-69 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: ObjectCache.h:68-69"
+   ]
+  },
+  {
+   "id": "ObjectCache.h:84-142@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/ObjectCache.h",
+   "method": "lines",
+   "anchor": "ObjectCache",
+   "lines": [
+    84,
+    142
+   ],
+   "anchor_method": "function",
+   "fingerprint": "60f8335b60d451bf",
+   "note": "at 8c3946c6e9a1 (lines 84-142 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: ObjectCache.h:84-142"
+   ]
+  },
+  {
+   "id": "ObjectCache.h:32-35@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/ObjectCache.h",
+   "method": "lines",
+   "anchor": "Id::fromRef",
+   "lines": [
+    32,
+    35
+   ],
+   "anchor_method": "function",
+   "fingerprint": "6dcd66bc20386c03",
+   "note": "at 8c3946c6e9a1 (lines 32-35 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: ObjectCache.h:32-35"
+   ]
+  },
+  {
+   "id": "ObjectCache.h:100-100@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/ObjectCache.h",
+   "method": "lines",
+   "anchor": "ObjectCache::use",
+   "lines": [
+    100,
+    100
+   ],
+   "anchor_method": "function",
+   "fingerprint": "aaf5b50ca1116e72",
+   "note": "at 8c3946c6e9a1 (lines 100-100 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: ObjectCache.h:100"
+   ]
+  },
+  {
+   "id": "ObjectCache.h:103-103@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/ObjectCache.h",
+   "method": "lines",
+   "anchor": "ObjectCache::use",
+   "lines": [
+    103,
+    103
+   ],
+   "anchor_method": "function",
+   "fingerprint": "8a19320a0ec80578",
+   "note": "at 8c3946c6e9a1 (lines 103-103 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: ObjectCache.h:103"
+   ]
+  },
+  {
+   "id": "ObjectCache.h:113-113@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/ObjectCache.h",
+   "method": "lines",
+   "anchor": "ObjectCache::retire",
+   "lines": [
+    113,
+    113
+   ],
+   "anchor_method": "function",
+   "fingerprint": "aaf5b50ca1116e72",
+   "note": "at 8c3946c6e9a1 (lines 113-113 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: ObjectCache.h:113"
+   ]
+  },
+  {
+   "id": "ObjectCache.h:122-122@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/ObjectCache.h",
+   "method": "lines",
+   "anchor": "ObjectCache::reuse",
+   "lines": [
+    122,
+    122
+   ],
+   "anchor_method": "function",
+   "fingerprint": "aaf5b50ca1116e72",
+   "note": "at 8c3946c6e9a1 (lines 122-122 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: ObjectCache.h:122"
+   ]
+  },
+  {
+   "id": "ObjectCache.h:120-130@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/ObjectCache.h",
+   "method": "lines",
+   "anchor": "ObjectCache::reuse",
+   "lines": [
+    120,
+    130
+   ],
+   "anchor_method": "function",
+   "fingerprint": "338500d58a7c8882",
+   "note": "at 8c3946c6e9a1 (lines 120-130 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: ObjectCache.h:120-130"
+   ]
+  },
+  {
+   "id": "ObjectCache.h:98-109@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/ObjectCache.h",
+   "method": "lines",
+   "anchor": "ObjectCache",
+   "lines": [
+    98,
+    109
+   ],
+   "anchor_method": "function",
+   "fingerprint": "8ca4fcd4e79046bd",
+   "note": "at 8c3946c6e9a1 (lines 98-109 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: ObjectCache.h:98-109"
+   ]
+  },
+  {
+   "id": "ObjectCache.h:132-142@8c3946c6e9a1",
+   "path": "Framework/Core/include/Framework/ObjectCache.h",
+   "method": "lines",
+   "anchor": "ObjectCache::collect",
+   "lines": [
+    132,
+    142
+   ],
+   "anchor_method": "function",
+   "fingerprint": "54a725cf399043a8",
+   "note": "at 8c3946c6e9a1 (lines 132-142 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: ObjectCache.h:132-142"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2755-2755@8c3946c6e9a1",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::tryDispatchComputation",
+   "lines": [
+    2755,
+    2755
+   ],
+   "anchor_method": "function",
+   "fingerprint": "3e571ceae70674cf",
+   "note": "at 8c3946c6e9a1 (lines 2755-2755 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: DataProcessingDevice.cxx:2755"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:172-180@8c3946c6e9a1",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "lines": [
+    172,
+    180
+   ],
+   "anchor_method": "function",
+   "fingerprint": "c8b1fdda78a2279a",
+   "note": "at 8c3946c6e9a1 (lines 172-180 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: DataProcessingDevice.cxx:172-180"
+   ]
+  },
+  {
+   "id": "CommonServices.cxx:1393-1403@8c3946c6e9a1",
+   "path": "Framework/Core/src/CommonServices.cxx",
+   "method": "lines",
+   "anchor": "CommonServices::objectCache",
+   "lines": [
+    1393,
+    1403
+   ],
+   "anchor_method": "function",
+   "fingerprint": "bf832b3750644fce",
+   "note": "at 8c3946c6e9a1 (lines 1393-1403 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: CommonServices.cxx:1393-1403"
+   ]
+  },
+  {
+   "id": "DeviceSpecHelpers.cxx:1897-2010@8c3946c6e9a1",
+   "path": "Framework/Core/src/DeviceSpecHelpers.cxx",
+   "method": "lines",
+   "anchor": "DeviceSpecHelpers::muxDevices",
+   "lines": [
+    1897,
+    2010
+   ],
+   "anchor_method": "function",
+   "fingerprint": "ba90b6dd5d1bb54f",
+   "note": "at 8c3946c6e9a1 (lines 1897-2010 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MuxNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MuxNet.lean: DeviceSpecHelpers.cxx:1897-2010"
+   ]
+  },
+  {
+   "id": "DeviceSpecHelpers.cxx:1914-1939@8c3946c6e9a1",
+   "path": "Framework/Core/src/DeviceSpecHelpers.cxx",
+   "method": "lines",
+   "anchor": "DeviceSpecHelpers::muxDevices",
+   "lines": [
+    1914,
+    1939
+   ],
+   "anchor_method": "function",
+   "fingerprint": "015d80b07e8dcaf4",
+   "note": "at 8c3946c6e9a1 (lines 1914-1939 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MuxNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MuxNet.lean: DeviceSpecHelpers.cxx:1914-1939"
+   ]
+  },
+  {
+   "id": "DeviceSpecHelpers.cxx:1974-1974@8c3946c6e9a1",
+   "path": "Framework/Core/src/DeviceSpecHelpers.cxx",
+   "method": "lines",
+   "anchor": "DeviceSpecHelpers::muxDevices",
+   "lines": [
+    1974,
+    1974
+   ],
+   "anchor_method": "function",
+   "fingerprint": "d2fd0bf9ef9ab190",
+   "note": "at 8c3946c6e9a1 (lines 1974-1974 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MuxNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MuxNet.lean: DeviceSpecHelpers.cxx:1974"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:618-626@8c3946c6e9a1",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Init",
+   "lines": [
+    618,
+    626
+   ],
+   "anchor_method": "function",
+   "fingerprint": "4e50f4f9e1bd4776",
+   "note": "at 8c3946c6e9a1 (lines 618-626 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MuxNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MuxNet.lean: DataProcessingDevice.cxx:618-626"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:501-511@8c3946c6e9a1",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Init",
+   "lines": [
+    501,
+    511
+   ],
+   "anchor_method": "function",
+   "fingerprint": "86e1961ef0f9e9e2",
+   "note": "at 8c3946c6e9a1 (lines 501-511 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MuxNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MuxNet.lean: DataProcessingDevice.cxx:501-511"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2753-2753@8c3946c6e9a1",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::tryDispatchComputation",
+   "lines": [
+    2753,
+    2753
+   ],
+   "anchor_method": "function",
+   "fingerprint": "0b35cb5c648c6c5e",
+   "note": "at 8c3946c6e9a1 (lines 2753-2753 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MuxNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MuxNet.lean: DataProcessingDevice.cxx:2753"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1555-1555@8c3946c6e9a1",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1555,
+    1555
+   ],
+   "anchor_method": "function",
+   "fingerprint": "851de54b424cda22",
+   "note": "at 8c3946c6e9a1 (lines 1555-1555 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MuxNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MuxNet.lean: DataProcessingDevice.cxx:1555"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:748-748@8c3946c6e9a1",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "forwardInputs",
+   "lines": [
+    748,
+    748
+   ],
+   "anchor_method": "function",
+   "fingerprint": "d770597da0afb730",
+   "note": "at 8c3946c6e9a1 (lines 748-748 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MuxNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MuxNet.lean: DataProcessingDevice.cxx:748"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:263-290@8c3946c6e9a1",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingHelpers::sendInProcess",
+   "lines": [
+    263,
+    290
+   ],
+   "anchor_method": "function",
+   "fingerprint": "b28ecb529ebc7cea",
+   "note": "at 8c3946c6e9a1 (lines 263-290 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MuxNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MuxNet.lean: DataProcessingHelpers.cxx:263-290"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:238-238@8c3946c6e9a1",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingHelpers::initInProcessEdges",
+   "lines": [
+    238,
+    238
+   ],
+   "anchor_method": "function",
+   "fingerprint": "ab3e2f2efb21607e",
+   "note": "at 8c3946c6e9a1 (lines 238-238 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MuxNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MuxNet.lean: DataProcessingHelpers.cxx:238"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:292-318@8c3946c6e9a1",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingHelpers::receiveInProcess",
+   "lines": [
+    292,
+    318
+   ],
+   "anchor_method": "function",
+   "fingerprint": "d13311073bd4e13b",
+   "note": "at 8c3946c6e9a1 (lines 292-318 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MuxNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MuxNet.lean: DataProcessingHelpers.cxx:292-318"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:320-331@8c3946c6e9a1",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingHelpers::inProcessBlocked",
+   "lines": [
+    320,
+    331
+   ],
+   "anchor_method": "function",
+   "fingerprint": "f7d4c047b6372809",
+   "note": "at 8c3946c6e9a1 (lines 320-331 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MuxNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MuxNet.lean: DataProcessingHelpers.cxx:320-331"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:107-195@8c3946c6e9a1",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "lines",
+   "lines": [
+    107,
+    195
+   ],
+   "anchor_method": "function",
+   "fingerprint": "4fa6e6dfa10941c9",
+   "note": "at 8c3946c6e9a1 (lines 107-195 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MuxNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MuxNet.lean: DataProcessingHelpers.cxx:107-195"
+   ]
+  },
+  {
+   "id": "DataProcessingHelpers.cxx:333-353@8c3946c6e9a1",
+   "path": "Framework/Core/src/DataProcessingHelpers.cxx",
+   "method": "lines",
+   "anchor": "doSendOldestPossibleTimeframe",
+   "lines": [
+    333,
+    353
+   ],
+   "anchor_method": "function",
+   "fingerprint": "4a6cc26e6d209980",
+   "note": "at 8c3946c6e9a1 (lines 333-353 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MuxNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MuxNet.lean: DataProcessingHelpers.cxx:333-353"
+   ]
+  },
+  {
+   "id": "SendingPolicy.cxx:98-106@8c3946c6e9a1",
+   "path": "Framework/Core/src/SendingPolicy.cxx",
+   "method": "lines",
+   "anchor": "SendingPolicy::createDefaultPolicies",
+   "lines": [
+    98,
+    106
+   ],
+   "anchor_method": "function",
+   "fingerprint": "0c4ad9fee6b5af59",
+   "note": "at 8c3946c6e9a1 (lines 98-106 there; O2 8c3946c6e9a1, the tip of ktf's multithreading stack grafted on dev 6d5fac0a9646, not on dev); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.MuxNet",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "MuxNet.lean: SendingPolicy.cxx:98-106"
+   ]
+  },
+  {
+   "id": "InputRecord.h:450-450@6d5fac0a9646",
+   "path": "Framework/Core/include/Framework/InputRecord.h",
+   "method": "lines",
+   "anchor": "InputRecord::get",
+   "lines": [
+    450,
+    450
+   ],
+   "anchor_method": "function",
+   "fingerprint": "6e21e2e19c26b390",
+   "note": "at 6d5fac0a9646 (lines 450-450 there; O2 dev 6d5fac0a9646); not checked",
+   "pinned": false,
+   "users": [
+    {
+     "module": "DplLean.CondCache",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "CondCache.lean: InputRecord.h:450"
+   ]
   }
  ]
 }
