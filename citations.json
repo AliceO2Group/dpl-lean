@@ -18605,6 +18605,336 @@
    "cited_as": [
     "Shutdown.lean: transitionHandling, :120"
    ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:39-46@6d5fac0a9646",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::ComputingQuotaEvaluator",
+   "lines": [
+    39,
+    46
+   ],
+   "anchor_method": "function",
+   "fingerprint": "be026cf951f6ee2d",
+   "note": "cited at 6d5fac0a9646 (lines 39-46 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(quota section doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: offer 0: valid, empty, runtime -1, :39-46"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:150-162@6d5fac0a9646",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::selectOffer",
+   "lines": [
+    150,
+    162
+   ],
+   "anchor_method": "function",
+   "fingerprint": "312c90b23b1574c4",
+   "note": "cited at 6d5fac0a9646 (lines 150-162 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(quota section doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: selectOffer: other user, never expiring, expired, :150-162"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:192-207@6d5fac0a9646",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::selectOffer",
+   "lines": [
+    192,
+    207
+   ],
+   "anchor_method": "function",
+   "fingerprint": "9e3d275c9b3dd2e9",
+   "note": "cited at 6d5fac0a9646 (lines 192-207 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(quota section doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: selectOffer: Enough, claimed on enough, :192-207"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:242-244@6d5fac0a9646",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::dispose",
+   "lines": [
+    242,
+    244
+   ],
+   "anchor_method": "function",
+   "fingerprint": "d884adbfc3292c52",
+   "note": "cited at 6d5fac0a9646 (lines 242-244 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(quota section doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: dispose returns at offer 0, :242-244"
+   ]
+  },
+  {
+   "id": "ComputingQuotaEvaluator.cxx:278-278@6d5fac0a9646",
+   "path": "Framework/Core/src/ComputingQuotaEvaluator.cxx",
+   "method": "lines",
+   "anchor": "ComputingQuotaEvaluator::updateOffers",
+   "lines": [
+    278,
+    278
+   ],
+   "anchor_method": "function",
+   "fingerprint": "33743f273fdde903",
+   "note": "cited at 6d5fac0a9646 (lines 278-278 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(quota section doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: updateOffers sets received, :278"
+   ]
+  },
+  {
+   "id": "ResourcePolicyHelpers.cxx:ResourcePolicyHelpers::trivialTask@6d5fac0a9646",
+   "path": "Framework/Core/src/ResourcePolicyHelpers.cxx",
+   "method": "function",
+   "anchor": "ResourcePolicyHelpers::trivialTask",
+   "overload": 0,
+   "lines": [
+    22,
+    30
+   ],
+   "fingerprint": "25ce50ca42b37abe",
+   "note": "cited at 6d5fac0a9646 (lines 22-30 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(quota section doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: trivialTask (:22-30)"
+   ]
+  },
+  {
+   "id": "ResourcePolicy.cxx:ResourcePolicy::createDefaultPolicies@6d5fac0a9646",
+   "path": "Framework/Core/src/ResourcePolicy.cxx",
+   "method": "function",
+   "anchor": "ResourcePolicy::createDefaultPolicies",
+   "overload": 0,
+   "lines": [
+    19,
+    25
+   ],
+   "fingerprint": "c0bc4f796fd84260",
+   "note": "cited at 6d5fac0a9646 (lines 19-25 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(quota section doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: createDefaultPolicies (:19-25)"
+   ]
+  },
+  {
+   "id": "WSDriverClient.cxx:113-121@6d5fac0a9646",
+   "path": "Framework/Core/src/WSDriverClient.cxx",
+   "method": "lines",
+   "anchor": "on_connect",
+   "lines": [
+    113,
+    121
+   ],
+   "anchor_method": "function",
+   "fingerprint": "5f55e413b7624e74",
+   "note": "cited at 6d5fac0a9646 (lines 113-121 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(quota section doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: /shm-offer, runtime 10000, :113-121"
+   ]
+  },
+  {
+   "id": "WSDriverClient.cxx:139-147@6d5fac0a9646",
+   "path": "Framework/Core/src/WSDriverClient.cxx",
+   "method": "lines",
+   "anchor": "on_connect",
+   "lines": [
+    139,
+    147
+   ],
+   "anchor_method": "function",
+   "fingerprint": "c04719270635aff7",
+   "note": "cited at 6d5fac0a9646 (lines 139-147 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(quota section doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: /timeslice-offer, runtime 10000, :139-147"
+   ]
+  },
+  {
+   "id": "ArrowSupport.cxx:192-198@6d5fac0a9646",
+   "path": "Framework/Core/src/ArrowSupport.cxx",
+   "method": "lines",
+   "anchor": "offerResources",
+   "lines": [
+    192,
+    198
+   ],
+   "anchor_method": "function",
+   "fingerprint": "a8c0436a91f17ea5",
+   "note": "cited at 6d5fac0a9646 (lines 192-198 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(quota section doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: offers only to internal-dpl-aod-reader, :192-198"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:562-586@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "on_signal_callback",
+   "lines": [
+    562,
+    586
+   ],
+   "anchor_method": "function",
+   "fingerprint": "8716c898059ea21f",
+   "note": "cited at 6d5fac0a9646 (lines 562-586 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(quota section doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: SIGUSR1's 1 GB offer, :562-586"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1381-1384@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1377,
+    1380
+   ],
+   "anchor_method": "function",
+   "fingerprint": "9cdaeccc5e384572",
+   "note": "cited at 6d5fac0a9646 (lines 1381-1384 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(quota section doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: pendingOffers into the evaluator, :1381-1384"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1441-1441@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1437,
+    1437
+   ],
+   "anchor_method": "function",
+   "fingerprint": "429ea0338633a67c",
+   "note": "cited at 6d5fac0a9646 (lines 1441-1441 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(quota section doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: selectOffer on the chosen stream, :1441"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1557-1557@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1553,
+    1553
+   ],
+   "anchor_method": "function",
+   "fingerprint": "c77d15e6ed427f38",
+   "note": "cited at 6d5fac0a9646 (lines 1557-1557 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(quota section doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: handleExpired after a failed select, :1557"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:307-313@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "run_completion",
+   "lines": [
+    307,
+    313
+   ],
+   "anchor_method": "function",
+   "fingerprint": "993d3eb9ed1a7b47",
+   "note": "cited at 6d5fac0a9646 (lines 307-313 there), identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.Shutdown",
+     "decl": "(quota section doc)"
+    }
+   ],
+   "cited_as": [
+    "Shutdown.lean: consumers, handleExpired, dispose, doHousekeeping, :307-313"
+   ]
   }
  ]
 }
