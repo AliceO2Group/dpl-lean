@@ -1,4 +1,5 @@
 import DplLean.Basic
+import DplLean.QuotaClaim
 
 /-!
 # Shutdown with thread-pool work in flight
@@ -87,6 +88,13 @@ send blocked by backpressure returns when the transition interrupts the transpor
    broadcast at :2777-2785 goes, since `run_completion` always runs the housekeeping
    after a dispatch): then the end of stream is the last thing sent, once
    (`fix_eos_last`), for every interleaving and every number of streams.
+5. **The computing quota** (last section): `Sys` alone lets any free stream be queued.
+   In `Run` a stream is dispatched only with offers which are enough, and a device which
+   gets no offers from the driver (every device but the AOD reader) has one, offer 0,
+   held by its stream until the completion: one stream at a time, the housekeeping never
+   overlaps a pool dispatch, and F-Stop-EoS is unreachable at dev (`quota_one_stream`,
+   `quota_hk_alone`, `quota_eos_last`). It needs a second offer (`drv_eos_not_last`).
+   Results 1-3 and the fix hold under the quota (`qreach_reach`).
 
 Not modelled: exceptions (an exception which leaves `Run` on the loop while a pool
 dispatch runs unwinds `doChild` and destroys the device under it before `callMain`'s
@@ -831,10 +839,15 @@ structure FixInv (s : Sys) : Prop where
     (s.pc = .loop ∨ s.pc = .hk1 ∨ s.pc = .exited ∨ s.pc = .torn) ∧
     ∃ xs, s.out = xs ++ [.eos] ∧ Out.eos ∉ xs
 
-theorem fixInv_init (n : Nat) (up : List Nat) : FixInv (init true n up) :=
+theorem fixInv_init (fix : Bool) (n : Nat) (up : List Nat) : FixInv (init fix n up) :=
   ⟨by simp [init], by simp [init], by simp [init], by simp [init], by simp [init]⟩
 
-theorem fixInv_step {s s' : Sys} {e : Ev} (hf : s.fix = true) (hi : FixInv s) (h : step s e = some s') :
+/-- `FixInv` is kept by every step if pool dispatches leave the end of stream to the
+housekeeping (`fix`), or if no stream holds the lock in EndOfStreaming (as under the
+quota, `quota_eos_last`). -/
+theorem fixInv_step {s s' : Sys} {e : Ev}
+    (hf : s.fix = true ∨ ∀ i < s.n, isHolding (s.streams i) = true → s.ss ≠ .eosing)
+    (hi : FixInv s) (h : step s e = some s') :
     FixInv s' := by
   obtain ⟨k1, k2, k3, k4, k5⟩ := hi
   cases e with
@@ -913,8 +926,12 @@ theorem fixInv_step {s s' : Sys} {e : Ev} (hf : s.fix = true) (hi : FixInv s) (h
           · cases h
         · rfl
       split at h
-      · split at h
-        · rename_i c; simp [hf] at c
+      · rename_i hin
+        split at h
+        · rename_i c
+          rcases hf with hf | hf
+          · simp [hf] at c
+          · exact absurd c.1 (hf i hin (by simp [hs, isHolding]))
         · cases h
           refine ⟨k1, k2, k3, fun hp => by have := (k4 hp).2.2; simp_all, ?_⟩
           intro he
@@ -1003,10 +1020,10 @@ theorem fixInv_step {s s' : Sys} {e : Ev} (hf : s.fix = true) (hi : FixInv s) (h
 
 theorem reach_fixInv {s : Sys} (h : Reach s) (hf : s.fix = true) : FixInv s := by
   induction h with
-  | init fix n up => cases hf; exact fixInv_init n up
+  | init fix n up => exact fixInv_init fix n up
   | step hr hs ih =>
     have := (step_n hs).2
-    exact fixInv_step (by rw [← this]; exact hf) (ih (by rw [← this]; exact hf)) hs
+    exact fixInv_step (.inl (by rw [← this]; exact hf)) (ih (by rw [← this]; exact hf)) hs
 
 /-- **The fix.** If pool dispatches leave the end of stream to the housekeeping, the end
 of stream is the last thing the device sends, and it sends it once, for every
@@ -1023,5 +1040,679 @@ theorem fix_eos_last {s : Sys} (h : Reach s) (hf : s.fix = true) :
     have : (xs ++ Out.eos :: L) ++ [b] = zs ++ [Out.eos] := by simpa using hz
     have := (List.append_inj' this rfl).1
     exact hn (this ▸ by simp)
+
+/-! ## The computing quota
+
+`Run` dispatches on a stream only if `ComputingQuotaEvaluator::selectOffer` says the
+offers are enough (src/DataProcessingDevice.cxx:1441, :1488), and `run_completion` gives
+them back (`handleExpired`, `dispose`, :311-312) before the housekeeping (:313). The
+offers are `QuotaClaim`'s (`SOffer`, `handleExpired`, `dispose`, `updateOffers`, the
+evaluator of dev since 10e621402a6d, `Var.current`); here with the request of
+`trivialTask` (src/ResourcePolicyHelpers.cxx:22-30: `Enough` for any offer), the policy of
+every device but `internal-dpl-aod-reader.*` (src/ResourcePolicy.cxx:19-25).
+
+* Offer 0 is valid, empty and never expires (`runtime = -1`,
+  src/ComputingQuotaEvaluator.cxx:39-46, :155-156). Nothing invalidates it: only expired
+  offers are pushed to `mExpiredOffers` (:157-162), `dispose` returns at it (:242-244), the
+  SIGUSR1 handler and `updateOffers` fill invalid slots only.
+* `selectOffer` skips an offer of another stream (:150-154). With `trivialTask` the first
+  valid, free (or own), unexpired offer is `Enough` (:192-198) and is claimed (:203-206):
+  offer 0, until its stream's completion disposes it.
+* More offers come from the driver (`/shm-offer`, `/timeslice-offer`, `runtime = 10000`,
+  src/WSDriverClient.cxx:113-121, :139-147), sent only to `internal-dpl-aod-reader`
+  (src/ArrowSupport.cxx:192-198): `QS.drv`. The SIGUSR1 handler fills the first invalid
+  slot with 1 GB (src/DataProcessingDevice.cxx:562-586, `Q.sig`) without setting
+  `runtime` or `received`: in a slot never filled by `updateOffers` (the only writer of
+  `received`, src/ComputingQuotaEvaluator.cxx:278) both are 0, and `0 + 0 < now`
+  (`uv_now` > 0) expires it at the next select (:157). `Q.sel` expires every valid slot
+  of `runtime` 0; other expiries are free (the select's `ex`), as in `QuotaClaim`.
+  Driver offers have `runtime` 10000, so a slot of `runtime` 0 was never filled.
+* A failed select runs `handleExpired` (src/DataProcessingDevice.cxx:1557): `QEv.fail`.
+  The consumers (:307-309) change only `sharedMemory` and `timeslices`, which neither
+  `trivialTask` nor the expiry reads: not modelled.
+
+**Results.** Without driver offers (every device but the AOD reader): at most one stream
+runs (`quota_one_stream`), the housekeeping never overlaps a pool dispatch
+(`quota_hk_alone`), and the end of stream is last and once at dev, without the fix
+(`quota_eos_last`): F-Stop-EoS is unreachable. With one more offer the trace of
+`tEos_dev` is a run (`qtEos_drv`, `drv_eos_not_last`); the same schedule without it is
+refused at the second select (`qtEos_nodrv`). Every run of the quota model is a run of
+`Sys` with steps of the evaluator alone in between (`qreach_reach`), so `exit_all_free`,
+`stop_outputs`, `fix_eos_last` hold (`q_exit_all_free`, `q_stop_outputs`,
+`q_fix_eos_last`), every step after the expiry which changes `Sys` decreases `measure`
+(`q_dec`), and some step is always possible until the teardown (`qprogress`). -/
+
+namespace Q
+
+abbrev SOffer := QuotaClaim.SOffer
+abbrev V : Quota.Version := QuotaClaim.Var.current.v
+
+/-- `selectOffer` (src/ComputingQuotaEvaluator.cxx:134-207) for stream `u` with
+`trivialTask`'s request: the slots, `enough`, what was pushed to `mExpiredOffers`. -/
+def sel (u : Int) (exp : Nat → Bool) : Nat → List SOffer → List SOffer × Bool × List Nat
+  | _, [] => ([], false, [])
+  | i, o :: os =>
+    if o.valid then
+      if o.user != -1 && o.user != u then
+        let r := sel u exp (i + 1) os
+        (o :: r.1, r.2)
+      else if decide (0 ≤ o.runtime) && (o.runtime == 0 || exp i) then
+        let r := sel u exp (i + 1) os
+        (o :: r.1, r.2.1, i :: r.2.2)
+      else ({ o with user := u } :: os, true, [])
+    else
+      let r := sel u exp (i + 1) os
+      (o :: r.1, r.2)
+
+/-- The SIGUSR1 handler's 1 GB offer in the first invalid slot. -/
+def sigFill : List SOffer → List SOffer
+  | [] => []
+  | o :: os => if o.valid then o :: sigFill os else { o with shm := 1000000000, valid := true, user := -1 } :: os
+
+def sig (sl : List SOffer) : List SOffer :=
+  if sl.any (fun o => o.valid && o.shm != 0) then sl else sigFill sl
+
+/-- `handleExpired` then `dispose` of stream `u` (`run_completion`, :311-312). -/
+def release (u : Int) (pexp : List Nat) (sl : List SOffer) : List SOffer :=
+  QuotaClaim.dispose V u 0 (QuotaClaim.handleExpired V pexp sl).1
+
+end Q
+
+/-- `Sys` with the evaluator of its device. `drv`: the driver sends it offers (only the
+AOD reader). -/
+structure QS where
+  s : Sys
+  slots : List QuotaClaim.SOffer
+  pexp : List Nat
+  drv : Bool
+
+inductive QEv
+  /-- A `Sys` step; `queue` and `inline` need a select which is enough (with expiry `ex`). -/
+  | ev (e : Ev) (ex : List Nat)
+  /-- A select which is not enough, then `handleExpired` (:1557). -/
+  | fail (i : Nat) (ex : List Nat)
+  /-- SIGUSR1. -/
+  | sig
+  /-- The loop moves the driver's offers into the evaluator (:1381-1384). -/
+  | offers (ps : List Quota.Offer)
+
+/-- The quota part of a `Sys` step `e` to `s'`. -/
+def qev (x : QS) (ex : List Nat) (s' : Sys) : Ev → Option QS
+  | .queue i =>
+    let r := Q.sel i ex.contains 0 x.slots
+    if r.2.1 then some { x with s := s', slots := r.1, pexp := x.pexp ++ r.2.2 } else none
+  | .inline i =>
+    let r := Q.sel i ex.contains 0 x.slots
+    if r.2.1 then some { x with s := s', slots := Q.release i (x.pexp ++ r.2.2) r.1, pexp := [] }
+    else none
+  | .complete i => some { x with s := s', slots := Q.release i x.pexp x.slots, pexp := [] }
+  | _ => some { x with s := s' }
+
+def qstep (x : QS) : QEv → Option QS
+  | .ev e ex => (step x.s e).bind fun s' => qev x ex s' e
+  | .fail i ex =>
+    if x.s.pc = .loop ∧ i < x.s.n ∧ x.s.streams i = .free ∧ x.s.th ≠ .expired then
+      let r := Q.sel i ex.contains 0 x.slots
+      if r.2.1 then none
+      else some { x with slots := (QuotaClaim.handleExpired Q.V (x.pexp ++ r.2.2) r.1).1, pexp := [] }
+    else none
+  | .sig => some { x with slots := Q.sig x.slots }
+  | .offers ps =>
+    let lp := ps.map QuotaClaim.lift
+    if x.drv = true ∧ ps.all Quota.DriverOffer = true ∧ QuotaClaim.into0 x.slots lp = false then
+      some { x with slots := (QuotaClaim.updateOffers x.slots lp).1 }
+    else none
+
+def QS.run (x : QS) : List QEv → Option QS
+  | [] => some x
+  | e :: es => (qstep x e).bind fun x' => QS.run x' es
+
+/-- `m` slots besides offer 0 (31 in the C++, `MAX_INFLIGHT_OFFERS`). -/
+def QS.init (fix : Bool) (n : Nat) (up : List Nat) (drv : Bool) (m : Nat) : QS :=
+  ⟨_root_.DPL.Stop.init fix n up, QuotaClaim.slot0 :: List.replicate m QuotaClaim.unused, [], drv⟩
+
+inductive QReach : QS → Prop
+  | init (fix : Bool) (n : Nat) (up : List Nat) (drv : Bool) (m : Nat) : QReach (QS.init fix n up drv m)
+  | step {x x' : QS} {e : QEv} : QReach x → qstep x e = some x' → QReach x'
+
+/-! ### F-Stop-EoS needs a second offer -/
+
+/-- `evEos` with one driver offer first: the second select (stream 0, offer 0 held by
+stream 1) takes it. -/
+def qevEos : List QEv :=
+  .offers [Quota.tsOffer 1] :: evEos.map (fun e => .ev e [])
+
+theorem qtEos_drv :
+    ((QS.init false 2 [0, 1, 2] true 31).run qevEos).map (·.s.out) =
+      some [.data 0, .data 1, .data 2, .eos, .eosData, .eos] := by decide
+
+/-- Without it, offer 0 is held by stream 1 and stream 0's select fails. -/
+theorem qtEos_nodrv :
+    (QS.init false 2 [0, 1, 2] false 31).run (evEos.map (fun e => .ev e [])) = none := by decide
+
+/-! ### Every run is a run of `Sys` -/
+
+theorem qev_s {x x' : QS} {ex : List Nat} {s' : Sys} {e : Ev} (h : qev x ex s' e = some x') :
+    x'.s = s' ∧ x'.drv = x.drv := by
+  cases e <;> simp only [qev] at h <;> (try split at h) <;>
+    (try simp only [Option.some.injEq, reduceCtorEq] at h) <;> (try subst h) <;> simp_all
+
+theorem qstep_s {x x' : QS} {e : QEv} (h : qstep x e = some x') :
+    x'.drv = x.drv ∧ (x'.s = x.s ∨ ∃ e', step x.s e' = some x'.s) := by
+  cases e with
+  | ev e ex =>
+    simp only [qstep] at h
+    cases hs : step x.s e with
+    | none => simp [hs] at h
+    | some s' =>
+      simp only [hs, Option.bind_some] at h
+      obtain ⟨a, b⟩ := qev_s h
+      exact ⟨b, .inr ⟨e, by rw [hs, a]⟩⟩
+  | fail i ex =>
+    simp only [qstep] at h; split at h
+    · split at h
+      · cases h
+      · cases h; exact ⟨rfl, .inl rfl⟩
+    · cases h
+  | sig => simp only [qstep, Option.some.injEq] at h; subst h; exact ⟨rfl, .inl rfl⟩
+  | offers ps =>
+    simp only [qstep] at h; split at h
+    · cases h; exact ⟨rfl, .inl rfl⟩
+    · cases h
+
+theorem qreach_reach {x : QS} (h : QReach x) : Reach x.s := by
+  induction h with
+  | init fix n up drv m => exact Reach.init fix n up
+  | step _ hs ih =>
+    rcases (qstep_s hs).2 with e | ⟨e', h'⟩
+    · exact e ▸ ih
+    · exact Reach.step ih h'
+
+theorem q_exit_all_free {x : QS} (h : QReach x) (hp : x.s.pc = .exited ∨ x.s.pc = .torn) :
+    ∀ i < x.s.n, x.s.streams i = .free := exit_all_free (qreach_reach h) hp
+
+theorem q_stop_outputs {x : QS} (h : QReach x) (hp : x.s.pc = .torn) :
+    ∀ t ∈ x.s.relayed, Out.data t ∈ x.s.out ∨ t ∈ x.s.dropped := stop_outputs (qreach_reach h) hp
+
+theorem q_fix_eos_last {x : QS} (h : QReach x) (hf : x.s.fix = true) :
+    ∀ xs ys, x.s.out = xs ++ Out.eos :: ys → ys = [] := fix_eos_last (qreach_reach h) hf
+
+/-- After the expiry a step changes `Sys` only by decreasing `measure`: the others
+(SIGUSR1, driver offers) touch the evaluator alone; a failed select is not possible. -/
+theorem q_dec {x x' : QS} {e : QEv} (hx : x.s.th = .expired) (h : qstep x e = some x') :
+    x'.s = x.s ∨ measure x'.s < measure x.s := by
+  rcases (qstep_s h).2 with e | ⟨e', h'⟩
+  · exact .inl e
+  · exact .inr (step_dec hx h')
+
+theorem qprogress (x : QS) (hx : x.s.th = .expired) (hp : x.s.pc ≠ .torn) :
+    ∃ e x', qstep x e = some x' := by
+  obtain ⟨e, s', h⟩ := progress x.s hx hp
+  refine ⟨.ev e [], ?_⟩
+  cases e <;> first | (exfalso; simp [step, hx] at h; done) | simp [qstep, qev, h]
+
+/-! ### Without driver offers: one stream, F-Stop-EoS unreachable -/
+
+namespace Q
+
+def Good (o : SOffer) : Prop := o.user = -1 ∧ o.runtime = 0
+
+theorem sel_rest (u : Int) (exp : Nat → Bool) :
+    ∀ (l : List SOffer) (i : Nat), (∀ o ∈ l, Good o) →
+      (sel u exp i l).1 = l ∧ (sel u exp i l).2.1 = false ∧ ∀ k ∈ (sel u exp i l).2.2, i ≤ k
+  | [], i, _ => by simp [sel]
+  | o :: os, i, h => by
+    have ho := h o (by simp)
+    obtain ⟨r1, r2, r3⟩ := sel_rest u exp os (i + 1) (fun o' h' => h o' (by simp [h']))
+    unfold Good at ho
+    by_cases hv : o.valid = true
+    · have e : sel u exp i (o :: os) =
+          (o :: (sel u exp (i + 1) os).1, (sel u exp (i + 1) os).2.1, i :: (sel u exp (i + 1) os).2.2) := by
+        simp [sel, hv, ho.1, ho.2]
+      rw [e]
+      refine ⟨by simp [r1], r2, ?_⟩
+      intro k hk
+      simp only [List.mem_cons] at hk
+      rcases hk with rfl | hk
+      · exact Nat.le_refl _
+      · have := r3 k hk; omega
+    · have e : sel u exp i (o :: os) = (o :: (sel u exp (i + 1) os).1, (sel u exp (i + 1) os).2) := by
+        simp [sel, hv]
+      rw [e]
+      refine ⟨by simp [r1], r2, fun k hk => by have := r3 k hk; omega⟩
+
+theorem modifyAt_good (c : SOffer) (hc : Good c) :
+    ∀ (j : Nat) (l : List SOffer), (∀ o ∈ l, Good o) → ∀ o ∈ Quota.modifyAt (fun _ => c) j l, Good o
+  | _, [], _ => by simp [Quota.modifyAt]
+  | 0, x :: xs, h => by
+    intro o ho; simp only [Quota.modifyAt, List.mem_cons] at ho
+    rcases ho with rfl | ho
+    · exact hc
+    · exact h o (by simp [ho])
+  | j + 1, x :: xs, h => by
+    intro o ho; simp only [Quota.modifyAt, List.mem_cons] at ho
+    rcases ho with rfl | ho
+    · exact h _ (by simp)
+    · exact modifyAt_good c hc j xs (fun o' h' => h o' (by simp [h'])) o ho
+
+theorem expireOne_good (o : SOffer) (h : Good o) : Good (QuotaClaim.expireOne V o).1 := by
+  unfold Good at h ⊢
+  unfold QuotaClaim.expireOne
+  split <;> simp [h.2, V, QuotaClaim.Var.current, QuotaClaim.Var.pr16394]
+
+theorem handle_good (o0 : SOffer) :
+    ∀ (ks : List Nat) (rest : List SOffer), (∀ k ∈ ks, 1 ≤ k) → (∀ o ∈ rest, Good o) →
+      ∃ rest', (QuotaClaim.handleExpired V ks (o0 :: rest)).1 = o0 :: rest' ∧ ∀ o ∈ rest', Good o
+  | [], rest, _, h => ⟨rest, by simp [QuotaClaim.handleExpired], h⟩
+  | k :: ks, rest, hk, h => by
+    have k1 : 1 ≤ k := hk k (by simp)
+    obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+    have hks : ∀ k ∈ ks, 1 ≤ k := fun k h' => hk k (by simp [h'])
+    simp only [QuotaClaim.handleExpired, List.getElem?_cons_succ]
+    cases hr : rest[j]? with
+    | none => exact handle_good o0 ks rest hks h
+    | some o =>
+      have hm : o ∈ rest := List.mem_of_getElem? hr
+      simp only [Quota.modifyAt]
+      exact handle_good o0 ks _ hks (modifyAt_good _ (expireOne_good o (h o hm)) j rest h)
+
+theorem dispose_rest (u : Int) (hu : u ≠ -1) :
+    ∀ (i : Nat) (l : List SOffer), (∀ o ∈ l, Good o) → QuotaClaim.dispose V u i l = l
+  | _, [], _ => by simp [QuotaClaim.dispose]
+  | i, o :: os, h => by
+    have ho := (h o (by simp)).1
+    have : o.user ≠ u := by rw [ho]; exact fun e => hu e.symm
+    simp only [QuotaClaim.dispose, this, ite_false]
+    rw [dispose_rest u hu (i + 1) os (fun o' h' => h o' (by simp [h']))]
+
+theorem dispose_head (u : Int) (hu : u ≠ -1) (o0 : SOffer) (rest : List SOffer) (h : ∀ o ∈ rest, Good o) :
+    QuotaClaim.dispose V u 0 (o0 :: rest) = (if o0.user = u then { o0 with user := -1 } else o0) :: rest := by
+  by_cases e : o0.user = u
+  · simp [QuotaClaim.dispose, e]
+  · simp only [QuotaClaim.dispose, e, ite_false]
+    rw [dispose_rest u hu 1 rest h]
+
+theorem sigFill_good : ∀ (l : List SOffer), (∀ o ∈ l, Good o) → ∀ o ∈ sigFill l, Good o
+  | [], _ => by simp [sigFill]
+  | x :: xs, h => by
+    intro o ho
+    simp only [sigFill] at ho
+    split at ho
+    · simp only [List.mem_cons] at ho
+      rcases ho with rfl | ho
+      · exact h _ (by simp)
+      · exact sigFill_good xs (fun o' h' => h o' (by simp [h'])) o ho
+    · simp only [List.mem_cons] at ho
+      rcases ho with rfl | ho
+      · exact ⟨rfl, (h x (by simp)).2⟩
+      · exact h o (by simp [ho])
+
+theorem sig_head (o0 : SOffer) (rest : List SOffer) (hv : o0.valid = true) (h : ∀ o ∈ rest, Good o) :
+    ∃ rest', sig (o0 :: rest) = o0 :: rest' ∧ ∀ o ∈ rest', Good o := by
+  unfold sig
+  split
+  · exact ⟨rest, rfl, h⟩
+  · exact ⟨sigFill rest, by simp [sigFill, hv], sigFill_good rest h⟩
+
+/-- The select on offer 0 first: claimed if free or own, else nothing is enough. -/
+theorem sel_head (u : Int) (exp : Nat → Bool) (o0 : SOffer) (rest : List SOffer)
+    (hv : o0.valid = true) (hr : o0.runtime = -1) (h : ∀ o ∈ rest, Good o) :
+    ((o0.user = -1 ∨ o0.user = u) ∧ sel u exp 0 (o0 :: rest) = ({ o0 with user := u } :: rest, true, [])) ∨
+    ((sel u exp 0 (o0 :: rest)).1 = o0 :: rest ∧ (sel u exp 0 (o0 :: rest)).2.1 = false ∧
+      ∀ k ∈ (sel u exp 0 (o0 :: rest)).2.2, 1 ≤ k) := by
+  obtain ⟨r1, r2, r3⟩ := sel_rest u exp rest 1 h
+  by_cases ho : o0.user != -1 && o0.user != u
+  · right
+    simp only [sel, hv, ho, ite_true]
+    exact ⟨by rw [r1], r2, r3⟩
+  · left
+    have : o0.user = -1 ∨ o0.user = u := by
+      simp only [Bool.and_eq_true, bne_iff_ne, ne_eq, not_and, Decidable.not_not] at ho
+      by_cases e : o0.user = -1
+      · exact .inl e
+      · exact .inr (ho e)
+    refine ⟨this, ?_⟩
+    simp only [sel, hv, Bool.not_eq_true] at ho ⊢
+    simp [ho, hr]
+
+end Q
+
+open Q in
+/-- Offer 0 heads the slots and is held by the one stream which runs, the others are
+free, empty of users and of `runtime` 0; the housekeeping runs with every stream free;
+EndOfStreaming only inside the housekeeping's end of stream. -/
+structure QInv (x : QS) : Prop where
+  drv : x.drv = false
+  slots : ∃ o0 rest, x.slots = o0 :: rest ∧ o0.valid = true ∧ o0.runtime = -1 ∧ (∀ o ∈ rest, Good o) ∧
+    ∀ i < x.s.n, x.s.streams i ≠ .free → o0.user = i
+  pexp : ∀ k ∈ x.pexp, 1 ≤ k
+  hk : x.s.pc = .hk1 ∨ x.s.pc = .hk2 ∨ x.s.pc = .drain ∨ x.s.pc = .cb ∨ x.s.pc = .send →
+    ∀ i < x.s.n, x.s.streams i = .free
+  eos : x.s.ss = .eosing → x.s.pc = .drain ∨ x.s.pc = .cb ∨ x.s.pc = .send
+
+/-- The `Sys` part of `QInv` for the steps which do not touch the quota. -/
+theorem pass_ok {s s' : Sys} {e : Ev} {u : Int} (he : ∀ i, e ≠ .queue i ∧ e ≠ .inline i ∧ e ≠ .complete i)
+    (h : step s e = some s')
+    (hc : ∀ i < s.n, s.streams i ≠ .free → u = i)
+    (hk : s.pc = .hk1 ∨ s.pc = .hk2 ∨ s.pc = .drain ∨ s.pc = .cb ∨ s.pc = .send → ∀ i < s.n, s.streams i = .free)
+    (hq : s.ss = .eosing → s.pc = .drain ∨ s.pc = .cb ∨ s.pc = .send) :
+    (∀ i < s'.n, s'.streams i ≠ .free → u = i) ∧
+    (s'.pc = .hk1 ∨ s'.pc = .hk2 ∨ s'.pc = .drain ∨ s'.pc = .cb ∨ s'.pc = .send → ∀ i < s'.n, s'.streams i = .free) ∧
+    (s'.ss = .eosing → s'.pc = .drain ∨ s'.pc = .cb ∨ s'.pc = .send) := by
+  cases e with
+  | queue i => exact absurd rfl (he i).1
+  | inline i => exact absurd rfl (he i).2.1
+  | complete i => exact absurd rfl (he i).2.2
+  | acquire i =>
+    simp only [step] at h; split at h
+    · rename_i c
+      have hnf : ∀ j < s.n, upd s.streams i (Ph.holding s.next) j ≠ .free → s.streams j ≠ .free := by
+        intro j _ hj; by_cases e : j = i
+        · subst e; simp [c.2.1]
+        · rwa [upd_ne _ _ e] at hj
+      have hnf' : ∀ j < s.n, upd s.streams i Ph.done j ≠ .free → s.streams j ≠ .free := by
+        intro j _ hj; by_cases e : j = i
+        · subst e; simp [c.2.1]
+        · rwa [upd_ne _ _ e] at hj
+      have hpc : ¬(s.pc = .hk1 ∨ s.pc = .hk2 ∨ s.pc = .drain ∨ s.pc = .cb ∨ s.pc = .send) := fun hp => by
+        have := hk hp i c.1; simp_all
+      split at h
+      · cases h
+        refine ⟨fun j hj hf => hc j hj (hnf j hj hf), fun hp => absurd hp hpc, fun hs => absurd (hq hs) ?_⟩
+        intro hh; exact hpc (by rcases hh with h | h | h <;> simp [h])
+      · cases h
+        refine ⟨fun j hj hf => hc j hj (hnf' j hj hf), fun hp => absurd hp hpc, fun hs => absurd (hq hs) ?_⟩
+        intro hh; exact hpc (by rcases hh with h | h | h <;> simp [h])
+    · cases h
+  | finish i =>
+    simp only [step] at h; split at h
+    · rename_i t0 hs
+      split at h
+      · rename_i hi
+        have hnf : ∀ j < s.n, upd s.streams i Ph.done j ≠ .free → s.streams j ≠ .free := by
+          intro j _ hj; by_cases e : j = i
+          · subst e; simp [hs]
+          · rwa [upd_ne _ _ e] at hj
+        have hpc : ¬(s.pc = .hk1 ∨ s.pc = .hk2 ∨ s.pc = .drain ∨ s.pc = .cb ∨ s.pc = .send) := fun hp => by
+          have := hk hp i hi; simp_all
+        have hnq : ¬ s.ss = .eosing := fun hs' => hpc (by rcases hq hs' with h | h | h <;> simp [h])
+        split at h
+        · rename_i c; exact absurd c.1 hnq
+        · cases h
+          exact ⟨fun j hj hf => hc j hj (hnf j hj hf), fun hp => absurd hp hpc, fun hs' => absurd hs' hnq⟩
+      · cases h
+    · cases h
+  | relay =>
+    simp only [step] at h; split at h
+    · split at h
+      · rename_i c; cases h; exact ⟨hc, fun hp => by simp_all, fun hs => by simp_all⟩
+      · cases h
+    · cases h
+  | inputEos =>
+    simp only [step] at h; split at h
+    · cases h; exact ⟨hc, fun hp => by simp_all, fun hs => by simp_all⟩
+    · cases h
+  | request =>
+    simp only [step] at h; split at h
+    · cases h; exact ⟨hc, hk, hq⟩
+    · cases h
+  | expire =>
+    simp only [step] at h; split at h
+    · cases h; exact ⟨hc, hk, hq⟩
+    · cases h
+  | hk1 =>
+    simp only [step] at h; split at h
+    · rename_i c
+      have hf := hk (.inl c)
+      split at h
+      · cases h; exact ⟨hc, fun hp => by simp_all, fun hs => by simp_all⟩
+      · split at h
+        · split at h
+          · cases h; refine ⟨hc, fun _ => hf, fun hs => ?_⟩
+            have := hq hs; simp_all
+          · cases h; refine ⟨hc, fun _ => hf, fun hs => ?_⟩
+            have := hq hs; simp_all
+        · cases h
+    · cases h
+  | hk2 =>
+    simp only [step] at h; split at h
+    · rename_i c
+      have hf := hk (.inr (.inl c))
+      split at h
+      · cases h; exact ⟨hc, fun _ => hf, fun _ => by simp⟩
+      · split at h
+        · cases h; exact ⟨hc, fun _ => hf, fun _ => by simp⟩
+        · rename_i _ d; cases h; exact ⟨hc, fun hp => by simp_all, fun hs => absurd hs d⟩
+    · cases h
+  | drain =>
+    simp only [step] at h; split at h
+    · rename_i c
+      have hf := hk (.inr (.inr (.inl c.1)))
+      split at h
+      · cases h; exact ⟨hc, fun _ => hf, fun _ => by simp [consume, c.1]⟩
+      · cases h; exact ⟨hc, fun _ => hf, fun _ => by simp⟩
+    · cases h
+  | cb =>
+    simp only [step] at h; split at h
+    · rename_i c
+      have hf := hk (.inr (.inr (.inr (.inl c))))
+      cases h; exact ⟨hc, fun _ => hf, fun _ => by simp⟩
+    · cases h
+  | send =>
+    simp only [step] at h; split at h
+    · cases h; exact ⟨hc, fun hp => by simp at hp, fun hs => by simp at hs⟩
+    · cases h
+  | exit =>
+    simp only [step] at h; split at h
+    · rename_i c; cases h
+      refine ⟨hc, fun hp => by simp at hp, fun hs => ?_⟩
+      have := hq hs; simp_all
+    · cases h
+  | teardown =>
+    simp only [step] at h; split at h
+    · rename_i c; cases h
+      refine ⟨hc, fun hp => by simp at hp, fun hs => ?_⟩
+      have := hq hs; simp_all
+    · cases h
+
+open Q in
+theorem qinv_init (fix : Bool) (n : Nat) (up : List Nat) (m : Nat) : QInv (QS.init fix n up false m) where
+  drv := rfl
+  slots := ⟨QuotaClaim.slot0, List.replicate m QuotaClaim.unused, rfl, rfl, rfl,
+    fun o ho => by
+      rw [List.eq_of_mem_replicate ho]; exact ⟨rfl, rfl⟩,
+    fun i _ hf => absurd rfl hf⟩
+  pexp := by simp [QS.init]
+  hk := fun hp => by simp [QS.init, init] at hp
+  eos := fun hs => by simp [QS.init, init] at hs
+
+theorem not_neg_one (i : Nat) : (i : Int) ≠ -1 := by omega
+
+open Q in
+theorem qinv_step {x x' : QS} {e : QEv} (hi : QInv x) (h : qstep x e = some x') : QInv x' := by
+  obtain ⟨hd, ⟨o0, rest, hsl, hv, hr, hg, hc⟩, hpe, hk, hq⟩ := hi
+  cases e with
+  | ev e ex =>
+    simp only [qstep] at h
+    cases hs : step x.s e with
+    | none => simp [hs] at h
+    | some s' =>
+      simp only [hs, Option.bind_some] at h
+      cases e with
+      | queue i =>
+        simp only [step] at hs; split at hs
+        · rename_i c; cases hs
+          simp only [qev] at h
+          split at h
+          · rename_i en
+            rcases sel_head i ex.contains o0 rest hv hr hg with ⟨hu, hsel⟩ | ⟨_, hf, _⟩
+            · rw [hsl, hsel] at h; cases h
+              refine ⟨hd, ⟨{ o0 with user := i }, rest, rfl, hv, hr, hg, ?_⟩, ?_, ?_, ?_⟩
+              · intro j hj hf
+                by_cases e : j = i
+                · subst e; rfl
+                · simp only [setP, upd_ne _ _ e] at hf
+                  have := hc j hj hf
+                  rcases hu with hu | hu
+                  · rw [hu] at this; exact absurd this.symm (not_neg_one j)
+                  · simp only; rw [← hu, this]
+              · simpa using hpe
+              · intro hp; simp [setP, c.1] at hp
+              · intro hs'; have := hq hs'; simp_all [setP]
+            · rw [hsl] at en; exact absurd en (by simp [hf])
+          · cases h
+        · cases hs
+      | inline i =>
+        simp only [step] at hs; split at hs
+        · rename_i c; cases hs
+          simp only [qev] at h
+          split at h
+          · rename_i en
+            rcases sel_head i ex.contains o0 rest hv hr hg with ⟨hu, hsel⟩ | ⟨_, hf, _⟩
+            · rw [hsl, hsel] at h; cases h
+              have allf : ∀ j < x.s.n, x.s.streams j = .free := by
+                intro j hj
+                by_cases hf : x.s.streams j = .free
+                · exact hf
+                · have := hc j hj hf
+                  rcases hu with hu | hu
+                  · rw [hu] at this; exact absurd this.symm (not_neg_one j)
+                  · have : j = i := by omega
+                    subst this; exact absurd c.2.2.1 hf
+              obtain ⟨rest', he, hg'⟩ := handle_good { o0 with user := (i : Int) } (x.pexp ++ []) rest
+                (by simpa using hpe) hg
+              refine ⟨hd, ⟨{ o0 with user := -1 }, rest', ?_, hv, hr, hg', fun j hj hf => absurd (allf j hj) hf⟩,
+                by simp, fun _ => allf, ?_⟩
+              · simp only [release, he]
+                rw [dispose_head i (not_neg_one i) _ rest' hg']; simp
+              · intro hs'; have := hq hs'; simp_all
+            · rw [hsl] at en; exact absurd en (by simp [hf])
+          · cases h
+        · cases hs
+      | complete i =>
+        simp only [step] at hs; split at hs
+        · rename_i c; cases hs
+          simp only [qev, Option.some.injEq] at h; subst h
+          have hu : o0.user = i := hc i c.2.1 (by simp [c.2.2])
+          have allf : ∀ j < x.s.n, upd x.s.streams i .free j = .free := by
+            intro j hj
+            by_cases e : j = i
+            · subst e; simp
+            · rw [upd_ne _ _ e]
+              by_cases hf : x.s.streams j = .free
+              · exact hf
+              · have := hc j hj hf; rw [hu] at this; exact absurd (by omega) e
+          obtain ⟨rest', he, hg'⟩ := handle_good o0 x.pexp rest hpe hg
+          refine ⟨hd, ⟨{ o0 with user := -1 }, rest', ?_, hv, hr, hg', fun j hj hf => absurd (allf j hj) hf⟩,
+            by simp, fun _ => allf, ?_⟩
+          · simp only [release, hsl, he]
+            rw [dispose_head i (not_neg_one i) _ rest' hg']; simp [hu]
+          · intro hs'; have := hq hs'; simp_all
+        · cases hs
+      | _ =>
+        simp only [qev, Option.some.injEq] at h; subst h
+        obtain ⟨a, b, d⟩ := pass_ok (u := o0.user) (by intro i; simp) hs hc hk hq
+        exact ⟨hd, ⟨o0, rest, hsl, hv, hr, hg, by have := step_n hs; simp only at a ⊢; rw [this.1] at a ⊢; exact a⟩,
+          hpe, b, d⟩
+  | fail i ex =>
+    simp only [qstep] at h; split at h
+    · split at h
+      · cases h
+      · rename_i en; cases h
+        rcases sel_head i ex.contains o0 rest hv hr hg with ⟨_, hsel⟩ | ⟨h1, _, h3⟩
+        · rw [hsl, hsel] at en; simp at en
+        · obtain ⟨rest', he, hg'⟩ := handle_good o0 (x.pexp ++ (sel i ex.contains 0 (o0 :: rest)).2.2) rest
+            (by intro k hk; simp only [List.mem_append] at hk; rcases hk with hk | hk
+                · exact hpe k hk
+                · exact h3 k hk) hg
+          refine ⟨hd, ⟨o0, rest', ?_, hv, hr, hg', hc⟩, by simp, hk, hq⟩
+          simp only [hsl, h1]; exact he
+    · cases h
+  | sig =>
+    simp only [qstep, Option.some.injEq] at h; subst h
+    obtain ⟨rest', he, hg'⟩ := sig_head o0 rest hv hg
+    exact ⟨hd, ⟨o0, rest', by simp only [hsl, he], hv, hr, hg', hc⟩, hpe, hk, hq⟩
+  | offers ps =>
+    simp only [qstep] at h; split at h
+    · rename_i c; simp [hd] at c
+    · cases h
+
+theorem quota_inv {x : QS} (h : QReach x) (hd : x.drv = false) : QInv x := by
+  induction h with
+  | init fix n up drv m => cases hd; exact qinv_init fix n up m
+  | step _ hs ih => exact qinv_step (ih (by rw [← (qstep_s hs).1]; exact hd)) hs
+
+/-- **One stream.** Without driver offers at most one stream runs (queued, dispatching
+or with its completion pending): the one which holds offer 0. -/
+theorem quota_one_stream {x : QS} (h : QReach x) (hd : x.drv = false) :
+    ∀ i < x.s.n, ∀ j < x.s.n, x.s.streams i ≠ .free → x.s.streams j ≠ .free → i = j := by
+  obtain ⟨_, ⟨o0, _, _, _, _, _, hc⟩, _, _, _⟩ := quota_inv h hd
+  intro i hi j hj fi fj
+  have := (hc i hi fi).symm.trans (hc j hj fj)
+  omega
+
+/-- **The housekeeping runs alone.** Without driver offers no stream runs while the loop
+is in `doHousekeeping` (inline or in a completion). -/
+theorem quota_hk_alone {x : QS} (h : QReach x) (hd : x.drv = false)
+    (hp : x.s.pc = .hk1 ∨ x.s.pc = .hk2 ∨ x.s.pc = .drain ∨ x.s.pc = .cb ∨ x.s.pc = .send) :
+    ∀ i < x.s.n, x.s.streams i = .free := (quota_inv h hd).hk hp
+
+theorem quota_fixInv {x : QS} (h : QReach x) (hd : x.drv = false) : FixInv x.s := by
+  induction h with
+  | init fix n up drv m => exact fixInv_init fix n up
+  | @step x0 x1 e0 hr hs ih =>
+    have hd0 : x0.drv = false := by rw [← (qstep_s hs).1]; exact hd
+    have qi := quota_inv hr hd0
+    rcases (qstep_s hs).2 with e | ⟨e', h'⟩
+    · rw [e]; exact ih hd0
+    · refine fixInv_step (.inr fun i hi hh hs' => ?_) (ih hd0) h'
+      have := qi.hk (by rcases qi.eos hs' with h | h | h <;> simp [h]) i hi
+      simp [this, isHolding] at hh
+
+/-- **F-Stop-EoS is unreachable at dev without driver offers.** Without the fix, for
+every interleaving and number of streams, the end of stream is the last thing sent, once:
+the only stream which runs holds offer 0 until its completion, so no pool dispatch ends
+in the housekeeping's end of stream. -/
+theorem quota_eos_last {x : QS} (h : QReach x) (hd : x.drv = false) :
+    ∀ xs ys, x.s.out = xs ++ Out.eos :: ys → ys = [] := by
+  intro xs ys ho
+  have he : Out.eos ∈ x.s.out := by rw [ho]; simp
+  obtain ⟨-, -, -, -, zs, hz, hn⟩ := (quota_fixInv h hd).eos he
+  rw [ho] at hz
+  rcases List.eq_nil_or_concat ys with rfl | ⟨L, b, rfl⟩
+  · rfl
+  · exfalso
+    have : (xs ++ Out.eos :: L) ++ [b] = zs ++ [Out.eos] := by simpa using hz
+    have := (List.append_inj' this rfl).1
+    exact hn (this ▸ by simp)
+
+theorem qrun_reach {x x' : QS} (h : QReach x) : ∀ {es : List QEv}, x.run es = some x' → QReach x' := by
+  intro es
+  induction es generalizing x with
+  | nil => intro h'; simp [QS.run] at h'; exact h' ▸ h
+  | cons e es ih =>
+    intro h'
+    simp only [QS.run] at h'
+    cases hs : qstep x e with
+    | none => simp [hs] at h'
+    | some x1 => simp only [hs, Option.bind_some] at h'; exact ih (QReach.step h hs) h'
+
+/-- **With a second offer F-Stop-EoS is back** (at dev, without the fix): a device which
+receives one offer besides offer 0 reaches `tEos_dev`'s output. -/
+theorem drv_eos_not_last :
+    ∃ x, QReach x ∧ x.drv = true ∧ x.s.fix = false ∧ ∃ xs ys, x.s.out = xs ++ Out.eos :: ys ∧ ys ≠ [] := by
+  cases h : (QS.init false 2 [0, 1, 2] true 31).run qevEos with
+  | none => have := qtEos_drv; rw [h] at this; cases this
+  | some x =>
+    have ho : x.s.out = [.data 0, .data 1, .data 2, .eos, .eosData, .eos] := by
+      have := qtEos_drv; rw [h] at this; simpa using this
+    have hr := qrun_reach (QReach.init false 2 [0, 1, 2] true 31) h
+    have hd : x.drv = true := by
+      have : ((QS.init false 2 [0, 1, 2] true 31).run qevEos).map (·.drv) = some true := by decide
+      rw [h] at this; simpa using this
+    have hf : x.s.fix = false := by
+      have : ((QS.init false 2 [0, 1, 2] true 31).run qevEos).map (·.s.fix) = some false := by decide
+      rw [h] at this; simpa using this
+    exact ⟨x, hr, hd, hf, [.data 0, .data 1, .data 2], [.eosData, .eos], by rw [ho]; rfl, by simp⟩
 
 end DPL.Stop
