@@ -30,6 +30,7 @@ import DplLean.MultipartFix
 import DplLean.DataModel
 import DplLean.Matching
 import DplLean.QueryParse
+import DplLean.ControlParse
 import DplLean.MatchFix
 import DplLean.IncludesPR
 import DplLean.Routing

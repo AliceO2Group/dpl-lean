@@ -147,6 +147,7 @@ Data model and routing:
 | `DataModel` | headers, specs, matcher trees, `DataDescriptorMatcher::match`, DataSpecUtils |
 | `Matching` | matching laws: a concrete matcher is field equality, a type matcher ignores the subspec; `extractMatcherInfo` as revised by O2 #16343 (order independent, error iff unsatisfiable) |
 | `QueryParse` | `DataDescriptorQueryBuilder::parse` and the `!` finding (Q1) |
+| `ControlParse` | O2 #16399: `parseControl` with prefix checks gives the same match, command and argument as the four regexes for every input (`parse_eq`); the `table-bytes` metric name is unchanged (`metric_eq`) |
 | `MatchFix` | the matcher fixes M1, M3, M4: no null dereference, type match and `includes` only lose wrong answers |
 | `IncludesPR` | O2 #16360 (M3 on the walker of #16343; on dev since ed96b9425bee): `includes` before it is unsound with a negated left query, the PR's is sound for left trees without Not and right trees without wildcards (`pr_sound`); still unsound with a left `Not` or a right `ContextRef` field (U1, U2), needlessly incomplete for wildcards and negated queries (I1, I2) |
 | `Routing` | from a header stack to a relayer slot; real headers only take model steps |
