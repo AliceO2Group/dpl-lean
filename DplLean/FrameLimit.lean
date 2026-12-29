@@ -37,7 +37,8 @@ of the feedback (`retryMetricCallback` retries with the latest value), drops, mo
   possible output on, `decongestionCallback` records it in `lastTimeslice`, and nobody reports it.
   `stall_two_inputs_noHold`: the same without the hold, so it is not what the hold brought.
 
-Not proved: that nothing stalls with one channel and both fixes, for all `N` and `L`.
+FrameLimitProofs.lean proves that nothing stalls otherwise: one channel with both fixes, two channels with
+`callbackAtEos` as well, or with a pool, for all `N`, `M` and `L ≥ 1`.
 -/
 
 namespace DPL.FrameLimit

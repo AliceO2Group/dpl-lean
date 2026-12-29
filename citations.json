@@ -10645,10 +10645,15 @@
     {
      "module": "DplLean.Outbound",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "Outbound.lean: announceOldestPossibleOutput"
+    "Outbound.lean: announceOldestPossibleOutput",
+    "FrameLimit.lean: announceOldestPossibleOutput, :248-268"
    ]
   },
   {
@@ -13721,10 +13726,15 @@
     {
      "module": "DplLean.EventLoop",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "EventLoop.lean: uv_run, :1314"
+    "EventLoop.lean: uv_run, :1314",
+    "FrameLimit.lean: uv_run, :1365"
    ]
   },
   {
@@ -14071,10 +14081,15 @@
     {
      "module": "DplLean.OutboundPR2",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "OutboundPR2.lean: DataProcessingDevice.cxx:2710-2710 at 91f193b9116c"
+    "OutboundPR2.lean: DataProcessingDevice.cxx:2710-2710 at 91f193b9116c",
+    "FrameLimit.lean: the release of the last dispatch, :2774"
    ]
   },
   {
@@ -15271,10 +15286,15 @@
     {
      "module": "DplLean.OrderedPR3",
      "decl": "(module doc)"
+    },
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
     }
    ],
    "cited_as": [
-    "OrderedPR3.lean: postForwarding (CommonServices.cxx:685-749)"
+    "OrderedPR3.lean: postForwarding (CommonServices.cxx:685-749)",
+    "FrameLimit.lean: postForwarding of the decongestion service, :687-751"
    ]
   },
   {
@@ -15512,6 +15532,72 @@
    ],
    "cited_as": [
     "OrderedGap.lean: validateSlot (TimesliceIndex.cxx:192-207)"
+   ]
+  },
+  {
+   "id": "TimesliceIndex.cxx:239-245@6d5fac0a9646",
+   "path": "Framework/Core/src/TimesliceIndex.cxx",
+   "method": "lines",
+   "anchor": "TimesliceIndex::updateOldestPossibleOutput",
+   "lines": [
+    239,
+    245
+   ],
+   "anchor_method": "function",
+   "fingerprint": "a5b5e0bc05fca7cc",
+   "note": "cited at 6d5fac0a9646 (lines 239-245 there); the whole of TimesliceIndex::updateOldestPossibleOutput is identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "FrameLimit.lean: the hold, :239-245"
+   ]
+  },
+  {
+   "id": "TimesliceIndex.cxx:152-167@6d5fac0a9646",
+   "path": "Framework/Core/src/TimesliceIndex.cxx",
+   "method": "lines",
+   "anchor": "TimesliceIndex::setOldestPossibleInput",
+   "lines": [
+    152,
+    167
+   ],
+   "anchor_method": "function",
+   "fingerprint": "e0541ca396fad5b8",
+   "note": "cited at 6d5fac0a9646 (lines 152-167 there); the whole of TimesliceIndex::setOldestPossibleInput is identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "FrameLimit.lean: a completed channel no longer counts, :152-167"
+   ]
+  },
+  {
+   "id": "TimesliceIndex.cxx:152-175@6d5fac0a9646",
+   "path": "Framework/Core/src/TimesliceIndex.cxx",
+   "method": "lines",
+   "anchor": "TimesliceIndex::setOldestPossibleInput",
+   "lines": [
+    152,
+    175
+   ],
+   "anchor_method": "function",
+   "fingerprint": "5dca96ca51ffc50c",
+   "note": "cited at 6d5fac0a9646 (lines 152-175 there); the whole of TimesliceIndex::setOldestPossibleInput is identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.FrameLimitProofs",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "FrameLimitProofs.lean: a completed channel no longer counts, every data channel completed, :152-175"
    ]
   },
   {
@@ -17074,6 +17160,27 @@
    ]
   },
   {
+   "id": "CommonDataProcessors.cxx:153-219@6d5fac0a9646",
+   "path": "Framework/Core/src/CommonDataProcessors.cxx",
+   "method": "lines",
+   "lines": [
+    153,
+    219
+   ],
+   "fingerprint": "ba8e175492668d7a",
+   "pinned": false,
+   "note": "the code at 6d5fac0a9646 (these lines); not compared with the pin 10e621402a6d; not checked",
+   "users": [
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "FrameLimit.lean: the dummy sink reports from DomainInfoUpdated, :153-219"
+   ]
+  },
+  {
    "id": "WSDriverClient.cxx:WSDriverClient::tell#0",
    "path": "Framework/Core/src/WSDriverClient.cxx",
    "method": "function",
@@ -17664,6 +17771,50 @@
    ],
    "cited_as": [
     "CondCache.lean: CommonServices.cxx:1393-1403"
+   ]
+  },
+  {
+   "id": "CommonServices.cxx:560-593@6d5fac0a9646",
+   "path": "Framework/Core/src/CommonServices.cxx",
+   "method": "lines",
+   "anchor": "decongestionCallback",
+   "lines": [
+    560,
+    593
+   ],
+   "fingerprint": "6e1b742f2973bc82",
+   "pinned": false,
+   "note": "the code at 6d5fac0a9646 (these lines); not compared with the pin 10e621402a6d; not checked",
+   "users": [
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "FrameLimit.lean: decongestionCallback, :560-593"
+   ]
+  },
+  {
+   "id": "CommonServices.cxx:765-811@6d5fac0a9646",
+   "path": "Framework/Core/src/CommonServices.cxx",
+   "method": "lines",
+   "anchor": "CommonServices::decongestionSpec",
+   "lines": [
+    765,
+    811
+   ],
+   "fingerprint": "38053f99aad5537f",
+   "pinned": false,
+   "note": "the code at 6d5fac0a9646 (these lines); not compared with the pin 10e621402a6d; not checked",
+   "users": [
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "FrameLimit.lean: domainInfoUpdated of the decongestion service, :765-811"
    ]
   },
   {
@@ -18934,6 +19085,204 @@
    ],
    "cited_as": [
     "Shutdown.lean: consumers, handleExpired, dispose, doHousekeeping, :307-313"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2768-2768@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::tryDispatchComputation",
+   "lines": [
+    2764,
+    2764
+   ],
+   "anchor_method": "function",
+   "fingerprint": "235725bb0355a06d",
+   "note": "cited at 6d5fac0a9646 (lines 2768-2768 there); the whole of DataProcessingDevice::tryDispatchComputation is identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "FrameLimit.lean: postForwardingCallbacks, :2768"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1352-1352@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1352,
+    1352
+   ],
+   "fingerprint": "65f34c1832a51431",
+   "pinned": false,
+   "note": "the code at 6d5fac0a9646 (these lines); not compared with the pin 10e621402a6d; not checked",
+   "users": [
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "FrameLimit.lean: its call in Run, :1352"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1355-1355@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1355,
+    1355
+   ],
+   "fingerprint": "7353d5fec853db13",
+   "pinned": false,
+   "note": "the code at 6d5fac0a9646 (these lines); not compared with the pin 10e621402a6d; not checked",
+   "users": [
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "FrameLimit.lean: AsyncQueueHelpers::run, :1355"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1655-1746@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::doPrepare",
+   "lines": [
+    1655,
+    1746
+   ],
+   "fingerprint": "7430f3064ff7b912",
+   "pinned": false,
+   "note": "the code at 6d5fac0a9646 (these lines); not compared with the pin 10e621402a6d; not checked",
+   "users": [
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "FrameLimit.lean: one message per channel, doPrepare, :1655-1746"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2241-2242@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::handleData",
+   "lines": [
+    2237,
+    2238
+   ],
+   "anchor_method": "function",
+   "fingerprint": "fa51d3ce007beeb5",
+   "note": "cited at 6d5fac0a9646 (lines 2241-2242 there); the whole of DataProcessingDevice::handleData is identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "FrameLimit.lean: the services, then the callback, :2241-2242"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:1503-1509@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::Run",
+   "lines": [
+    1503,
+    1509
+   ],
+   "fingerprint": "7a973cd5650e1003",
+   "pinned": false,
+   "note": "the code at 6d5fac0a9646 (these lines); not compared with the pin 10e621402a6d; not checked",
+   "users": [
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "FrameLimit.lean: the dispatch, pool or inline, :1503-1509"
+   ]
+  },
+  {
+   "id": "DataProcessingDevice.cxx:2248-2251@6d5fac0a9646",
+   "path": "Framework/Core/src/DataProcessingDevice.cxx",
+   "method": "lines",
+   "anchor": "DataProcessingDevice::handleData",
+   "lines": [
+    2244,
+    2247
+   ],
+   "anchor_method": "function",
+   "fingerprint": "67cd06514082837e",
+   "note": "cited at 6d5fac0a9646 (lines 2248-2251 there); the whole of DataProcessingDevice::handleData is identical at the pin",
+   "users": [
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "FrameLimit.lean: a completed channel, services only, :2248-2251"
+   ]
+  },
+  {
+   "id": "RateLimiter.cxx:50-82@6d5fac0a9646",
+   "path": "Framework/Core/src/RateLimiter.cxx",
+   "method": "lines",
+   "anchor": "RateLimiter::check",
+   "lines": [
+    50,
+    82
+   ],
+   "fingerprint": "86fcb5cbd18f49fb",
+   "pinned": false,
+   "note": "the code at 6d5fac0a9646 (these lines); not compared with the pin 10e621402a6d; not checked",
+   "users": [
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "FrameLimit.lean: the wait at the limit, :50-82"
+   ]
+  },
+  {
+   "id": "RateLimiter.cxx:180-180@6d5fac0a9646",
+   "path": "Framework/Core/src/RateLimiter.cxx",
+   "method": "lines",
+   "anchor": "RateLimiter::check",
+   "lines": [
+    180,
+    180
+   ],
+   "fingerprint": "1ca48e6e07563a2c",
+   "pinned": false,
+   "note": "the code at 6d5fac0a9646 (these lines); not compared with the pin 10e621402a6d; not checked",
+   "users": [
+    {
+     "module": "DplLean.FrameLimit",
+     "decl": "(module doc)"
+    }
+   ],
+   "cited_as": [
+    "FrameLimit.lean: mSentTimeframes++, :180"
    ]
   }
  ]
